@@ -1,0 +1,73 @@
+{
+ "id": "facebook-10",
+ "model": "claude-haiku-5-5",
+ "ms": 3432,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Back-end Leader",
+   "evidence": "Tuyển Back-end Leader tại Persol Career Tech Studio VN ở Quận 1 HCM"
+  },
+  "company": {
+   "value": "Persol Career Tech Studio VN",
+   "evidence": "Tuyển Back-end Leader tại Persol Career Tech Studio VN ở Quận 1 HCM"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Back-end Leader",
+   "evidence": "Tuyển Back-end Leader tại Persol Career Tech Studio VN ở Quận 1 HCM"
+  },
+  "company": {
+   "value": "Persol Career Tech Studio VN",
+   "evidence": "Tuyển Back-end Leader tại Persol Career Tech Studio VN ở Quận 1 HCM"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 912,
+  "cache_read_input_tokens": 5925,
+  "output_tokens": 229,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 912,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 229,
+    "cache_read_input_tokens": 5925,
+    "cache_creation_input_tokens": 912,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 912
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.00035635,
+ "is_error": false
+}

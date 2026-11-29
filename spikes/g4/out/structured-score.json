@@ -1,0 +1,280 @@
+{
+ "summary": {
+  "jsonld": {
+   "n": 11,
+   "roleAndCompanyRight": 11,
+   "datePartEqualsLabel": 11,
+   "vietnamDateEqualsLabel": 0,
+   "labelled": 11,
+   "misses": []
+  },
+  "next_flight": {
+   "n": 10,
+   "roleAndCompanyRight": 9,
+   "datePartEqualsLabel": 0,
+   "vietnamDateEqualsLabel": 0,
+   "labelled": 0,
+   "misses": [
+    {
+     "id": "vietnamworks-03",
+     "role": "Business Development ",
+     "company": "MAKEIO COMPANY LIMITED"
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "careerviet-01",
+   "kind": "jsonld",
+   "role": "Chỉ huy trưởng/Giám Sát Mep (Phú Quốc/Hà Nội)",
+   "roleOk": true,
+   "company": "CÔNG TY TNHH CÔNG NGHỆ LONG KHANG",
+   "companyOk": true,
+   "dateRaw": "2026-12-29T23:59:00Z",
+   "datePart": "2026-12-29",
+   "dateVietnam": "2026-12-30",
+   "deadlineLabel": "2026-12-29"
+  },
+  {
+   "id": "vietnamworks-01",
+   "kind": "next_flight",
+   "role": "Customer Financial Services Rep Senior",
+   "roleOk": true,
+   "company": "FedEx Express Vietnam Co., Ltd.",
+   "companyOk": true,
+   "dateRaw": "2026-12-20T23:59:59+07:00",
+   "datePart": "2026-12-20",
+   "dateVietnam": "2026-12-20",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-02",
+   "kind": "jsonld",
+   "role": "Chuyên viên Văn phòng (Dự án)",
+   "roleOk": true,
+   "company": "Công ty CP Phát Triển Hùng Hậu",
+   "companyOk": true,
+   "dateRaw": "2026-12-31T23:59:00Z",
+   "datePart": "2026-12-31",
+   "dateVietnam": "2027-01-01",
+   "deadlineLabel": "2026-12-31"
+  },
+  {
+   "id": "vietnamworks-02",
+   "kind": "next_flight",
+   "role": "Nhân Viên Kinh Doanh/ Sale Executive (HN/ĐN/HCM)",
+   "roleOk": true,
+   "company": "Công Ty TNHH Sản Xuất và Thương Mại United Vision",
+   "companyOk": true,
+   "dateRaw": "2026-12-16T23:59:59+07:00",
+   "datePart": "2026-12-16",
+   "dateVietnam": "2026-12-16",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-03",
+   "kind": "jsonld",
+   "role": "[HÀ NỘI] CHUYÊN VIÊN MARKETING TỔNG HỢP",
+   "roleOk": true,
+   "company": "CareerViet",
+   "companyOk": true,
+   "dateRaw": "2026-12-15T23:59:00Z",
+   "datePart": "2026-12-15",
+   "dateVietnam": "2026-12-16",
+   "deadlineLabel": "2026-12-15"
+  },
+  {
+   "id": "vietnamworks-03",
+   "kind": "next_flight",
+   "role": "Business Development ",
+   "roleOk": false,
+   "company": "MAKEIO COMPANY LIMITED",
+   "companyOk": true,
+   "dateRaw": "2026-12-06T23:59:59+07:00",
+   "datePart": "2026-12-06",
+   "dateVietnam": "2026-12-06",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-04",
+   "kind": "jsonld",
+   "role": "Kế Toán Tổng Hợp",
+   "roleOk": true,
+   "company": "CÔNG TY TNHH NÔNG SẢN PHÚC LÂM",
+   "companyOk": true,
+   "dateRaw": "2026-12-31T23:59:00Z",
+   "datePart": "2026-12-31",
+   "dateVietnam": "2027-01-01",
+   "deadlineLabel": "2026-12-31"
+  },
+  {
+   "id": "vietnamworks-04",
+   "kind": "next_flight",
+   "role": "Thư Ký Ban Giám Đốc",
+   "roleOk": true,
+   "company": "CÔNG TY TNHH TRUWELL",
+   "companyOk": true,
+   "dateRaw": "2026-12-18T23:59:59+07:00",
+   "datePart": "2026-12-18",
+   "dateVietnam": "2026-12-18",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-05",
+   "kind": "jsonld",
+   "role": "GIÁM ĐỐC KINH DOANH LĨNH VỰC DU HỌC",
+   "roleOk": true,
+   "company": "CÔNG TY TRÁCH NHIỆM HỮU HẠN ĐẦU TƯ HỢP TÁC QUỐC TẾ DAYSTAR",
+   "companyOk": true,
+   "dateRaw": "2026-12-31T23:59:00Z",
+   "datePart": "2026-12-31",
+   "dateVietnam": "2027-01-01",
+   "deadlineLabel": "2026-12-31"
+  },
+  {
+   "id": "vietnamworks-05",
+   "kind": "next_flight",
+   "role": "General Accountant",
+   "roleOk": true,
+   "company": "Aurora International School of The Arts",
+   "companyOk": true,
+   "dateRaw": "2026-12-11T23:59:59+07:0",
+   "datePart": "2026-12-11",
+   "dateVietnam": "2026-12-11",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-06",
+   "kind": "jsonld",
+   "role": "Retail Sales Team Leader ( Ưu tiên ngành Nội thất)",
+   "roleOk": true,
+   "company": "International IPS",
+   "companyOk": true,
+   "dateRaw": "2026-12-23T23:59:00Z",
+   "datePart": "2026-12-23",
+   "dateVietnam": "2026-12-24",
+   "deadlineLabel": "2026-12-23"
+  },
+  {
+   "id": "vietnamworks-06",
+   "kind": "next_flight",
+   "role": "Kỹ Sư Giám Sát Thi Công (Thu Nhập Upto 35 Triệu)",
+   "roleOk": true,
+   "company": "Công ty Cổ phần Sản xuất Công nghiệp AMC",
+   "companyOk": true,
+   "dateRaw": "2026-12-16T23:59:59+07:00",
+   "datePart": "2026-12-16",
+   "dateVietnam": "2026-12-16",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-07",
+   "kind": "jsonld",
+   "role": "Nhân Viên Kế Toán",
+   "roleOk": true,
+   "company": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+   "companyOk": true,
+   "dateRaw": "2026-12-23T23:59:00Z",
+   "datePart": "2026-12-23",
+   "dateVietnam": "2026-12-24",
+   "deadlineLabel": "2026-12-23"
+  },
+  {
+   "id": "vietnamworks-07",
+   "kind": "next_flight",
+   "role": "Quản Lý Vùng ASM kênh GT",
+   "roleOk": true,
+   "company": "Alphanam Group",
+   "companyOk": true,
+   "dateRaw": "2026-12-17T23:59:59+07:00",
+   "datePart": "2026-12-17",
+   "dateVietnam": "2026-12-17",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-08",
+   "kind": "jsonld",
+   "role": "Sales Engineer – Kỹ Sư Kinh Doanh",
+   "roleOk": true,
+   "company": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+   "companyOk": true,
+   "dateRaw": "2026-12-23T23:59:00Z",
+   "datePart": "2026-12-23",
+   "dateVietnam": "2026-12-24",
+   "deadlineLabel": "2026-12-23"
+  },
+  {
+   "id": "vietnamworks-08",
+   "kind": "next_flight",
+   "role": "Kỹ Sư Kết Cấu",
+   "roleOk": true,
+   "company": "Công ty CP Đầu tư Đông Dương",
+   "companyOk": true,
+   "dateRaw": "2026-12-03T23:59:59+07:00",
+   "datePart": "2026-12-03",
+   "dateVietnam": "2026-12-03",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-09",
+   "kind": "jsonld",
+   "role": "Chuyên Viên Kỹ Thuật - R&D",
+   "roleOk": true,
+   "company": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+   "companyOk": true,
+   "dateRaw": "2026-12-23T23:59:00Z",
+   "datePart": "2026-12-23",
+   "dateVietnam": "2026-12-24",
+   "deadlineLabel": "2026-12-23"
+  },
+  {
+   "id": "vietnamworks-09",
+   "kind": "next_flight",
+   "role": "[Urgent] Nhân Viên An Toàn Lao Động (Thang Máy) - Hà Nội",
+   "roleOk": true,
+   "company": "Navigos Search's Client",
+   "companyOk": true,
+   "dateRaw": "2026-12-04T23:59:59+07:00",
+   "datePart": "2026-12-04",
+   "dateVietnam": "2026-12-04",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-10",
+   "kind": "jsonld",
+   "role": "[Kiên Giang] Chuyên viên Quan hệ Khách hàng cá nhân",
+   "roleOk": true,
+   "company": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+   "companyOk": true,
+   "dateRaw": "2026-12-31T23:59:00Z",
+   "datePart": "2026-12-31",
+   "dateVietnam": "2027-01-01",
+   "deadlineLabel": "2026-12-31"
+  },
+  {
+   "id": "vietnamworks-10",
+   "kind": "next_flight",
+   "role": "Trưởng Bộ Phận Kinh Doanh Mặt Bằng - Alphanam Group",
+   "roleOk": true,
+   "company": "Alphanam Group",
+   "companyOk": true,
+   "dateRaw": "2026-12-27T23:59:59+07:00",
+   "datePart": "2026-12-27",
+   "dateVietnam": "2026-12-27",
+   "deadlineLabel": null
+  },
+  {
+   "id": "careerviet-11",
+   "kind": "jsonld",
+   "role": "[Bạc Liêu] Phó Giám đốc Chi nhánh phụ trách KHCN",
+   "roleOk": true,
+   "company": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+   "companyOk": true,
+   "dateRaw": "2026-12-31T23:59:00Z",
+   "datePart": "2026-12-31",
+   "dateVietnam": "2027-01-01",
+   "deadlineLabel": "2026-12-31"
+  }
+ ]
+}

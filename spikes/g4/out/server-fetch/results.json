@@ -24,35 +24,35 @@
    }
   },
   "careerviet": {
-   "tried": 7,
-   "ok": 7,
-   "jsonld": 7,
+   "tried": 11,
+   "ok": 11,
+   "jsonld": 11,
    "outcomes": {
-    "ok_jsonld": 7
+    "ok_jsonld": 11
    }
   },
   "vietnamworks": {
-   "tried": 7,
+   "tried": 10,
    "ok": 0,
    "jsonld": 0,
    "outcomes": {
-    "empty_client_rendered": 7
+    "empty_client_rendered": 10
    }
   },
   "linkedin": {
+   "tried": 12,
+   "ok": 0,
+   "jsonld": 0,
+   "outcomes": {
+    "http_999": 12
+   }
+  },
+  "facebook": {
    "tried": 7,
    "ok": 0,
    "jsonld": 0,
    "outcomes": {
-    "http_999": 7
-   }
-  },
-  "facebook": {
-   "tried": 5,
-   "ok": 0,
-   "jsonld": 0,
-   "outcomes": {
-    "http_400": 5
+    "http_400": 7
    }
   }
  },
@@ -71,7 +71,8 @@
    "hops": 0,
    "ms": 142,
    "server": "cloudflare",
-   "at": "2026-11-29T17:52:57.330Z"
+   "at": "2026-11-29T17:52:57.330Z",
+   "nextFlight": null
   },
   {
    "id": "itviec-01",
@@ -87,7 +88,8 @@
    "hops": 0,
    "ms": 96,
    "server": "cloudflare",
-   "at": "2026-11-29T17:53:01.430Z"
+   "at": "2026-11-29T17:53:01.430Z",
+   "nextFlight": null
   },
   {
    "id": "careerviet-01",
@@ -107,7 +109,8 @@
    "hops": 0,
    "ms": 1839,
    "server": "openresty",
-   "at": "2026-11-29T17:53:07.277Z"
+   "at": "2026-11-29T17:53:07.277Z",
+   "nextFlight": null
   },
   {
    "id": "vietnamworks-01",
@@ -123,7 +126,12 @@
    "hops": 0,
    "ms": 1336,
    "server": "nginx",
-   "at": "2026-11-29T17:53:12.616Z"
+   "at": "2026-11-29T17:53:12.616Z",
+   "nextFlight": {
+    "jobTitle": "Customer Financial Services Rep Senior",
+    "companyName": "FedEx Express Vietnam Co., Ltd.",
+    "expiredOn": "2026-12-20T23:59:59+07:00"
+   }
   },
   {
    "id": "linkedin-01",
@@ -139,7 +147,8 @@
    "hops": 0,
    "ms": 136,
    "server": "cloudflare",
-   "at": "2026-11-29T17:53:16.754Z"
+   "at": "2026-11-29T17:53:16.754Z",
+   "nextFlight": null
   },
   {
    "id": "facebook-01",
@@ -155,7 +164,8 @@
    "hops": 0,
    "ms": 219,
    "server": null,
-   "at": "2026-11-29T17:53:20.977Z"
+   "at": "2026-11-29T17:53:20.977Z",
+   "nextFlight": null
   },
   {
    "id": "topcv-02",
@@ -171,7 +181,8 @@
    "hops": 0,
    "ms": 51,
    "server": "cloudflare",
-   "at": "2026-11-29T17:53:25.030Z"
+   "at": "2026-11-29T17:53:25.030Z",
+   "nextFlight": null
   },
   {
    "id": "itviec-02",
@@ -187,7 +198,8 @@
    "hops": 0,
    "ms": 81,
    "server": "cloudflare",
-   "at": "2026-11-29T17:53:29.113Z"
+   "at": "2026-11-29T17:53:29.113Z",
+   "nextFlight": null
   },
   {
    "id": "careerviet-02",
@@ -207,7 +219,8 @@
    "hops": 0,
    "ms": 1923,
    "server": "openresty",
-   "at": "2026-11-29T17:53:35.046Z"
+   "at": "2026-11-29T17:53:35.046Z",
+   "nextFlight": null
   },
   {
    "id": "vietnamworks-02",
@@ -223,7 +236,12 @@
    "hops": 0,
    "ms": 1210,
    "server": "nginx",
-   "at": "2026-11-29T17:53:40.258Z"
+   "at": "2026-11-29T17:53:40.258Z",
+   "nextFlight": {
+    "jobTitle": "Nhân Viên Kinh Doanh/ Sale Executive (HN/ĐN/HCM)",
+    "companyName": "Công Ty TNHH Sản Xuất và Thương Mại United Vision",
+    "expiredOn": "2026-12-16T23:59:59+07:00"
+   }
   },
   {
    "id": "linkedin-02",
@@ -239,7 +257,8 @@
    "hops": 0,
    "ms": 162,
    "server": "cloudflare",
-   "at": "2026-11-29T17:53:44.421Z"
+   "at": "2026-11-29T17:53:44.421Z",
+   "nextFlight": null
   },
   {
    "id": "facebook-02",
@@ -255,7 +274,8 @@
    "hops": 0,
    "ms": 78,
    "server": null,
-   "at": "2026-11-29T17:53:48.502Z"
+   "at": "2026-11-29T17:53:48.502Z",
+   "nextFlight": null
   },
   {
    "id": "topcv-03",
@@ -271,7 +291,8 @@
    "hops": 0,
    "ms": 80,
    "server": "cloudflare",
-   "at": "2026-11-29T17:53:52.584Z"
+   "at": "2026-11-29T17:53:52.584Z",
+   "nextFlight": null
   },
   {
    "id": "itviec-03",
@@ -287,7 +308,8 @@
    "hops": 0,
    "ms": 82,
    "server": "cloudflare",
-   "at": "2026-11-29T17:53:56.667Z"
+   "at": "2026-11-29T17:53:56.667Z",
+   "nextFlight": null
   },
   {
    "id": "careerviet-03",
@@ -307,7 +329,8 @@
    "hops": 0,
    "ms": 2064,
    "server": "openresty",
-   "at": "2026-11-29T17:54:02.741Z"
+   "at": "2026-11-29T17:54:02.741Z",
+   "nextFlight": null
   },
   {
    "id": "vietnamworks-03",
@@ -323,7 +346,12 @@
    "hops": 0,
    "ms": 1186,
    "server": "nginx",
-   "at": "2026-11-29T17:54:07.930Z"
+   "at": "2026-11-29T17:54:07.930Z",
+   "nextFlight": {
+    "jobTitle": "Business Development ",
+    "companyName": "MAKEIO COMPANY LIMITED",
+    "expiredOn": "2026-12-06T23:59:59+07:00"
+   }
   },
   {
    "id": "linkedin-03",
@@ -339,7 +367,8 @@
    "hops": 0,
    "ms": 133,
    "server": "cloudflare",
-   "at": "2026-11-29T17:54:12.064Z"
+   "at": "2026-11-29T17:54:12.064Z",
+   "nextFlight": null
   },
   {
    "id": "facebook-03",
@@ -355,7 +384,8 @@
    "hops": 0,
    "ms": 95,
    "server": null,
-   "at": "2026-11-29T17:54:16.163Z"
+   "at": "2026-11-29T17:54:16.163Z",
+   "nextFlight": null
   },
   {
    "id": "topcv-04",
@@ -371,7 +401,8 @@
    "hops": 0,
    "ms": 34,
    "server": "cloudflare",
-   "at": "2026-11-29T17:54:20.198Z"
+   "at": "2026-11-29T17:54:20.198Z",
+   "nextFlight": null
   },
   {
    "id": "itviec-04",
@@ -387,7 +418,8 @@
    "hops": 0,
    "ms": 33,
    "server": "cloudflare",
-   "at": "2026-11-29T17:54:24.234Z"
+   "at": "2026-11-29T17:54:24.234Z",
+   "nextFlight": null
   },
   {
    "id": "careerviet-04",
@@ -407,7 +439,8 @@
    "hops": 0,
    "ms": 1986,
    "server": "openresty",
-   "at": "2026-11-29T17:54:30.230Z"
+   "at": "2026-11-29T17:54:30.230Z",
+   "nextFlight": null
   },
   {
    "id": "vietnamworks-04",
@@ -423,7 +456,12 @@
    "hops": 0,
    "ms": 1235,
    "server": "nginx",
-   "at": "2026-11-29T17:54:35.470Z"
+   "at": "2026-11-29T17:54:35.470Z",
+   "nextFlight": {
+    "jobTitle": "Thư Ký Ban Giám Đốc",
+    "companyName": "CÔNG TY TNHH TRUWELL",
+    "expiredOn": "2026-12-18T23:59:59+07:00"
+   }
   },
   {
    "id": "linkedin-04",
@@ -439,7 +477,8 @@
    "hops": 0,
    "ms": 129,
    "server": "cloudflare",
-   "at": "2026-11-29T17:54:39.600Z"
+   "at": "2026-11-29T17:54:39.600Z",
+   "nextFlight": null
   },
   {
    "id": "facebook-04",
@@ -455,7 +494,8 @@
    "hops": 0,
    "ms": 148,
    "server": null,
-   "at": "2026-11-29T17:54:43.749Z"
+   "at": "2026-11-29T17:54:43.749Z",
+   "nextFlight": null
   },
   {
    "id": "topcv-05",
@@ -471,7 +511,8 @@
    "hops": 0,
    "ms": 32,
    "server": "cloudflare",
-   "at": "2026-11-29T17:54:47.784Z"
+   "at": "2026-11-29T17:54:47.784Z",
+   "nextFlight": null
   },
   {
    "id": "itviec-05",
@@ -487,7 +528,8 @@
    "hops": 0,
    "ms": 29,
    "server": "cloudflare",
-   "at": "2026-11-29T17:54:51.814Z"
+   "at": "2026-11-29T17:54:51.814Z",
+   "nextFlight": null
   },
   {
    "id": "careerviet-05",
@@ -507,7 +549,8 @@
    "hops": 0,
    "ms": 1575,
    "server": "openresty",
-   "at": "2026-11-29T17:54:57.398Z"
+   "at": "2026-11-29T17:54:57.398Z",
+   "nextFlight": null
   },
   {
    "id": "vietnamworks-05",
@@ -523,7 +566,12 @@
    "hops": 0,
    "ms": 1257,
    "server": "nginx",
-   "at": "2026-11-29T17:55:02.657Z"
+   "at": "2026-11-29T17:55:02.657Z",
+   "nextFlight": {
+    "jobTitle": "General Accountant",
+    "companyName": "Aurora International School of The Arts",
+    "expiredOn": "2026-12-11T23:59:59+07:0"
+   }
   },
   {
    "id": "linkedin-05",
@@ -539,7 +587,8 @@
    "hops": 0,
    "ms": 196,
    "server": "cloudflare",
-   "at": "2026-11-29T17:55:06.853Z"
+   "at": "2026-11-29T17:55:06.853Z",
+   "nextFlight": null
   },
   {
    "id": "facebook-05",
@@ -555,7 +604,8 @@
    "hops": 0,
    "ms": 74,
    "server": null,
-   "at": "2026-11-29T17:55:10.931Z"
+   "at": "2026-11-29T17:55:10.931Z",
+   "nextFlight": null
   },
   {
    "id": "topcv-06",
@@ -571,7 +621,8 @@
    "hops": 0,
    "ms": 33,
    "server": "cloudflare",
-   "at": "2026-11-29T17:55:14.966Z"
+   "at": "2026-11-29T17:55:14.966Z",
+   "nextFlight": null
   },
   {
    "id": "itviec-06",
@@ -587,7 +638,8 @@
    "hops": 0,
    "ms": 36,
    "server": "cloudflare",
-   "at": "2026-11-29T17:55:19.003Z"
+   "at": "2026-11-29T17:55:19.003Z",
+   "nextFlight": null
   },
   {
    "id": "careerviet-06",
@@ -607,7 +659,8 @@
    "hops": 0,
    "ms": 1985,
    "server": "openresty",
-   "at": "2026-11-29T17:55:24.998Z"
+   "at": "2026-11-29T17:55:24.998Z",
+   "nextFlight": null
   },
   {
    "id": "vietnamworks-06",
@@ -623,7 +676,12 @@
    "hops": 0,
    "ms": 1229,
    "server": "nginx",
-   "at": "2026-11-29T17:55:30.231Z"
+   "at": "2026-11-29T17:55:30.231Z",
+   "nextFlight": {
+    "jobTitle": "Kỹ Sư Giám Sát Thi Công (Thu Nhập Upto 35 Triệu)",
+    "companyName": "Công ty Cổ phần Sản xuất Công nghiệp AMC",
+    "expiredOn": "2026-12-16T23:59:59+07:00"
+   }
   },
   {
    "id": "linkedin-06",
@@ -639,7 +697,8 @@
    "hops": 0,
    "ms": 130,
    "server": "cloudflare",
-   "at": "2026-11-29T17:55:34.362Z"
+   "at": "2026-11-29T17:55:34.362Z",
+   "nextFlight": null
   },
   {
    "id": "topcv-07",
@@ -655,7 +714,8 @@
    "hops": 0,
    "ms": 31,
    "server": "cloudflare",
-   "at": "2026-11-29T17:55:38.395Z"
+   "at": "2026-11-29T17:55:38.395Z",
+   "nextFlight": null
   },
   {
    "id": "itviec-07",
@@ -671,7 +731,8 @@
    "hops": 0,
    "ms": 47,
    "server": "cloudflare",
-   "at": "2026-11-29T17:55:42.446Z"
+   "at": "2026-11-29T17:55:42.446Z",
+   "nextFlight": null
   },
   {
    "id": "careerviet-07",
@@ -691,7 +752,8 @@
    "hops": 0,
    "ms": 1729,
    "server": "openresty",
-   "at": "2026-11-29T17:55:48.189Z"
+   "at": "2026-11-29T17:55:48.189Z",
+   "nextFlight": null
   },
   {
    "id": "vietnamworks-07",
@@ -707,7 +769,12 @@
    "hops": 0,
    "ms": 1215,
    "server": "nginx",
-   "at": "2026-11-29T17:55:53.407Z"
+   "at": "2026-11-29T17:55:53.407Z",
+   "nextFlight": {
+    "jobTitle": "Quản Lý Vùng ASM kênh GT",
+    "companyName": "Alphanam Group",
+    "expiredOn": "2026-12-17T23:59:59+07:00"
+   }
   },
   {
    "id": "linkedin-07",
@@ -723,7 +790,274 @@
    "hops": 0,
    "ms": 132,
    "server": "cloudflare",
-   "at": "2026-11-29T17:55:57.540Z"
+   "at": "2026-11-29T17:55:57.540Z",
+   "nextFlight": null
+  },
+  {
+   "id": "facebook-10",
+   "site": "facebook",
+   "url": "https://www.facebook.com/groups/1001557246671612/posts/2325211490972841/",
+   "status": 400,
+   "outcome": "http_400",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": null,
+   "textChars": 137,
+   "bytes": 1542,
+   "truncated": false,
+   "hops": 0,
+   "ms": 166,
+   "server": null,
+   "at": "2026-11-29T18:11:06.274Z"
+  },
+  {
+   "id": "careerviet-08",
+   "site": "careerviet",
+   "url": "https://careerviet.vn/vi/tim-viec-lam/sales-engineer-ky-su-kinh-doanh.35C8EA48.html",
+   "status": 200,
+   "outcome": "ok_jsonld",
+   "ok": true,
+   "jsonld": {
+    "title": "Sales Engineer – Kỹ Sư Kinh Doanh",
+    "org": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+    "validThrough": "2026-12-23T23:59:00Z"
+   },
+   "nextFlight": null,
+   "textChars": 54515,
+   "bytes": 531345,
+   "truncated": true,
+   "hops": 0,
+   "ms": 1953,
+   "server": "openresty",
+   "at": "2026-11-29T18:11:12.238Z"
+  },
+  {
+   "id": "vietnamworks-08",
+   "site": "vietnamworks",
+   "url": "https://www.vietnamworks.com/ky-su-ket-cau-1793702314705171541-2127365-jd",
+   "status": 200,
+   "outcome": "empty_client_rendered",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": {
+    "jobTitle": "Kỹ Sư Kết Cấu",
+    "companyName": "Công ty CP Đầu tư Đông Dương",
+    "expiredOn": "2026-12-03T23:59:59+07:00"
+   },
+   "textChars": 65,
+   "bytes": 61629,
+   "truncated": false,
+   "hops": 0,
+   "ms": 1250,
+   "server": "nginx",
+   "at": "2026-11-29T18:11:17.491Z"
+  },
+  {
+   "id": "linkedin-08",
+   "site": "linkedin",
+   "url": "https://www.linkedin.com/jobs/view/4492110519/",
+   "status": 999,
+   "outcome": "http_999",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": null,
+   "textChars": 0,
+   "bytes": 1530,
+   "truncated": false,
+   "hops": 0,
+   "ms": 206,
+   "server": "cloudflare",
+   "at": "2026-11-29T18:11:21.698Z"
+  },
+  {
+   "id": "facebook-08",
+   "site": "facebook",
+   "url": "https://www.facebook.com/groups/1005276173224833/posts/2720999704985796/",
+   "status": 400,
+   "outcome": "http_400",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": null,
+   "textChars": 137,
+   "bytes": 1542,
+   "truncated": false,
+   "hops": 0,
+   "ms": 92,
+   "server": null,
+   "at": "2026-11-29T18:11:25.794Z"
+  },
+  {
+   "id": "careerviet-09",
+   "site": "careerviet",
+   "url": "https://careerviet.vn/vi/tim-viec-lam/chuyen-vien-ky-thuat-r-d.35C8EA45.html",
+   "status": 200,
+   "outcome": "ok_jsonld",
+   "ok": true,
+   "jsonld": {
+    "title": "Chuyên Viên Kỹ Thuật - R&D",
+    "org": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+    "validThrough": "2026-12-23T23:59:00Z"
+   },
+   "nextFlight": null,
+   "textChars": 55049,
+   "bytes": 540422,
+   "truncated": true,
+   "hops": 0,
+   "ms": 3264,
+   "server": "openresty",
+   "at": "2026-11-29T18:11:33.070Z"
+  },
+  {
+   "id": "vietnamworks-09",
+   "site": "vietnamworks",
+   "url": "https://www.vietnamworks.com/urgent-nhan-vien-an-toan-lao-dong-thang-may-ha-noi-2127915-jd",
+   "status": 200,
+   "outcome": "empty_client_rendered",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": {
+    "jobTitle": "[Urgent] Nhân Viên An Toàn Lao Động (Thang Máy) - Hà Nội",
+    "companyName": "Navigos Search's Client",
+    "expiredOn": "2026-12-04T23:59:59+07:00"
+   },
+   "textChars": 94,
+   "bytes": 56145,
+   "truncated": false,
+   "hops": 0,
+   "ms": 1306,
+   "server": "nginx",
+   "at": "2026-11-29T18:11:38.379Z"
+  },
+  {
+   "id": "linkedin-09",
+   "site": "linkedin",
+   "url": "https://www.linkedin.com/jobs/view/4493312429/",
+   "status": 999,
+   "outcome": "http_999",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": null,
+   "textChars": 0,
+   "bytes": 1530,
+   "truncated": false,
+   "hops": 0,
+   "ms": 175,
+   "server": "cloudflare",
+   "at": "2026-11-29T18:11:42.558Z"
+  },
+  {
+   "id": "careerviet-10",
+   "site": "careerviet",
+   "url": "https://careerviet.vn/vi/tim-viec-lam/kien-giang-chuyen-vien-quan-he-khach-hang-ca-nhan.35C8E4DB.html",
+   "status": 200,
+   "outcome": "ok_jsonld",
+   "ok": true,
+   "jsonld": {
+    "title": "[Kiên Giang] Chuyên viên Quan hệ Khách hàng cá nhân",
+    "org": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+    "validThrough": "2026-12-31T23:59:00Z"
+   },
+   "nextFlight": null,
+   "textChars": 49708,
+   "bytes": 540672,
+   "truncated": true,
+   "hops": 0,
+   "ms": 1711,
+   "server": "openresty",
+   "at": "2026-11-29T18:11:48.278Z"
+  },
+  {
+   "id": "vietnamworks-10",
+   "site": "vietnamworks",
+   "url": "https://www.vietnamworks.com/truong-bo-phan-kinh-doanh-mat-bang-alphanam-group-1793087011062346225-2124250-jd",
+   "status": 200,
+   "outcome": "empty_client_rendered",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": {
+    "jobTitle": "Trưởng Bộ Phận Kinh Doanh Mặt Bằng - Alphanam Group",
+    "companyName": "Alphanam Group",
+    "expiredOn": "2026-12-27T23:59:59+07:00"
+   },
+   "textChars": 89,
+   "bytes": 65023,
+   "truncated": false,
+   "hops": 0,
+   "ms": 1203,
+   "server": "nginx",
+   "at": "2026-11-29T18:11:53.484Z"
+  },
+  {
+   "id": "linkedin-10",
+   "site": "linkedin",
+   "url": "https://www.linkedin.com/jobs/view/4489012458/",
+   "status": 999,
+   "outcome": "http_999",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": null,
+   "textChars": 0,
+   "bytes": 1530,
+   "truncated": false,
+   "hops": 0,
+   "ms": 129,
+   "server": "cloudflare",
+   "at": "2026-11-29T18:11:57.615Z"
+  },
+  {
+   "id": "careerviet-11",
+   "site": "careerviet",
+   "url": "https://careerviet.vn/vi/tim-viec-lam/bac-lieu-pho-giam-doc-chi-nhanh-phu-trach-khcn.35C8E4D8.html",
+   "status": 200,
+   "outcome": "ok_jsonld",
+   "ok": true,
+   "jsonld": {
+    "title": "[Bạc Liêu] Phó Giám đốc Chi nhánh phụ trách KHCN",
+    "org": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+    "validThrough": "2026-12-31T23:59:00Z"
+   },
+   "nextFlight": null,
+   "textChars": 41731,
+   "bytes": 540672,
+   "truncated": true,
+   "hops": 0,
+   "ms": 2021,
+   "server": "openresty",
+   "at": "2026-11-29T18:12:03.647Z"
+  },
+  {
+   "id": "linkedin-11",
+   "site": "linkedin",
+   "url": "https://www.linkedin.com/jobs/view/4480615492/",
+   "status": 999,
+   "outcome": "http_999",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": null,
+   "textChars": 0,
+   "bytes": 1530,
+   "truncated": false,
+   "hops": 0,
+   "ms": 169,
+   "server": "cloudflare",
+   "at": "2026-11-29T18:12:07.819Z"
+  },
+  {
+   "id": "linkedin-13",
+   "site": "linkedin",
+   "url": "https://www.linkedin.com/jobs/view/4299327123/",
+   "status": 999,
+   "outcome": "http_999",
+   "ok": false,
+   "jsonld": null,
+   "nextFlight": null,
+   "textChars": 0,
+   "bytes": 1530,
+   "truncated": false,
+   "hops": 0,
+   "ms": 127,
+   "server": "cloudflare",
+   "at": "2026-11-29T18:12:11.947Z"
   }
  ]
 }

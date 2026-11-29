@@ -18,12 +18,13 @@ for (const p of pool) {
   if (!fs.existsSync(f)) { const e = path.join(tfDir, `${p.id}.err.json`); dropped.push({ ...p, reason: fs.existsSync(e) ? JSON.parse(fs.readFileSync(e, "utf8")).error : "no text" }); continue; }
   if (DROP[p.id]) { dropped.push({ ...p, reason: DROP[p.id] }); continue; }
   const r = JSON.parse(fs.readFileSync(f, "utf8"));
-  const e = { ...p, ...(RESITE[p.id] ?? {}), sourceId: p.id, textFrom: p.pasteUrl && !p.pasteUrl.includes("linkedin.com") ? "public mirror" : "tinyfish fetch of the post url", textUrl: p.pasteUrl ?? p.url };
+  const e = { ...p, ...(RESITE[p.id] ? { ...RESITE[p.id], url: p.pasteUrl, pasteUrl: undefined } : {}), sourceId: p.id, textFrom: p.pasteUrl && !p.pasteUrl.includes("linkedin.com") ? "public mirror" : "tinyfish fetch of the post url", textUrl: p.pasteUrl ?? p.url };
   const roleHint = String(r.title ?? "").replace(/^(Tuyển dụng|Tuyển|Recruiting)\s+/i, "").split(/ tại | at | làm việc tại | — | \| | ở /)[0].trim();
   const lower = r.text.toLowerCase();
   const anchors = [roleHint.length > 3 ? lower.indexOf(roleHint.toLowerCase()) : -1, lower.indexOf("hạn ứng tuyển"), lower.indexOf("mô tả công việc")].filter(i => i >= 0);
   const at = anchors.length ? Math.min(...anchors) : -1;
   const start = r.text.length > CAP && at > 800 ? at - 800 : 0;
+  if (RESITE[p.id]) e.textFrom = "tinyfish fetch of the post url";
   const text = redact(r.text.slice(start)).slice(0, CAP);
   fs.writeFileSync(path.join(postsDir, `${e.id}.txt`), text);
   set.push({ id: e.id, site: e.site, url: e.url, textUrl: e.textUrl, textFrom: e.textFrom, sourceId: e.sourceId, note: e.note, chars: text.length, trimStart: start });

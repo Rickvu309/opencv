@@ -1,0 +1,73 @@
+{
+ "id": "itviec-03",
+ "model": "claude-haiku-5-5",
+ "ms": 3071,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Product Owner Leader/Manager Japanese N1/N2",
+   "evidence": "# Product Owner Leader/Manager Japanese N1/N2"
+  },
+  "company": {
+   "value": null,
+   "evidence": null
+  },
+  "deadline": {
+   "value": "2026-12-24",
+   "evidence": "Hạn nộp hồ sơ: **24/12/2026** (Còn 24 ngày)"
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Product Owner Leader/Manager Japanese N1/N2",
+   "evidence": "# Product Owner Leader/Manager Japanese N1/N2"
+  },
+  "company": {
+   "value": null,
+   "evidence": null
+  },
+  "deadline": {
+   "value": "2026-12-24",
+   "evidence": "Hạn nộp hồ sơ: **24/12/2026** (Còn 24 ngày)"
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 906,
+  "cache_read_input_tokens": 10109,
+  "output_tokens": 215,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 906,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 215,
+    "cache_read_input_tokens": 10109,
+    "cache_creation_input_tokens": 906,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 906
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.00038999,
+ "is_error": false
+}

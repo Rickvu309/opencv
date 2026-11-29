@@ -1,0 +1,73 @@
+{
+ "id": "linkedin-10",
+ "model": "claude-haiku-5-5",
+ "ms": 4520,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "English + French <-> Vietnamese Freelance Remote Interpreter",
+   "evidence": "# English + French <-> Vietnamese Freelance Remote Interpreter"
+  },
+  "company": {
+   "value": "Tonguepoint",
+   "evidence": "Tonguepoint Hanoi 2 tuần trước"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "English + French <-> Vietnamese Freelance Remote Interpreter",
+   "evidence": "# English + French <-> Vietnamese Freelance Remote Interpreter"
+  },
+  "company": {
+   "value": "Tonguepoint",
+   "evidence": "Tonguepoint Hanoi 2 tuần trước"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 9003,
+  "cache_read_input_tokens": 994,
+  "output_tokens": 209,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9003,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 209,
+    "cache_read_input_tokens": 994,
+    "cache_creation_input_tokens": 9003,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9003
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0025611400000000004,
+ "is_error": false
+}

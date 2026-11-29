@@ -1,0 +1,73 @@
+{
+ "id": "linkedin-11",
+ "model": "claude-haiku-5-5",
+ "ms": 3938,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Supply Chain Project Leader",
+   "evidence": "As a Supply Chain Project Leader within the Molex Supply Excellence team"
+  },
+  "company": {
+   "value": "Molex",
+   "evidence": "Molex, a leading global brand under KOCH Industries"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Supply Chain Project Leader",
+   "evidence": "As a Supply Chain Project Leader within the Molex Supply Excellence team"
+  },
+  "company": {
+   "value": "Molex",
+   "evidence": "Molex, a leading global brand under KOCH Industries"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7270,
+  "cache_read_input_tokens": 994,
+  "output_tokens": 191,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7270,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 191,
+    "cache_read_input_tokens": 994,
+    "cache_creation_input_tokens": 7270,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7270
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0015596400000000002,
+ "is_error": false
+}

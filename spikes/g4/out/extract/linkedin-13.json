@@ -1,0 +1,73 @@
+{
+ "id": "linkedin-13",
+ "model": "claude-haiku-5-5",
+ "ms": 4188,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Vietnam Affiliate Manager",
+   "evidence": "# Vietnam Affiliate Manager"
+  },
+  "company": {
+   "value": "2UP",
+   "evidence": "2UP is a brand new and exciting online casino and sportsbook."
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Vietnam Affiliate Manager",
+   "evidence": "# Vietnam Affiliate Manager"
+  },
+  "company": {
+   "value": "2UP",
+   "evidence": "2UP is a brand new and exciting online casino and sportsbook."
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8584,
+  "cache_read_input_tokens": 994,
+  "output_tokens": 328,
+  "output_tokens_details": {
+   "thinking_tokens": 143
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8584,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 328,
+    "cache_read_input_tokens": 994,
+    "cache_creation_input_tokens": 8584,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8584
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.00233764,
+ "is_error": false
+}

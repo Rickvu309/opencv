@@ -1,0 +1,9 @@
+{
+ "_what": "TinyFish fetch (free) attempts to read post text, 2026-11-30. Copied from the paste-text.mjs run logs. 'own url' = the post's page on its own site; 'mirror' = the same post on another public site.",
+ "topcv": {"own url": "3 of 7 read. First pass 1/7 (topcv-05); one re-request of the 6 failures read topcv-01 and topcv-02; topcv-03, -04, -06, -07 bot_blocked twice", "mirror": "topcv-06: jobsgo.vn bot_blocked, vn.indeed.com target_http_error; others had no exact mirror"},
+ "itviec": {"own url": "0 of 7, all bot_blocked (itviec-06, -07 twice)", "mirror": "3 of 7 read: itviec-02 itjobs.com.vn, itviec-03 vn.joboko.com, itviec-05 tuyendung.app. bebee.com target_http_error x4, jobs.digitalinasia.com page_not_found, itviec-07 no mirror. itviec-01's Facebook hit was a different job, kept as facebook-10"},
+ "vietnamworks": {"own url": "10 of 10 read; vietnamworks-06 returned 22 chars first and full text on a second request"},
+ "careerviet": {"own url": "11 of 11 read"},
+ "linkedin": {"own url": "www.linkedin.com/jobs/view/<id>: 0 of 7 (page_not_found x4, target_http_error x3). vn.linkedin.com/jobs/view/<id>: 7 of 15 read; 7 page_not_found (closed or removed posts), 1 target_http_error"},
+ "facebook": {"own url": "9 of 10 public group posts read without login; facebook-04 returned the login wall. Of the 9, three are not single job posts (group rules, app launch notice, one post listing 8 roles) and were dropped"}
+}

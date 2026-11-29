@@ -1,0 +1,73 @@
+{
+ "id": "vietnamworks-08",
+ "model": "claude-haiku-5-5",
+ "ms": 4489,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Kỹ Sư Kết Cấu",
+   "evidence": "Kỹ Sư Kết Cấu"
+  },
+  "company": {
+   "value": "Công ty CP Đầu tư Đông Dương",
+   "evidence": "Công ty CP Đầu tư Đông Dương"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Kỹ Sư Kết Cấu",
+   "evidence": "Kỹ Sư Kết Cấu"
+  },
+  "company": {
+   "value": "Công ty CP Đầu tư Đông Dương",
+   "evidence": "Công ty CP Đầu tư Đông Dương"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 910,
+  "cache_read_input_tokens": 7318,
+  "output_tokens": 491,
+  "output_tokens_details": {
+   "thinking_tokens": 291
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 910,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 491,
+    "cache_read_input_tokens": 7318,
+    "cache_creation_input_tokens": 910,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 910
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0008187800000000001,
+ "is_error": false
+}

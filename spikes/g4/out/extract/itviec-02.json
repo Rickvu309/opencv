@@ -1,0 +1,73 @@
+{
+ "id": "itviec-02",
+ "model": "claude-haiku-5-5",
+ "ms": 6115,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Middle/Senior Back End Developer",
+   "evidence": "Middle/Senior Back End Developer"
+  },
+  "company": {
+   "value": "Persol Career Tech Studio Vietnam",
+   "evidence": "Persol Career Tech Studio Vietnam"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Middle/Senior Back End Developer",
+   "evidence": "Middle/Senior Back End Developer"
+  },
+  "company": {
+   "value": "Persol Career Tech Studio Vietnam",
+   "evidence": "Persol Career Tech Studio Vietnam"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6902,
+  "cache_read_input_tokens": 994,
+  "output_tokens": 401,
+  "output_tokens_details": {
+   "thinking_tokens": 209
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6902,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 401,
+    "cache_read_input_tokens": 994,
+    "cache_creation_input_tokens": 6902,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6902
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.00187384,
+ "is_error": false
+}

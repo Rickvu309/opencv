@@ -2,7 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const urls = JSON.parse(fs.readFileSync(path.join(root, "data/urls.json"), "utf8"));
+const resultsFile = path.join(root, "out/server-fetch/results.json");
+const prior = fs.existsSync(resultsFile) && !process.env.FORCE ? JSON.parse(fs.readFileSync(resultsFile, "utf8")).results : [];
+const seen = new Set(prior.map(r => r.url));
+const list = [...JSON.parse(fs.readFileSync(path.join(root, "data/urls.json"), "utf8")), ...JSON.parse(fs.readFileSync(path.join(root, "data/set.json"), "utf8"))];
+const urls = [...new Map(list.map(u => [u.url, u])).values()].filter(u => !seen.has(u.url));
 const outDir = path.join(root, "out/server-fetch");
 const rawDir = path.join(process.env.HOME, "tmp/g4/raw");
 fs.mkdirSync(outDir, { recursive: true });
@@ -51,6 +55,12 @@ function visibleText(html) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function nextFlight(html) {
+  const pick = k => html.match(new RegExp(`${k}\\\\":\\\\"([^\\\\"<]*)`))?.[1] ?? null;
+  const f = { jobTitle: pick("jobTitle"), companyName: pick("companyName"), expiredOn: pick("expiredOn") };
+  return f.jobTitle || f.companyName ? f : null;
+}
+
 function classify(r, html, text, ld) {
   if (r.status === 0) return r.error;
   if (/Just a moment|cf-chl|challenge-platform|cf_chl_opt/i.test(html)) return "cloudflare_challenge";
@@ -66,19 +76,20 @@ const bySite = Object.groupBy(urls, u => u.site);
 const sites = Object.keys(bySite);
 for (let i = 0; order.length < urls.length; i++) for (const s of sites) if (bySite[s][i]) order.push(bySite[s][i]);
 
-const results = [];
+const results = [...prior];
+for (const r of results) if (!("nextFlight" in r) || process.env.REFLIGHT) { const f = path.join(rawDir, `${r.id}.html`); r.nextFlight = fs.existsSync(f) ? nextFlight(fs.readFileSync(f, "utf8")) : null; }
 for (const u of order) {
   const r = await guardedFetch(u.url);
   const html = r.body ?? "";
   const ld = jobPostingJsonLd(html); const text = visibleText(html);
   if (html) fs.writeFileSync(path.join(rawDir, `${u.id}.html`), html);
   const outcome = classify(r, html, text, ld);
-  const row = { id: u.id, site: u.site, url: u.url, status: r.status, outcome, ok: outcome.startsWith("ok"), jsonld: ld[0] ?? null, textChars: text.length, bytes: r.bytes ?? 0, truncated: !!r.truncated, hops: r.hops ?? null, ms: r.ms, server: r.server ?? null, at: new Date().toISOString() };
+  const row = { id: u.id, site: u.site, url: u.url, status: r.status, outcome, ok: outcome.startsWith("ok"), jsonld: ld[0] ?? null, nextFlight: nextFlight(html), textChars: text.length, bytes: r.bytes ?? 0, truncated: !!r.truncated, hops: r.hops ?? null, ms: r.ms, server: r.server ?? null, at: new Date().toISOString() };
   results.push(row); console.log(JSON.stringify(row));
   await new Promise(res => setTimeout(res, GAP_MS));
 }
 
 const summary = {};
-for (const s of sites) { const rs = results.filter(r => r.site === s); summary[s] = { tried: rs.length, ok: rs.filter(r => r.ok).length, jsonld: rs.filter(r => r.jsonld).length, outcomes: Object.fromEntries(Object.entries(Object.groupBy(rs, r => r.outcome)).map(([k, v]) => [k, v.length])) }; }
+for (const s of [...new Set(results.map(r => r.site))]) { const rs = results.filter(r => r.site === s); summary[s] = { tried: rs.length, ok: rs.filter(r => r.ok).length, jsonld: rs.filter(r => r.jsonld).length, outcomes: Object.fromEntries(Object.entries(Object.groupBy(rs, r => r.outcome)).map(([k, v]) => [k, v.length])) }; }
 fs.writeFileSync(path.join(outDir, "results.json"), JSON.stringify({ limits: { TIMEOUT_MS, CAP, MAX_REDIRECTS, GAP_MS, UA }, summary, results }, null, 1));
 console.log(JSON.stringify(summary, null, 1));

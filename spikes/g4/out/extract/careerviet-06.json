@@ -1,0 +1,73 @@
+{
+ "id": "careerviet-06",
+ "model": "claude-haiku-5-5",
+ "ms": 3953,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Retail Sales Team Leader",
+   "evidence": "# Retail Sales Team Leader ( Ưu tiên ngành Nội thất)"
+  },
+  "company": {
+   "value": "International IPS",
+   "evidence": "International IPS"
+  },
+  "deadline": {
+   "value": "2026-12-23",
+   "evidence": "Hết hạn nộp**23/12/2026**"
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Retail Sales Team Leader",
+   "evidence": "# Retail Sales Team Leader ( Ưu tiên ngành Nội thất)"
+  },
+  "company": {
+   "value": "International IPS",
+   "evidence": "International IPS"
+  },
+  "deadline": {
+   "value": "2026-12-23",
+   "evidence": "Hết hạn nộp**23/12/2026**"
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7095,
+  "cache_read_input_tokens": 994,
+  "output_tokens": 206,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7095,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 206,
+    "cache_read_input_tokens": 994,
+    "cache_creation_input_tokens": 7095,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7095
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0015321400000000002,
+ "is_error": false
+}

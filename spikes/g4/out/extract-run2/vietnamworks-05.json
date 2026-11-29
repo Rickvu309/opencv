@@ -1,0 +1,73 @@
+{
+ "id": "vietnamworks-05",
+ "model": "claude-haiku-5-5",
+ "ms": 4271,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "General Accountant",
+   "evidence": "# General Accountant"
+  },
+  "company": {
+   "value": "Aurora International School of The Arts",
+   "evidence": "Aurora International School of The Arts\n\n11-15 Trần Ngọc Diện"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "General Accountant",
+   "evidence": "# General Accountant"
+  },
+  "company": {
+   "value": "Aurora International School of The Arts",
+   "evidence": "Aurora International School of The Arts\n\n11-15 Trần Ngọc Diện"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 911,
+  "cache_read_input_tokens": 7900,
+  "output_tokens": 437,
+  "output_tokens_details": {
+   "thinking_tokens": 251
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 911,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 437,
+    "cache_read_input_tokens": 7900,
+    "cache_creation_input_tokens": 911,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 911
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0008485000000000001,
+ "is_error": false
+}

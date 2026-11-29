@@ -1,0 +1,73 @@
+{
+ "id": "facebook-01",
+ "model": "claude-haiku-5-5",
+ "ms": 3537,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Lập trình viên WebGIS",
+   "evidence": "TUYỂN DỤNG LẬP TRÌNH VIÊN WEBGIS"
+  },
+  "company": {
+   "value": "VIỆN CÔNG NGHỆ TUMIKI",
+   "evidence": "[VIỆN CÔNG NGHỆ TUMIKI] TUYỂN DỤNG LẬP TRÌNH VIÊN WEBGIS"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Lập trình viên WebGIS",
+   "evidence": "TUYỂN DỤNG LẬP TRÌNH VIÊN WEBGIS"
+  },
+  "company": {
+   "value": "VIỆN CÔNG NGHỆ TUMIKI",
+   "evidence": "[VIỆN CÔNG NGHỆ TUMIKI] TUYỂN DỤNG LẬP TRÌNH VIÊN WEBGIS"
+  },
+  "deadline": {
+   "value": null,
+   "evidence": null
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 911,
+  "cache_read_input_tokens": 6240,
+  "output_tokens": 255,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 911,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 255,
+    "cache_read_input_tokens": 6240,
+    "cache_creation_input_tokens": 911,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 911
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0003723,
+ "is_error": false
+}

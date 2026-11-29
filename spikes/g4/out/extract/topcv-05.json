@@ -1,0 +1,73 @@
+{
+ "id": "topcv-05",
+ "model": "claude-haiku-5-5",
+ "ms": 4808,
+ "exit": 0,
+ "raw": {
+  "role": {
+   "value": "Product & Platform Compliance Specialist",
+   "evidence": "# Product & Platform Compliance Specialist"
+  },
+  "company": {
+   "value": "CÔNG TY CỔ PHẦN IKAME GLOBAL",
+   "evidence": "CÔNG TY CỔ PHẦN IKAME GLOBAL"
+  },
+  "deadline": {
+   "value": "2026-12-15",
+   "evidence": "Hạn ứng tuyển: 15/12/2026"
+  }
+ },
+ "guarded": {
+  "role": {
+   "value": "Product & Platform Compliance Specialist",
+   "evidence": "# Product & Platform Compliance Specialist"
+  },
+  "company": {
+   "value": "CÔNG TY CỔ PHẦN IKAME GLOBAL",
+   "evidence": "CÔNG TY CỔ PHẦN IKAME GLOBAL"
+  },
+  "deadline": {
+   "value": "2026-12-15",
+   "evidence": "Hạn ứng tuyển: 15/12/2026"
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 10099,
+  "cache_read_input_tokens": 994,
+  "output_tokens": 554,
+  "output_tokens_details": {
+   "thinking_tokens": 313
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10099,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 554,
+    "cache_read_input_tokens": 994,
+    "cache_creation_input_tokens": 10099,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10099
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelsUsed": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.00290814,
+ "is_error": false
+}
