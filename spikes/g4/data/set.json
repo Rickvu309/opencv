@@ -1,0 +1,403 @@
+[
+ {
+  "id": "topcv-01",
+  "site": "topcv",
+  "url": "https://www.topcv.vn/viec-lam/chuyen-vien-phat-trien-san-pham-va-dich-vu/2360710.html",
+  "textUrl": "https://www.topcv.vn/viec-lam/chuyen-vien-phat-trien-san-pham-va-dich-vu/2360710.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "topcv-01",
+  "chars": 8000,
+  "trimStart": 1721
+ },
+ {
+  "id": "topcv-02",
+  "site": "topcv",
+  "url": "https://www.topcv.vn/viec-lam/nhan-vien-trien-khai-phan-mem-tai-ho-chi-minh-di-lam-ngay/2358995.html",
+  "textUrl": "https://www.topcv.vn/viec-lam/nhan-vien-trien-khai-phan-mem-tai-ho-chi-minh-di-lam-ngay/2358995.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "topcv-02",
+  "chars": 8000,
+  "trimStart": 1756
+ },
+ {
+  "id": "topcv-05",
+  "site": "topcv",
+  "url": "https://www.topcv.vn/viec-lam/product-platform-compliance-specialist/2350385.html",
+  "textUrl": "https://www.topcv.vn/viec-lam/product-platform-compliance-specialist/2350385.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "topcv-05",
+  "chars": 8000,
+  "trimStart": 1713
+ },
+ {
+  "id": "facebook-10",
+  "site": "facebook",
+  "url": "https://itviec.com/it-jobs/back-end-developer-c-persol-career-tech-studio-vietnam-0145",
+  "textUrl": "https://www.facebook.com/groups/1001557246671612/posts/2325211490972841/",
+  "textFrom": "public mirror",
+  "sourceId": "itviec-01",
+  "note": "found while looking for an ITviec mirror; it is a different job, a Facebook group post",
+  "chars": 759,
+  "trimStart": 0
+ },
+ {
+  "id": "itviec-02",
+  "site": "itviec",
+  "url": "https://itviec.com/it-jobs/middle-senior-back-end-developer-java-persol-career-tech-studio-vietnam-0150",
+  "textUrl": "https://www.itjobs.com.vn/vi/job/88423/middle-senior-back-end-developer",
+  "textFrom": "public mirror",
+  "sourceId": "itviec-02",
+  "chars": 3712,
+  "trimStart": 0
+ },
+ {
+  "id": "itviec-03",
+  "site": "itviec",
+  "url": "https://itviec.com/it-jobs/product-owner-leader-manager-japanese-n1-n2-itviec-recruitment-consulting-0426",
+  "textUrl": "https://vn.joboko.com/viec-lam-product-owner-leader-manager-japanese-n1-n2-xvi6651620",
+  "textFrom": "public mirror",
+  "sourceId": "itviec-03",
+  "chars": 8000,
+  "trimStart": 0
+ },
+ {
+  "id": "itviec-05",
+  "site": "itviec",
+  "url": "https://itviec.com/it-jobs/engineering-manager-banking-fintech-itviec-recruitment-consulting-0336",
+  "textUrl": "https://tuyendung.app/itviec-recruitment-consulting/viec-lam/1hnq8jf",
+  "textFrom": "public mirror",
+  "sourceId": "itviec-05",
+  "chars": 7097,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-01",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/chi-huy-truong-giam-sat-mep-phu-quoc-ha-noi.35C8F2CA.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/chi-huy-truong-giam-sat-mep-phu-quoc-ha-noi.35C8F2CA.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-01",
+  "chars": 4193,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-02",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/chuyen-vien-van-phong-du-an.35C8F2C6.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/chuyen-vien-van-phong-du-an.35C8F2C6.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-02",
+  "chars": 4940,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-03",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/ha-noi-chuyen-vien-marketing-tong-hop.35C8EE8E.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/ha-noi-chuyen-vien-marketing-tong-hop.35C8EE8E.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-03",
+  "chars": 4068,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-04",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/ke-toan-tong-hop.35C8EE7E.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/ke-toan-tong-hop.35C8EE7E.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-04",
+  "chars": 2611,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-05",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/giam-doc-kinh-doanh-linh-vuc-du-hoc.35C8EE0C.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/giam-doc-kinh-doanh-linh-vuc-du-hoc.35C8EE0C.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-05",
+  "chars": 2273,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-06",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/retail-sales-team-leader-uu-tien-nganh-noi-that.35C8EA6B.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/retail-sales-team-leader-uu-tien-nganh-noi-that.35C8EA6B.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-06",
+  "chars": 3713,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-07",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/nhan-vien-ke-toan.35C8EA49.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/nhan-vien-ke-toan.35C8EA49.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-07",
+  "chars": 4165,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-01",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/customer-financial-services-rep-senior-1795148106589248672-2132737-jd",
+  "textUrl": "https://www.vietnamworks.com/customer-financial-services-rep-senior-1795148106589248672-2132737-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-01",
+  "chars": 4368,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-02",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/nhan-vien-kinh-doanh-sale-executive-hn-dn-hcm-1794819296518266329-2120051-jd",
+  "textUrl": "https://www.vietnamworks.com/nhan-vien-kinh-doanh-sale-executive-hn-dn-hcm-1794819296518266329-2120051-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-02",
+  "chars": 4834,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-03",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/business-development-operations-executive-1793939818600359909-2127107-jd",
+  "textUrl": "https://www.vietnamworks.com/business-development-operations-executive-1793939818600359909-2127107-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-03",
+  "chars": 3702,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-04",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/thu-ky-ban-giam-doc-1794986616028897154-2132595-jd",
+  "textUrl": "https://www.vietnamworks.com/thu-ky-ban-giam-doc-1794986616028897154-2132595-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-04",
+  "chars": 7802,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-05",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/general-accountant-1794448015851396722-2117456-jd",
+  "textUrl": "https://www.vietnamworks.com/general-accountant-1794448015851396722-2117456-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-05",
+  "chars": 6196,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-06",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/ky-su-giam-sat-thi-cong-thu-nhap-upto-35-trieu-1792122744346852234-2120117-jd",
+  "textUrl": "https://www.vietnamworks.com/ky-su-giam-sat-thi-cong-thu-nhap-upto-35-trieu-1792122744346852234-2120117-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-06",
+  "chars": 4130,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-07",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/quan-ly-vung-asm-kenh-gt-2132055-jd",
+  "textUrl": "https://www.vietnamworks.com/quan-ly-vung-asm-kenh-gt-2132055-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-07",
+  "chars": 7321,
+  "trimStart": 0
+ },
+ {
+  "id": "linkedin-03",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4389339719/",
+  "textUrl": "https://vn.linkedin.com/jobs/view/4389339719",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "linkedin-03",
+  "chars": 8000,
+  "trimStart": 0
+ },
+ {
+  "id": "linkedin-07",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4494795474/",
+  "textUrl": "https://vn.linkedin.com/jobs/view/4494795474",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "linkedin-07",
+  "chars": 8000,
+  "trimStart": 0
+ },
+ {
+  "id": "facebook-01",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/1696546370626089/posts/4117977211816314/",
+  "textUrl": "https://www.facebook.com/groups/1696546370626089/posts/4117977211816314/",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "facebook-01",
+  "chars": 1139,
+  "trimStart": 0
+ },
+ {
+  "id": "facebook-02",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/1001557246671612/posts/3053075988186384/",
+  "textUrl": "https://www.facebook.com/groups/1001557246671612/posts/3053075988186384/",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "facebook-02",
+  "chars": 1593,
+  "trimStart": 0
+ },
+ {
+  "id": "facebook-03",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/1001557246671612/posts/3263850010442313/",
+  "textUrl": "https://www.facebook.com/groups/1001557246671612/posts/3263850010442313/",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "facebook-03",
+  "chars": 493,
+  "trimStart": 0
+ },
+ {
+  "id": "facebook-05",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/1001557246671612/posts/3425914940902485/",
+  "textUrl": "https://www.facebook.com/groups/1001557246671612/posts/3425914940902485/",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "facebook-05",
+  "chars": 1609,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-08",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/sales-engineer-ky-su-kinh-doanh.35C8EA48.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/sales-engineer-ky-su-kinh-doanh.35C8EA48.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-08",
+  "chars": 5253,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-09",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/chuyen-vien-ky-thuat-r-d.35C8EA45.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/chuyen-vien-ky-thuat-r-d.35C8EA45.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-09",
+  "chars": 4606,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-10",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/kien-giang-chuyen-vien-quan-he-khach-hang-ca-nhan.35C8E4DB.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/kien-giang-chuyen-vien-quan-he-khach-hang-ca-nhan.35C8E4DB.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-10",
+  "chars": 7326,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-08",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/ky-su-ket-cau-1793702314705171541-2127365-jd",
+  "textUrl": "https://www.vietnamworks.com/ky-su-ket-cau-1793702314705171541-2127365-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-08",
+  "chars": 3818,
+  "trimStart": 0
+ },
+ {
+  "id": "linkedin-08",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4492110519/",
+  "textUrl": "https://vn.linkedin.com/jobs/view/4492110519",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "linkedin-08",
+  "chars": 7776,
+  "trimStart": 0
+ },
+ {
+  "id": "linkedin-09",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4493312429/",
+  "textUrl": "https://vn.linkedin.com/jobs/view/4493312429",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "linkedin-09",
+  "chars": 1587,
+  "trimStart": 0
+ },
+ {
+  "id": "linkedin-10",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4489012458/",
+  "textUrl": "https://vn.linkedin.com/jobs/view/4489012458",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "linkedin-10",
+  "chars": 7259,
+  "trimStart": 0
+ },
+ {
+  "id": "linkedin-11",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4480615492/",
+  "textUrl": "https://vn.linkedin.com/jobs/view/4480615492",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "linkedin-11",
+  "chars": 5969,
+  "trimStart": 0
+ },
+ {
+  "id": "linkedin-13",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4299327123/",
+  "textUrl": "https://vn.linkedin.com/jobs/view/4299327123",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "linkedin-13",
+  "chars": 8000,
+  "trimStart": 0
+ },
+ {
+  "id": "facebook-08",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/1005276173224833/posts/2720999704985796/",
+  "textUrl": "https://www.facebook.com/groups/1005276173224833/posts/2720999704985796/",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "facebook-08",
+  "chars": 1928,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-09",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/urgent-nhan-vien-an-toan-lao-dong-thang-may-ha-noi-2127915-jd",
+  "textUrl": "https://www.vietnamworks.com/urgent-nhan-vien-an-toan-lao-dong-thang-may-ha-noi-2127915-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-09",
+  "chars": 4670,
+  "trimStart": 0
+ },
+ {
+  "id": "vietnamworks-10",
+  "site": "vietnamworks",
+  "url": "https://www.vietnamworks.com/truong-bo-phan-kinh-doanh-mat-bang-alphanam-group-1793087011062346225-2124250-jd",
+  "textUrl": "https://www.vietnamworks.com/truong-bo-phan-kinh-doanh-mat-bang-alphanam-group-1793087011062346225-2124250-jd",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "vietnamworks-10",
+  "chars": 5303,
+  "trimStart": 0
+ },
+ {
+  "id": "careerviet-11",
+  "site": "careerviet",
+  "url": "https://careerviet.vn/vi/tim-viec-lam/bac-lieu-pho-giam-doc-chi-nhanh-phu-trach-khcn.35C8E4D8.html",
+  "textUrl": "https://careerviet.vn/vi/tim-viec-lam/bac-lieu-pho-giam-doc-chi-nhanh-phu-trach-khcn.35C8E4D8.html",
+  "textFrom": "tinyfish fetch of the post url",
+  "sourceId": "careerviet-11",
+  "chars": 8000,
+  "trimStart": 0
+ }
+]

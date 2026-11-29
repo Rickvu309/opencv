@@ -1,0 +1,259 @@
+ng xứng.
+
+
+Lương bị giới hạn bởi mức trần; làm tốt hay làm túc tắc thì thu nhập cũng như nhau.
+
+Câu hỏi 2
+
+Khung giờ làm việc mong muốn của bạn?
+
+Giờ hành chính chuẩn mực (8h30 – 17h30), hết giờ là nghỉ, không áp lực ngoài giờ.
+
+
+Linh hoạt thời gian, chủ động lịch trình, miễn là đạt kết quả và tối ưu doanh số.
+
+Câu hỏi 3
+
+Cách bạn muốn tiếp cận công việc mỗi ngày?
+
+Có sẵn quy trình và nguồn dữ liệu khách hàng; làm theo hướng dẫn bài bản.
+
+
+Tự chủ tìm kiếm cơ hội, tự lên kế hoạch tiếp cận mục tiêu như một chủ doanh nghiệp.
+
+Câu hỏi 4
+
+Mục tiêu sự nghiệp số 1 trong 1–2 năm tới của bạn?
+
+Một công việc ổn định, lương cứng cạnh tranh, phúc lợi đầy đủ để an tâm tích lũy.
+
+
+Đột phá thu nhập không giới hạn trần, nhanh chóng thăng tiến và tự xây dựng đội ngũ riêng.
+
+CÔNG TY CỔ PHẦN IKAME GLOBAL
+
+# Product & Platform Compliance Specialist
+
+Thoả thuận
+
+Mức độ phù hợp --%
+
+Địa điểm
+
+Hà Nội
+
+Kinh nghiệm
+
+4 năm
+
+Hạn ứng tuyển
+
+15/12/2026
+
+100% tin đăng tải trên TopCV **được cung cấp chủ động bởi Nhà tuyển dụng**.
+
+## Tổng quan
+
+### Yêu cầu:
+
+### Chuyên môn:
+
+## Mô tả công việc
+
+**-** Sở hữu và cập nhật bộ checklist tuân thủ theo từng vai trò. Vận hành cổng rà soát tại các mốc release; phân loại sản phẩm theo tầng rủi ro; audit ngẫu nhiên nhóm tự khai.
+
+**-** Rà soát tên, icon, store listing, metadata, mô tả về rủi ro trùng lặp và sử dụng thương hiệu bên thứ ba; dựng hồ sơ đối chiếu để Legal ra kết luận.
+
+**-** Đối chiếu SDK thực tế trong bản build với khai báo Google Data Safety, Apple App Privacy, và với nội dung Privacy Policy, ToU. Phát hiện và xử lý sai lệch.
+
+**-** Thiết lập và vận hành cơ chế kiểm soát nguồn asset, nhạc, font, nội dung tạo bởi AI: duy trì danh sách nguồn được phép, yêu cầu nộp Asset Manifest, audit ngẫu nhiên.
+
+**-** Vận hành cơ chế duyệt creative quảng cáo và nội dung truyền thông trước khi chạy chiến dịch.
+
+**-** Duy trì bản đồ tài khoản, theo dõi reject rate, cảnh báo rủi ro từng account, làm việc với các account managers
+
+**-** Giám sát thay đổi chính sách của Apple, Google và các ad network; chuyển thành hướng dẫn nội bộ; cập nhật checklist tương ứng.
+
+**-** Phát hiện vi phạm từ đối thủ, thu thập bằng chứng, dựng hồ sơ DMCA cả phòng thủ lẫn chủ động.
+
+- Đào tạo và hỗ trợ PCS tại từng BU.
+
+## Yêu cầu ứng viên
+
+* 4+ năm trong các lĩnh vực pháp chế, tuân thủ, kiểm soát nội bộ, quản trị rủi ro hoặc trust & safety
+* Có khả năng tạo, sở hữu và kiểm soát **một quy trình liên phòng ban mà người khác thực sự tuân thủ**.
+* Tư duy cởi mở, thích ứng nhanh, open học hỏi về công nghệ, sản phẩm mobile game/app
+
+*Ưu tiên: ứng viên từng làm trong công ty công nghệ hoặc phát hành ứng dụng mobile game/app*
+
+### Kiến thức ngành
+
+IT - Phần mềm, Luật / Pháp chế
+
+## Quyền lợi ứng viên
+
+Lương & Đãi ngộ cạnh tranh
+
+* Mức lương cạnh tranh với thị trường.
+* 100% lương trong thời gian thử việc.
+* Review lương 2 lần/năm dựa trên Hiệu suất, sự phát triển về chuyên môn và phạm vi công việc
+* Gói hỗ trợ lạm phát hàng năm
+* Phụ cấp ăn trưa 1.000.000 VNĐ/tháng.
+
+Chính sách thưởng hấp dẫn
+
+* Thưởng hiệu suất 2 lần/năm
+* Thưởng tháng lương thứ 13.
+* Thưởng các dịp Lễ, Tết và ghi nhận thâm niên.
+* Thưởng giới thiệu ứng viên thành công.
+* Thưởng ghi nhận khác (thưởng kinh doanh, thưởng nóng….)
+
+Học tập & Phát triển không giới hạn
+
+* Hỗ trợ lên tới 100% chi phí các khóa học chuyên môn và kỹ năng phục vụ công việc.
+* Miễn phí truy cập các nền tảng học tập trực tuyến như Coursera, Udemy,...
+* Tham gia các chương trình đào tạo cùng các chuyên gia và đối tác hàng đầu trong nước và quốc tế như Google, Apple, Moloco, Tiktok, Meta, …
+* Được tư vấn lộ trình phát triển nghề nghiệp, tạo điều kiện tối đa cho cơ hội thăng tiến và phát triển nội bộ.
+* Môi trường khuyến khích học hỏi, thử nghiệm, đóng góp ý tưởng và phát triển tư duy làm chủ công việc.
+
+Chăm sóc sức khỏe toàn diện
+
+* Đóng BHXH trên 100% mức lương chính thức.
+* Bảo hiểm sức khỏe cao cấp PVI cho nhân viên và ưu đãi bảo hiểm sức khỏe dành cho người thân.
+* Khám sức khỏe định kỳ tại các cơ sở y tế uy tín hàng đầu Hà Nội
+* Tiêm phòng vắc-xin cúm hàng năm.
+
+Môi trường làm việc đáng mơ ước
+
+* Làm việc từ 8:30 - 18:00, Thứ Hai đến Thứ Sáu.
+* Nghỉ Thứ Bảy, Chủ Nhật.
+* Văn phòng hiện đại, không gian làm việc sáng tạo, cởi mở.
+* Đề cao sự linh hoạt, tinh thần tự chủ và quản trị hiệu suất thay vì quản lý vi mô
+* Cung cấp đầy đủ thiết bị làm việc với từng vị trí (PC 2 màn hình, wacom, thiết bị test, laptop, phần mềm và công cụ bản quyền phục vụ công việc như Adobe, Unity, Office, cấp tài khoản AI,...)
+* Văn hóa đề cao sự chủ động, hiệu quả và tinh thần phát triển liên tục.
+* "Con người là ưu tiên số 1" với khu vực nghỉ ngơi, thư viện, đồ ăn nhẹ, trà cà phê và nhiều tiện ích nội bộ dành cho nhân viên.
+* Thường xuyên tổ chức teambuilding, du lịch dài ngày (trong và ngoài nước), hoạt động gắn kết và các sự kiện nội bộ.
+
+## Địa điểm và thời gian
+
+### Địa điểm làm việc
+
+* **Hà Nội:** Tầng 9 &10, tòa Peakview, Ô Chợ Dừa,Đống Đa, Phường Ô Chợ Dừa (Phường Ô Chợ Dừa thuộc quận Đống Đa cũ)
+
+### Thời gian làm việc
+
+* Thứ 2 - Thứ 6 (từ 08:30 đến 18:00)
+
+### Cách thức ứng tuyển
+
+* Ứng viên nộp hồ sơ trực tuyến bằng cách bấm **Ứng tuyển** ngay dưới đây.
+
+Hạn ứng tuyển: 15/12/2026
+
+Báo cáo tin tuyển dụng: Nếu bạn thấy rằng tin tuyển dụng này không đúng hoặc có dấu hiệu lừa đảo,
+hãy phản ánh với chúng tôi.
+Xem thêm: Tìm việc an toàn cùng TopCV
+
+## Việc làm liên quan
+
+Đang tải việc làm liên quan...
+
+CÔNG TY CỔ PHẦN IKAME GLOBAL
+
+Quy mô:
+ 100-499 nhân viên
+
+Địa điểm:
+ Tầng 9-10, Tòa nhà Peak View, số 36 Hoàng Cầu, Phường ô Chợ Dừa, Quận Đống đa, Hà Nội
+
+Ngành nghề:
+ Bán buôn máy tính, thiết bị ngoại vi và phần mềm
+
+Xem trang công ty
+
+## Thông tin chung
+
+### Mức độ cạnh tranh
+
+Trải nghiệm trên ứng dụng
+
+### Cấp bậc
+
+Nhân viên
+
+### Học vấn
+
+Đại Học trở lên
+
+### Số lượng tuyển
+
+1 người
+
+### Hình thức làm việc
+
+Làm việc tại văn phòng / Onsite
+
+### Loại hình làm việc
+
+Toàn thời gian
+
+Danh mục Nghề liên quan
+
+Tìm việc theo khu vực
+
+Bí kíp Tìm việc an toàn
+
+Dưới đây là những dấu hiệu của các tổ chức, cá nhân tuyển dụng không minh bạch:
+
+Dấu hiệu phổ biến:
+
+Nội dung mô tả công việc
+sơ sài, không đồng nhất với công việc thực tế
+
+Hứa hẹn "việc nhẹ lương cao", không cần bỏ nhiều công sức dễ dàng lấy
+tiền "khủng"
+
+Yêu cầu tải app, nạp tiền, làm nhiệm vụ
+
+Yêu cầu nộp phí phỏng vấn, phí giữ chỗ...
+
+Yêu cầu ký kết giấy tờ không rõ ràng hoặc nộp giấy tờ gốc
+
+Địa điểm phỏng vấn
+bất bình thường
+
+Cần làm gì khi gặp việc làm, công ty không minh bạch:
+
+* Kiểm tra thông tin về công ty, việc làm trước khi ứng tuyển
+* Báo cáo tin tuyển dụng với TopCV thông qua nút **"Báo cáo tin tuyển dụng"** để được hỗ
+  trợ và giúp các
+  ứng viên khác tránh
+  được rủi ro
+* Hoặc liên hệ với TopCV thông qua kênh hỗ trợ ứng viên của TopCV:  
+  Email: [email]  
+  Hotline: 1900 068 889 | Nhánh 2
+
+Báo cáo tin tuyển dụng
+
+Tìm hiểu thêm kinh nghiệm phòng tránh lừa đảo tại đây
+
+**Cơ hội tiếp cận việc làm đa ngành nghề với chế độ đãi ngộ hấp dẫn**
+
+Trước sự phát triển vượt bậc của nền kinh tế, rất nhiều ngành nghề trở nên khan hiếm nhân lực hoặc thiếu nhân lực giỏi. Vì vậy, hầu hết các trường Đại học đều liên kết với các công ty, doanh nghiệp, cơ quan để tạo cơ hội cho các bạn sinh viên được học tập, rèn luyện bản thân và làm quen với môi trường làm việc từ sớm. Trong **danh sách việc làm** trên đây, TopCV mang đến cho bạn những cơ hội việc làm tại những môi trường làm việc năng động, chuyên nghiệp.
+
+**Vậy tại sao nên tìm việc làm tại TopCV?**
+
+**Việc làm Chất lượng**
+
+* Hàng ngàn tin tuyển dụng chất lượng cao được cập nhật thường xuyên để đáp ứng nhu cầu tìm việc của ứng viên.
+* Hệ thống thông minh tự động gợi ý các công việc phù hợp theo CV của bạn.
+
+**Công cụ viết CV đẹp Miễn phí**
+
+* Nhiều mẫu CV đẹp, phù hợp nhu cầu ứng tuyển các vị trí khác nhau.
+* Tương tác trực quan, dễ dàng chỉnh sửa thông tin, tạo CV online nhanh chóng trong vòng 5 phút.
+
+**Hỗ trợ Người tìm việc**
+
+* Nhà tuyển dụng chủ động tìm kiếm và liên hệ với bạn qua hệ thống kết nối ứng viên thông minh.
+* Báo cáo chi tiết Nhà tuyển 

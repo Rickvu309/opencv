@@ -1,0 +1,127 @@
+[
+ {
+  "id": "topcv-03",
+  "site": "topcv",
+  "url": "https://www.topcv.vn/viec-lam/business-analyst/2354367.html",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "topcv-04",
+  "site": "topcv",
+  "url": "https://www.topcv.vn/viec-lam/project-management-officer-pmo/2356602.html",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "topcv-06",
+  "site": "topcv",
+  "url": "https://www.topcv.vn/viec-lam/senior-cloud-engineer-aws-platform-cloudops/2361953.html",
+  "pasteUrl": "https://vn.indeed.com/viewjob?jk=dd4c702a0100b835",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "topcv-07",
+  "site": "topcv",
+  "url": "https://www.topcv.vn/viec-lam/chuyen-vien-ai-engineer-uu-tien-tri-tue-nhan-tao/2361922.html",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "itviec-04",
+  "site": "itviec",
+  "url": "https://itviec.com/it-jobs/security-architect-itviec-recruitment-consulting-0302",
+  "pasteUrl": "https://jobs.digitalinasia.com/jobs/4c9a806158a0f8ba",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "itviec-06",
+  "site": "itviec",
+  "url": "https://itviec.com/it-jobs/product-delivery-manager-edtech-vtc-online-5241",
+  "pasteUrl": "https://bebee.com/vn/jobs/product-delivery-manager-edtech-vtc-online-phuong-tuong-mai--t7xk-951279831",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "itviec-07",
+  "site": "itviec",
+  "url": "https://itviec.com/it-jobs/senior-application-operations-engineer-sysops-ngan-hang-tmcp-tien-phong-tpbank-3549",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "linkedin-01",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4387806333/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4387806333",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "linkedin-02",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4375338585/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4375338585",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "linkedin-04",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4306602044/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4306602044",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "linkedin-05",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4451633407/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4451633407",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "linkedin-06",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4464853318/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4464853318",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "facebook-04",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/vieclamitnetwork/posts/1787714639049293/",
+  "reason": "login wall, no post text"
+ },
+ {
+  "id": "linkedin-12",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4323299545/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4323299545",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "linkedin-14",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4206467758/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4206467758",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "facebook-06",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/vieclamhamtienmuine/posts/28696996869958871/",
+  "reason": "one post lists 8 roles; a job card holds one role, so it is not a single job post"
+ },
+ {
+  "id": "facebook-07",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/1478891056238114/posts/2278720912921787/",
+  "reason": "group rules post, not a job post"
+ },
+ {
+  "id": "linkedin-15",
+  "site": "linkedin",
+  "url": "https://www.linkedin.com/jobs/view/4365948946/",
+  "pasteUrl": "https://vn.linkedin.com/jobs/view/4365948946",
+  "reason": "see run log (bot_blocked/page_not_found/target_http_error)"
+ },
+ {
+  "id": "facebook-09",
+  "site": "facebook",
+  "url": "https://www.facebook.com/groups/362416390942923/posts/2149794258871785/",
+  "reason": "app launch notice, not a job post"
+ }
+]
