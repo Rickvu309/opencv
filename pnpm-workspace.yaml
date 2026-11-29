@@ -1,5 +1,6 @@
 minimumReleaseAgeExclude:
   - "@tanstack/router-generator@1.169.0"
   - "@tanstack/router-plugin@1.170.0"
+  - lucide-react@1.84.0
 allowBuilds:
   esbuild: false
