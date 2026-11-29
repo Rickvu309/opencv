@@ -32,9 +32,10 @@ export async function devWeb(): Promise<{ host: WebHost; close(): Promise<void> 
     assets: (c, next) =>
       new Promise((resolve) => {
         const { incoming, outgoing } = c.env as HttpBindings
-        outgoing.once("finish", () => resolve(RESPONSE_ALREADY_SENT))
+        const sent = () => resolve(RESPONSE_ALREADY_SENT)
+        outgoing.once("finish", sent)
         vite.middlewares(incoming, outgoing, () => {
-          outgoing.removeAllListeners("finish")
+          outgoing.off("finish", sent)
           resolve(next())
         })
       }),
