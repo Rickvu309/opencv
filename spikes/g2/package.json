@@ -1,0 +1,31 @@
+{
+  "name": "g2-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "g2b:build": "vite build --config g2b/vite.config.ts",
+    "g2b:measure": "tsx g2b/measure.ts",
+    "g2c:run": "tsx g2c/src/cli.ts",
+    "g2c:test": "vitest run --config g2c/vitest.config.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@atlaskit/pragmatic-drag-and-drop": "4.0.0",
+    "@atlaskit/pragmatic-drag-and-drop-auto-scroll": "3.2.1",
+    "@dnd-kit/react": "0.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "pg": "8.23.1",
+    "playwright": "1.65.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
