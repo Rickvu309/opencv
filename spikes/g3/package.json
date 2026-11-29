@@ -1,0 +1,7 @@
+{
+  "name": "spike-g3",
+  "private": true,
+  "type": "module",
+  "scripts": { "eval": "node run.mjs", "schemas": "node schemas-check.mjs", "score": "node score.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "1.14.0", "zod": "4.6.7" }
+}
