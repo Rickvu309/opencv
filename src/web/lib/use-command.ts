@@ -16,6 +16,7 @@ import {
 } from "../../domain/registry.ts"
 import type { Refusal } from "../../domain/result.ts"
 import { systemClock } from "../../domain/time.ts"
+import { reportUnauthorized } from "./session.ts"
 
 /** Every command shares one mutation scope, so they reach the server in the order they were sent. */
 export const COMMAND_SCOPE = { id: "commands" }
@@ -40,6 +41,7 @@ export async function postCommand(
     headers: { "content-type": "application/json" },
     body: JSON.stringify(envelope),
   })
+  if (res.status === 401) reportUnauthorized()
   const body: unknown = await res.json()
   if (!res.ok) throw new CommandRefused(body as Refusal, res.status)
   return body as CommandResponse
