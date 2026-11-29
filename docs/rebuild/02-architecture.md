@@ -446,7 +446,7 @@ The catalog is built at boot from three sources:
 - the Paper ops above;
 - read tools: `read_paper`, `read_board`, `read_job`, `read_attachment`, `capture_job_post`, `check_fit` and `ask_question`.
 
-`strictSchema` makes every tool legal for Claude strict tool use:
+`strictSchema` makes every write tool legal for Claude strict tool use. Read tools are sent without `strict`, and zod validates them on arrival, because gate G3 measured that the API refuses more than 15 strict tools in one request ("compiled grammar is too large"). A boot check fails when the strict tool count exceeds 15:
 - **Names.** Dots become underscores, so `job.move` becomes `job_move`.
 - **Unions.** zod 4.6.7 emits `oneOf` for a discriminated union, which strict mode does not support, so it is rewritten to `anyOf`.
 - **Refused at boot.** Recursive schemas and objects without `additionalProperties: false` fail the boot.
