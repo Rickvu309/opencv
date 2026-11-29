@@ -6,11 +6,11 @@ ARG NODE_VERSION=26.13.1
 ARG TARGETARCH
 RUN set -eux; \
     case "${TARGETARCH}" in amd64) arch=x64 ;; arm64) arch=arm64 ;; *) exit 1 ;; esac; \
-    file="node-v${NODE_VERSION}-linux-${arch}.tar.xz"; \
+    file="node-v${NODE_VERSION}-linux-${arch}.tar.gz"; \
     cd /tmp; \
     curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/${file}"; \
     curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" | grep " ${file}\$" | sha256sum -c -; \
-    tar -xJf "${file}" -C /usr/local --strip-components=1 --exclude='*/share' --exclude='*/include'; \
+    tar -xzf "${file}" -C /usr/local --strip-components=1 --exclude='*/share' --exclude='*/include'; \
     rm "${file}"; \
     npm install -g pnpm@12.23.0
 
