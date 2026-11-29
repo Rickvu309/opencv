@@ -10,6 +10,7 @@ The goal, as the root restated it on 2026-11-29: run the rebuild plan top to bot
 |---|---|---|---|
 | Disk space on the local Mac | About 15 GB free. On 2026-11-30 the data volume had 1.1 GB free of 228 GB, and three spikes stopped on ENOSPC. The operator is moving the run to the cloud, which clears this | Docker, so every live lane, G2c, the image build and the lanes' compose stack | The root deleted only its own failed colima VM (1.6 GB). No operator file was deleted |
 | Docker on the cloud box | `sudo apt install docker.io docker-compose-v2 uidmap` (sudo needs a password here, and rootless Docker needs `newuidmap`) | The boot recipe's `docker compose` for the ten live lanes and the perf lane, image size and boot time. Until then CI's `playwright against built image` job is the only image proof, and lanes can run natively on the built app with `agent-browser` where the PR does not need Postgres 17 | OC-01 CI is green on 9de60093d, 9 of 9 checks |
+| Brilliant board exports | On the Mac, run `node tests/parity/export-boards.mjs` (OC-02 branch) against `/Users/quanvu/Brilliant/OpenCV/main.bl` and commit or send the 71 PNGs | OC-02 lane 8, and the design parity diffs in OC-02 lanes 2 and 6 and in later PRs. Lanes still run without the diff | Brilliant is not on the cloud box. The scripts and `boards.json` are in PR 2353 |
 | G1a. Vietnamese input | Run rows 1, 2, 4, 5, 7 and 8 of [spikes/g1a-checklist.md](spikes/g1a-checklist.md) on the Mac, the Windows PC, an iPhone and two Android phones, at https://rickvu309.github.io/opencv/g1/, and paste each row's Copy results JSON back | OC-11, so OC-12, OC-14, OC-15, OC-16 and OC-17 | Sheet built and hosted. Synthetic proxy passed 24 of 24 (does not count). G1b passed. See [spikes/g1.md](spikes/g1.md) |
 | G1e, phone half | Run the sheet's keystroke probe on a mid-range Android phone, per the checklist | OC-11 | Chrome half passed on Chromium 159 at 4x throttle |
 | G1c and G1d, device half | Real Safari, Windows Chrome and Edge, iOS Safari, and the DOCX in Word and Google Docs | OC-12 | Spike in progress on `spike/g1cd`. Corpus of 30 CVs and server verdicts done. PDF page count equals the server verdict in 30 of 30 |
@@ -40,6 +41,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 |---|---|---|---|---|
 | docs | `docs/rebuild-plan` | `main` | see the PR | docs only, no verdict needed |
 | OC-01 [#2351](https://github.com/Rickvu309/opencv/pull/2351) | `oc-01-scaffold` | `main` | `cc021698` | CI green 9/9, verification running |
+| OC-02 [#2353](https://github.com/Rickvu309/opencv/pull/2353) | `oc-02-design-kit` | `oc-01-scaffold` | `e627dba2` | CI green 7/7, restack then verification |
 | OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-01-scaffold` | `8e559d88` | CI green 8/8, verification running |
 
 ## Decision log
@@ -81,3 +83,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | 2026-11-30T02:05:00Z | pr | OC-03 open as #2352 at 8e559d88, 43 tests and 8 checks green. Migration is committed early and gets regenerated at merge prep. Live lanes use an `x-dev-user` header until OC-04 | tests and CI need the tables, and there is no log-in yet | ~/tmp/oc03-report.md | verification spawned |
 | 2026-11-30T02:05:00Z | models | free lane models run sandboxed, with no access to the home directory or the docker wrapper | this host holds secrets, and the goal bars free models from them | verifier brief | rule set |
 | 2026-11-30T02:15:00Z | perf | OC-01 image rebuilt on slim Ubuntu with only the Chromium headless shell. 0.99 GB unpacked, median boot 1629 ms against a 571 ms bare floor (gap 1058 ms, limit 3000). Plan line changed to match | the plan's perf rule beats its base-image line | ~/tmp/oc01-fix-report.md, scripts/boot-probe.mjs, head cc021698e, CI run 46292185013 | perf pass, verification spawned |
+| 2026-11-30T02:30:00Z | pr | OC-02 open as #2353 at e627dba2, 113 tests and 7 checks green | owner finished | ~/tmp/oc02-report.md | open |
+| 2026-11-30T02:30:00Z | design | keep the darker merged grey `#6C6C6F` for muted, tertiary and placeholder text | the plan says to darken until 12 px passes 4.5:1. An exemption would break that. Reversible in theme.css | contrast.test.ts | decided, shown at the review gate |
+| 2026-11-30T02:30:00Z | spawn | one agent restacks OC-02 and OC-03 into the linear stack, then builds OC-04 | OC-04 needs both parents and the new OC-01 head | delegate_task, ~/tmp/oc04-report.md | running |
