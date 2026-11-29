@@ -15,15 +15,20 @@ With no `.env`, `pnpm dev` runs on PGlite in `.data/pglite` and serves on port 8
 
 ## Commands
 
-| Command             | What it does                                                        |
-| ------------------- | ------------------------------------------------------------------- |
-| `pnpm lint`         | oxlint, type-aware                                                  |
-| `pnpm format:check` | Biome format check (`pnpm format` writes)                           |
-| `pnpm typecheck`    | `tsc --noEmit`                                                      |
-| `pnpm test`         | Vitest on PGlite                                                    |
-| `pnpm build`        | Vite build into `dist/web`                                          |
-| `pnpm test:e2e`     | Playwright against `E2E_BASE_URL` (default `http://localhost:8080`) |
-| `pnpm db:generate`  | drizzle-kit migration generation                                    |
+| Command                  | What it does                                                        |
+| ------------------------ | ------------------------------------------------------------------- |
+| `pnpm lint`              | oxlint, type-aware                                                  |
+| `pnpm format:check`      | Biome format check (`pnpm format` writes)                           |
+| `pnpm typecheck`         | `tsc --noEmit`                                                      |
+| `pnpm test`              | Vitest on PGlite                                                    |
+| `pnpm build`             | Vite build into `dist/web`                                          |
+| `pnpm test:e2e`          | Playwright against `E2E_BASE_URL` (default `http://localhost:8080`) |
+| `pnpm db:generate`       | drizzle-kit migration generation                                    |
+| `pnpm dev-login <email>` | Logs an email in through a real code and prints the session cookie  |
+
+## Logging in locally
+
+With `MAIL_TRANSPORT=log` (the default outside production) the server prints each email it would send and keeps it at `/api/dev/outbox`. `pnpm dev-login linh@example.test` reads the code from there. `MOCK_OIDC=true` puts a mock OIDC provider behind "Continue with Google", because Google allows no wildcard redirect URIs on previews. `DEPLOY_ENV=production` refuses to start with either switch on.
 
 ## End to end
 
@@ -38,3 +43,8 @@ This builds the Dockerfile and runs it against Postgres 17, the same shape CI us
 ## Deploy
 
 `railway.json` sets the Dockerfile build and the `/health` check. Staging deploys every merge to `main`. Production deploys from the `production` branch, which `.github/workflows/release.yml` moves when a `v*` tag on `main` is pushed.
+
+## Credits
+
+- `src/web/ui/photos/working-kounotori-unsplash.jpg` is a placeholder: "Man working on laptop in a cafe setting" by Shixart1985, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Man_working_on_laptop_in_a_cafe_setting.jpg). The W1 boards use "photo: Kounotori, Unsplash", which replaces it under the same file name.
+- Inter is under the SIL Open Font License (`src/web/ui/fonts/OFL.txt`).

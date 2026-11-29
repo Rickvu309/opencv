@@ -26,6 +26,8 @@ services:
       DATABASE_URL: postgres://opencv:opencv@postgres:5432/opencv
       COACH_RUNTIME: fake
       MAIL_TRANSPORT: log
-      DEV_USER_HEADER: "true"
+      MOCK_OIDC: "true"
+      DEPLOY_ENV: preview
+      APP_URL: http://localhost:${PORT:-8080}
     ports:
       - "${PORT:-8080}:${PORT:-8080}"
