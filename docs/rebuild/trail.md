@@ -39,7 +39,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | PR | Branch | Base | Head | Verdict |
 |---|---|---|---|---|
 | docs | `docs/rebuild-plan` | `main` | see the PR | docs only, no verdict needed |
-| OC-01 [#2351](https://github.com/Rickvu309/opencv/pull/2351) | `oc-01-scaffold` | `main` | `63d23198` | not yet verified |
+| OC-01 [#2351](https://github.com/Rickvu309/opencv/pull/2351) | `oc-01-scaffold` | `main` | `9de60093` | CI green, image size over budget, fix running |
+| OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-01-scaffold` | `8e559d88` | CI green 8/8, verification running |
 
 ## Decision log
 
@@ -77,3 +78,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | 2026-11-30T01:45:00Z | gate | the operator granted Railway and said to skip Neon. Previews and staging use Railway Postgres 17 in a new project, not the live one | the live project serves users on `archive/v1` | railway status, curl api.opencv.me/health sha 7d440f55 | setup agent spawned |
 | 2026-11-30T01:45:00Z | risk | found that the live Railway services still auto-deploy `main`, so landing the stack would deploy to production. Left the live project untouched and raised it as an operator gate | the goal forbids production deploys, and changing a live service needs the operator's yes | railway deployment list: 651a32360 SKIPPED | waiting on the operator |
 | 2026-11-30T01:55:00Z | gate | the operator approved and delegated further calls. Disconnected the GitHub source of `api` and `web` in the live Railway project `opencv` (staging and production) | landing the stack can no longer deploy over opencv.me. Reconnect with `railway service source connect --repo Rickvu309/opencv --branch main --service <api\|web>` | api.opencv.me/health still sha 7d440f55 (200), opencv.me and app.opencv.me 200, no new deployment | gate cleared |
+| 2026-11-30T02:05:00Z | pr | OC-03 open as #2352 at 8e559d88, 43 tests and 8 checks green. Migration is committed early and gets regenerated at merge prep. Live lanes use an `x-dev-user` header until OC-04 | tests and CI need the tables, and there is no log-in yet | ~/tmp/oc03-report.md | verification spawned |
+| 2026-11-30T02:05:00Z | models | free lane models run sandboxed, with no access to the home directory or the docker wrapper | this host holds secrets, and the goal bars free models from them | verifier brief | rule set |
