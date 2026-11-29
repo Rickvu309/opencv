@@ -16,6 +16,7 @@ li{display:flex}
 .txt{flex:1 1 auto;min-width:0}
 section>p,section>ul{margin-bottom:var(--gap)}
 a{color:inherit;text-decoration:underline}
+.nb{white-space:nowrap}
 @media print{
   .sheet{width:var(--content-w);padding:0}
 }

@@ -1,0 +1,22 @@
+{
+ "g1c": {
+  "pdfPageCountEqualsVerdict": "30/30",
+  "linuxProxyEnginesOutsideBand": {
+   "out/engines/chromium-default-hinting-linux-proxy.json": [],
+   "out/engines/chromium-linux-proxy.json": [],
+   "out/engines/firefox-linux-proxy.json": [],
+   "out/engines/webkit-linux-proxy.json": []
+  },
+  "deviceRuns": []
+ },
+ "g1d": {
+  "pdftotextReadingOrder": "19/30",
+  "pdfjsReadingOrder": "22/30",
+  "pdfminerReadingOrder": "19/30",
+  "nfc": "30/30",
+  "links": "30/30",
+  "fontsEmbedded": "30/30",
+  "docxLibreOffice": "30/30 headings, bullets and links; 30/30 right-aligned dates; 30/30 text",
+  "pdfClausePass": false
+ }
+}

@@ -1,0 +1,19 @@
+﻿Linh Nguyen
+nguyen.linh@example.test · 091 100 4000 · Ho Chi Minh City · portfolio.example.com/linh-nguyen
+SUMMARY
+Financial analyst who values accuracy, used to monthly reporting and forecast models in Excel. Explains numbers in plain language to people who do not work in finance. Interested in planning and budgeting roles at small and mid-sized companies.
+EXPERIENCE
+Financial Analyst, Lumière	Feb 2024 – now
+    • Prepared monthly budget reports for 6 departments and shortened the close from six days to four.
+    • Built a 12-month cash-flow forecast in Excel with an average error under 18% against actuals.
+Accounting Intern, Nami Labs	Jun 2023 – Jan 2024
+    • Entered and checked more than 200 vouchers a month and brought the error rate below 1%.
+    • Helped prepare VAT returns and tracked filing deadlines on a shared sheet.
+Teaching Assistant, Principles of Accounting, Kite Studio	2022 – 2023
+    • Guided a group of 35 students through case exercises and marked midterm papers.
+    • Wrote a revision question set with step-by-step answers.
+EDUCATION
+University of Economics Ho Chi Minh City, BA in Finance	2020 – 2024
+GPA 3.2/4.0. Merit scholarship for three terms in a row.
+SKILLS
+Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0.

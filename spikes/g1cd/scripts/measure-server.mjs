@@ -7,13 +7,16 @@ import { printDocument } from "../src/print-html.js";
 import { fontsReady, measureLoaded, verdictOf } from "../src/measure.js";
 import { serve } from "./serve.mjs";
 
+const SERVER_CHROMIUM_ARGS = ["--font-render-hinting=none"];
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const corpus = JSON.parse(fs.readFileSync(path.join(root, "corpus/corpus.json"), "utf8"));
 const pdfDir = path.join(root, "out/pdf");
 fs.mkdirSync(pdfDir, { recursive: true });
 
 const srv = await serve(path.join(root, "dist"));
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: SERVER_CHROMIUM_ARGS });
+console.log(`server chromium ${browser.version()} args ${SERVER_CHROMIUM_ARGS.join(" ")}`);
 const page = await browser.newPage({ viewport: { width: 1000, height: 1200 } });
 const verdicts = [];
 

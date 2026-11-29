@@ -1,0 +1,20 @@
+﻿Đỗ Thảo Nguyên
+nguyen.do@example.test · 092 163 5233 · Quận Hai Bà Trưng, Hà Nội · portfolio.example.com/do-thao-nguyen
+GIỚI THIỆU
+Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ.
+KINH NGHIỆM LÀM VIỆC
+Kỹ sư phần mềm, Saigon Loom	03/2024 – nay
+    • Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 38% sau hai tháng triển khai.
+    • Viết API Node.js xử lý trung bình 5.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms.
+Lập trình viên thực tập, Cầu Vồng Media	07/2023 – 02/2024
+    • Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính.
+Cộng tác viên mã nguồn mở, Lotus Bank	2022 – 2023
+    • Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản.
+HỌC VẤN
+Đại học Kinh tế Quốc dân, Kỹ sư Công nghệ thông tin	2020 – 2024
+Điểm trung bình 3,3/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.
+KỸ NĂNG
+TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt.
+HOẠT ĐỘNG
+    • Mentor nhóm sinh viên năm nhất về lập trình web, tổ chức buổi workshop cho 60 bạn.
+    • Tham gia ban kỹ thuật cuộc thi hackathon của trường, hỗ trợ 18 đội hoàn thành bản demo.

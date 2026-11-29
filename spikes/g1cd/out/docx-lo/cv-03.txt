@@ -1,0 +1,25 @@
+﻿Lê Hoàng Nam
+nam.le@example.test · 093 114 4274 · Quận Hải Châu, Đà Nẵng · portfolio.example.com/le-hoang-nam
+GIỚI THIỆU
+Nhà thiết kế sản phẩm quan tâm đến chi tiết nhỏ, từ khoảng cách chữ đến cách một thông báo lỗi nói với người dùng. Quen làm từ nghiên cứu, phác thảo đến bàn giao cho.
+KINH NGHIỆM LÀM VIỆC
+Nhà thiết kế sản phẩm, Copperline Software	05/2024 – nay
+    • Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 32% theo số liệu A/B trong sáu tuần.
+    • Xây dựng bộ thành phần dùng chung trong Figma với 80 thành phần và quy ước đặt tên, được kỹ sư dùng làm nguồn chuẩn.
+Thực tập sinh thiết kế, Sông Hương Retail	08/2023 – 04/2024
+    • Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm.
+    • Viết lại nội dung các thông báo lỗi bằng giọng văn thân thiện, giảm số yêu cầu hỗ trợ liên quan 16%.
+Nhà thiết kế tự do, Harbor Light Studio	2021 – 2023
+    • Làm bộ nhận diện cho 8 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản.
+DỰ ÁN
+Nghiên cứu lại bản đồ xe buýt thành phố	2024
+    • Đề xuất bản đồ tuyến theo màu và ký hiệu đơn giản, thử với 20 người đi xe buýt thường xuyên.
+    • Bài viết quá trình làm việc: portfolio.example.com/le-hoang-nam
+Bộ chữ Việt hoá cho áp phích	2022
+    • Điều chỉnh vị trí dấu thanh cho bảy kiểu chữ mở để áp phích không bị cắt dấu.
+    • Chia sẻ tệp và hướng dẫn sử dụng miễn phí cho cộng đồng thiết kế.
+HỌC VẤN
+Đại học Duy Tân, Cử nhân Thiết kế đồ hoạ	2020 – 2024
+Điểm trung bình 3,4/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.
+KỸ NĂNG
+Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản.

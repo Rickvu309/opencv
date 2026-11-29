@@ -28,10 +28,15 @@ export function layoutOf(design) {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+let NOBREAK = false;
+let FILLER = false;
+
+const words = (s) => (NOBREAK ? esc(s).replace(/\S*-\S*/g, (w) => `<span class="nb">${w}</span>`) : esc(s));
+
 function inline(x) {
-  if (typeof x === "string") return esc(x);
+  if (typeof x === "string") return words(x);
   return x
-    .map((r) => (typeof r === "string" ? esc(r) : `<a href="${esc(r.href)}">${esc(r.text)}</a>`))
+    .map((r) => (typeof r === "string" ? words(r) : `<a href="${esc(r.href)}"${NOBREAK ? ' class="nb"' : ""}>${esc(r.text)}</a>`))
     .join("");
 }
 
@@ -43,7 +48,7 @@ function block(b) {
 
 function entry(e) {
   return (
-    `<div class="entry"><div class="head"><h3>${inline(e.title)}</h3>` +
+    `<div class="entry"><div class="head"><h3>${inline(e.title)}</h3>${FILLER ? `<span class="fill">${"\u00a0".repeat(160)}</span>` : ""}` +
     `<span class="date">${esc(e.date)}</span></div>${e.blocks.map(block).join("")}</div>`
   );
 }
@@ -57,8 +62,16 @@ export function bodyHtml(doc) {
   return `<div class="sheet" id="sheet"><div class="content" id="content">${head}${sections.join("")}</div></div>`;
 }
 
+export const VARIANT_CSS = {
+  "date-inline": ".head{display:block}.head h3{display:inline}.date{display:inline;margin-left:8px}",
+  "date-filler": ".head h3{flex:0 1 auto}.fill{flex:1 1 0;min-width:16px;overflow:hidden;white-space:pre}.date{margin-left:0}",
+};
+
 export function printDocument(doc, opts = {}) {
   const L = layoutOf(doc.design);
+  NOBREAK = Boolean(opts.nobreak);
+  FILLER = (opts.css ?? []).includes("date-filler");
+  const extra = (opts.css ?? []).map((k) => VARIANT_CSS[k]).join("");
   const base = opts.baseHref ? `<base href="${esc(opts.baseHref)}">` : "";
   const vars =
     `:root{--ff:${FONT_STACK[doc.design.font]};--fs:${L.fs}px;--lh:${L.lh}px;--gap:${L.gap}px;` +
@@ -68,7 +81,7 @@ export function printDocument(doc, opts = {}) {
     `<!doctype html><html lang="${doc.lang}"><head><meta charset="utf-8">${base}` +
     `<meta name="viewport" content="width=794">` +
     `<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="template.css">` +
-    `<style>${vars}</style></head><body>${bodyHtml(doc)}</body></html>`
+    `<style>${vars}${extra}</style></head><body>${bodyHtml(doc)}</body></html>`
   );
 }
 

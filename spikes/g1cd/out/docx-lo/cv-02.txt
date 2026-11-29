@@ -1,0 +1,31 @@
+﻿Trần Minh Anh
+anh.tran@example.test · 092 107 4137 · Quận Cầu Giấy, Hà Nội · portfolio.example.com/tran-minh-anh
+GIỚI THIỆU
+Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ.
+KINH NGHIỆM LÀM VIỆC
+Kỹ sư phần mềm, Orchard Pay	03/2024 – nay
+    • Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 25% sau hai tháng triển khai.
+    • Viết API Node.js xử lý trung bình 5.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms.
+    • Thiết lập kiểm thử tích hợp chạy trong CI, bắt được 14 lỗi hồi quy trước khi lên môi trường thật.
+    • Review mã hằng ngày cho hai thành viên mới và viết hướng dẫn cài đặt môi trường phát triển.
+Lập trình viên thực tập, Bamboo Cloud	07/2023 – 02/2024
+    • Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính.
+    • Tối ưu truy vấn PostgreSQL cho trang báo cáo, giảm thời gian tải từ chín giây xuống hai giây.
+    • Tham gia trực hỗ trợ sản phẩm luân phiên và xử lý 11 yêu cầu từ khách hàng nội bộ.
+    • Ghi lại quy trình triển khai bằng Docker để cả nhóm có thể lặp lại mà không cần người hướng dẫn.
+Cộng tác viên mã nguồn mở, Mekong Analytics	2022 – 2023
+    • Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản.
+    • Viết thêm ví dụ và tài liệu bằng tiếng Việt, được người bảo trì gộp vào bản phát hành chính.
+    • Trả lời câu hỏi của người dùng mới trên kênh thảo luận mỗi tuần.
+DỰ ÁN
+Ứng dụng quản lý chi tiêu cá nhân	2024
+    • Làm một mình phần giao diện, API và cơ sở dữ liệu; có 500 người dùng thử trong ba tháng đầu.
+    • Mã nguồn và bản chạy thử: portfolio.example.com/tran-minh-anh
+Công cụ kiểm tra chính tả tiếng Việt	2023
+    • Phát hiện thiếu hoặc sai dấu thanh bằng quy tắc âm tiết, đạt độ chính xác 91% trên 500 câu thử.
+    • Đóng gói thành tiện ích dòng lệnh chạy được trên macOS và Windows.
+HỌC VẤN
+Đại học Bách khoa Hà Nội, Kỹ sư Công nghệ thông tin	2020 – 2024
+Điểm trung bình 3,3/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.
+KỸ NĂNG
+TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt.

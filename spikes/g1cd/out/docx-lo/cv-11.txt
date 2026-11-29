@@ -1,0 +1,22 @@
+﻿Ngô Đức Trung
+trung.ngo@example.test · 093 170 5370 · Quận Thanh Khê, Đà Nẵng · portfolio.example.com/ngo-duc-trung
+KINH NGHIỆM LÀM VIỆC
+Nhà thiết kế sản phẩm, Mekong Analytics	05/2024 – nay
+    • Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 45% theo số liệu A/B trong sáu tuần.
+    • Xây dựng bộ thành phần dùng chung trong Figma với 80 thành phần và quy ước đặt tên, được kỹ sư dùng làm nguồn chuẩn.
+    • Thực hiện 18 buổi phỏng vấn người dùng và tổng hợp thành bản đồ vấn đề cho cả nhóm.
+Thực tập sinh thiết kế, Harbor Light Studio	08/2023 – 04/2024
+    • Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm.
+    • Viết lại nội dung các thông báo lỗi bằng giọng văn thân thiện, giảm số yêu cầu hỗ trợ liên quan 17%.
+Nhà thiết kế tự do, Northwind Row	2021 – 2023
+    • Làm bộ nhận diện cho 8 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản.
+    • Thống nhất phạm vi và mốc thanh toán bằng văn bản trước mỗi dự án, không phát sinh tranh chấp nào.
+HỌC VẤN
+Đại học Bách khoa, ĐH Đà Nẵng, Cử nhân Thiết kế đồ hoạ	2020 – 2024
+Điểm trung bình 3,4/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.
+KỸ NĂNG
+Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản.
+HOẠT ĐỘNG
+    • Thành viên câu lạc bộ thiết kế, tổ chức triển lãm tác phẩm sinh viên với 400 lượt tham quan.
+    • Cố vấn thiết kế cho hai dự án tình nguyện của tổ chức phi lợi nhuận địa phương.
+    • Diễn giả buổi chia sẻ về dấu tiếng Việt trong thiết kế chữ.

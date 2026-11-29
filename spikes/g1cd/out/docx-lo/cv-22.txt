@@ -1,0 +1,21 @@
+﻿Jonas Weber
+weber.jonas@example.test · 097 142 4822 · Ho Chi Minh City · portfolio.example.com/jonas-weber
+SUMMARY
+Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents so the next person can take over quickly. Looking for a software engineer role on a product with real users and a serious code.
+EXPERIENCE
+Software Engineer, Northwind Row	Mar 2024 – now
+    • Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release.
+    • Wrote a Node.js API handling about 4,000 requests an hour and added caching that cut response time from 420 ms to 160 ms.
+Developer Intern, Fernhill Foods	Jul 2023 – Feb 2024
+    • Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.
+    • Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two.
+Open-source Contributor, Orchard Pay	2022 – 2023
+    • Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.
+EDUCATION
+RMIT University Vietnam, BEng in Information Technology	2020 – 2024
+GPA 3.8/4.0. Merit scholarship for three terms in a row.
+SKILLS
+TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease.
+ACTIVITIES
+    • Mentored first-year students in web development and ran a workshop for 60 of them.
+    • Joined the engineering team of the campus hackathon and helped 18 teams finish a demo.

@@ -1,11 +1,13 @@
 import { printDocument } from "./print-html.js";
 import { fontsReady, measureLoaded, verdictOf } from "./measure.js";
+import { compareRun, BAND_PX } from "./compare.js";
 
 const $ = (id) => document.getElementById(id);
 const frame = $("frame");
 let corpus = [];
 let build = {};
 let results = [];
+let server = [];
 
 const env = () => ({
   userAgent: navigator.userAgent,
@@ -49,14 +51,28 @@ async function measureOne(cv) {
 
 function row(cv, r) {
   const tr = document.createElement("tr");
-  const cells = [cv.id, cv.class, r.height, r.limit, r.overflowPx, r.linesOver, r.fits ? "fits" : "over"];
-  cells.forEach((c, i) => {
+  const s = server.find((x) => x.id === cv.id);
+  const agree = s ? r.fits === s.fits : null;
+  const inBand = s ? Math.abs(s.height - s.limit) <= BAND_PX : null;
+  const cells = [
+    [cv.id], [cv.class], [r.height], [s ? s.height : "?"], [r.limit],
+    [r.fits ? "fits" : `over ${r.linesOver}`, r.fits ? "ok" : "bad"],
+    [s ? (s.fits ? "fits" : "over") : "?"],
+    [agree === null ? "?" : agree ? "yes" : inBand ? "no, in band" : "NO", agree ? "ok" : inBand ? "" : "bad"],
+  ];
+  for (const [c, cls] of cells) {
     const td = document.createElement("td");
     td.textContent = String(c);
-    if (i === 6) td.className = r.fits ? "ok" : "bad";
+    if (cls) td.className = cls;
     tr.append(td);
-  });
+  }
   return tr;
+}
+
+function summarize(payload) {
+  if (!server.length) return "Server verdicts missing, so no comparison.";
+  const c = compareRun(server, payload);
+  return `${c.pass ? "PASS" : "FAIL"}: agrees with the server on ${c.agree} of ${c.measured}. Disagreements inside the ${BAND_PX}px band: ${c.disagreeInBand.join(", ") || "none"}. Outside the band: ${c.disagreeOutsideBand.join(", ") || "none"}. Same height as the server: ${c.exactHeight} of ${c.measured}. Largest height difference: ${c.maxAbsDeltaPx}px. Font errors: ${c.fontErrorCvs.join(", ") || "none"}.`;
 }
 
 async function run() {
@@ -71,10 +87,11 @@ async function run() {
     results.push(r);
     body.append(row(cv, r));
   }
-  const payload = { schema: "g1cd-results/1", corpusSha256: build.corpusSha256, env: env(), results };
+  const payload = { schema: "g1cd-results/1", label: $("label").value.trim() || null, corpusSha256: build.corpusSha256, env: env(), results };
   window.__results = payload;
   $("out").value = JSON.stringify(payload);
-  $("status").textContent = `Done. ${results.filter((r) => r.fontErrors.length).length} CVs had font errors.`;
+  $("status").textContent = "Done. Press Copy results.";
+  $("summary").textContent = summarize(payload);
   $("run").disabled = false;
   $("copy").disabled = false;
 }
@@ -93,8 +110,21 @@ async function copy() {
 }
 
 async function init() {
-  [corpus, build] = await Promise.all([fetch("corpus.json").then((r) => r.json()), fetch("build.json").then((r) => r.json())]);
+  [corpus, build, server] = await Promise.all([
+    fetch("corpus.json").then((r) => r.json()),
+    fetch("build.json").then((r) => r.json()),
+    fetch("server-verdicts.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+  ]);
   $("env").textContent = JSON.stringify(env());
+  for (const cv of corpus) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `docx/${cv.id}.docx`;
+    a.download = `${cv.id}.docx`;
+    a.textContent = `${cv.id}.docx`;
+    li.append(a, ` ${cv.doc.lang === "vi" ? "Vietnamese" : "English"}, ${cv.doc.design.font === "inter" ? "Inter" : "Be Vietnam Pro"}`);
+    $("docx").append(li);
+  }
   $("status").textContent = `${corpus.length} CVs ready`;
   $("run").addEventListener("click", run);
   $("copy").addEventListener("click", copy);
