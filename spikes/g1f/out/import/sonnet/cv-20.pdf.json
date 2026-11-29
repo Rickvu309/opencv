@@ -1,0 +1,304 @@
+{
+ "id": "cv-20",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2920,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1435,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.02019,
+ "ms": 7457,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Kevin Vo",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "vo.kevin@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "095 128 4548",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Hanoi",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/kevin-vo",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "SUMMARY",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Financial analyst who values accuracy, used to monthly reporting and forecast models in Excel. Explains numbers in plain language to people who do not work in finance. Interested in planning and budgeting roles at small and.",
+      "lines": [
+       4,
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      7
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Financial Analyst, Tre Xanh Logistics",
+       "lines": [
+        8
+       ]
+      },
+      "date": {
+       "text": "Feb 2024 – now",
+       "lines": [
+        8
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Prepared monthly budget reports for 13 departments and shortened the close from six days to four.",
+        "lines": [
+         9,
+         10
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Built a 12-month cash-flow forecast in Excel with an average error under 46% against actuals.",
+        "lines": [
+         11,
+         12
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Matched the subledger to the general ledger and found three duplicate entries worth 420 million VND.",
+        "lines": [
+         13,
+         14
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Presented the quarter to the board with a one-page summary and two charts.",
+        "lines": [
+         15
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Accounting Intern, Kite Studio",
+       "lines": [
+        16
+       ]
+      },
+      "date": {
+       "text": "Jun 2023 – Jan 2024",
+       "lines": [
+        16
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Entered and checked more than 600 vouchers a month and brought the error rate below 1%.",
+        "lines": [
+         17,
+         18
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Helped prepare VAT returns and tracked filing deadlines on a shared sheet.",
+        "lines": [
+         19
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Standardised the chart of accounts in the workbook so later interns could reuse it.",
+        "lines": [
+         20
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Teaching Assistant, Principles of Accounting, Meridian Co-op",
+       "lines": [
+        21
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        21
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Guided a group of 35 students through case exercises and marked midterm papers.",
+        "lines": [
+         22
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Wrote a revision question set with step-by-step answers.",
+        "lines": [
+         23
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Ran a Q&A session before the exam that 80% of students attended.",
+        "lines": [
+         24
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      25
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "VNU University of Engineering and Technology, BA in Finance",
+       "lines": [
+        26
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        26
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.6/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         27
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      28
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0.",
+      "lines": [
+       29,
+       30
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "ACTIVITIES",
+     "lines": [
+      31
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Treasurer of the Finance Club, managing a 90 million VND budget across 14 events.",
+      "lines": [
+       32
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Volunteer teaching older adults to use e-wallets safely.",
+      "lines": [
+       33
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Member of a city-level investment case competition team.",
+      "lines": [
+       34
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

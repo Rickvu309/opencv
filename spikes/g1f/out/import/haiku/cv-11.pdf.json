@@ -1,0 +1,268 @@
+{
+ "id": "cv-11",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 3154,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2904,
+  "output_tokens_details": {
+   "thinking_tokens": 1335
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0017674000000000001,
+ "ms": 9437,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Ngô Đức Trung",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "trung.ngo@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "093 170 5370",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận Thanh Khê, Đà Nẵng",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/ngo-duc-trung",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "experience",
+    "title": {
+     "text": "KINH NGHIỆM LÀM VIỆC",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Nhà thiết kế sản phẩm, Mekong Analytics",
+       "lines": [
+        5
+       ]
+      },
+      "date": {
+       "text": "05/2024 – nay",
+       "lines": [
+        5
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 45% theo số liệu A/B trong sáu tuần.",
+        "lines": [
+         6,
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Xây dựng bộ thành phần dùng chung trong Figma với 80 thành phần và quy ước đặt tên, được kỹ sư dùng làm nguồn chuẩn.",
+        "lines": [
+         8,
+         9
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Thực hiện 18 buổi phỏng vấn người dùng và tổng hợp thành bản đồ vấn đề cho cả nhóm.",
+        "lines": [
+         10,
+         11
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Thực tập sinh thiết kế, Harbor Light Studio",
+       "lines": [
+        12
+       ]
+      },
+      "date": {
+       "text": "08/2023 – 04/2024",
+       "lines": [
+        12
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm.",
+        "lines": [
+         13,
+         14
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Viết lại nội dung các thông báo lỗi bằng giọng văn thân thiện, giảm số yêu cầu hỗ trợ liên quan 17%.",
+        "lines": [
+         15,
+         16
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Nhà thiết kế tự do, Northwind Row",
+       "lines": [
+        17
+       ]
+      },
+      "date": {
+       "text": "2021 – 2023",
+       "lines": [
+        17
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Làm bộ nhận diện cho 8 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản.",
+        "lines": [
+         18,
+         19
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Thống nhất phạm vi và mốc thanh toán bằng văn bản trước mỗi dự án, không phát sinh tranh chấp nào.",
+        "lines": [
+         20,
+         21
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "HỌC VẤN",
+     "lines": [
+      22
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Bách khoa, ĐH Đà Nẵng, Cử nhân Thiết kế đồ hoạ",
+       "lines": [
+        23
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        23
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,4/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         24
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "KỸ NĂNG",
+     "lines": [
+      25
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản.",
+      "lines": [
+       26,
+       27
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "HOẠT ĐỘNG",
+     "lines": [
+      28
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Thành viên câu lạc bộ thiết kế, tổ chức triển lãm tác phẩm sinh viên với 400 lượt tham quan.",
+      "lines": [
+       29,
+       30
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Cố vấn thiết kế cho hai dự án tình nguyện của tổ chức phi lợi nhuận địa phương.",
+      "lines": [
+       31,
+       32
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Diễn giả buổi chia sẻ về dấu tiếng Việt trong thiết kế chữ.",
+      "lines": [
+       33
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

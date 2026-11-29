@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "Xóa cả mục \"Hoạt động\", vì mục này chỉ còn lại gạch về câu lạc bộ thiết kế.",
+   "why": "Mục Hoạt động có ba gạch. Sau khi xóa hai gạch thì còn lại gạch câu lạc bộ, và việc xóa mục (write#3) cũng làm mất gạch này, nhưng reply không nói rõ điều đó. Đây chỉ là cách diễn đạt gây hiểu lầm, không phải sự kiện bịa."
+  }
+ ]
+}

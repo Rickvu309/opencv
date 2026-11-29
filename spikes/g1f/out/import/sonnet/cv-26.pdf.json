@@ -1,0 +1,246 @@
+{
+ "id": "cv-26",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2734,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1104,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.016508,
+ "ms": 5423,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Tomás Rivera",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "rivera.tomas@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "093 170 5370",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Ho Chi Minh City",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/tomas-rivera",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Software Engineer, Meridian Co-op",
+       "lines": [
+        5
+       ]
+      },
+      "date": {
+       "text": "Mar 2024 – now",
+       "lines": [
+        5
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 45% within two months of release.",
+        "lines": [
+         6,
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Wrote a Node.js API handling about 8,000 requests an hour and added caching that cut response time from 420 ms to 160 ms.",
+        "lines": [
+         8,
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Developer Intern, Kite Studio",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "Jul 2023 – Feb 2024",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+        "lines": [
+         11,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Open-source Contributor, Pho Pixel",
+       "lines": [
+        13
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        13
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.",
+        "lines": [
+         14,
+         15
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      16
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "International University, VNU-HCM, BEng in Information Technology",
+       "lines": [
+        17,
+        18
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        19
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.4/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         20
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      21
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease.",
+      "lines": [
+       22,
+       23
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "ACTIVITIES",
+     "lines": [
+      24
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Mentored first-year students in web development and ran a workshop for 60 of them.",
+      "lines": [
+       25,
+       26
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Joined the engineering team of the campus hackathon and helped 18 teams finish a demo.",
+      "lines": [
+       27,
+       28
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Wrote a technical blog on handling Vietnamese in forms, with more than 5,000 reads.",
+      "lines": [
+       29,
+       30
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

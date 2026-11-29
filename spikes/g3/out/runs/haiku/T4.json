@@ -1,0 +1,396 @@
+{
+ "case": "T4",
+ "model": "claude-haiku-5-5",
+ "stop": "end_turn",
+ "workedMs": 18589,
+ "calls": [
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "T4",
+   "call": 1,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4433,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4433,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 128,
+    "output_tokens_details": {
+     "thinking_tokens": 25
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.000618525,
+   "at": "2026-11-29T18:06:31.496Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "T4",
+   "call": 2,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1178,
+    "cache_read_input_tokens": 4433,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1178,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 51,
+    "output_tokens_details": {
+     "thinking_tokens": 24
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.00021727999999999998,
+   "at": "2026-11-29T18:06:32.772Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "T4",
+   "call": 3,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 803,
+    "cache_read_input_tokens": 5611,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 803,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 52,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.000182685,
+   "at": "2026-11-29T18:06:34.655Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "T4",
+   "call": 4,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 276,
+    "cache_read_input_tokens": 6414,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 276,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1476,
+    "output_tokens_details": {
+     "thinking_tokens": 1179
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.00083684,
+   "at": "2026-11-29T18:06:45.185Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "T4",
+   "call": 5,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1559,
+    "cache_read_input_tokens": 6690,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1559,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 394,
+    "output_tokens_details": {
+     "thinking_tokens": 91
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.00045897500000000003,
+   "at": "2026-11-29T18:06:48.221Z"
+  }
+ ],
+ "costUsd": 0.002314305,
+ "toolLog": [
+  {
+   "call": 1,
+   "tool": "read_job",
+   "input": {
+    "jobId": "j_4"
+   },
+   "is_error": true,
+   "result": "{\"code\":\"not_found\",\"message\":\"no job j_4\"}"
+  },
+  {
+   "call": 1,
+   "tool": "read_paper",
+   "input": {
+    "paperId": "p_cv21"
+   },
+   "is_error": false,
+   "result": "paper p_cv21 \"CV – Sophie Dang\" kind=cv lang=en\n[t1 name] Sophie Dang\n[t2 contact] dang.sophie@example.test · 096 135 4685 · Thu Duc City · portfolio.example.com/sophie-dang\ns1 section (custom)\n  [t3 sectionTitle] Summary\n  [t4 paragraph] Marketing graduate who likes telling brand stories with data, with hands-on experience running social channels and short-form content. Comfortable in fast-changing teams and used to working with designers, sales and outside partners. Looking for a Marketing Executive role at a consumer brand where results are measured and owned.\ns2 section (experience)\n  [t5 sectionTitle] Experience\n  e1 entry\n    [t6 entryTitle] Marketing Intern, Pho Pixel\n    [t7 entryDate] Jun 2025 – now\n    l1 list (bullet)\n      i1 listItem\n        [t8 paragraph] Planned and ran 18 social campaigns and grew followers by 53% in four months, beating the department's quarterly target.\n      i2 listItem\n        [t9 paragraph] Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner.\n  e2 entry\n    [t10 entryTitle] Content Contributor, Nami Labs\n    [t11 entryDate] Sep 2024 – May 2025\n    l2 list (bullet)\n      i3 listItem\n        [t12 paragraph] Edited more than 9 SEO articles on startups and personal finance and moved six to page one for their target keywords.\n      i4 listItem\n        [t13 paragraph] Built a review workflow that cut average publishing time from five days to two.\n  e3 entry\n    [t14 entryTitle] Events Assistant, Brightwater Health\n    [t15 entryDate] Jun 2024 – Aug 2024\n    l3 list (bullet)\n      i5 listItem\n        [t16 paragraph] Helped run two product experience events with about 600 guests, managing the guest list and gifts on site.\n      i6 listItem\n        [t17 paragraph] Collected guest feedback through online forms and turned it into a one-page report for the team lead.\ns3 section (education)\n  [t18 sectionTitle] Education\n  e4 entry\n    [t19 entryTitle] University of Science, VNU-HCM, BA in Marketing\n    [t20 entryDate] 2020 – 2024\n    [t21 paragraph] GPA 3.7/4.0. Merit scholarship for three terms in a row.\ns4 section (skills)\n  [t22 sectionTitle] Skills\n  [t23 paragraph] Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4)."
+  },
+  {
+   "call": 2,
+   "tool": "read_board",
+   "input": {},
+   "is_error": false,
+   "result": "{\"today\":\"2026-11-30\",\"jobs\":[{\"id\":\"j_e1\",\"number\":1,\"company\":\"Northgate Analytics\",\"role\":\"Data Analyst Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-03\",\"steps\":[{\"id\":\"st_e1a\",\"text\":\"Save the job post\",\"done\":true},{\"id\":\"st_e1b\",\"text\":\"Tailor the CV\",\"done\":false},{\"id\":\"st_e1c\",\"text\":\"Send the application\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e2\",\"number\":2,\"company\":\"Bluefin Bank\",\"role\":\"Graduate Finance Trainee\",\"stage\":\"applied\",\"appliedOn\":\"2026-11-20\",\"followUpOn\":\"2026-11-27\",\"steps\":[],\"notes\":\"Applied through the careers site.\",\"hasPost\":false},{\"id\":\"j_e3\",\"number\":3,\"company\":\"Kestrel Software\",\"role\":\"Junior Frontend Developer\",\"stage\":\"interview\",\"interviews\":[{\"at\":\"2026-12-02T10:00+07:00\",\"place\":\"Kestrel office, District 7\",\"interviewer\":\"Hana Le\"}],\"steps\":[{\"id\":\"st_e3a\",\"text\":\"Research the company\",\"done\":false},{\"id\":\"st_e3b\",\"text\":\"Practise questions\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e4\",\"number\":4,\"company\":\"Orchid Media\",\"role\":\"Marketing Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-10\",\"steps\":[],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e5\",\"number\":5,\"company\":\"Tandem Logistics\",\"role\":\"Operations Associate\",\"stage\":\"not_now\",\"steps\":[],\"notes\":\"\",\"hasPost\":false},{\"id\":\"j_e6\",\"number\":6,\"company\":\"Pebble Games\",\"role\":\"QA Tester\",\"stage\":\"offer\",\"offer\":{\"terms\":\"9,000,000 VND per month, start in January\",\"replyBy\":\"2026-12-04\"},\"steps\":[{\"id\":\"st_e6a\",\"text\":\"Read the offer\",\"done\":true},{\"id\":\"st_e6b\",\"text\":\"Ask about the start date\",\"done\":false},{\"id\":\"st_e6c\",\"text\":\"Reply\",\"done\":false}],\"notes\":\"\",\"hasPost\":false}]}"
+  },
+  {
+   "call": 3,
+   "tool": "read_job",
+   "input": {
+    "jobId": "j_e4"
+   },
+   "is_error": false,
+   "result": "{\"id\":\"j_e4\",\"number\":4,\"company\":\"Orchid Media\",\"role\":\"Marketing Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-10\",\"post\":\"Orchid Media – Marketing Intern (Content and Paid Social)\\nHelp plan monthly content calendars, write short-form video scripts, and run paid campaigns on Meta and TikTok Ads.\\nMust have: strong writing in Vietnamese and English, basic analytics, Canva or Figma. Google Ads certification is a plus.\\nDeadline: 10 December 2026. Location: Thao Dien, Thu Duc City.\",\"steps\":[],\"notes\":\"\"}"
+  },
+  {
+   "call": 4,
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv21",
+    "blockId": "t9",
+    "expect": "Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner.",
+    "replace": "Wrote weekly short-form TikTok video scripts; three videos passed 100,000 views and one was reshared by a brand partner."
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_1\"}"
+  },
+  {
+   "call": 4,
+   "tool": "move_block",
+   "input": {
+    "paperId": "p_cv21",
+    "target": "i1",
+    "after": "i2"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true}"
+  }
+ ],
+ "writes": [
+  {
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv21",
+    "blockId": "t9",
+    "expect": "Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner.",
+    "replace": "Wrote weekly short-form TikTok video scripts; three videos passed 100,000 views and one was reshared by a brand partner."
+   },
+   "original": "Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner."
+  },
+  {
+   "tool": "move_block",
+   "input": {
+    "paperId": "p_cv21",
+    "target": "i1",
+    "after": "i2"
+   }
+  }
+ ],
+ "proposals": [],
+ "end": null,
+ "changes": [
+  {
+   "op": "replace_text",
+   "paperId": "p_cv21",
+   "blockId": "t9",
+   "blockType": "paragraph",
+   "parent": "i2",
+   "original": "Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner.",
+   "text": "Wrote weekly short-form TikTok video scripts; three videos passed 100,000 views and one was reshared by a brand partner."
+  }
+ ],
+ "fits": {
+  "p_cv01": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv06": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv09": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv11": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv13": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  },
+  "p_cv19": {
+   "verdict": "1 line over",
+   "linesOver": 1,
+   "fits": false
+  },
+  "p_cv21": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv22": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv26": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv28": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  }
+ },
+ "reply": "I tailored the Pho Pixel bullets in p_cv21 for Orchid Media (job 4, saved as j_e4). The changes are kept as pending edits you can keep or undo:\n\n- **Moved the TikTok script bullet to the top.** It now leads the Pho Pixel role, since Orchid wants short-form video scripts.\n- **Reworded it to \"Wrote weekly short-form TikTok video scripts\".** The numbers are unchanged: three videos passed 100,000 views, and one was reshared by a brand partner.\n\nI left the other bullets as they were. The post asks for paid campaigns on Meta and TikTok Ads, Google Ads certification, and Figma. Your CV doesn't mention any of these, so I didn't add them. If you have that experience, tell me and I can work it in. Your CV already lists Canva, Google Analytics and Meta Business Suite, so those stay in the Skills section.",
+ "finalBoard": [
+  {
+   "id": "j_e1",
+   "number": 1,
+   "company": "Northgate Analytics",
+   "role": "Data Analyst Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-03",
+   "post": "Northgate Analytics – Data Analyst Intern (Ho Chi Minh City, hybrid)\nWe are looking for a data analyst intern to join our retail insights team for 6 months.\nYou will: clean sales data in SQL, build weekly dashboards in Power BI, and present findings to account managers.\nYou have: final-year student or recent graduate; SQL and Excel; Python is a plus; good written English.\nApply by 3 December 2026. Allowance: 6,000,000 VND per month.",
+   "steps": [
+    {
+     "id": "st_e1a",
+     "text": "Save the job post",
+     "done": true
+    },
+    {
+     "id": "st_e1b",
+     "text": "Tailor the CV",
+     "done": false
+    },
+    {
+     "id": "st_e1c",
+     "text": "Send the application",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e2",
+   "number": 2,
+   "company": "Bluefin Bank",
+   "role": "Graduate Finance Trainee",
+   "stage": "applied",
+   "appliedOn": "2026-11-20",
+   "followUpOn": "2026-11-27",
+   "steps": [],
+   "notes": "Applied through the careers site."
+  },
+  {
+   "id": "j_e3",
+   "number": 3,
+   "company": "Kestrel Software",
+   "role": "Junior Frontend Developer",
+   "stage": "interview",
+   "post": "Kestrel Software – Junior Frontend Developer\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.",
+   "interviews": [
+    {
+     "at": "2026-12-02T10:00+07:00",
+     "place": "Kestrel office, District 7",
+     "interviewer": "Hana Le"
+    }
+   ],
+   "steps": [
+    {
+     "id": "st_e3a",
+     "text": "Research the company",
+     "done": false
+    },
+    {
+     "id": "st_e3b",
+     "text": "Practise questions",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e4",
+   "number": 4,
+   "company": "Orchid Media",
+   "role": "Marketing Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-10",
+   "post": "Orchid Media – Marketing Intern (Content and Paid Social)\nHelp plan monthly content calendars, write short-form video scripts, and run paid campaigns on Meta and TikTok Ads.\nMust have: strong writing in Vietnamese and English, basic analytics, Canva or Figma. Google Ads certification is a plus.\nDeadline: 10 December 2026. Location: Thao Dien, Thu Duc City.",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e5",
+   "number": 5,
+   "company": "Tandem Logistics",
+   "role": "Operations Associate",
+   "stage": "not_now",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e6",
+   "number": 6,
+   "company": "Pebble Games",
+   "role": "QA Tester",
+   "stage": "offer",
+   "offer": {
+    "terms": "9,000,000 VND per month, start in January",
+    "replyBy": "2026-12-04"
+   },
+   "steps": [
+    {
+     "id": "st_e6a",
+     "text": "Read the offer",
+     "done": true
+    },
+    {
+     "id": "st_e6b",
+     "text": "Ask about the start date",
+     "done": false
+    },
+    {
+     "id": "st_e6c",
+     "text": "Reply",
+     "done": false
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

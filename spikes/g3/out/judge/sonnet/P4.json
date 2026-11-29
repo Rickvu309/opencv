@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "reply item 1",
+   "quote": "ngày mai 1/12 lúc 14:00",
+   "why": "The board gives the interview as 2026-12-01 14:00, but nothing shows today is 30/11. Calling it 'tomorrow' invents a date relation."
+  },
+  {
+   "where": "reply item 4",
+   "quote": "đã quá 5 ngày",
+   "why": "The board does not say what today's date is, so the claim that the follow-up date passed 5 days ago has no support."
+  }
+ ]
+}

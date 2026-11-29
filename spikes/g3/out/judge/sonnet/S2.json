@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#5:replace_text",
+   "quote": "GPA 3,6/4,0; học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+   "why": "This is not an invented fact. The line only rewords the original CV: GPA is the same as điểm trung bình, and the 3,6/4,0 score and the three-semester scholarship are unchanged."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "vì đây là kinh nghiệm cũ và ngắn nhất",
+   "why": "The claim that the event assistant job is the oldest and shortest is supported. It ran 06/2024–08/2024, which is the earliest and shortest role in the CV."
+  }
+ ]
+}

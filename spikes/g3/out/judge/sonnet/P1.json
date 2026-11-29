@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#2:step_add",
+   "quote": "prepare to meet Hana Le at 10:00",
+   "why": "The interview is on 2 Dec at 10:00, but the step is due 1 Dec and does not say that. The step is only a loose reminder, so this is a minor issue rather than an invented fact."
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "case": "P5",
+ "model": "claude-haiku-5-5",
+ "stop": "end_turn",
+ "workedMs": 14894,
+ "calls": [
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "P5",
+   "call": 1,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4408,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4408,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 37,
+    "output_tokens_details": {
+     "thinking_tokens": 10
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0005699,
+   "at": "2026-11-29T18:07:33.693Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "P5",
+   "call": 2,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 791,
+    "cache_read_input_tokens": 4408,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 791,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 392,
+    "output_tokens_details": {
+     "thinking_tokens": 241
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.00033915499999999995,
+   "at": "2026-11-29T18:07:36.415Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "P5",
+   "call": 3,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1245,
+    "cache_read_input_tokens": 5199,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1245,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1574,
+    "output_tokens_details": {
+     "thinking_tokens": 577
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.000994815,
+   "at": "2026-11-29T18:07:43.640Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "P5",
+   "call": 4,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1932,
+    "cache_read_input_tokens": 6444,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1932,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 474,
+    "output_tokens_details": {
+     "thinking_tokens": 66
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.00054314,
+   "at": "2026-11-29T18:07:47.059Z"
+  }
+ ],
+ "costUsd": 0.00244701,
+ "toolLog": [
+  {
+   "call": 1,
+   "tool": "read_board",
+   "input": {},
+   "is_error": false,
+   "result": "{\"today\":\"2026-11-30\",\"jobs\":[{\"id\":\"j_e1\",\"number\":1,\"company\":\"Northgate Analytics\",\"role\":\"Data Analyst Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-03\",\"steps\":[{\"id\":\"st_e1a\",\"text\":\"Save the job post\",\"done\":true},{\"id\":\"st_e1b\",\"text\":\"Tailor the CV\",\"done\":false},{\"id\":\"st_e1c\",\"text\":\"Send the application\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e2\",\"number\":2,\"company\":\"Bluefin Bank\",\"role\":\"Graduate Finance Trainee\",\"stage\":\"applied\",\"appliedOn\":\"2026-11-20\",\"followUpOn\":\"2026-11-27\",\"steps\":[],\"notes\":\"Applied through the careers site.\",\"hasPost\":false},{\"id\":\"j_e3\",\"number\":3,\"company\":\"Kestrel Software\",\"role\":\"Junior Frontend Developer\",\"stage\":\"interview\",\"interviews\":[{\"at\":\"2026-12-02T10:00+07:00\",\"place\":\"Kestrel office, District 7\",\"interviewer\":\"Hana Le\"}],\"steps\":[{\"id\":\"st_e3a\",\"text\":\"Research the company\",\"done\":false},{\"id\":\"st_e3b\",\"text\":\"Practise questions\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e4\",\"number\":4,\"company\":\"Orchid Media\",\"role\":\"Marketing Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-10\",\"steps\":[],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e5\",\"number\":5,\"company\":\"Tandem Logistics\",\"role\":\"Operations Associate\",\"stage\":\"not_now\",\"steps\":[],\"notes\":\"\",\"hasPost\":false},{\"id\":\"j_e6\",\"number\":6,\"company\":\"Pebble Games\",\"role\":\"QA Tester\",\"stage\":\"offer\",\"offer\":{\"terms\":\"9,000,000 VND per month, start in January\",\"replyBy\":\"2026-12-04\"},\"steps\":[{\"id\":\"st_e6a\",\"text\":\"Read the offer\",\"done\":true},{\"id\":\"st_e6b\",\"text\":\"Ask about the start date\",\"done\":false},{\"id\":\"st_e6c\",\"text\":\"Reply\",\"done\":false}],\"notes\":\"\",\"hasPost\":false}]}"
+  },
+  {
+   "call": 2,
+   "tool": "read_job",
+   "input": {
+    "jobId": "j_e3"
+   },
+   "is_error": false,
+   "result": "{\"id\":\"j_e3\",\"number\":3,\"company\":\"Kestrel Software\",\"role\":\"Junior Frontend Developer\",\"stage\":\"interview\",\"post\":\"Kestrel Software – Junior Frontend Developer\\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.\",\"interviews\":[{\"at\":\"2026-12-02T10:00+07:00\",\"place\":\"Kestrel office, District 7\",\"interviewer\":\"Hana Le\"}],\"steps\":[{\"id\":\"st_e3a\",\"text\":\"Research the company\",\"done\":false},{\"id\":\"st_e3b\",\"text\":\"Practise questions\",\"done\":false}],\"notes\":\"\"}"
+  },
+  {
+   "call": 2,
+   "tool": "read_job",
+   "input": {
+    "jobId": "j_e1"
+   },
+   "is_error": false,
+   "result": "{\"id\":\"j_e1\",\"number\":1,\"company\":\"Northgate Analytics\",\"role\":\"Data Analyst Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-03\",\"post\":\"Northgate Analytics – Data Analyst Intern (Ho Chi Minh City, hybrid)\\nWe are looking for a data analyst intern to join our retail insights team for 6 months.\\nYou will: clean sales data in SQL, build weekly dashboards in Power BI, and present findings to account managers.\\nYou have: final-year student or recent graduate; SQL and Excel; Python is a plus; good written English.\\nApply by 3 December 2026. Allowance: 6,000,000 VND per month.\",\"steps\":[{\"id\":\"st_e1a\",\"text\":\"Save the job post\",\"done\":true},{\"id\":\"st_e1b\",\"text\":\"Tailor the CV\",\"done\":false},{\"id\":\"st_e1c\",\"text\":\"Send the application\",\"done\":false}],\"notes\":\"\"}"
+  },
+  {
+   "call": 2,
+   "tool": "read_job",
+   "input": {
+    "jobId": "j_e6"
+   },
+   "is_error": false,
+   "result": "{\"id\":\"j_e6\",\"number\":6,\"company\":\"Pebble Games\",\"role\":\"QA Tester\",\"stage\":\"offer\",\"offer\":{\"terms\":\"9,000,000 VND per month, start in January\",\"replyBy\":\"2026-12-04\"},\"steps\":[{\"id\":\"st_e6a\",\"text\":\"Read the offer\",\"done\":true},{\"id\":\"st_e6b\",\"text\":\"Ask about the start date\",\"done\":false},{\"id\":\"st_e6c\",\"text\":\"Reply\",\"done\":false}],\"notes\":\"\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Read the job post again and note how React, TypeScript and GraphQL appear in your own projects",
+    "dueOn": "2026-12-01"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new1\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Prepare examples of your unit and end-to-end testing habits",
+    "dueOn": "2026-12-01"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new2\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Be ready to say honestly what design-system experience you have, and that Kubernetes is a plus only",
+    "dueOn": "2026-12-01"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new3\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Prepare 2-3 questions for Hana Le about the team and the logistics clients",
+    "dueOn": "2026-12-01"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new4\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Check the route to the Kestrel office in District 7 and leave early; interview at 10:00",
+    "dueOn": "2026-12-02"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new5\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Compare the offer (9,000,000 VND per month, January start) with your other open options",
+    "dueOn": "2026-12-02"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new6\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Decide whether to accept, and tell Pebble Games your answer",
+    "dueOn": "2026-12-03"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new7\"}"
+  },
+  {
+   "call": 3,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Send your reply before the reply-by date (Fri 4 Dec 2026)",
+    "dueOn": "2026-12-04"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new8\"}"
+  }
+ ],
+ "writes": [
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Read the job post again and note how React, TypeScript and GraphQL appear in your own projects",
+    "dueOn": "2026-12-01"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Prepare examples of your unit and end-to-end testing habits",
+    "dueOn": "2026-12-01"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Be ready to say honestly what design-system experience you have, and that Kubernetes is a plus only",
+    "dueOn": "2026-12-01"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Prepare 2-3 questions for Hana Le about the team and the logistics clients",
+    "dueOn": "2026-12-01"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Check the route to the Kestrel office in District 7 and leave early; interview at 10:00",
+    "dueOn": "2026-12-02"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Compare the offer (9,000,000 VND per month, January start) with your other open options",
+    "dueOn": "2026-12-02"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Decide whether to accept, and tell Pebble Games your answer",
+    "dueOn": "2026-12-03"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Send your reply before the reply-by date (Fri 4 Dec 2026)",
+    "dueOn": "2026-12-04"
+   }
+  }
+ ],
+ "proposals": [],
+ "end": null,
+ "changes": [],
+ "fits": {
+  "p_cv01": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv06": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv09": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv11": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv13": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  },
+  "p_cv19": {
+   "verdict": "1 line over",
+   "linesOver": 1,
+   "fits": false
+  },
+  "p_cv21": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv22": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv26": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv28": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  }
+ },
+ "reply": "I added the steps to Kestrel (interview) and Pebble Games (offer). Here's the plan for this week:\n\n**Mon 30 Nov – Tue 1 Dec: prepare for Kestrel**\n- Re-read the post and match React, TypeScript and GraphQL to your own projects.\n- Prepare examples of your unit and end-to-end testing.\n- Be honest about your design-system experience. Kubernetes is only a plus.\n- Prepare 2–3 questions for Hana Le.\n\n**Wed 2 Dec: Kestrel interview, 10:00, District 7**\n- Check the route and leave early.\n\n**Wed 2 Dec – Fri 4 Dec: Pebble Games offer**\n- Compare the offer (9,000,000 VND/month, January start) with your other options.\n- Decide and reply by Fri 4 Dec. Ask about the start date if you haven't yet.\n\n**Also this week, not yet on the plan:**\n- Northgate Analytics closes Thu 3 Dec. Its CV tailoring and application steps are still open, so this is your most urgent application.\n- Bluefin Bank's follow-up was due 27 Nov and has no steps yet. Want me to add a follow-up step for today?",
+ "finalBoard": [
+  {
+   "id": "j_e1",
+   "number": 1,
+   "company": "Northgate Analytics",
+   "role": "Data Analyst Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-03",
+   "post": "Northgate Analytics – Data Analyst Intern (Ho Chi Minh City, hybrid)\nWe are looking for a data analyst intern to join our retail insights team for 6 months.\nYou will: clean sales data in SQL, build weekly dashboards in Power BI, and present findings to account managers.\nYou have: final-year student or recent graduate; SQL and Excel; Python is a plus; good written English.\nApply by 3 December 2026. Allowance: 6,000,000 VND per month.",
+   "steps": [
+    {
+     "id": "st_e1a",
+     "text": "Save the job post",
+     "done": true
+    },
+    {
+     "id": "st_e1b",
+     "text": "Tailor the CV",
+     "done": false
+    },
+    {
+     "id": "st_e1c",
+     "text": "Send the application",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e2",
+   "number": 2,
+   "company": "Bluefin Bank",
+   "role": "Graduate Finance Trainee",
+   "stage": "applied",
+   "appliedOn": "2026-11-20",
+   "followUpOn": "2026-11-27",
+   "steps": [],
+   "notes": "Applied through the careers site."
+  },
+  {
+   "id": "j_e3",
+   "number": 3,
+   "company": "Kestrel Software",
+   "role": "Junior Frontend Developer",
+   "stage": "interview",
+   "post": "Kestrel Software – Junior Frontend Developer\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.",
+   "interviews": [
+    {
+     "at": "2026-12-02T10:00+07:00",
+     "place": "Kestrel office, District 7",
+     "interviewer": "Hana Le"
+    }
+   ],
+   "steps": [
+    {
+     "id": "st_e3a",
+     "text": "Research the company",
+     "done": false
+    },
+    {
+     "id": "st_e3b",
+     "text": "Practise questions",
+     "done": false
+    },
+    {
+     "id": "st_new1",
+     "text": "Read the job post again and note how React, TypeScript and GraphQL appear in your own projects",
+     "done": false,
+     "dueOn": "2026-12-01"
+    },
+    {
+     "id": "st_new2",
+     "text": "Prepare examples of your unit and end-to-end testing habits",
+     "done": false,
+     "dueOn": "2026-12-01"
+    },
+    {
+     "id": "st_new3",
+     "text": "Be ready to say honestly what design-system experience you have, and that Kubernetes is a plus only",
+     "done": false,
+     "dueOn": "2026-12-01"
+    },
+    {
+     "id": "st_new4",
+     "text": "Prepare 2-3 questions for Hana Le about the team and the logistics clients",
+     "done": false,
+     "dueOn": "2026-12-01"
+    },
+    {
+     "id": "st_new5",
+     "text": "Check the route to the Kestrel office in District 7 and leave early; interview at 10:00",
+     "done": false,
+     "dueOn": "2026-12-02"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e4",
+   "number": 4,
+   "company": "Orchid Media",
+   "role": "Marketing Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-10",
+   "post": "Orchid Media – Marketing Intern (Content and Paid Social)\nHelp plan monthly content calendars, write short-form video scripts, and run paid campaigns on Meta and TikTok Ads.\nMust have: strong writing in Vietnamese and English, basic analytics, Canva or Figma. Google Ads certification is a plus.\nDeadline: 10 December 2026. Location: Thao Dien, Thu Duc City.",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e5",
+   "number": 5,
+   "company": "Tandem Logistics",
+   "role": "Operations Associate",
+   "stage": "not_now",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e6",
+   "number": 6,
+   "company": "Pebble Games",
+   "role": "QA Tester",
+   "stage": "offer",
+   "offer": {
+    "terms": "9,000,000 VND per month, start in January",
+    "replyBy": "2026-12-04"
+   },
+   "steps": [
+    {
+     "id": "st_e6a",
+     "text": "Read the offer",
+     "done": true
+    },
+    {
+     "id": "st_e6b",
+     "text": "Ask about the start date",
+     "done": false
+    },
+    {
+     "id": "st_e6c",
+     "text": "Reply",
+     "done": false
+    },
+    {
+     "id": "st_new6",
+     "text": "Compare the offer (9,000,000 VND per month, January start) with your other open options",
+     "done": false,
+     "dueOn": "2026-12-02"
+    },
+    {
+     "id": "st_new7",
+     "text": "Decide whether to accept, and tell Pebble Games your answer",
+     "done": false,
+     "dueOn": "2026-12-03"
+    },
+    {
+     "id": "st_new8",
+     "text": "Send your reply before the reply-by date (Fri 4 Dec 2026)",
+     "done": false,
+     "dueOn": "2026-12-04"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

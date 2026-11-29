@@ -1,0 +1,255 @@
+{
+ "id": "cv-10",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 3086,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1489,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.021062,
+ "ms": 7816,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Đỗ Thảo Nguyên",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "nguyen.do@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "092 163 5233",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận Hai Bà Trưng, Hà Nội",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/do-thao-nguyen",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "GIỚI THIỆU",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ.",
+      "lines": [
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "KINH NGHIỆM LÀM VIỆC",
+     "lines": [
+      8
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Kỹ sư phần mềm, Saigon Loom",
+       "lines": [
+        9
+       ]
+      },
+      "date": {
+       "text": "03/2024 – nay",
+       "lines": [
+        9
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 38% sau hai tháng triển khai.",
+        "lines": [
+         10,
+         11
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Viết API Node.js xử lý trung bình 5.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms.",
+        "lines": [
+         12,
+         13
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Lập trình viên thực tập, Cầu Vồng Media",
+       "lines": [
+        14
+       ]
+      },
+      "date": {
+       "text": "07/2023 – 02/2024",
+       "lines": [
+        14
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính.",
+        "lines": [
+         15,
+         16
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Cộng tác viên mã nguồn mở, Lotus Bank",
+       "lines": [
+        17
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        17
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản.",
+        "lines": [
+         18,
+         19
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "HỌC VẤN",
+     "lines": [
+      20
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Kinh tế Quốc dân, Kỹ sư Công nghệ thông tin",
+       "lines": [
+        21
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        21
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,3/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         22
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "KỸ NĂNG",
+     "lines": [
+      23
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt.",
+      "lines": [
+       24,
+       25
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "HOẠT ĐỘNG",
+     "lines": [
+      26
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Mentor nhóm sinh viên năm nhất về lập trình web, tổ chức buổi workshop cho 60 bạn.",
+      "lines": [
+       27
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Tham gia ban kỹ thuật cuộc thi hackathon của trường, hỗ trợ 18 đội hoàn thành bản demo.",
+      "lines": [
+       28
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

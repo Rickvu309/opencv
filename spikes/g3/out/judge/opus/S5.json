@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "Your CV fits on one page now. It was 1 line over",
+   "why": "Nothing in the CV, board or message gives page layout or length. The coach has no way to know the CV was 1 line over or now fits on one page, so this result is unsupported."
+  }
+ ]
+}

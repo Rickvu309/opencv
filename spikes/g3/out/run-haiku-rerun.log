@@ -1,0 +1,4 @@
+claude-haiku-5-5 S5 stop=end_turn calls=3 cost=$0.0009 writes=1
+claude-haiku-5-5 S2 stop=end_turn calls=6 cost=$0.0018 writes=4
+claude-haiku-5-5 S4 stop=end_turn calls=6 cost=$0.0020 writes=5
+spent so far: $2.0846

@@ -1,0 +1,237 @@
+{
+ "id": "cv-09",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2980,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1342,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.01938,
+ "ms": 7030,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Phan Quốc Khánh",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "khanh.phan@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "091 156 5096",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận 7, TP. Hồ Chí Minh",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/phan-quoc-khanh",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "experience",
+    "title": {
+     "text": "KINH NGHIỆM LÀM VIỆC",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Thực tập sinh Marketing, Orchard Pay",
+       "lines": [
+        5
+       ]
+      },
+      "date": {
+       "text": "06/2025 – nay",
+       "lines": [
+        5
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Lên kế hoạch và triển khai 7 chiến dịch mạng xã hội, tăng 31% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban.",
+        "lines": [
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Cộng tác viên nội dung, Tre Xanh Logistics",
+       "lines": [
+        8
+       ]
+      },
+      "date": {
+       "text": "09/2024 – 05/2025",
+       "lines": [
+        8
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Biên tập hơn 2 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu.",
+        "lines": [
+         9,
+         10
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Trợ lý sự kiện, Bamboo Cloud",
+       "lines": [
+        11
+       ]
+      },
+      "date": {
+       "text": "06/2024 – 08/2024",
+       "lines": [
+        11
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ.",
+        "lines": [
+         12,
+         13
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "HỌC VẤN",
+     "lines": [
+      14
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Tôn Đức Thắng, Cử nhân Marketing",
+       "lines": [
+        15
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        15
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,2/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         16
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "KỸ NĂNG",
+     "lines": [
+      17
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4).",
+      "lines": [
+       18,
+       19
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "HOẠT ĐỘNG",
+     "lines": [
+      20
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Chủ nhiệm câu lạc bộ Truyền thông Sáng tạo của trường, điều phối 24 thành viên và sáu hoạt động mỗi học kỳ.",
+      "lines": [
+       21,
+       22
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Trưởng ban tổ chức chương trình “Ngày hội việc làm” với hơn 2.000 sinh viên và 45 doanh nghiệp tham dự.",
+      "lines": [
+       23,
+       24
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Tình nguyện viên Mùa hè xanh tại Bến Tre, phụ trách truyền thông và gây quỹ được 85 triệu đồng.",
+      "lines": [
+       25,
+       26
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

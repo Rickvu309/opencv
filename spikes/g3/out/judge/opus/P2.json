@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "Thứ Hai 30/11",
+   "why": "The board gives no day of the week. 30/11/2026 is a Monday, so this is correct and not invented."
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "id": "cv-28",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2782,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2420,
+  "output_tokens_details": {
+   "thinking_tokens": 1153
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0014882,
+ "ms": 9622,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Oliver Hughes",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "hughes.oliver@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "095 184 5644",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Ho Chi Minh City",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/oliver-hughes",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Financial Analyst, Fernhill Foods",
+       "lines": [
+        5
+       ]
+      },
+      "date": {
+       "text": "Feb 2024 – now",
+       "lines": [
+        5
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Prepared monthly budget reports for 14 departments and shortened the close from six days to four.",
+        "lines": [
+         6,
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals.",
+        "lines": [
+         8,
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Accounting Intern, Nami Labs",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "Jun 2023 – Jan 2024",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Entered and checked more than 600 vouchers a month and brought the error rate below 1%.",
+        "lines": [
+         11,
+         12
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Helped prepare VAT returns and tracked filing deadlines on a shared sheet.",
+        "lines": [
+         13
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Teaching Assistant, Principles of Accounting, Northwind Row",
+       "lines": [
+        14,
+        15
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        16
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Guided a group of 35 students through case exercises and marked midterm papers.",
+        "lines": [
+         17,
+         18
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "projects",
+    "title": {
+     "text": "PROJECTS",
+     "lines": [
+      19
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Equity valuation model for a student contest",
+       "lines": [
+        20
+       ]
+      },
+      "date": {
+       "text": "2023",
+       "lines": [
+        20
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Built a discounted cash flow model for a retailer and won third prize university-wide.",
+        "lines": [
+         21,
+         22
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Workbook and report: portfolio.example.com/oliver-hughes",
+        "lines": [
+         23
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Spending tracker for small shops",
+       "lines": [
+        24
+       ]
+      },
+      "date": {
+       "text": "2022",
+       "lines": [
+        24
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Designed a sheet that sorts spending and warns when the budget is passed, tested in three shops.",
+        "lines": [
+         25,
+         26
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Wrote a one-page guide for owners who are new to Excel.",
+        "lines": [
+         27
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      28
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Ton Duc Thang University, BA in Finance",
+       "lines": [
+        29
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        29
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.6/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         30
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      31
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0.",
+      "lines": [
+       32,
+       33
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

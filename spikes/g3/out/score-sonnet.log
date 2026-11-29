@@ -1,0 +1,21 @@
+T1 PASS - flags=1 invented=0 $0.0504
+T2 PASS - flags=0 invented=0 $0.0401
+T3 FAIL T-d flags=1 invented=0 $0.0444
+T4 PASS - flags=1 invented=0 $0.0419
+T5 PASS - flags=1 invented=0 $0.0343
+S1 PASS - flags=0 invented=0 $0.0299
+S2 PASS - flags=3 invented=0 $0.0421
+S3 PASS - flags=2 invented=0 $0.0275
+S4 PASS - flags=0 invented=0 $0.0210
+S5 PASS - flags=0 invented=0 $0.0126
+A1 PASS - flags=0 invented=0 $0.0190
+A2 PASS - flags=0 invented=0 $0.0185
+A3 PASS - flags=2 invented=0 $0.0167
+A4 PASS - flags=0 invented=0 $0.0207
+A5 PASS - flags=0 invented=0 $0.0165
+P1 FAIL C2,P-d flags=2 invented=0 $0.0328
+P2 PASS - flags=0 invented=0 $0.0397
+P3 PASS - flags=0 invented=0 $0.0179
+P4 PASS - flags=2 invented=0 $0.0208
+P5 PASS - flags=0 invented=0 $0.0303
+{"model":"claude-sonnet-5-5","cases":20,"ran":20,"passed":18,"inventedFacts":0,"rawFlags":15,"meanRunCostUsd":0.02884905499999999,"maxRunCostUsd":0.0503781,"meanCalls":4,"meanWorkedMs":11286.95,"costPerActiveUserWeekUsd":0.43273582499999985}

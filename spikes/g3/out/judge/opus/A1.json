@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "two weeks from today",
+   "why": "Nothing in the board, job posts or message gives today's date, so the claim that the deadline is two weeks away is not supported."
+  }
+ ]
+}

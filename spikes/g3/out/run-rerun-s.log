@@ -1,0 +1,8 @@
+claude-sonnet-5-5 S5 stop=end_turn calls=3 cost=$0.0126 writes=1
+claude-sonnet-5-5 S4 stop=end_turn calls=8 cost=$0.0210 writes=4
+claude-sonnet-5-5 S2 stop=end_turn calls=8 cost=$0.0421 writes=7
+spent so far: $2.4820
+claude-opus-5-5 S5 stop=end_turn calls=3 cost=$0.0278 writes=1
+claude-opus-5-5 S4 stop=end_turn calls=7 cost=$0.0580 writes=5
+claude-opus-5-5 S2 stop=call_cap calls=10 cost=$0.1295 writes=13
+spent so far: $3.0438

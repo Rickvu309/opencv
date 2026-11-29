@@ -1,0 +1,237 @@
+{
+ "id": "cv-16",
+ "format": "docx",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2668,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1809,
+  "output_tokens_details": {
+   "thinking_tokens": 738
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0011713,
+ "ms": 7153,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Linh Nguyen",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "nguyen.linh@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "091 100 4000",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Ho Chi Minh City",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/linh-nguyen",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "Summary",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Financial analyst who values accuracy, used to monthly reporting and forecast models in Excel. Explains numbers in plain language to people who do not work in finance. Interested in planning and budgeting roles at small and mid-sized companies.",
+      "lines": [
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "Experience",
+     "lines": [
+      5
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Financial Analyst, Lumière",
+       "lines": [
+        6
+       ]
+      },
+      "date": {
+       "text": "Feb 2024 – now",
+       "lines": [
+        6
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Prepared monthly budget reports for 6 departments and shortened the close from six days to four.",
+        "lines": [
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Built a 12-month cash-flow forecast in Excel with an average error under 18% against actuals.",
+        "lines": [
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Accounting Intern, Nami Labs",
+       "lines": [
+        9
+       ]
+      },
+      "date": {
+       "text": "Jun 2023 – Jan 2024",
+       "lines": [
+        9
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Entered and checked more than 200 vouchers a month and brought the error rate below 1%.",
+        "lines": [
+         10
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Helped prepare VAT returns and tracked filing deadlines on a shared sheet.",
+        "lines": [
+         11
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Teaching Assistant, Principles of Accounting, Kite Studio",
+       "lines": [
+        12
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        12
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Guided a group of 35 students through case exercises and marked midterm papers.",
+        "lines": [
+         13
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Wrote a revision question set with step-by-step answers.",
+        "lines": [
+         14
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "Education",
+     "lines": [
+      15
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "University of Economics Ho Chi Minh City, BA in Finance",
+       "lines": [
+        16
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        16
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.2/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         17
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "Skills",
+     "lines": [
+      18
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0.",
+      "lines": [
+       19
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

@@ -1,0 +1,21 @@
+claude-haiku-5-5 T2 stop=end_turn calls=5 cost=$0.0030 writes=2
+claude-haiku-5-5 T4 stop=end_turn calls=5 cost=$0.0023 writes=2
+claude-haiku-5-5 T1 stop=end_turn calls=5 cost=$0.0027 writes=3
+claude-haiku-5-5 T3 stop=end_turn calls=7 cost=$0.0034 writes=5
+claude-haiku-5-5 S1 stop=end_turn calls=6 cost=$0.0019 writes=3
+claude-haiku-5-5 S3 stop=end_turn calls=3 cost=$0.0012 writes=1
+claude-haiku-5-5 T5 stop=end_turn calls=6 cost=$0.0027 writes=4
+claude-haiku-5-5 A1 stop=end_turn calls=3 cost=$0.0010 writes=1
+claude-haiku-5-5 S5 stop=end_turn calls=3 cost=$0.0015 writes=1
+claude-haiku-5-5 A2 stop=end_turn calls=2 cost=$0.0011 writes=1
+claude-haiku-5-5 A3 stop=end_turn calls=2 cost=$0.0004 writes=1
+claude-haiku-5-5 A4 stop=end_turn calls=3 cost=$0.0012 writes=1
+claude-haiku-5-5 S2 stop=awaiting_question calls=9 cost=$0.0046 writes=6
+claude-haiku-5-5 S4 stop=end_turn calls=9 cost=$0.0038 writes=6
+claude-haiku-5-5 A5 stop=end_turn calls=2 cost=$0.0008 writes=1
+claude-haiku-5-5 P3 stop=end_turn calls=2 cost=$0.0010 writes=0
+claude-haiku-5-5 P4 stop=end_turn calls=2 cost=$0.0011 writes=0
+claude-haiku-5-5 P1 stop=end_turn calls=4 cost=$0.0029 writes=9
+claude-haiku-5-5 P2 stop=end_turn calls=4 cost=$0.0030 writes=11
+claude-haiku-5-5 P5 stop=end_turn calls=4 cost=$0.0024 writes=8
+spent so far: $0.1408

@@ -1,0 +1,298 @@
+{
+ "id": "cv-19",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2842,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1330,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.018984,
+ "ms": 7007,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Hana Le",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "le.hana@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "094 121 4411",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Ho Chi Minh City",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/hana-le",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "SUMMARY",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to join a small product team where design and engineering sit at the.",
+      "lines": [
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      9
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Product Designer, Lotus Bank",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "May 2024 – now",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Redesigned a three-step sign-up flow into two steps and raised completion by 39% in a six-week A/B test.",
+        "lines": [
+         11,
+         12
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Built a shared Figma component set of 30 components with naming rules that engineers now use as the source of truth.",
+        "lines": [
+         13,
+         14
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Ran 18 user interviews and turned them into a problem map for the whole team.",
+        "lines": [
+         15
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Design Intern, Saigon Loom",
+       "lines": [
+        16
+       ]
+      },
+      "date": {
+       "text": "Aug 2023 – Apr 2024",
+       "lines": [
+        16
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Designed seven screens for a booking app, from wireframes to a clickable prototype.",
+        "lines": [
+         17,
+         18
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Rewrote error messages in a friendlier voice and cut related support requests by 8%.",
+        "lines": [
+         19,
+         20
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Freelance Designer, Alder & Finch",
+       "lines": [
+        21
+       ]
+      },
+      "date": {
+       "text": "2021 – 2023",
+       "lines": [
+        21
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Created identities for 3 small shops, including logo, palette, packaging and a simple landing page.",
+        "lines": [
+         22,
+         23
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Agreed scope and payment milestones in writing before each project and had no disputes.",
+        "lines": [
+         24,
+         25
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "projects",
+    "title": {
+     "text": "PROJECTS",
+     "lines": [
+      26
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "City bus map study",
+       "lines": [
+        27
+       ]
+      },
+      "date": {
+       "text": "2024",
+       "lines": [
+        27
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Proposed a colour-coded route map with simple symbols and tested it with 20 regular riders.",
+        "lines": [
+         28,
+         29
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Write-up of the process: portfolio.example.com/hana-le",
+        "lines": [
+         30
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      31
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Foreign Trade University, Campus II, BA in Graphic Design",
+       "lines": [
+        32
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        32
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.5/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         33
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      34
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS.",
+      "lines": [
+       35,
+       36
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

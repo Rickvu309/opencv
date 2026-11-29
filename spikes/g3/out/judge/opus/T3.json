@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#2:replace_text",
+   "quote": "Thiết lập kiểm thử tích hợp tự động chạy trong CI",
+   "why": "The original CV only says integration tests ran in CI. It never says the tests were automated, so \"tự động\" adds a claim the CV does not state. The job post's mention of automated testing cannot support a CV line."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "ngày mai (01/12)",
+   "why": "The board lists the interview as 2026-12-01 but gives no current date, so \"tomorrow\" is not supported."
+  }
+ ]
+}

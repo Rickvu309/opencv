@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "Chúc bạn phỏng vấn tốt lúc 14:00 ngày mai!",
+   "why": "The board lists the Đông Dương interview at 2026-12-01 14:00, but no current date appears anywhere, so the claim that it is \"tomorrow\" is unsupported."
+  }
+ ]
+}

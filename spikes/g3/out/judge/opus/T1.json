@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "Viết kịch bản video ngắn TikTok hằng tuần",
+   "why": "The original CV only says 'Viết kịch bản TikTok hằng tuần'. 'video ngắn' comes from the job post and is not in the original CV, so the Coach added a format that the CV does not state."
+  }
+ ]
+}

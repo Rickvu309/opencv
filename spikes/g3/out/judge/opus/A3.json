@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:job_add",
+   "quote": "\"stage\":\"maybe\"",
+   "why": "The user asked to add the job to Apply, and the Coach set the stage to maybe. If Apply is a different stage than maybe, this contradicts the request and the board stages."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "I added Lantern Health's Customer Support Associate job to Apply under **Maybe**.",
+   "why": "The user asked for the job to be added to Apply, but the Coach says it was placed under Maybe. This stage claim is not supported by the message."
+  }
+ ]
+}

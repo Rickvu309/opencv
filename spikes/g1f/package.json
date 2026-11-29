@@ -2,6 +2,18 @@
   "name": "spike-g1f",
   "private": true,
   "type": "module",
-  "scripts": { "labels": "node labels.mjs", "render": "node render.mjs", "import": "node import.mjs", "score": "node score.mjs" },
-  "dependencies": { "@anthropic-ai/sdk": "1.14.0", "zod": "4.6.7", "unpdf": "2.2.3", "mammoth": "1.13.0", "docx": "9.16.2" }
+  "scripts": {
+    "labels": "node labels.mjs",
+    "render": "node render.mjs",
+    "import": "node import.mjs",
+    "score": "node score.mjs",
+    "all": "node labels.mjs && node render.mjs && node import.mjs --model=haiku && node import.mjs --model=sonnet --concurrency=3 && node score.mjs --model=haiku && node score.mjs --model=sonnet"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "zod": "4.6.7",
+    "unpdf": "2.2.3",
+    "mammoth": "1.13.0",
+    "docx": "9.16.2"
+  }
 }

@@ -1,0 +1,284 @@
+{
+ "id": "cv-30",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2904,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1348,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0009644000000000001,
+ "ms": 4385,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Fatima Haddad",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "haddad.fatima@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "097 198 5918",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Ho Chi Minh City",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/fatima-haddad",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "SUMMARY",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents.",
+      "lines": [
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      8
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Software Engineer, Copperline Software",
+       "lines": [
+        9
+       ]
+      },
+      "date": {
+       "text": "Mar 2024 – now",
+       "lines": [
+        9
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 30% within two months of release.",
+        "lines": [
+         10,
+         11
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Wrote a Node.js API handling about 4,000 requests an hour and added caching that cut response time from 420 ms to 160 ms.",
+        "lines": [
+         12,
+         13
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Set up integration tests in CI that caught 14 regressions before they reached production.",
+        "lines": [
+         14,
+         15
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Reviewed code daily for two new teammates and wrote the setup guide for the development environment.",
+        "lines": [
+         16,
+         17
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Developer Intern, Lotus Bank",
+       "lines": [
+        18
+       ]
+      },
+      "date": {
+       "text": "Jul 2023 – Feb 2024",
+       "lines": [
+        18
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+        "lines": [
+         19,
+         20
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two.",
+        "lines": [
+         21,
+         22
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Joined the support rotation and resolved 11 internal customer requests.",
+        "lines": [
+         23
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Documented the Docker deployment so the team could repeat it without a guide.",
+        "lines": [
+         24,
+         25
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Open-source Contributor, Bamboo Cloud",
+       "lines": [
+        26
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        26
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.",
+        "lines": [
+         27,
+         28
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Added examples and Vietnamese documentation that the maintainer merged into the main release.",
+        "lines": [
+         29,
+         30
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Answered questions from new users on the discussion channel every week.",
+        "lines": [
+         31
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      32
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Hoa Sen University, BEng in Information Technology",
+       "lines": [
+        33
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        33
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.8/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         34
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      35
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease.",
+      "lines": [
+       36,
+       37
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

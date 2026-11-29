@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "trọn vẹn",
+   "why": "The original CV does not say the campaigns were run end to end. This adds scope the CV does not state."
+  },
+  {
+   "where": "write#2:replace_text",
+   "quote": "phụ trách danh sách khách mời và quà tặng tại chỗ",
+   "why": "The original says \"kiểm soát\" (controlled/checked) the list and gifts. \"Phụ trách\" (in charge of) claims ownership of the work, which is a stronger responsibility than the original states."
+  }
+ ]
+}

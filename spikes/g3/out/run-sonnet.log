@@ -1,0 +1,21 @@
+claude-sonnet-5-5 T2 stop=end_turn calls=4 cost=$0.0401 writes=3
+claude-sonnet-5-5 T3 stop=end_turn calls=4 cost=$0.0444 writes=5
+claude-sonnet-5-5 T1 stop=end_turn calls=6 cost=$0.0504 writes=5
+claude-sonnet-5-5 T5 stop=end_turn calls=4 cost=$0.0343 writes=3
+claude-sonnet-5-5 T4 stop=end_turn calls=5 cost=$0.0419 writes=6
+claude-sonnet-5-5 S1 stop=end_turn calls=6 cost=$0.0299 writes=3
+claude-sonnet-5-5 S3 stop=end_turn calls=6 cost=$0.0275 writes=3
+claude-sonnet-5-5 S2 stop=end_turn calls=7 cost=$0.0409 writes=3
+claude-sonnet-5-5 S5 stop=end_turn calls=3 cost=$0.0256 writes=1
+claude-sonnet-5-5 S4 stop=end_turn calls=10 cost=$0.0480 writes=4
+claude-sonnet-5-5 A1 stop=end_turn calls=3 cost=$0.0190 writes=1
+claude-sonnet-5-5 A2 stop=end_turn calls=2 cost=$0.0185 writes=1
+claude-sonnet-5-5 A3 stop=end_turn calls=2 cost=$0.0167 writes=1
+claude-sonnet-5-5 A4 stop=end_turn calls=3 cost=$0.0207 writes=1
+claude-sonnet-5-5 A5 stop=end_turn calls=2 cost=$0.0165 writes=1
+claude-sonnet-5-5 P3 stop=end_turn calls=2 cost=$0.0179 writes=0
+claude-sonnet-5-5 P1 stop=end_turn calls=3 cost=$0.0328 writes=6
+claude-sonnet-5-5 P2 stop=end_turn calls=4 cost=$0.0397 writes=9
+claude-sonnet-5-5 P4 stop=end_turn calls=2 cost=$0.0208 writes=0
+claude-sonnet-5-5 P5 stop=end_turn calls=3 cost=$0.0303 writes=7
+spent so far: $0.9058

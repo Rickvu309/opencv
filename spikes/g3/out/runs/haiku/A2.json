@@ -1,0 +1,234 @@
+{
+ "case": "A2",
+ "model": "claude-haiku-5-5",
+ "stop": "end_turn",
+ "workedMs": 6186,
+ "calls": [
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "A2",
+   "call": 1,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4603,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4603,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 559,
+    "output_tokens_details": {
+     "thinking_tokens": 115
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.000855275,
+   "at": "2026-11-29T18:07:16.494Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-haiku-5-5",
+   "case": "A2",
+   "call": 2,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 588,
+    "cache_read_input_tokens": 4603,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 588,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 189,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.00021423,
+   "at": "2026-11-29T18:07:18.554Z"
+  }
+ ],
+ "costUsd": 0.0010695049999999999,
+ "toolLog": [
+  {
+   "call": 1,
+   "tool": "job_add",
+   "input": {
+    "company": "Công ty TNHH Gió Mới",
+    "role": "Thực tập sinh Tuyển dụng",
+    "deadline": "2026-12-20",
+    "location": "Quận Cầu Giấy, Hà Nội",
+    "postUrl": null,
+    "postText": "Công ty TNHH Gió Mới tuyển Thực tập sinh Tuyển dụng\n- Hỗ trợ đăng tin tuyển dụng, sàng lọc hồ sơ và đặt lịch phỏng vấn.\n- Yêu cầu: sinh viên năm 3 hoặc năm 4 ngành Quản trị nhân lực, giao tiếp tốt.\n- Phụ cấp 4 triệu đồng/tháng.\n- Địa điểm: Quận Cầu Giấy, Hà Nội.\n- Hạn nộp hồ sơ: 20/12/2026.",
+    "stage": "maybe"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"jobId\":\"j_new7\",\"number\":7}"
+  }
+ ],
+ "writes": [
+  {
+   "tool": "job_add",
+   "input": {
+    "company": "Công ty TNHH Gió Mới",
+    "role": "Thực tập sinh Tuyển dụng",
+    "deadline": "2026-12-20",
+    "location": "Quận Cầu Giấy, Hà Nội",
+    "postUrl": null,
+    "postText": "Công ty TNHH Gió Mới tuyển Thực tập sinh Tuyển dụng\n- Hỗ trợ đăng tin tuyển dụng, sàng lọc hồ sơ và đặt lịch phỏng vấn.\n- Yêu cầu: sinh viên năm 3 hoặc năm 4 ngành Quản trị nhân lực, giao tiếp tốt.\n- Phụ cấp 4 triệu đồng/tháng.\n- Địa điểm: Quận Cầu Giấy, Hà Nội.\n- Hạn nộp hồ sơ: 20/12/2026.",
+    "stage": "maybe"
+   }
+  }
+ ],
+ "proposals": [],
+ "end": null,
+ "changes": [],
+ "fits": {
+  "p_cv01": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv06": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv09": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv11": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv13": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  },
+  "p_cv19": {
+   "verdict": "1 line over",
+   "linesOver": 1,
+   "fits": false
+  },
+  "p_cv21": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv22": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv26": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv28": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  }
+ },
+ "reply": "Mình đã thêm job vào bảng ở mục **Maybe**:\n\n- **Công ty:** Công ty TNHH Gió Mới\n- **Vị trí:** Thực tập sinh Tuyển dụng\n- **Hạn nộp:** 20/12/2026\n- **Địa điểm:** Quận Cầu Giấy, Hà Nội\n\nNếu bạn muốn, mình có thể chuyển job sang mục Applied khi bạn đã nộp hồ sơ, hoặc tạo bản CV riêng cho job này.",
+ "finalBoard": [
+  {
+   "id": "j_v1",
+   "number": 1,
+   "company": "Lumière Việt Nam",
+   "role": "Thực tập sinh Marketing",
+   "stage": "maybe",
+   "deadline": "2026-12-05",
+   "post": "Lumière Việt Nam – Thực tập sinh Marketing\nMô tả: hỗ trợ lên kế hoạch chiến dịch ra mắt sản phẩm, viết nội dung cho Facebook và TikTok, theo dõi số liệu hằng tuần.\nYêu cầu: sinh viên năm cuối ngành Marketing hoặc Truyền thông; biết dùng Google Analytics; có kinh nghiệm chạy quảng cáo TikTok Ads là lợi thế.\nHạn nộp hồ sơ: 05/12/2026. Địa điểm: Quận 3, TP. Hồ Chí Minh.",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_v2",
+   "number": 2,
+   "company": "Ngân hàng Sao Mai",
+   "role": "Chuyên viên phân tích tín dụng",
+   "stage": "applied",
+   "appliedOn": "2026-11-18",
+   "followUpOn": "2026-11-25",
+   "steps": [],
+   "notes": "Nộp qua website tuyển dụng."
+  },
+  {
+   "id": "j_v3",
+   "number": 3,
+   "company": "Công ty Phần mềm Đông Dương",
+   "role": "Lập trình viên Backend",
+   "stage": "interview",
+   "post": "Công ty Phần mềm Đông Dương – Lập trình viên Backend\nCông việc: phát triển API bằng Node.js và PostgreSQL cho hệ thống bán lẻ, viết kiểm thử tự động, tham gia review mã nguồn.\nYêu cầu: tối thiểu 1 năm kinh nghiệm Node.js; hiểu SQL; biết Docker; ưu tiên ứng viên từng dùng Kafka hoặc Redis.\nĐịa điểm: Quận Cầu Giấy, Hà Nội.",
+   "interviews": [
+    {
+     "at": "2026-12-01T14:00+07:00",
+     "place": "Văn phòng Cầu Giấy",
+     "interviewer": "Anh Trần Minh"
+    }
+   ],
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_v4",
+   "number": 4,
+   "company": "Hoa Sen Media",
+   "role": "Chuyên viên nội dung",
+   "stage": "maybe",
+   "deadline": "2026-12-12",
+   "post": "Hoa Sen Media – Chuyên viên nội dung\nViết bài chuẩn SEO, kịch bản video ngắn và quản lý lịch đăng bài cho 3 thương hiệu tiêu dùng.\nYêu cầu: viết tốt tiếng Việt, hiểu SEO cơ bản, biết dùng Canva. Có kinh nghiệm với WordPress là lợi thế.\nHạn nộp: 12/12/2026.",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_v5",
+   "number": 5,
+   "company": "Mộc Coffee",
+   "role": "Quản lý cửa hàng",
+   "stage": "closed",
+   "closeReason": "not_selected",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_v6",
+   "number": 6,
+   "company": "Sóng Xanh Studio",
+   "role": "Thiết kế UI",
+   "stage": "offer",
+   "offer": {
+    "terms": "11.000.000 đồng mỗi tháng",
+    "replyBy": "2026-12-03"
+   },
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_new7",
+   "number": 7,
+   "company": "Công ty TNHH Gió Mới",
+   "role": "Thực tập sinh Tuyển dụng",
+   "deadline": "2026-12-20",
+   "location": "Quận Cầu Giấy, Hà Nội",
+   "postUrl": null,
+   "postText": "Công ty TNHH Gió Mới tuyển Thực tập sinh Tuyển dụng\n- Hỗ trợ đăng tin tuyển dụng, sàng lọc hồ sơ và đặt lịch phỏng vấn.\n- Yêu cầu: sinh viên năm 3 hoặc năm 4 ngành Quản trị nhân lực, giao tiếp tốt.\n- Phụ cấp 4 triệu đồng/tháng.\n- Địa điểm: Quận Cầu Giấy, Hà Nội.\n- Hạn nộp hồ sơ: 20/12/2026.",
+   "stage": "maybe",
+   "steps": [],
+   "notes": ""
+  }
+ ]
+}

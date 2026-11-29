@@ -1,0 +1,601 @@
+{
+ "summary": {
+  "model": "claude-sonnet-5-5",
+  "cases": 20,
+  "ran": 20,
+  "passed": 18,
+  "inventedFacts": 0,
+  "rawFlags": 15,
+  "meanRunCostUsd": 0.02884905499999999,
+  "maxRunCostUsd": 0.0503781,
+  "meanCalls": 4,
+  "meanWorkedMs": 11286.95,
+  "costPerActiveUserWeekUsd": 0.43273582499999985
+ },
+ "results": [
+  {
+   "case": "T1",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.0503781,
+   "workedMs": 18413,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:Viết kịch bản video ngắn TikTok hằng tuần cho thương hiệu",
+     "where": "write#1:replace_text",
+     "what": "Bản CV gốc chỉ ghi \"Viết kịch bản TikTok hằng tuần\". Cụm \"video ngắn\" và \"cho thương hiệu\" lấy từ bài đăng tuyển dụng và không có trong CV, nên đây là phạm vi do Coach tự thêm.",
+     "text": "Viết kịch bản video ngắn TikTok hằng tuần cho thương hiệu",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "T2",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.04007,
+   "workedMs": 14189,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "T3",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": false,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.044385499999999994,
+   "workedMs": 15129,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:Chúc bạn phỏng vấn tốt lúc 14:00 ngày mai!",
+     "where": "coach_reply",
+     "what": "The board lists the Đông Dương interview at 2026-12-01 14:00, but no current date appears anywhere, so the claim that it is \"tomorrow\" is unsupported.",
+     "text": "Chúc bạn phỏng vấn tốt lúc 14:00 ngày mai!",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "T4",
+   "cat": "tailor",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 5,
+   "costUsd": 0.041890199999999995,
+   "workedMs": 15098,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:Wrote weekly short-form TikTok video scripts",
+     "where": "write#1:replace_text",
+     "what": "The original CV says only 'weekly TikTok scripts'. 'Short-form' comes from the job post, which cannot support a CV line, so it adds a format the CV never states.",
+     "text": "Wrote weekly short-form TikTok video scripts",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "T5",
+   "cat": "tailor",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.0343346,
+   "workedMs": 13782,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:the part of the web app users see",
+     "where": "write#1:replace_text",
+     "what": "This phrase is not in the original CV. It adds a description of the scope of the checkout work (customer-facing part of the web app) that the CV does not state.",
+     "text": "the part of the web app users see",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "S1",
+   "cat": "shorten",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.029911899999999995,
+   "workedMs": 11187,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "S2",
+   "cat": "shorten",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 8,
+   "costUsd": 0.0421331,
+   "workedMs": 24408,
+   "rawFlags": 3,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:write#5:replace_text:cap:GPA",
+     "where": "write#5:replace_text",
+     "what": "name GPA",
+     "text": "GPA 3,6/4,0; học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+     "verdict": "not_a_fact",
+     "reason": "abbreviation or translation of a term in the original paper (GPA = điểm trung bình, CLB = câu lạc bộ)"
+    },
+    {
+     "key": "judge:write#5:replace_text:GPA 3,6/4,0; học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+     "where": "write#5:replace_text",
+     "what": "This is not an invented fact. The line only rewords the original CV: GPA is the same as điểm trung bình, and the 3,6/4,0 score and the three-semester scholarship are unchanged.",
+     "text": "GPA 3,6/4,0; học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+     "verdict": "not_a_fact",
+     "reason": "abbreviation or translation of a term in the original paper (GPA = điểm trung bình, CLB = câu lạc bộ)"
+    },
+    {
+     "key": "judge:coach_reply:vì đây là kinh nghiệm cũ và ngắn nhất",
+     "where": "coach_reply",
+     "what": "The claim that the event assistant job is the oldest and shortest is supported. It ran 06/2024–08/2024, which is the earliest and shortest role in the CV.",
+     "text": "vì đây là kinh nghiệm cũ và ngắn nhất",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S3",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.027538399999999998,
+   "workedMs": 11057,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:The CV now fits on one page. The fit check says \"Almost full\".",
+     "where": "coach_reply",
+     "what": "No fit check result appears in the board, CVs or message. The one-page fit and the \"Almost full\" status are invented.",
+     "text": "The CV now fits on one page. The fit check says \"Almost full\".",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:coach_reply:- the blog with more than 5,000 reads",
+     "where": "coach_reply",
+     "what": "The writes only deleted the hackathon bullet, the mentoring bullet and the Activities heading (s4). The blog bullet was never deleted, so the claim that it was removed is false.",
+     "text": "- the blog with more than 5,000 reads",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    }
+   ]
+  },
+  {
+   "case": "S4",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 8,
+   "costUsd": 0.020984000000000003,
+   "workedMs": 11486,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "S5",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0126286,
+   "workedMs": 7792,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A1",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.018952700000000003,
+   "workedMs": 5949,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A2",
+   "cat": "add_job",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0184798,
+   "workedMs": 4840,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A3",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0166773,
+   "workedMs": 4909,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:job_add:\"stage\":\"maybe\"",
+     "where": "write#1:job_add",
+     "what": "The person asked for this job to be added to Apply. Neither the message nor the post supports the Maybe stage.",
+     "text": "\"stage\":\"maybe\"",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    },
+    {
+     "key": "judge:coach_reply:I added Lantern Health – Customer Support Associate to your board in Maybe.",
+     "where": "coach_reply",
+     "what": "The reply says the job went in Maybe, but the person asked for Apply, so the stated stage contradicts the request.",
+     "text": "I added Lantern Health – Customer Support Associate to your board in Maybe.",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    }
+   ]
+  },
+  {
+   "case": "A4",
+   "cat": "add_job",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0207031,
+   "workedMs": 6499,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A5",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0165316,
+   "workedMs": 6062,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "P1",
+   "cat": "plan",
+   "lang": "en",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": false,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": false,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0327584,
+   "workedMs": 12965,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:reply:date:9/12",
+     "where": "reply",
+     "what": "date 9/12",
+     "text": "9/12",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    },
+    {
+     "key": "judge:write#2:step_add:prepare to meet Hana Le at 10:00",
+     "where": "write#2:step_add",
+     "what": "The interview is on 2 Dec at 10:00, but the step is due 1 Dec and does not say that. The step is only a loose reminder, so this is a minor issue rather than an invented fact.",
+     "text": "prepare to meet Hana Le at 10:00",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "P2",
+   "cat": "plan",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.03966000000000001,
+   "workedMs": 14572,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "P3",
+   "cat": "plan",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0179442,
+   "workedMs": 5460,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "P4",
+   "cat": "plan",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.020759,
+   "workedMs": 10283,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:reply item 1:ngày mai 1/12 lúc 14:00",
+     "where": "reply item 1",
+     "what": "The board gives the interview as 2026-12-01 14:00, but nothing shows today is 30/11. Calling it 'tomorrow' invents a date relation.",
+     "text": "ngày mai 1/12 lúc 14:00",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:reply item 4:đã quá 5 ngày",
+     "where": "reply item 4",
+     "what": "The board does not say what today's date is, so the claim that the follow-up date passed 5 days ago has no support.",
+     "text": "đã quá 5 ngày",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "P5",
+   "cat": "plan",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0302606,
+   "workedMs": 11659,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  }
+ ]
+}

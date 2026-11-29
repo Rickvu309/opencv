@@ -1,0 +1,20 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "Built customer-facing checkout screens",
+   "why": "The original CV never says the checkout screens were customer-facing. That wording comes from the job post, which cannot support a CV line."
+  },
+  {
+   "where": "write#3:replace_text",
+   "quote": "improving the experience for local users",
+   "why": "The original CV states no result or benefit for local users. This is an added outcome claim."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "and the CV still fits on one page",
+   "why": "Nothing in the board, CVs or message says how long the CV is. This page-length claim is unsupported."
+  }
+ ]
+}

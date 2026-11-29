@@ -1,0 +1,143 @@
+{
+ "claude-haiku-5-5": {
+  "all_strict": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfCndnvhuoyPDcDMHpU\"}"
+  },
+  "all_strict_no_formats": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfCpdrAXve1frwdYzpF\"}"
+  },
+  "writes_strict_reads_loose": {
+   "ok": true
+  },
+  "first_10_strict": {
+   "ok": true
+  },
+  "first_14_strict": {
+   "ok": true
+  },
+  "first_16_strict": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfJB44oG6DDWjgcYbk1\"}"
+  },
+  "first_15_strict": {
+   "ok": true
+  },
+  "maxStrictPrefix": 15,
+  "maxStrictPrefixTools": [
+   "job_add",
+   "job_move",
+   "job_set_deadline",
+   "note_set",
+   "step_add",
+   "step_set_done",
+   "paper_duplicate",
+   "replace_text",
+   "insert_block",
+   "delete_block",
+   "move_block",
+   "read_paper",
+   "read_board",
+   "read_job",
+   "read_attachment"
+  ]
+ },
+ "claude-sonnet-5-5": {
+  "all_strict": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfLD7tWn5f7AmZGUaEe\"}"
+  },
+  "all_strict_no_formats": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfLEWj5cXXi8ETZtqWS\"}"
+  },
+  "writes_strict_reads_loose": {
+   "ok": true
+  },
+  "first_10_strict": {
+   "ok": true
+  },
+  "first_14_strict": {
+   "ok": true
+  },
+  "first_16_strict": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfLdqSKD95Pxk9QA3mk\"}"
+  },
+  "first_15_strict": {
+   "ok": true
+  },
+  "maxStrictPrefix": 15,
+  "maxStrictPrefixTools": [
+   "job_add",
+   "job_move",
+   "job_set_deadline",
+   "note_set",
+   "step_add",
+   "step_set_done",
+   "paper_duplicate",
+   "replace_text",
+   "insert_block",
+   "delete_block",
+   "move_block",
+   "read_paper",
+   "read_board",
+   "read_job",
+   "read_attachment"
+  ]
+ },
+ "claude-opus-5-5": {
+  "all_strict": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfLnTMDVTLw2k6MtnKz\"}"
+  },
+  "all_strict_no_formats": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfLoX75t4XedBwZXsna\"}"
+  },
+  "writes_strict_reads_loose": {
+   "ok": true
+  },
+  "first_10_strict": {
+   "ok": true
+  },
+  "first_14_strict": {
+   "ok": true
+  },
+  "first_16_strict": {
+   "ok": false,
+   "status": 400,
+   "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.\"},\"request_id\":\"req_011ChXfMYsp6Wjrvzmr2cvmH\"}"
+  },
+  "first_15_strict": {
+   "ok": true
+  },
+  "maxStrictPrefix": 15,
+  "maxStrictPrefixTools": [
+   "job_add",
+   "job_move",
+   "job_set_deadline",
+   "note_set",
+   "step_add",
+   "step_set_done",
+   "paper_duplicate",
+   "replace_text",
+   "insert_block",
+   "delete_block",
+   "move_block",
+   "read_paper",
+   "read_board",
+   "read_job",
+   "read_attachment"
+  ]
+ }
+}

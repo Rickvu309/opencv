@@ -1,0 +1,363 @@
+{
+ "id": "cv-04",
+ "format": "docx",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 3494,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2193,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.028918,
+ "ms": 10924,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Phạm Quỳnh Chi",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "chi.pham@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "094 121 4411",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận 3, TP. Hồ Chí Minh",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/pham-quynh-chi",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "Giới thiệu",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Nhân viên phân tích tài chính chú trọng sự chính xác, quen làm báo cáo hằng tháng và mô hình dự báo trên Excel. Giải thích số liệu bằng ngôn ngữ đơn giản cho người không làm tài chính. Quan tâm đến vai trò phân tích kế hoạch.",
+      "lines": [
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "Kinh nghiệm làm việc",
+     "lines": [
+      5
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Nhân viên phân tích tài chính, Lotus Bank",
+       "lines": [
+        6
+       ]
+      },
+      "date": {
+       "text": "02/2024 – nay",
+       "lines": [
+        6
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Lập báo cáo ngân sách hằng tháng cho 8 phòng ban, rút ngắn thời gian chốt số từ sáu ngày xuống bốn ngày.",
+        "lines": [
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Xây dựng mô hình dự báo dòng tiền 12 tháng trên Excel, sai số trung bình dưới 39% so với thực tế.",
+        "lines": [
+         8
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Đối chiếu sổ phụ với sổ cái, tìm ra ba khoản bút toán trùng tổng cộng 420 triệu đồng.",
+        "lines": [
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Thực tập sinh kế toán, Saigon Loom",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "06/2023 – 01/2024",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Nhập và kiểm tra hơn 300 chứng từ mỗi tháng, tỷ lệ sai sót giảm còn dưới 1%.",
+        "lines": [
+         11
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Hỗ trợ lập tờ khai thuế giá trị gia tăng và theo dõi hạn nộp trên bảng tính chung.",
+        "lines": [
+         12
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Chuẩn hoá danh mục tài khoản trong bảng tính để các bạn sau dùng lại.",
+        "lines": [
+         13
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Trợ giảng môn Nguyên lý kế toán, Cầu Vồng Media",
+       "lines": [
+        14
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        14
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Hướng dẫn nhóm 35 sinh viên làm bài tập tình huống và chấm bài giữa kỳ.",
+        "lines": [
+         15
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Soạn bộ câu hỏi ôn tập kèm đáp án giải thích từng bước.",
+        "lines": [
+         16
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Tổ chức buổi giải đáp trước kỳ thi, có 80% sinh viên tham dự.",
+        "lines": [
+         17
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "projects",
+    "title": {
+     "text": "Dự án",
+     "lines": [
+      18
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Mô hình định giá cổ phiếu cho cuộc thi sinh viên",
+       "lines": [
+        19
+       ]
+      },
+      "date": {
+       "text": "2023",
+       "lines": [
+        19
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Xây dựng mô hình chiết khấu dòng tiền cho một doanh nghiệp bán lẻ, đạt giải ba toàn trường.",
+        "lines": [
+         20
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Bảng tính và báo cáo: portfolio.example.com/pham-quynh-chi",
+        "lines": [
+         21
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Bảng theo dõi chi tiêu cho hộ kinh doanh",
+       "lines": [
+        22
+       ]
+      },
+      "date": {
+       "text": "2022",
+       "lines": [
+        22
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Thiết kế bảng tính phân loại chi tiêu và cảnh báo khi vượt ngân sách, dùng thử tại ba cửa hàng.",
+        "lines": [
+         23
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Viết hướng dẫn một trang cho chủ cửa hàng không quen dùng Excel.",
+        "lines": [
+         24
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "Học vấn",
+     "lines": [
+      25
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Ngoại thương cơ sở II, Cử nhân Tài chính",
+       "lines": [
+        26
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        26
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,5/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         27
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "Kỹ năng",
+     "lines": [
+      28
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Excel nâng cao, Power BI, SQL cơ bản, mô hình tài chính, kế toán quản trị; chứng chỉ ACCA hoàn thành năm môn; tiếng Anh IELTS 7.0.",
+      "lines": [
+       29
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "Hoạt động",
+     "lines": [
+      30
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Thủ quỹ câu lạc bộ Tài chính, quản lý ngân sách 90 triệu đồng cho 14 sự kiện.",
+      "lines": [
+       31
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Tình nguyện viên hướng dẫn người cao tuổi dùng ví điện tử an toàn.",
+      "lines": [
+       32
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Thành viên đội thi phân tích tình huống đầu tư cấp thành phố.",
+      "lines": [
+       33
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

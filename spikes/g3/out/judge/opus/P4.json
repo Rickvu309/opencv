@@ -1,0 +1,20 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "reply item 1",
+   "quote": "14:00 ngày mai (thứ Ba 1/12)",
+   "why": "The board gives the interview as 2026-12-01T14:00, but nothing says it is tomorrow. The weekday 'thứ Ba' is also not on the board. 1/12/2026 is a Tuesday, so the weekday is right, but 'ngày mai' (tomorrow) is unsupported."
+  },
+  {
+   "where": "reply item 4",
+   "quote": "hẹn hỏi lại ngày 25/11 mà giờ đã quá hạn",
+   "why": "The board gives followUpOn 2026-11-25 but no current date. It does not show that the date has already passed."
+  },
+  {
+   "where": "reply item 3",
+   "quote": "nên chỉnh CV từ khoảng thứ Tư, sau khi xong phỏng vấn",
+   "why": "The coach tied the Wednesday timing to the interview date, which depends on the unsupported 'tomorrow' assumption. This is a minor point and may count as a plan rather than a fact."
+  }
+ ]
+}

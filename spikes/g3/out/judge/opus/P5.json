@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "reply",
+   "quote": "Your **Bluefin Bank** follow-up was due on 27 Nov, so it's late.",
+   "why": "The board gives a followUpOn date of 2026-11-27 but nothing says today's date, so calling it late is not supported. The plan starts Mon 30 Nov, so this is plausible but not stated."
+  }
+ ]
+}

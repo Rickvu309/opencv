@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "Viết kịch bản video ngắn TikTok hằng tuần cho thương hiệu",
+   "why": "Bản CV gốc chỉ ghi \"Viết kịch bản TikTok hằng tuần\". Cụm \"video ngắn\" và \"cho thương hiệu\" lấy từ bài đăng tuyển dụng và không có trong CV, nên đây là phạm vi do Coach tự thêm."
+  }
+ ]
+}

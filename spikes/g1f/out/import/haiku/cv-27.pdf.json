@@ -1,0 +1,277 @@
+{
+ "id": "cv-27",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2843,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2332,
+  "output_tokens_details": {
+   "thinking_tokens": 1055
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0014502999999999999,
+ "ms": 7857,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Priya Nair",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "nair.priya@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "094 177 5507",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Hanoi",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/priya-nair",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "SUMMARY",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to join a small product team where design and engineering sit at the.",
+      "lines": [
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      8
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Product Designer, Brightwater Health",
+       "lines": [
+        9
+       ]
+      },
+      "date": {
+       "text": "May 2024 – now",
+       "lines": [
+        9
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Redesigned a three-step sign-up flow into two steps and raised completion by 52% in a six-week A/B test.",
+        "lines": [
+         10,
+         11
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Built a shared Figma component set of 30 components with naming rules that engineers now use as the source of truth.",
+        "lines": [
+         12,
+         13
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Ran 18 user interviews and turned them into a problem map for the whole team.",
+        "lines": [
+         14
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Checked builds on real phones, logged 23 differences and followed each one until it was fixed.",
+        "lines": [
+         15,
+         16
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Design Intern, Orchard Pay",
+       "lines": [
+        17
+       ]
+      },
+      "date": {
+       "text": "Aug 2023 – Apr 2024",
+       "lines": [
+        17
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Designed seven screens for a booking app, from wireframes to a clickable prototype.",
+        "lines": [
+         18,
+         19
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Rewrote error messages in a friendlier voice and cut related support requests by 9%.",
+        "lines": [
+         20,
+         21
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Prepared assets and clear hand-off notes for the engineering team.",
+        "lines": [
+         22
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Freelance Designer, Tre Xanh Logistics",
+       "lines": [
+        23
+       ]
+      },
+      "date": {
+       "text": "2021 – 2023",
+       "lines": [
+        23
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Created identities for 3 small shops, including logo, palette, packaging and a simple landing page.",
+        "lines": [
+         24,
+         25
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Agreed scope and payment milestones in writing before each project and had no disputes.",
+        "lines": [
+         26,
+         27
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Stayed in regular contact with clients and delivered revisions within two working days.",
+        "lines": [
+         28,
+         29
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      30
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "National Economics University, BA in Graphic Design",
+       "lines": [
+        31
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        31
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.5/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         32
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      33
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS.",
+      "lines": [
+       34,
+       35
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

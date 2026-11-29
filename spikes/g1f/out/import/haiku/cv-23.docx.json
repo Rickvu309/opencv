@@ -1,0 +1,296 @@
+{
+ "id": "cv-23",
+ "format": "docx",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2744,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1288,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0009184000000000001,
+ "ms": 4386,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Amelia Brooks",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "brooks.amelia@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "098 149 4959",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Hanoi",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/amelia-brooks",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "Summary",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to.",
+      "lines": [
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "Experience",
+     "lines": [
+      5
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Product Designer, Alder & Finch",
+       "lines": [
+        6
+       ]
+      },
+      "date": {
+       "text": "May 2024 – now",
+       "lines": [
+        6
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Redesigned a three-step sign-up flow into two steps and raised completion by 24% in a six-week A/B test.",
+        "lines": [
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Built a shared Figma component set of 70 components with naming rules that engineers now use as the source of truth.",
+        "lines": [
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Design Intern, Lumière",
+       "lines": [
+        9
+       ]
+      },
+      "date": {
+       "text": "Aug 2023 – Apr 2024",
+       "lines": [
+        9
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Designed seven screens for a booking app, from wireframes to a clickable prototype.",
+        "lines": [
+         10
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Freelance Designer, Hanoi Harbor Foods",
+       "lines": [
+        11
+       ]
+      },
+      "date": {
+       "text": "2021 – 2023",
+       "lines": [
+        11
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Created identities for 7 small shops, including logo, palette, packaging and a simple landing page.",
+        "lines": [
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "projects",
+    "title": {
+     "text": "Projects",
+     "lines": [
+      13
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "City bus map study",
+       "lines": [
+        14
+       ]
+      },
+      "date": {
+       "text": "2024",
+       "lines": [
+        14
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Proposed a colour-coded route map with simple symbols and tested it with 20 regular riders.",
+        "lines": [
+         15
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Write-up of the process: portfolio.example.com/amelia-brooks",
+        "lines": [
+         16
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Vietnamese poster type kit",
+       "lines": [
+        17
+       ]
+      },
+      "date": {
+       "text": "2022",
+       "lines": [
+        17
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Adjusted tone-mark positions in seven open typefaces so posters do not clip diacritics.",
+        "lines": [
+         18
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Shared the files and a usage guide for free with the design community.",
+        "lines": [
+         19
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "Education",
+     "lines": [
+      20
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "British University Vietnam, BA in Graphic Design",
+       "lines": [
+        21
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        21
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "GPA 3.9/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         22
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "Skills",
+     "lines": [
+      23
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS.",
+      "lines": [
+       24
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

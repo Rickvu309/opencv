@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "The CV now fits on one page. The fit check says \"Almost full\".",
+   "why": "No fit check result appears in the board, CVs or message. The one-page fit and the \"Almost full\" status are invented."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "- the blog with more than 5,000 reads",
+   "why": "The writes only deleted the hackathon bullet, the mentoring bullet and the Activities heading (s4). The blog bullet was never deleted, so the claim that it was removed is false."
+  }
+ ]
+}

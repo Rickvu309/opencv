@@ -1,0 +1,264 @@
+{
+ "id": "cv-14",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 3252,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 3183,
+  "output_tokens_details": {
+   "thinking_tokens": 1540
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0019167000000000001,
+ "ms": 10718,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Vũ Phương Thảo",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "thao.vu@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "096 191 5781",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận 10, TP. Hồ Chí Minh",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/vu-phuong-thao",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "GIỚI THIỆU",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ sư phần mềm tại sản phẩm có người dùng thật và quy.",
+      "lines": [
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "KINH NGHIỆM LÀM VIỆC",
+     "lines": [
+      9
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Kỹ sư phần mềm, Kite Studio",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "03/2024 – nay",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 23% sau hai tháng triển khai.",
+        "lines": [
+         11,
+         12
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Viết API Node.js xử lý trung bình 9.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms.",
+        "lines": [
+         13,
+         14
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Thiết lập kiểm thử tích hợp chạy trong CI, bắt được 14 lỗi hồi quy trước khi lên môi trường thật.",
+        "lines": [
+         15,
+         16
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Lập trình viên thực tập, Lumière Việt Nam",
+       "lines": [
+        17
+       ]
+      },
+      "date": {
+       "text": "07/2023 – 02/2024",
+       "lines": [
+        17
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính.",
+        "lines": [
+         18,
+         19
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Tối ưu truy vấn PostgreSQL cho trang báo cáo, giảm thời gian tải từ chín giây xuống hai giây.",
+        "lines": [
+         20,
+         21
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Tham gia trực hỗ trợ sản phẩm luân phiên và xử lý 6 yêu cầu từ khách hàng nội bộ.",
+        "lines": [
+         22,
+         23
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Cộng tác viên mã nguồn mở, Orchard Pay",
+       "lines": [
+        24
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        24
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản.",
+        "lines": [
+         25,
+         26
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Viết thêm ví dụ và tài liệu bằng tiếng Việt, được người bảo trì gộp vào bản phát hành chính.",
+        "lines": [
+         27,
+         28
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "HỌC VẤN",
+     "lines": [
+      29
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh, Kỹ sư Công nghệ thông tin",
+       "lines": [
+        30,
+        31
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        32
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,7/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         33
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "KỸ NĂNG",
+     "lines": [
+      34
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt.",
+      "lines": [
+       35,
+       36
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

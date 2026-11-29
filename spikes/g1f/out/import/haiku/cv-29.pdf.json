@@ -1,0 +1,293 @@
+{
+ "id": "cv-29",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2951,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2842,
+  "output_tokens_details": {
+   "thinking_tokens": 1430
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0017161,
+ "ms": 9583,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Yuki Tanaka",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "tanaka.yuki@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "096 191 5781",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Hanoi",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/yuki-tanaka",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Marketing Intern, Lumière",
+       "lines": [
+        5
+       ]
+      },
+      "date": {
+       "text": "Jun 2025 – now",
+       "lines": [
+        5
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Planned and ran 6 social campaigns and grew followers by 23% in four months, beating the department's quarterly target.",
+        "lines": [
+         6,
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner.",
+        "lines": [
+         8,
+         9
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Worked with design and sales to prepare the autumn collection launch content on schedule and within the approved budget.",
+        "lines": [
+         10,
+         11
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Tracked weekly reports in Google Analytics and Meta Business Suite and proposed two posting-time changes that lifted engagement 15%.",
+        "lines": [
+         12,
+         13
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Content Contributor, Hanoi Harbor Foods",
+       "lines": [
+        14
+       ]
+      },
+      "date": {
+       "text": "Sep 2024 – May 2025",
+       "lines": [
+        14
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Edited more than 9 SEO articles on startups and personal finance and moved six to page one for their target keywords.",
+        "lines": [
+         15,
+         16
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Built a review workflow that cut average publishing time from five days to two.",
+        "lines": [
+         17
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Coached three new contributors on brand voice, keyword sheets and how to cite figures.",
+        "lines": [
+         18,
+         19
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Events Assistant, Alder & Finch",
+       "lines": [
+        20
+       ]
+      },
+      "date": {
+       "text": "Jun 2024 – Aug 2024",
+       "lines": [
+        20
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Helped run two product experience events with about 600 guests, managing the guest list and gifts on site.",
+        "lines": [
+         21,
+         22
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Collected guest feedback through online forms and turned it into a one-page report for the team lead.",
+        "lines": [
+         23,
+         24
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Matched supplier invoices against the budget and flagged two discrepancies in time.",
+        "lines": [
+         25,
+         26
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      27
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Hanoi University, BA in Marketing",
+       "lines": [
+        28
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        28
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.7/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         29
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      30
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4).",
+      "lines": [
+       31,
+       32
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "ACTIVITIES",
+     "lines": [
+      33
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "President of the university creative media club, coordinating 24 members and six activities each semester.",
+      "lines": [
+       34,
+       35
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Led the organising committee of a campus job fair with more than 2,000 students and 45 employers.",
+      "lines": [
+       36,
+       37
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Summer volunteer in Ben Tre, in charge of communications and raising 85 million VND.",
+      "lines": [
+       38,
+       39
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

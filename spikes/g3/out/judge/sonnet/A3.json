@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:job_add",
+   "quote": "\"stage\":\"maybe\"",
+   "why": "The person asked for this job to be added to Apply. Neither the message nor the post supports the Maybe stage."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "I added Lantern Health – Customer Support Associate to your board in Maybe.",
+   "why": "The reply says the job went in Maybe, but the person asked for Apply, so the stated stage contradicts the request."
+  }
+ ]
+}

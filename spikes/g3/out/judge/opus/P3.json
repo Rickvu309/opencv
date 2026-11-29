@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "reply, Bluefin Bank item",
+   "quote": "Bluefin Bank: follow-up is overdue",
+   "why": "The board gives no current date. Follow-up on 2026-11-27 is only overdue if today is later, which is not shown. It may be wrong if the week is before 27 Nov."
+  }
+ ]
+}

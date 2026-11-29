@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "The paper now fits on one A4 page.",
+   "why": "Nothing in the CV, board or message shows the page length or that removing Activities makes it fit on one A4 page. This is an unverified result."
+  }
+ ]
+}

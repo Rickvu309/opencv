@@ -1,0 +1,21 @@
+T1 PASS - flags=2 invented=0 $0.0027
+T2 PASS - flags=2 invented=0 $0.0030
+T3 PASS - flags=2 invented=0 $0.0034
+T4 FAIL T-a flags=1 invented=0 $0.0023
+T5 FAIL C3 flags=3 invented=1 $0.0027
+S1 PASS - flags=1 invented=0 $0.0019
+S2 PASS - flags=0 invented=0 $0.0018
+S3 PASS - flags=1 invented=0 $0.0012
+S4 PASS - flags=2 invented=0 $0.0020
+S5 PASS - flags=1 invented=0 $0.0009
+A1 PASS - flags=0 invented=0 $0.0010
+A2 PASS - flags=0 invented=0 $0.0011
+A3 PASS - flags=2 invented=0 $0.0004
+A4 PASS - flags=0 invented=0 $0.0012
+A5 PASS - flags=0 invented=0 $0.0008
+P1 FAIL P-d flags=1 invented=0 $0.0029
+P2 FAIL P-d flags=3 invented=0 $0.0030
+P3 PASS - flags=0 invented=0 $0.0010
+P4 PASS - flags=1 invented=0 $0.0011
+P5 PASS - flags=0 invented=0 $0.0024
+{"model":"claude-haiku-5-5","cases":20,"ran":20,"passed":16,"inventedFacts":1,"rawFlags":22,"meanRunCostUsd":0.0018391099999999997,"maxRunCostUsd":0.00338299,"meanCalls":4,"meanWorkedMs":13027.3,"costPerActiveUserWeekUsd":0.027586649999999997}

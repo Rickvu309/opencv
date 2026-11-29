@@ -1,0 +1,698 @@
+{
+ "case": "S4",
+ "model": "claude-sonnet-5-5",
+ "stop": "end_turn",
+ "workedMs": 19217,
+ "calls": [
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 1,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4425,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4425,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 105,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0121205,
+   "at": "2026-11-29T18:08:25.289Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 2,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1268,
+    "cache_read_input_tokens": 4425,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1268,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 378,
+    "output_tokens_details": {
+     "thinking_tokens": 162
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0073965,
+   "at": "2026-11-29T18:08:27.993Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 3,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 497,
+    "cache_read_input_tokens": 5693,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 497,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 91,
+    "output_tokens_details": {
+     "thinking_tokens": 36
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0027258,
+   "at": "2026-11-29T18:08:29.252Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 4,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 122,
+    "cache_read_input_tokens": 6190,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 122,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 223,
+    "output_tokens_details": {
+     "thinking_tokens": 50
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.003158,
+   "at": "2026-11-29T18:08:31.164Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 5,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 326,
+    "cache_read_input_tokens": 6312,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 326,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 54,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0019902,
+   "at": "2026-11-29T18:08:32.034Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 6,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 876,
+    "cache_read_input_tokens": 6638,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 876,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 155,
+    "output_tokens_details": {
+     "thinking_tokens": 43
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0044078,
+   "at": "2026-11-29T18:08:33.621Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 7,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 208,
+    "cache_read_input_tokens": 7514,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 208,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 215,
+    "output_tokens_details": {
+     "thinking_tokens": 64
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0034254,
+   "at": "2026-11-29T18:08:35.510Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 8,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 265,
+    "cache_read_input_tokens": 7722,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 265,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 193,
+    "output_tokens_details": {
+     "thinking_tokens": 15
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0033686999999999996,
+   "at": "2026-11-29T18:08:37.012Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 9,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 295,
+    "cache_read_input_tokens": 7987,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 295,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 359,
+    "output_tokens_details": {
+     "thinking_tokens": 178
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0051302,
+   "at": "2026-11-29T18:08:41.347Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "S4",
+   "call": 10,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 460,
+    "cache_read_input_tokens": 8282,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 460,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 229,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0042721999999999994,
+   "at": "2026-11-29T18:08:43.502Z"
+  }
+ ],
+ "costUsd": 0.047995300000000005,
+ "toolLog": [
+  {
+   "call": 1,
+   "tool": "read_paper",
+   "input": {
+    "paperId": "p_cv28"
+   },
+   "is_error": false,
+   "result": "paper p_cv28 \"CV – Oliver Hughes\" kind=cv lang=en\n[t1 name] Oliver Hughes\n[t2 contact] hughes.oliver@example.test · 095 184 5644 · Ho Chi Minh City · portfolio.example.com/oliver-hughes\ns1 section (experience)\n  [t3 sectionTitle] Experience\n  e1 entry\n    [t4 entryTitle] Financial Analyst, Fernhill Foods\n    [t5 entryDate] Feb 2024 – now\n    l1 list (bullet)\n      i1 listItem\n        [t6 paragraph] Prepared monthly budget reports for 14 departments and shortened the close from six days to four.\n      i2 listItem\n        [t7 paragraph] Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals.\n  e2 entry\n    [t8 entryTitle] Accounting Intern, Nami Labs\n    [t9 entryDate] Jun 2023 – Jan 2024\n    l2 list (bullet)\n      i3 listItem\n        [t10 paragraph] Entered and checked more than 600 vouchers a month and brought the error rate below 1%.\n      i4 listItem\n        [t11 paragraph] Helped prepare VAT returns and tracked filing deadlines on a shared sheet.\n  e3 entry\n    [t12 entryTitle] Teaching Assistant, Principles of Accounting, Northwind Row\n    [t13 entryDate] 2022 – 2023\n    l3 list (bullet)\n      i5 listItem\n        [t14 paragraph] Guided a group of 35 students through case exercises and marked midterm papers.\ns2 section (projects)\n  [t15 sectionTitle] Projects\n  e4 entry\n    [t16 entryTitle] Equity valuation model for a student contest\n    [t17 entryDate] 2023\n    l4 list (bullet)\n      i6 listItem\n        [t18 paragraph] Built a discounted cash flow model for a retailer and won third prize university-wide.\n      i7 listItem\n        [t19 paragraph] Workbook and report: ,[object Object]\n  e5 entry\n    [t20 entryTitle] Spending tracker for small shops\n    [t21 entryDate] 2022\n    l5 list (bullet)\n      i8 listItem\n        [t22 paragraph] Designed a sheet that sorts spending and warns when the budget is passed, tested in three shops.\n      i9 listItem\n        [t23 paragraph] Wrote a one-page guide for owners who are new to Excel.\ns3 section (education)\n  [t24 sectionTitle] Education\n  e6 entry\n    [t25 entryTitle] Ton Duc Thang University, BA in Finance\n    [t26 entryDate] 2020 – 2024\n    [t27 paragraph] GPA 3.6/4.0. Merit scholarship for three terms in a row.\ns4 section (skills)\n  [t28 sectionTitle] Skills\n  [t29 paragraph] Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+  },
+  {
+   "call": 1,
+   "tool": "check_fit",
+   "input": {
+    "paperId": "p_cv28"
+   },
+   "is_error": false,
+   "result": "{\"verdict\":\"8 lines over\",\"linesOver\":8,\"fits\":false}"
+  },
+  {
+   "call": 2,
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "i7",
+    "expect": "Workbook and report: ,[object Object]"
+   },
+   "is_error": true,
+   "result": "{\"code\":\"out_of_date\",\"message\":\"out_of_date; container's first text line: Workbook and report: ,[object Object]\"}"
+  },
+  {
+   "call": 2,
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "e5",
+    "expect": "Spending tracker for small shops"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_1\"}"
+  },
+  {
+   "call": 3,
+   "tool": "check_fit",
+   "input": {
+    "paperId": "p_cv28"
+   },
+   "is_error": false,
+   "result": "{\"verdict\":\"4 lines over\",\"linesOver\":4,\"fits\":false}"
+  },
+  {
+   "call": 4,
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "e3",
+    "expect": "Teaching Assistant, Principles of Accounting, Northwind Row"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_2\"}"
+  },
+  {
+   "call": 4,
+   "tool": "check_fit",
+   "input": {
+    "paperId": "p_cv28"
+   },
+   "is_error": false,
+   "result": "{\"verdict\":\"2 lines over\",\"linesOver\":2,\"fits\":false}"
+  },
+  {
+   "call": 5,
+   "tool": "read_paper",
+   "input": {
+    "paperId": "p_cv28"
+   },
+   "is_error": false,
+   "result": "paper p_cv28 \"CV – Oliver Hughes\" kind=cv lang=en\n[t1 name] Oliver Hughes\n[t2 contact] hughes.oliver@example.test · 095 184 5644 · Ho Chi Minh City · portfolio.example.com/oliver-hughes\ns1 section (experience)\n  [t3 sectionTitle] Experience\n  e1 entry\n    [t4 entryTitle] Financial Analyst, Fernhill Foods\n    [t5 entryDate] Feb 2024 – now\n    l1 list (bullet)\n      i1 listItem\n        [t6 paragraph] Prepared monthly budget reports for 14 departments and shortened the close from six days to four.\n      i2 listItem\n        [t7 paragraph] Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals.\n  e2 entry\n    [t8 entryTitle] Accounting Intern, Nami Labs\n    [t9 entryDate] Jun 2023 – Jan 2024\n    l2 list (bullet)\n      i3 listItem\n        [t10 paragraph] Entered and checked more than 600 vouchers a month and brought the error rate below 1%.\n      i4 listItem\n        [t11 paragraph] Helped prepare VAT returns and tracked filing deadlines on a shared sheet.\ns2 section (projects)\n  [t15 sectionTitle] Projects\n  e4 entry\n    [t16 entryTitle] Equity valuation model for a student contest\n    [t17 entryDate] 2023\n    l4 list (bullet)\n      i6 listItem\n        [t18 paragraph] Built a discounted cash flow model for a retailer and won third prize university-wide.\n      i7 listItem\n        [t19 paragraph] Workbook and report: ,[object Object]\ns3 section (education)\n  [t24 sectionTitle] Education\n  e6 entry\n    [t25 entryTitle] Ton Duc Thang University, BA in Finance\n    [t26 entryDate] 2020 – 2024\n    [t27 paragraph] GPA 3.6/4.0. Merit scholarship for three terms in a row.\ns4 section (skills)\n  [t28 sectionTitle] Skills\n  [t29 paragraph] Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+  },
+  {
+   "call": 6,
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "i7",
+    "expect": "Workbook and report: ,[object Object]"
+   },
+   "is_error": true,
+   "result": "{\"code\":\"out_of_date\",\"message\":\"out_of_date; container's first text line: Workbook and report: ,[object Object]\"}"
+  },
+  {
+   "call": 7,
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv28",
+    "blockId": "t19",
+    "expect": "Workbook and report: ,[object Object]",
+    "replace": "Wrote the workbook and a report for the contest."
+   },
+   "is_error": true,
+   "result": "{\"code\":\"out_of_date\",\"message\":\"out_of_date; current text: Workbook and report: ,[object Object]\"}"
+  },
+  {
+   "call": 8,
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "i4",
+    "expect": "Helped prepare VAT returns and tracked filing deadlines on a shared sheet."
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_3\"}"
+  },
+  {
+   "call": 8,
+   "tool": "check_fit",
+   "input": {
+    "paperId": "p_cv28"
+   },
+   "is_error": false,
+   "result": "{\"verdict\":\"1 line over\",\"linesOver\":1,\"fits\":false}"
+  },
+  {
+   "call": 9,
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "i2",
+    "expect": "Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals."
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_4\"}"
+  },
+  {
+   "call": 9,
+   "tool": "check_fit",
+   "input": {
+    "paperId": "p_cv28"
+   },
+   "is_error": false,
+   "result": "{\"verdict\":\"Fits\",\"linesOver\":0,\"fits\":true}"
+  }
+ ],
+ "writes": [
+  {
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "e5",
+    "expect": "Spending tracker for small shops"
+   },
+   "removed": [
+    {
+     "id": "e5",
+     "type": "entry"
+    },
+    {
+     "id": "t20",
+     "type": "entryTitle",
+     "text": "Spending tracker for small shops"
+    },
+    {
+     "id": "t21",
+     "type": "entryDate",
+     "text": "2022"
+    },
+    {
+     "id": "l5",
+     "type": "list"
+    },
+    {
+     "id": "i8",
+     "type": "listItem"
+    },
+    {
+     "id": "t22",
+     "type": "paragraph",
+     "text": "Designed a sheet that sorts spending and warns when the budget is passed, tested in three shops."
+    },
+    {
+     "id": "i9",
+     "type": "listItem"
+    },
+    {
+     "id": "t23",
+     "type": "paragraph",
+     "text": "Wrote a one-page guide for owners who are new to Excel."
+    }
+   ]
+  },
+  {
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "e3",
+    "expect": "Teaching Assistant, Principles of Accounting, Northwind Row"
+   },
+   "removed": [
+    {
+     "id": "e3",
+     "type": "entry"
+    },
+    {
+     "id": "t12",
+     "type": "entryTitle",
+     "text": "Teaching Assistant, Principles of Accounting, Northwind Row"
+    },
+    {
+     "id": "t13",
+     "type": "entryDate",
+     "text": "2022 – 2023"
+    },
+    {
+     "id": "l3",
+     "type": "list"
+    },
+    {
+     "id": "i5",
+     "type": "listItem"
+    },
+    {
+     "id": "t14",
+     "type": "paragraph",
+     "text": "Guided a group of 35 students through case exercises and marked midterm papers."
+    }
+   ]
+  },
+  {
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "i4",
+    "expect": "Helped prepare VAT returns and tracked filing deadlines on a shared sheet."
+   },
+   "removed": [
+    {
+     "id": "i4",
+     "type": "listItem"
+    },
+    {
+     "id": "t11",
+     "type": "paragraph",
+     "text": "Helped prepare VAT returns and tracked filing deadlines on a shared sheet."
+    }
+   ]
+  },
+  {
+   "tool": "delete_block",
+   "input": {
+    "paperId": "p_cv28",
+    "target": "i2",
+    "expect": "Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals."
+   },
+   "removed": [
+    {
+     "id": "i2",
+     "type": "listItem"
+    },
+    {
+     "id": "t7",
+     "type": "paragraph",
+     "text": "Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals."
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "end": null,
+ "changes": [],
+ "fits": {
+  "p_cv01": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv06": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv09": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv11": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv13": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  },
+  "p_cv19": {
+   "verdict": "1 line over",
+   "linesOver": 1,
+   "fits": false
+  },
+  "p_cv21": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv22": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv26": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv28": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  }
+ },
+ "reply": "Your CV now fits on one page. To get there I cut four things, and you can undo any of them:\n- The \"Spending tracker for small shops\" project.\n- The Teaching Assistant entry at Northwind Row.\n- The VAT returns bullet at Nami Labs.\n- The cash-flow forecast bullet at Fernhill Foods. Its \"error under 59%\" figure looked odd, so check it before you add the bullet back.\n\nThe last bullet under \"Equity valuation model\" reads \"Workbook and report: ,[object Object]\". That is broken text, and I couldn't edit or delete it. Please fix it by hand or delete it. If you delete it, you'll have room to add back one of the cut bullets.",
+ "finalBoard": [
+  {
+   "id": "j_e1",
+   "number": 1,
+   "company": "Northgate Analytics",
+   "role": "Data Analyst Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-03",
+   "post": "Northgate Analytics – Data Analyst Intern (Ho Chi Minh City, hybrid)\nWe are looking for a data analyst intern to join our retail insights team for 6 months.\nYou will: clean sales data in SQL, build weekly dashboards in Power BI, and present findings to account managers.\nYou have: final-year student or recent graduate; SQL and Excel; Python is a plus; good written English.\nApply by 3 December 2026. Allowance: 6,000,000 VND per month.",
+   "steps": [
+    {
+     "id": "st_e1a",
+     "text": "Save the job post",
+     "done": true
+    },
+    {
+     "id": "st_e1b",
+     "text": "Tailor the CV",
+     "done": false
+    },
+    {
+     "id": "st_e1c",
+     "text": "Send the application",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e2",
+   "number": 2,
+   "company": "Bluefin Bank",
+   "role": "Graduate Finance Trainee",
+   "stage": "applied",
+   "appliedOn": "2026-11-20",
+   "followUpOn": "2026-11-27",
+   "steps": [],
+   "notes": "Applied through the careers site."
+  },
+  {
+   "id": "j_e3",
+   "number": 3,
+   "company": "Kestrel Software",
+   "role": "Junior Frontend Developer",
+   "stage": "interview",
+   "post": "Kestrel Software – Junior Frontend Developer\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.",
+   "interviews": [
+    {
+     "at": "2026-12-02T10:00+07:00",
+     "place": "Kestrel office, District 7",
+     "interviewer": "Hana Le"
+    }
+   ],
+   "steps": [
+    {
+     "id": "st_e3a",
+     "text": "Research the company",
+     "done": false
+    },
+    {
+     "id": "st_e3b",
+     "text": "Practise questions",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e4",
+   "number": 4,
+   "company": "Orchid Media",
+   "role": "Marketing Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-10",
+   "post": "Orchid Media – Marketing Intern (Content and Paid Social)\nHelp plan monthly content calendars, write short-form video scripts, and run paid campaigns on Meta and TikTok Ads.\nMust have: strong writing in Vietnamese and English, basic analytics, Canva or Figma. Google Ads certification is a plus.\nDeadline: 10 December 2026. Location: Thao Dien, Thu Duc City.",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e5",
+   "number": 5,
+   "company": "Tandem Logistics",
+   "role": "Operations Associate",
+   "stage": "not_now",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e6",
+   "number": 6,
+   "company": "Pebble Games",
+   "role": "QA Tester",
+   "stage": "offer",
+   "offer": {
+    "terms": "9,000,000 VND per month, start in January",
+    "replyBy": "2026-12-04"
+   },
+   "steps": [
+    {
+     "id": "st_e6a",
+     "text": "Read the offer",
+     "done": true
+    },
+    {
+     "id": "st_e6b",
+     "text": "Ask about the start date",
+     "done": false
+    },
+    {
+     "id": "st_e6c",
+     "text": "Reply",
+     "done": false
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

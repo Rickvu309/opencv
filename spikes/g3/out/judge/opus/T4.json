@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#4:replace_text",
+   "quote": "Built a content review workflow that cut average publishing time from five days to two.",
+   "why": "The original CV says only 'review workflow'. Calling it a 'content' review workflow adds a detail the CV does not state."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "the CV still fits on one page",
+   "why": "Nothing in the CV, board or message says how long the CV is, so the Coach has no basis for this claim."
+  }
+ ]
+}

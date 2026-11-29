@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "sau bốn tháng, lượt theo dõi tăng 31% và vượt chỉ tiêu quý của phòng ban",
+   "why": "The original says follows grew 31% over four months. The rewrite makes the 31% a result measured after four months and attributes the quarterly target to it, which shifts the claim, though this is arguably only rewording."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "Gạch về sự kiện ở Bamboo Cloud thì mình để nguyên vì đã khá sát với việc ra mắt sản phẩm.",
+   "why": "The Lumière post says the role supports product launch campaign planning. The Bamboo Cloud bullet is about product experience events, which only loosely matches; this is advice, not a clear invented fact."
+  }
+ ]
+}

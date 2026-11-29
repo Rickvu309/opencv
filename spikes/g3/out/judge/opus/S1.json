@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "CV giờ đã vừa đúng một trang A4 (trang khá đầy). Lúc đầu CV dài hơn 4 dòng.",
+   "why": "Neither the CV nor the board states a page layout or an overflow of 4 lines. The coach cannot have measured this, so the figures are invented."
+  }
+ ]
+}

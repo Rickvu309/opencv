@@ -1,0 +1,202 @@
+{
+ "id": "cv-24",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2524,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 821,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.013258,
+ "ms": 4783,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Rahul Menon",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "menon.rahul@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "091 156 5096",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Ho Chi Minh City",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/rahul-menon",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Financial Analyst, Bamboo Cloud",
+       "lines": [
+        5
+       ]
+      },
+      "date": {
+       "text": "Feb 2024 – now",
+       "lines": [
+        5
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Prepared monthly budget reports for 7 departments and shortened the close from six days to four.",
+        "lines": [
+         6,
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Accounting Intern, Copperline Software",
+       "lines": [
+        8
+       ]
+      },
+      "date": {
+       "text": "Jun 2023 – Jan 2024",
+       "lines": [
+        8
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Entered and checked more than 200 vouchers a month and brought the error rate below 1%.",
+        "lines": [
+         9,
+         10
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Teaching Assistant, Principles of Accounting, Lotus Bank",
+       "lines": [
+        11
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        11
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Guided a group of 35 students through case exercises and marked midterm papers.",
+        "lines": [
+         12,
+         13
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      14
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Fulbright University Vietnam, BA in Finance",
+       "lines": [
+        15
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        15
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.2/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         16
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      17
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0.",
+      "lines": [
+       18,
+       19
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

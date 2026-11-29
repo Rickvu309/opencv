@@ -2,6 +2,14 @@
   "name": "spike-g3",
   "private": true,
   "type": "module",
-  "scripts": { "eval": "node run.mjs", "schemas": "node schemas-check.mjs", "score": "node score.mjs" },
-  "dependencies": { "@anthropic-ai/sdk": "1.14.0", "zod": "4.6.7" }
+  "scripts": {
+    "eval": "node run.mjs",
+    "schemas": "node schemas-check.mjs",
+    "score": "node score.mjs",
+    "all": "node schemas-check.mjs && node grammar-probe.mjs --models=haiku,sonnet,opus && node run.mjs --model=haiku && node run.mjs --model=sonnet --concurrency=3 && node run.mjs --model=opus --concurrency=3 && node score.mjs --model=haiku && node score.mjs --model=sonnet && node score.mjs --model=opus"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "zod": "4.6.7"
+  }
 }

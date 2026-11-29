@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "Your CV fits on one page now, though only just.",
+   "why": "The Coach cannot verify the page count. The original CV does not state its length, and the Coach only deleted three blocks and shortened two bullets."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "It was your oldest project and had the least to do with finance roles.",
+   "why": "The Spending tracker is dated 2022 and the valuation project 2023, so it is the oldest. The claim that it had the least to do with finance is a judgment. It also conflicts with the CV, which shows the tracker sorts spending and warns on budget, which is finance-related."
+  }
+ ]
+}

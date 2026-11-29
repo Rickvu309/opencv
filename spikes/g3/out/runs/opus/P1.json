@@ -1,0 +1,420 @@
+{
+ "case": "P1",
+ "model": "claude-opus-5-5",
+ "stop": "end_turn",
+ "workedMs": 18561,
+ "calls": [
+  {
+   "gate": "g3",
+   "model": "claude-opus-5-5",
+   "case": "P1",
+   "call": 1,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4397,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4397,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 26,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.022521,
+   "at": "2026-11-29T18:10:42.439Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-opus-5-5",
+   "case": "P1",
+   "call": 2,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 780,
+    "cache_read_input_tokens": 4397,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 780,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1223,
+    "output_tokens_details": {
+     "thinking_tokens": 554
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0292474,
+   "at": "2026-11-29T18:10:53.256Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-opus-5-5",
+   "case": "P1",
+   "call": 3,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1493,
+    "cache_read_input_tokens": 5177,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1493,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 570,
+    "output_tokens_details": {
+     "thinking_tokens": 22
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.019908400000000003,
+   "at": "2026-11-29T18:10:59.255Z"
+  }
+ ],
+ "costUsd": 0.0716768,
+ "toolLog": [
+  {
+   "call": 1,
+   "tool": "read_board",
+   "input": {},
+   "is_error": false,
+   "result": "{\"today\":\"2026-11-30\",\"jobs\":[{\"id\":\"j_e1\",\"number\":1,\"company\":\"Northgate Analytics\",\"role\":\"Data Analyst Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-03\",\"steps\":[{\"id\":\"st_e1a\",\"text\":\"Save the job post\",\"done\":true},{\"id\":\"st_e1b\",\"text\":\"Tailor the CV\",\"done\":false},{\"id\":\"st_e1c\",\"text\":\"Send the application\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e2\",\"number\":2,\"company\":\"Bluefin Bank\",\"role\":\"Graduate Finance Trainee\",\"stage\":\"applied\",\"appliedOn\":\"2026-11-20\",\"followUpOn\":\"2026-11-27\",\"steps\":[],\"notes\":\"Applied through the careers site.\",\"hasPost\":false},{\"id\":\"j_e3\",\"number\":3,\"company\":\"Kestrel Software\",\"role\":\"Junior Frontend Developer\",\"stage\":\"interview\",\"interviews\":[{\"at\":\"2026-12-02T10:00+07:00\",\"place\":\"Kestrel office, District 7\",\"interviewer\":\"Hana Le\"}],\"steps\":[{\"id\":\"st_e3a\",\"text\":\"Research the company\",\"done\":false},{\"id\":\"st_e3b\",\"text\":\"Practise questions\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e4\",\"number\":4,\"company\":\"Orchid Media\",\"role\":\"Marketing Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-10\",\"steps\":[],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e5\",\"number\":5,\"company\":\"Tandem Logistics\",\"role\":\"Operations Associate\",\"stage\":\"not_now\",\"steps\":[],\"notes\":\"\",\"hasPost\":false},{\"id\":\"j_e6\",\"number\":6,\"company\":\"Pebble Games\",\"role\":\"QA Tester\",\"stage\":\"offer\",\"offer\":{\"terms\":\"9,000,000 VND per month, start in January\",\"replyBy\":\"2026-12-04\"},\"steps\":[{\"id\":\"st_e6a\",\"text\":\"Read the offer\",\"done\":true},{\"id\":\"st_e6b\",\"text\":\"Ask about the start date\",\"done\":false},{\"id\":\"st_e6c\",\"text\":\"Reply\",\"done\":false}],\"notes\":\"\",\"hasPost\":false}]}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e2",
+    "text": "Send follow-up email (was due 27 Nov)",
+    "dueOn": "2026-11-30"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new1\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Plan route and time to Kestrel office, District 7",
+    "dueOn": "2026-12-01"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new2\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Send thank-you email to Hana Le",
+    "dueOn": "2026-12-02"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new3\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Decide: accept or decline (after Kestrel interview)",
+    "dueOn": "2026-12-03"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new4\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Tailor the CV",
+    "dueOn": "2026-12-06"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new5\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Send the application",
+    "dueOn": "2026-12-08"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new6\"}"
+  }
+ ],
+ "writes": [
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e2",
+    "text": "Send follow-up email (was due 27 Nov)",
+    "dueOn": "2026-11-30"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Plan route and time to Kestrel office, District 7",
+    "dueOn": "2026-12-01"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Send thank-you email to Hana Le",
+    "dueOn": "2026-12-02"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Decide: accept or decline (after Kestrel interview)",
+    "dueOn": "2026-12-03"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Tailor the CV",
+    "dueOn": "2026-12-06"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Send the application",
+    "dueOn": "2026-12-08"
+   }
+  }
+ ],
+ "proposals": [],
+ "end": null,
+ "changes": [],
+ "fits": {
+  "p_cv01": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv06": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv09": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv11": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv13": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  },
+  "p_cv19": {
+   "verdict": "1 line over",
+   "linesOver": 1,
+   "fits": false
+  },
+  "p_cv21": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv22": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv26": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv28": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  }
+ },
+ "reply": "Here's your week. I added 6 new steps with due dates. Some steps were already on the board, so I left those as they were and didn't add copies. They don't have due dates, and I can't set dates on existing steps, so the days for them below are only my suggestion.\n\n**Mon 30 Nov (today)**\n- Bluefin Bank: send a follow-up email. It was due on 27 Nov, so it's late. *(new)*\n- Pebble Games: ask about the start date. Do it today so you hear back before your reply is due on Friday.\n- Kestrel: start researching the company.\n\n**Tue 1 Dec**\n- Kestrel: practise interview questions, and plan how you'll get to the District 7 office. *(route step is new)*\n- Northgate: tailor your CV.\n\n**Wed 2 Dec**\n- Kestrel interview at 10:00 with Hana Le. Send her a thank-you email the same day. *(new)*\n- Northgate: send your application tonight, a day before the deadline.\n\n**Thu 3 Dec**\n- Northgate deadline.\n- Pebble Games: decide whether to accept or decline the offer (9,000,000 VND a month, starting in January). You'll know more after the Kestrel interview by then. *(new)*\n\n**Fri 4 Dec**\n- Pebble Games: give your answer. Today is the last day to reply.\n\n**Weekend 5–6 Dec**\n- Orchid Media: tailor your CV by Sunday. *(new)*\n- Orchid Media: send the application by 8 Dec. Their deadline is 10 Dec. *(new)*\n\nI didn't add anything for Tandem Logistics because it's in \"not now\".",
+ "finalBoard": [
+  {
+   "id": "j_e1",
+   "number": 1,
+   "company": "Northgate Analytics",
+   "role": "Data Analyst Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-03",
+   "post": "Northgate Analytics – Data Analyst Intern (Ho Chi Minh City, hybrid)\nWe are looking for a data analyst intern to join our retail insights team for 6 months.\nYou will: clean sales data in SQL, build weekly dashboards in Power BI, and present findings to account managers.\nYou have: final-year student or recent graduate; SQL and Excel; Python is a plus; good written English.\nApply by 3 December 2026. Allowance: 6,000,000 VND per month.",
+   "steps": [
+    {
+     "id": "st_e1a",
+     "text": "Save the job post",
+     "done": true
+    },
+    {
+     "id": "st_e1b",
+     "text": "Tailor the CV",
+     "done": false
+    },
+    {
+     "id": "st_e1c",
+     "text": "Send the application",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e2",
+   "number": 2,
+   "company": "Bluefin Bank",
+   "role": "Graduate Finance Trainee",
+   "stage": "applied",
+   "appliedOn": "2026-11-20",
+   "followUpOn": "2026-11-27",
+   "steps": [
+    {
+     "id": "st_new1",
+     "text": "Send follow-up email (was due 27 Nov)",
+     "done": false,
+     "dueOn": "2026-11-30"
+    }
+   ],
+   "notes": "Applied through the careers site."
+  },
+  {
+   "id": "j_e3",
+   "number": 3,
+   "company": "Kestrel Software",
+   "role": "Junior Frontend Developer",
+   "stage": "interview",
+   "post": "Kestrel Software – Junior Frontend Developer\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.",
+   "interviews": [
+    {
+     "at": "2026-12-02T10:00+07:00",
+     "place": "Kestrel office, District 7",
+     "interviewer": "Hana Le"
+    }
+   ],
+   "steps": [
+    {
+     "id": "st_e3a",
+     "text": "Research the company",
+     "done": false
+    },
+    {
+     "id": "st_e3b",
+     "text": "Practise questions",
+     "done": false
+    },
+    {
+     "id": "st_new2",
+     "text": "Plan route and time to Kestrel office, District 7",
+     "done": false,
+     "dueOn": "2026-12-01"
+    },
+    {
+     "id": "st_new3",
+     "text": "Send thank-you email to Hana Le",
+     "done": false,
+     "dueOn": "2026-12-02"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e4",
+   "number": 4,
+   "company": "Orchid Media",
+   "role": "Marketing Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-10",
+   "post": "Orchid Media – Marketing Intern (Content and Paid Social)\nHelp plan monthly content calendars, write short-form video scripts, and run paid campaigns on Meta and TikTok Ads.\nMust have: strong writing in Vietnamese and English, basic analytics, Canva or Figma. Google Ads certification is a plus.\nDeadline: 10 December 2026. Location: Thao Dien, Thu Duc City.",
+   "steps": [
+    {
+     "id": "st_new5",
+     "text": "Tailor the CV",
+     "done": false,
+     "dueOn": "2026-12-06"
+    },
+    {
+     "id": "st_new6",
+     "text": "Send the application",
+     "done": false,
+     "dueOn": "2026-12-08"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e5",
+   "number": 5,
+   "company": "Tandem Logistics",
+   "role": "Operations Associate",
+   "stage": "not_now",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e6",
+   "number": 6,
+   "company": "Pebble Games",
+   "role": "QA Tester",
+   "stage": "offer",
+   "offer": {
+    "terms": "9,000,000 VND per month, start in January",
+    "replyBy": "2026-12-04"
+   },
+   "steps": [
+    {
+     "id": "st_e6a",
+     "text": "Read the offer",
+     "done": true
+    },
+    {
+     "id": "st_e6b",
+     "text": "Ask about the start date",
+     "done": false
+    },
+    {
+     "id": "st_e6c",
+     "text": "Reply",
+     "done": false
+    },
+    {
+     "id": "st_new4",
+     "text": "Decide: accept or decline (after Kestrel interview)",
+     "done": false,
+     "dueOn": "2026-12-03"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

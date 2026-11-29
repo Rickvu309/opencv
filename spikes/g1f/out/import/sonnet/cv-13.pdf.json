@@ -1,0 +1,292 @@
+{
+ "id": "cv-13",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 3215,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1698,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.02341,
+ "ms": 8502,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Lý Tuấn Kiệt",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "kiet.ly@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "095 184 5644",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận Nam Từ Liêm, Hà Nội",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/ly-tuan-kiet",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "GIỚI THIỆU",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Cử nhân Marketing yêu thích kể chuyện thương hiệu bằng dữ liệu, có kinh nghiệm vận hành kênh mạng xã hội và nội dung ngắn. Làm việc tốt trong môi trường thay đổi nhanh, quen phối.",
+      "lines": [
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "KINH NGHIỆM LÀM VIỆC",
+     "lines": [
+      8
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Thực tập sinh Marketing, Meridian Co-op",
+       "lines": [
+        9
+       ]
+      },
+      "date": {
+       "text": "06/2025 – nay",
+       "lines": [
+        9
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Lên kế hoạch và triển khai 14 chiến dịch mạng xã hội, tăng 59% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban.",
+        "lines": [
+         10,
+         11
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Cộng tác viên nội dung, Brightwater Health",
+       "lines": [
+        12
+       ]
+      },
+      "date": {
+       "text": "09/2024 – 05/2025",
+       "lines": [
+        12
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Biên tập hơn 6 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu.",
+        "lines": [
+         13,
+         14
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Trợ lý sự kiện, Sông Hương Retail",
+       "lines": [
+        15
+       ]
+      },
+      "date": {
+       "text": "06/2024 – 08/2024",
+       "lines": [
+        15
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ.",
+        "lines": [
+         16,
+         17
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "projects",
+    "title": {
+     "text": "DỰ ÁN",
+     "lines": [
+      18
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Chiến dịch “Mùa hè xanh” cho cửa hàng địa phương",
+       "lines": [
+        19
+       ]
+      },
+      "date": {
+       "text": "2024",
+       "lines": [
+        19
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Thiết kế bộ nhận diện đơn giản và lịch đăng bài bốn tuần, tăng lượng đơn nhắn tin qua trang cửa hàng thêm 27%.",
+        "lines": [
+         20,
+         21
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Báo cáo kết quả và bài học tại: portfolio.example.com/ly-tuan-kiet",
+        "lines": [
+         22
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "HỌC VẤN",
+     "lines": [
+      23
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Học viện Công nghệ Bưu chính Viễn thông, Cử nhân Marketing",
+       "lines": [
+        24
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        24
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,6/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         25
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "KỸ NĂNG",
+     "lines": [
+      26
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4).",
+      "lines": [
+       27,
+       28
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "HOẠT ĐỘNG",
+     "lines": [
+      29
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Chủ nhiệm câu lạc bộ Truyền thông Sáng tạo của trường, điều phối 24 thành viên và sáu hoạt động mỗi học kỳ.",
+      "lines": [
+       30,
+       31
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Trưởng ban tổ chức chương trình “Ngày hội việc làm” với hơn 2.000 sinh viên và 45 doanh nghiệp tham dự.",
+      "lines": [
+       32,
+       33
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

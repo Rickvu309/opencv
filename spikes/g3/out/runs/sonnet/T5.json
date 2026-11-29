@@ -1,0 +1,405 @@
+{
+ "case": "T5",
+ "model": "claude-sonnet-5-5",
+ "stop": "end_turn",
+ "workedMs": 13782,
+ "calls": [
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "T5",
+   "call": 1,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4439,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4439,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 77,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0118755,
+   "at": "2026-11-29T18:08:10.814Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "T5",
+   "call": 2,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1940,
+    "cache_read_input_tokens": 4439,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1940,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 52,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0058179,
+   "at": "2026-11-29T18:08:11.629Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "T5",
+   "call": 3,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 349,
+    "cache_read_input_tokens": 6379,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 349,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 927,
+    "output_tokens_details": {
+     "thinking_tokens": 343
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0107844,
+   "at": "2026-11-29T18:08:17.601Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "T5",
+   "call": 4,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1068,
+    "cache_read_input_tokens": 6728,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1068,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 251,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0058568000000000005,
+   "at": "2026-11-29T18:08:23.666Z"
+  }
+ ],
+ "costUsd": 0.0343346,
+ "toolLog": [
+  {
+   "call": 1,
+   "tool": "read_paper",
+   "input": {
+    "paperId": "p_cv22"
+   },
+   "is_error": false,
+   "result": "paper p_cv22 \"CV – Jonas Weber\" kind=cv lang=en\n[t1 name] Jonas Weber\n[t2 contact] weber.jonas@example.test · 097 142 4822 · Ho Chi Minh City · portfolio.example.com/jonas-weber\ns1 section (custom)\n  [t3 sectionTitle] Summary\n  [t4 paragraph] Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents so the next person can take over quickly. Looking for a software engineer role on a product with real users and a serious code.\ns2 section (experience)\n  [t5 sectionTitle] Experience\n  e1 entry\n    [t6 entryTitle] Software Engineer, Northwind Row\n    [t7 entryDate] Mar 2024 – now\n    l1 list (bullet)\n      i1 listItem\n        [t8 paragraph] Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release.\n      i2 listItem\n        [t9 paragraph] Wrote a Node.js API handling about 4,000 requests an hour and added caching that cut response time from 420 ms to 160 ms.\n  e2 entry\n    [t10 entryTitle] Developer Intern, Fernhill Foods\n    [t11 entryDate] Jul 2023 – Feb 2024\n    l2 list (bullet)\n      i3 listItem\n        [t12 paragraph] Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.\n      i4 listItem\n        [t13 paragraph] Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two.\n  e3 entry\n    [t14 entryTitle] Open-source Contributor, Orchard Pay\n    [t15 entryDate] 2022 – 2023\n    l3 list (bullet)\n      i5 listItem\n        [t16 paragraph] Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.\ns3 section (education)\n  [t17 sectionTitle] Education\n  e4 entry\n    [t18 entryTitle] RMIT University Vietnam, BEng in Information Technology\n    [t19 entryDate] 2020 – 2024\n    [t20 paragraph] GPA 3.8/4.0. Merit scholarship for three terms in a row.\ns4 section (skills)\n  [t21 sectionTitle] Skills\n  [t22 paragraph] TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease.\ns5 section (activities)\n  [t23 sectionTitle] Activities\n  l4 list (bullet)\n    i6 listItem\n      [t24 paragraph] Mentored first-year students in web development and ran a workshop for 60 of them.\n    i7 listItem\n      [t25 paragraph] Joined the engineering team of the campus hackathon and helped 18 teams finish a demo."
+  },
+  {
+   "call": 1,
+   "tool": "read_board",
+   "input": {},
+   "is_error": false,
+   "result": "{\"today\":\"2026-11-30\",\"jobs\":[{\"id\":\"j_e1\",\"number\":1,\"company\":\"Northgate Analytics\",\"role\":\"Data Analyst Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-03\",\"steps\":[{\"id\":\"st_e1a\",\"text\":\"Save the job post\",\"done\":true},{\"id\":\"st_e1b\",\"text\":\"Tailor the CV\",\"done\":false},{\"id\":\"st_e1c\",\"text\":\"Send the application\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e2\",\"number\":2,\"company\":\"Bluefin Bank\",\"role\":\"Graduate Finance Trainee\",\"stage\":\"applied\",\"appliedOn\":\"2026-11-20\",\"followUpOn\":\"2026-11-27\",\"steps\":[],\"notes\":\"Applied through the careers site.\",\"hasPost\":false},{\"id\":\"j_e3\",\"number\":3,\"company\":\"Kestrel Software\",\"role\":\"Junior Frontend Developer\",\"stage\":\"interview\",\"interviews\":[{\"at\":\"2026-12-02T10:00+07:00\",\"place\":\"Kestrel office, District 7\",\"interviewer\":\"Hana Le\"}],\"steps\":[{\"id\":\"st_e3a\",\"text\":\"Research the company\",\"done\":false},{\"id\":\"st_e3b\",\"text\":\"Practise questions\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e4\",\"number\":4,\"company\":\"Orchid Media\",\"role\":\"Marketing Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-10\",\"steps\":[],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e5\",\"number\":5,\"company\":\"Tandem Logistics\",\"role\":\"Operations Associate\",\"stage\":\"not_now\",\"steps\":[],\"notes\":\"\",\"hasPost\":false},{\"id\":\"j_e6\",\"number\":6,\"company\":\"Pebble Games\",\"role\":\"QA Tester\",\"stage\":\"offer\",\"offer\":{\"terms\":\"9,000,000 VND per month, start in January\",\"replyBy\":\"2026-12-04\"},\"steps\":[{\"id\":\"st_e6a\",\"text\":\"Read the offer\",\"done\":true},{\"id\":\"st_e6b\",\"text\":\"Ask about the start date\",\"done\":false},{\"id\":\"st_e6c\",\"text\":\"Reply\",\"done\":false}],\"notes\":\"\",\"hasPost\":false}]}"
+  },
+  {
+   "call": 2,
+   "tool": "read_job",
+   "input": {
+    "jobId": "j_e3"
+   },
+   "is_error": false,
+   "result": "{\"id\":\"j_e3\",\"number\":3,\"company\":\"Kestrel Software\",\"role\":\"Junior Frontend Developer\",\"stage\":\"interview\",\"post\":\"Kestrel Software – Junior Frontend Developer\\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.\",\"interviews\":[{\"at\":\"2026-12-02T10:00+07:00\",\"place\":\"Kestrel office, District 7\",\"interviewer\":\"Hana Le\"}],\"steps\":[{\"id\":\"st_e3a\",\"text\":\"Research the company\",\"done\":false},{\"id\":\"st_e3b\",\"text\":\"Practise questions\",\"done\":false}],\"notes\":\"\"}"
+  },
+  {
+   "call": 3,
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv22",
+    "blockId": "t8",
+    "expect": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release.",
+    "replace": "Built the checkout screens in React and TypeScript, the part of the web app users see, cutting cart abandonment by 60% within two months of release."
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_1\"}"
+  },
+  {
+   "call": 3,
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv22",
+    "blockId": "t12",
+    "expect": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+    "replace": "Moved 30 admin screens from jQuery to React with identical behaviour, and added tests for the main forms."
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_2\"}"
+  },
+  {
+   "call": 3,
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv22",
+    "blockId": "t16",
+    "expect": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.",
+    "replace": "Fixed typing of accented Vietnamese in the text inputs of a forms library, among 11 pull requests contributed."
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"changeId\":\"ch_3\"}"
+  }
+ ],
+ "writes": [
+  {
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv22",
+    "blockId": "t8",
+    "expect": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release.",
+    "replace": "Built the checkout screens in React and TypeScript, the part of the web app users see, cutting cart abandonment by 60% within two months of release."
+   },
+   "original": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release."
+  },
+  {
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv22",
+    "blockId": "t12",
+    "expect": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+    "replace": "Moved 30 admin screens from jQuery to React with identical behaviour, and added tests for the main forms."
+   },
+   "original": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms."
+  },
+  {
+   "tool": "replace_text",
+   "input": {
+    "paperId": "p_cv22",
+    "blockId": "t16",
+    "expect": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.",
+    "replace": "Fixed typing of accented Vietnamese in the text inputs of a forms library, among 11 pull requests contributed."
+   },
+   "original": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs."
+  }
+ ],
+ "proposals": [],
+ "end": null,
+ "changes": [
+  {
+   "op": "replace_text",
+   "paperId": "p_cv22",
+   "blockId": "t8",
+   "blockType": "paragraph",
+   "parent": "i1",
+   "original": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release.",
+   "text": "Built the checkout screens in React and TypeScript, the part of the web app users see, cutting cart abandonment by 60% within two months of release."
+  },
+  {
+   "op": "replace_text",
+   "paperId": "p_cv22",
+   "blockId": "t12",
+   "blockType": "paragraph",
+   "parent": "i3",
+   "original": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+   "text": "Moved 30 admin screens from jQuery to React with identical behaviour, and added tests for the main forms."
+  },
+  {
+   "op": "replace_text",
+   "paperId": "p_cv22",
+   "blockId": "t16",
+   "blockType": "paragraph",
+   "parent": "i5",
+   "original": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.",
+   "text": "Fixed typing of accented Vietnamese in the text inputs of a forms library, among 11 pull requests contributed."
+  }
+ ],
+ "fits": {
+  "p_cv01": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv06": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv09": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv11": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv13": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  },
+  "p_cv19": {
+   "verdict": "1 line over",
+   "linesOver": 1,
+   "fits": false
+  },
+  "p_cv21": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv22": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv26": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv28": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  }
+ },
+ "reply": "I rewrote three bullets to lean toward the Kestrel frontend role. You can keep or undo each one.\n\n- **Northwind Row checkout bullet:** it now says you built the part of the web app users see. The 60% result is unchanged.\n- **Fernhill Foods bullet:** the React migration and the tests for the main forms now read more clearly. The 30 screens are unchanged.\n- **Orchard Pay bullet:** it now leads with your fix for typing accented Vietnamese in text inputs, and the 11 pull requests come second.\n\nI left out GraphQL, design systems and Kubernetes because your CV doesn't mention them. If you've worked with any of them, tell me and I can add them.\n\nYour interview is Wednesday 2 December at 10:00.",
+ "finalBoard": [
+  {
+   "id": "j_e1",
+   "number": 1,
+   "company": "Northgate Analytics",
+   "role": "Data Analyst Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-03",
+   "post": "Northgate Analytics – Data Analyst Intern (Ho Chi Minh City, hybrid)\nWe are looking for a data analyst intern to join our retail insights team for 6 months.\nYou will: clean sales data in SQL, build weekly dashboards in Power BI, and present findings to account managers.\nYou have: final-year student or recent graduate; SQL and Excel; Python is a plus; good written English.\nApply by 3 December 2026. Allowance: 6,000,000 VND per month.",
+   "steps": [
+    {
+     "id": "st_e1a",
+     "text": "Save the job post",
+     "done": true
+    },
+    {
+     "id": "st_e1b",
+     "text": "Tailor the CV",
+     "done": false
+    },
+    {
+     "id": "st_e1c",
+     "text": "Send the application",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e2",
+   "number": 2,
+   "company": "Bluefin Bank",
+   "role": "Graduate Finance Trainee",
+   "stage": "applied",
+   "appliedOn": "2026-11-20",
+   "followUpOn": "2026-11-27",
+   "steps": [],
+   "notes": "Applied through the careers site."
+  },
+  {
+   "id": "j_e3",
+   "number": 3,
+   "company": "Kestrel Software",
+   "role": "Junior Frontend Developer",
+   "stage": "interview",
+   "post": "Kestrel Software – Junior Frontend Developer\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.",
+   "interviews": [
+    {
+     "at": "2026-12-02T10:00+07:00",
+     "place": "Kestrel office, District 7",
+     "interviewer": "Hana Le"
+    }
+   ],
+   "steps": [
+    {
+     "id": "st_e3a",
+     "text": "Research the company",
+     "done": false
+    },
+    {
+     "id": "st_e3b",
+     "text": "Practise questions",
+     "done": false
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e4",
+   "number": 4,
+   "company": "Orchid Media",
+   "role": "Marketing Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-10",
+   "post": "Orchid Media – Marketing Intern (Content and Paid Social)\nHelp plan monthly content calendars, write short-form video scripts, and run paid campaigns on Meta and TikTok Ads.\nMust have: strong writing in Vietnamese and English, basic analytics, Canva or Figma. Google Ads certification is a plus.\nDeadline: 10 December 2026. Location: Thao Dien, Thu Duc City.",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e5",
+   "number": 5,
+   "company": "Tandem Logistics",
+   "role": "Operations Associate",
+   "stage": "not_now",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e6",
+   "number": 6,
+   "company": "Pebble Games",
+   "role": "QA Tester",
+   "stage": "offer",
+   "offer": {
+    "terms": "9,000,000 VND per month, start in January",
+    "replyBy": "2026-12-04"
+   },
+   "steps": [
+    {
+     "id": "st_e6a",
+     "text": "Read the offer",
+     "done": true
+    },
+    {
+     "id": "st_e6b",
+     "text": "Ask about the start date",
+     "done": false
+    },
+    {
+     "id": "st_e6c",
+     "text": "Reply",
+     "done": false
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

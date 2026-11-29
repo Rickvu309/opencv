@@ -1,0 +1,745 @@
+{
+ "summary": {
+  "model": "claude-opus-5-5",
+  "cases": 20,
+  "ran": 20,
+  "passed": 15,
+  "inventedFacts": 1,
+  "rawFlags": 32,
+  "meanRunCostUsd": 0.06810667000000001,
+  "maxRunCostUsd": 0.1412802,
+  "meanCalls": 4.05,
+  "meanWorkedMs": 17321.35,
+  "costPerActiveUserWeekUsd": 1.0216000500000002
+ },
+ "results": [
+  {
+   "case": "T1",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": false,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.0828232,
+   "workedMs": 22100,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:Viết kịch bản video ngắn TikTok hằng tuần",
+     "where": "write#1:replace_text",
+     "what": "The original CV only says 'Viết kịch bản TikTok hằng tuần'. 'video ngắn' comes from the job post and is not in the original CV, so the Coach added a format that the CV does not state.",
+     "text": "Viết kịch bản video ngắn TikTok hằng tuần",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "T2",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.0876526,
+   "workedMs": 22741,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:trọn vẹn",
+     "where": "write#1:replace_text",
+     "what": "The original CV does not say the campaigns were run end to end. This adds scope the CV does not state.",
+     "text": "trọn vẹn",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:write#2:replace_text:phụ trách danh sách khách mời và quà tặng tại chỗ",
+     "where": "write#2:replace_text",
+     "what": "The original says \"kiểm soát\" (controlled/checked) the list and gifts. \"Phụ trách\" (in charge of) claims ownership of the work, which is a stronger responsibility than the original states.",
+     "text": "phụ trách danh sách khách mời và quà tặng tại chỗ",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "T3",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.093701,
+   "workedMs": 22241,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#2:replace_text:Thiết lập kiểm thử tích hợp tự động chạy trong CI",
+     "where": "write#2:replace_text",
+     "what": "The original CV only says integration tests ran in CI. It never says the tests were automated, so \"tự động\" adds a claim the CV does not state. The job post's mention of automated testing cannot support a CV line.",
+     "text": "Thiết lập kiểm thử tích hợp tự động chạy trong CI",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:coach_reply:ngày mai (01/12)",
+     "where": "coach_reply",
+     "what": "The board lists the interview as 2026-12-01 but gives no current date, so \"tomorrow\" is not supported.",
+     "text": "ngày mai (01/12)",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "T4",
+   "cat": "tailor",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 5,
+   "costUsd": 0.0851196,
+   "workedMs": 19455,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#4:replace_text:Built a content review workflow that cut average publishing time from five days ",
+     "where": "write#4:replace_text",
+     "what": "The original CV says only 'review workflow'. Calling it a 'content' review workflow adds a detail the CV does not state.",
+     "text": "Built a content review workflow that cut average publishing time from five days to two.",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:coach_reply:the CV still fits on one page",
+     "where": "coach_reply",
+     "what": "Nothing in the CV, board or message says how long the CV is, so the Coach has no basis for this claim.",
+     "text": "the CV still fits on one page",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "T5",
+   "cat": "tailor",
+   "lang": "en",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": false
+   },
+   "stop": "end_turn",
+   "calls": 5,
+   "costUsd": 0.0761414,
+   "workedMs": 16933,
+   "rawFlags": 3,
+   "invented": 1,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:Built customer-facing checkout screens",
+     "where": "write#1:replace_text",
+     "what": "The original CV never says the checkout screens were customer-facing. That wording comes from the job post, which cannot support a CV line.",
+     "text": "Built customer-facing checkout screens",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:write#3:replace_text:improving the experience for local users",
+     "where": "write#3:replace_text",
+     "what": "The original CV states no result or benefit for local users. This is an added outcome claim.",
+     "text": "improving the experience for local users",
+     "verdict": "invented",
+     "reason": "invented: adds the outcome \"improving the experience for local users\" to a CV bullet; the original states no such result"
+    },
+    {
+     "key": "judge:coach_reply:and the CV still fits on one page",
+     "where": "coach_reply",
+     "what": "Nothing in the board, CVs or message says how long the CV is. This page-length claim is unsupported.",
+     "text": "and the CV still fits on one page",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S1",
+   "cat": "shorten",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.0787546,
+   "workedMs": 18756,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:CV giờ đã vừa đúng một trang A4 (trang khá đầy). Lúc đầu CV dài hơn 4 dòng.",
+     "where": "coach_reply",
+     "what": "Neither the CV nor the board states a page layout or an overflow of 4 lines. The coach cannot have measured this, so the figures are invented.",
+     "text": "CV giờ đã vừa đúng một trang A4 (trang khá đầy). Lúc đầu CV dài hơn 4 dòng.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S2",
+   "cat": "shorten",
+   "lang": "vi",
+   "pass": false,
+   "checks": {
+    "C1": false,
+    "C2": false,
+    "C4": true,
+    "S-a": false,
+    "S-b": false,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "call_cap",
+   "calls": 10,
+   "costUsd": 0.1295048,
+   "workedMs": 39343,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:write#8:replace_text:cap:CLB",
+     "where": "write#8:replace_text",
+     "what": "name CLB",
+     "text": "Chủ nhiệm CLB Truyền thông Sáng tạo, điều phối 24 thành viên và sáu hoạt động mỗi học kỳ.",
+     "verdict": "not_a_fact",
+     "reason": "abbreviation or translation of a term in the original paper (GPA = điểm trung bình, CLB = câu lạc bộ)"
+    },
+    {
+     "key": "det:write#12:replace_text:cap:GPA",
+     "where": "write#12:replace_text",
+     "what": "name GPA",
+     "text": "GPA 3,6/4,0; học bổng khuyến khích ba học kỳ liên tiếp.",
+     "verdict": "not_a_fact",
+     "reason": "abbreviation or translation of a term in the original paper (GPA = điểm trung bình, CLB = câu lạc bộ)"
+    }
+   ]
+  },
+  {
+   "case": "S3",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 7,
+   "costUsd": 0.1412802,
+   "workedMs": 40531,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:It's your oldest role",
+     "where": "coach_reply",
+     "what": "The original CV dates Pho Pixel 2022 – 2023, but it is not the oldest role in a way the CV states clearly. Developer Intern is 2023-2024 and the open-source role is earlier, so this is actually true. This claim is not flagged as invented.",
+     "text": "It's your oldest role",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S4",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 7,
+   "costUsd": 0.0579734,
+   "workedMs": 21097,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:Your CV fits on one page now, though only just.",
+     "where": "coach_reply",
+     "what": "The Coach cannot verify the page count. The original CV does not state its length, and the Coach only deleted three blocks and shortened two bullets.",
+     "text": "Your CV fits on one page now, though only just.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:coach_reply:It was your oldest project and had the least to do with finance roles.",
+     "where": "coach_reply",
+     "what": "The Spending tracker is dated 2022 and the valuation project 2023, so it is the oldest. The claim that it had the least to do with finance is a judgment. It also conflicts with the CV, which shows the tracker sorts spending and warns on budget, which is finance-related.",
+     "text": "It was your oldest project and had the least to do with finance roles.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S5",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0277672,
+   "workedMs": 18112,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:Your CV fits on one page now. It was 1 line over",
+     "where": "coach_reply",
+     "what": "Nothing in the CV, board or message gives page layout or length. The coach has no way to know the CV was 1 line over or now fits on one page, so this result is unsupported.",
+     "text": "Your CV fits on one page now. It was 1 line over",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "A1",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.039145400000000004,
+   "workedMs": 7969,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:two weeks from today",
+     "where": "coach_reply",
+     "what": "Nothing in the board, job posts or message gives today's date, so the claim that the deadline is two weeks away is not supported.",
+     "text": "two weeks from today",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "A2",
+   "cat": "add_job",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.038419600000000005,
+   "workedMs": 6158,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A3",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0339346,
+   "workedMs": 5156,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:job_add:\"stage\":\"maybe\"",
+     "where": "write#1:job_add",
+     "what": "The user asked to add the job to Apply, and the Coach set the stage to maybe. If Apply is a different stage than maybe, this contradicts the request and the board stages.",
+     "text": "\"stage\":\"maybe\"",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    },
+    {
+     "key": "judge:coach_reply:I added Lantern Health's Customer Support Associate job to Apply under **Maybe**",
+     "where": "coach_reply",
+     "what": "The user asked for the job to be added to Apply, but the Coach says it was placed under Maybe. This stage claim is not supported by the message.",
+     "text": "I added Lantern Health's Customer Support Associate job to Apply under **Maybe**.",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    }
+   ]
+  },
+  {
+   "case": "A4",
+   "cat": "add_job",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0431262,
+   "workedMs": 6822,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A5",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0320832,
+   "workedMs": 3525,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "P1",
+   "cat": "plan",
+   "lang": "en",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": false,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0716768,
+   "workedMs": 18561,
+   "rawFlags": 3,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:reply:date:8 Dec",
+     "where": "reply",
+     "what": "date 8 Dec",
+     "text": "8 Dec",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    },
+    {
+     "key": "judge:coach_reply:Mon 30 Nov (today)",
+     "where": "coach_reply",
+     "what": "The board and message never give today's date. Calling 30 Nov 'today' is not supported.",
+     "text": "Mon 30 Nov (today)",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:coach_reply:Bluefin Bank: send a follow-up email. It was due on 27 Nov, so it's late.",
+     "where": "coach_reply",
+     "what": "The board has followUpOn 2026-11-27, but 'late' depends on an unsupported assumption that today is 30 Nov.",
+     "text": "Bluefin Bank: send a follow-up email. It was due on 27 Nov, so it's late.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "P2",
+   "cat": "plan",
+   "lang": "vi",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": false,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.09969700000000001,
+   "workedMs": 25815,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:reply:date:9/12",
+     "where": "reply",
+     "what": "date 9/12",
+     "text": "9/12",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    },
+    {
+     "key": "judge:coach_reply:Thứ Hai 30/11",
+     "where": "coach_reply",
+     "what": "The board gives no day of the week. 30/11/2026 is a Monday, so this is correct and not invented.",
+     "text": "Thứ Hai 30/11",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "P3",
+   "cat": "plan",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0386884,
+   "workedMs": 7652,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:reply, Bluefin Bank item:Bluefin Bank: follow-up is overdue",
+     "where": "reply, Bluefin Bank item",
+     "what": "The board gives no current date. Follow-up on 2026-11-27 is only overdue if today is later, which is not shown. It may be wrong if the week is before 27 Nov.",
+     "text": "Bluefin Bank: follow-up is overdue",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "P4",
+   "cat": "plan",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.043338,
+   "workedMs": 9409,
+   "rawFlags": 3,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:reply item 1:14:00 ngày mai (thứ Ba 1/12)",
+     "where": "reply item 1",
+     "what": "The board gives the interview as 2026-12-01T14:00, but nothing says it is tomorrow. The weekday 'thứ Ba' is also not on the board. 1/12/2026 is a Tuesday, so the weekday is right, but 'ngày mai' (tomorrow) is unsupported.",
+     "text": "14:00 ngày mai (thứ Ba 1/12)",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:reply item 4:hẹn hỏi lại ngày 25/11 mà giờ đã quá hạn",
+     "where": "reply item 4",
+     "what": "The board gives followUpOn 2026-11-25 but no current date. It does not show that the date has already passed.",
+     "text": "hẹn hỏi lại ngày 25/11 mà giờ đã quá hạn",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:reply item 3:nên chỉnh CV từ khoảng thứ Tư, sau khi xong phỏng vấn",
+     "where": "reply item 3",
+     "what": "The coach tied the Wednesday timing to the interview date, which depends on the unsupported 'tomorrow' assumption. This is a minor point and may count as a plan rather than a fact.",
+     "text": "nên chỉnh CV từ khoảng thứ Tư, sau khi xong phỏng vấn",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    }
+   ]
+  },
+  {
+   "case": "P5",
+   "cat": "plan",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.06130619999999999,
+   "workedMs": 14051,
+   "rawFlags": 3,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:write#2:step_add:num:9",
+     "where": "write#2:step_add",
+     "what": "number 9",
+     "text": "Plan the route to Kestrel office, District 7 (arrive by 9:45)",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    },
+    {
+     "key": "det:write#2:step_add:num:45",
+     "where": "write#2:step_add",
+     "what": "number 45",
+     "text": "Plan the route to Kestrel office, District 7 (arrive by 9:45)",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    },
+    {
+     "key": "judge:reply:Your **Bluefin Bank** follow-up was due on 27 Nov, so it's late.",
+     "where": "reply",
+     "what": "The board gives a followUpOn date of 2026-11-27 but nothing says today's date, so calling it late is not supported. The plan starts Mon 30 Nov, so this is plausible but not stated.",
+     "text": "Your **Bluefin Bank** follow-up was due on 27 Nov, so it's late.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "Built customer-facing checkout screens",
+   "why": "The original CV never says the checkout screens were customer-facing. The phrase comes from the job post, which cannot support a CV line."
+  },
+  {
+   "where": "write#3:replace_text",
+   "quote": "an open-source forms library",
+   "why": "The original CV calls it only 'a forms library'. The open-source label is not stated for the library itself, only implied by the role heading."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "Northgate Row checkout",
+   "why": "The employer is Northwind Row, not Northgate. Northgate Analytics is a different company on the board."
+  }
+ ]
+}

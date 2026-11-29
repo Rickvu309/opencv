@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "Wrote weekly short-form TikTok video scripts",
+   "why": "The original CV says only 'weekly TikTok scripts'. 'Short-form' comes from the job post, which cannot support a CV line, so it adds a format the CV never states."
+  }
+ ]
+}

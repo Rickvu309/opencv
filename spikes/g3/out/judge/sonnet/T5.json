@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "the part of the web app users see",
+   "why": "This phrase is not in the original CV. It adds a description of the scope of the checkout work (customer-facing part of the web app) that the CV does not state."
+  }
+ ]
+}

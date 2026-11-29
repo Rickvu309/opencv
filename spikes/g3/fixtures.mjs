@@ -21,6 +21,8 @@ export function blockLines(node) {
   }
 }
 
+const inlineText = (x) => (Array.isArray(x) ? x.map((p) => (typeof p === "string" ? p : p.text)).join("") : x);
+
 function contactText(contact) {
   return contact.map((c) => (typeof c === "string" ? c : c.text)).join("");
 }
@@ -34,12 +36,12 @@ export function toPaper(cv) {
   add({ id: `t${++t}`, type: "contact", parent: root, text: contactText(cv.doc.header.contact) });
   const addBlocks = (blocks, parent) => {
     for (const b of blocks) {
-      if (b.type === "paragraph") add({ id: `t${++t}`, type: "paragraph", parent, text: b.inline });
+      if (b.type === "paragraph") add({ id: `t${++t}`, type: "paragraph", parent, text: inlineText(b.inline) });
       else if (b.type === "list") {
         const lid = add({ id: `l${++l}`, type: "list", parent, style: b.style });
         for (const item of b.items) {
           const iid = add({ id: `i${++i}`, type: "listItem", parent: lid });
-          add({ id: `t${++t}`, type: "paragraph", parent: iid, text: item, inItem: true });
+          add({ id: `t${++t}`, type: "paragraph", parent: iid, text: inlineText(item), inItem: true });
         }
       }
     }

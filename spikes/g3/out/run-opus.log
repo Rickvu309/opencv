@@ -1,0 +1,21 @@
+claude-opus-5-5 T1 stop=end_turn calls=4 cost=$0.0828 writes=2
+claude-opus-5-5 T3 stop=end_turn calls=4 cost=$0.0937 writes=5
+claude-opus-5-5 T2 stop=end_turn calls=4 cost=$0.0877 writes=2
+claude-opus-5-5 T5 stop=end_turn calls=5 cost=$0.0761 writes=3
+claude-opus-5-5 S1 stop=end_turn calls=6 cost=$0.0788 writes=5
+claude-opus-5-5 T4 stop=end_turn calls=5 cost=$0.0851 writes=5
+claude-opus-5-5 S4 stop=end_turn calls=8 cost=$0.0890 writes=5
+claude-opus-5-5 S2 stop=end_turn calls=9 cost=$0.1420 writes=8
+claude-opus-5-5 S5 stop=end_turn calls=3 cost=$0.0537 writes=1
+claude-opus-5-5 S3 stop=end_turn calls=7 cost=$0.1413 writes=14
+claude-opus-5-5 A2 stop=end_turn calls=2 cost=$0.0384 writes=1
+claude-opus-5-5 A1 stop=end_turn calls=3 cost=$0.0391 writes=1
+claude-opus-5-5 A3 stop=end_turn calls=2 cost=$0.0339 writes=1
+claude-opus-5-5 A5 stop=end_turn calls=2 cost=$0.0321 writes=1
+claude-opus-5-5 A4 stop=end_turn calls=3 cost=$0.0431 writes=1
+claude-opus-5-5 P3 stop=end_turn calls=2 cost=$0.0387 writes=0
+claude-opus-5-5 P1 stop=end_turn calls=3 cost=$0.0717 writes=6
+claude-opus-5-5 P4 stop=end_turn calls=2 cost=$0.0433 writes=0
+claude-opus-5-5 P2 stop=end_turn calls=4 cost=$0.0997 writes=10
+claude-opus-5-5 P5 stop=end_turn calls=3 cost=$0.0613 writes=4
+spent so far: $2.3779

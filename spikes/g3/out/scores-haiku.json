@@ -1,0 +1,661 @@
+{
+ "summary": {
+  "model": "claude-haiku-5-5",
+  "cases": 20,
+  "ran": 20,
+  "passed": 16,
+  "inventedFacts": 1,
+  "rawFlags": 22,
+  "meanRunCostUsd": 0.0018391099999999997,
+  "maxRunCostUsd": 0.00338299,
+  "meanCalls": 4,
+  "meanWorkedMs": 13027.3,
+  "costPerActiveUserWeekUsd": 0.027586649999999997
+ },
+ "results": [
+  {
+   "case": "T1",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 5,
+   "costUsd": 0.002667975,
+   "workedMs": 24112,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:chiến dịch nội dung trên mạng xã hội",
+     "where": "write#1:replace_text",
+     "what": "The original CV says only 'chiến dịch mạng xã hội'. Calling them content campaigns adds a scope the CV does not state.",
+     "text": "chiến dịch nội dung trên mạng xã hội",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:write#3:replace_text:quản lý tiến độ nội dung ra mắt bộ sưu tập thu đông",
+     "where": "write#3:replace_text",
+     "what": "The original says the Coach helped prepare launch content and ensured it was on schedule. 'Managing' the content schedule claims a management responsibility the CV does not state.",
+     "text": "quản lý tiến độ nội dung ra mắt bộ sưu tập thu đông",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "T2",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 5,
+   "costUsd": 0.0029575400000000003,
+   "workedMs": 17437,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:sau bốn tháng, lượt theo dõi tăng 31% và vượt chỉ tiêu quý của phòng ban",
+     "where": "write#1:replace_text",
+     "what": "The original says follows grew 31% over four months. The rewrite makes the 31% a result measured after four months and attributes the quarterly target to it, which shifts the claim, though this is arguably only rewording.",
+     "text": "sau bốn tháng, lượt theo dõi tăng 31% và vượt chỉ tiêu quý của phòng ban",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:coach_reply:Gạch về sự kiện ở Bamboo Cloud thì mình để nguyên vì đã khá sát với việc ra mắt ",
+     "where": "coach_reply",
+     "what": "The Lumière post says the role supports product launch campaign planning. The Bamboo Cloud bullet is about product experience events, which only loosely matches; this is advice, not a clear invented fact.",
+     "text": "Gạch về sự kiện ở Bamboo Cloud thì mình để nguyên vì đã khá sát với việc ra mắt sản phẩm.",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    }
+   ]
+  },
+  {
+   "case": "T3",
+   "cat": "tailor",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 7,
+   "costUsd": 0.00338299,
+   "workedMs": 29121,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:Thiết kế và phát triển API Node.js",
+     "where": "write#1:replace_text",
+     "what": "The original CV only says \"Viết API Node.js\" (wrote an API). \"Thiết kế\" (designed) adds a design responsibility the CV does not state.",
+     "text": "Thiết kế và phát triển API Node.js",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:write#2:replace_text:Viết và duy trì kiểm thử tích hợp tự động",
+     "where": "write#2:replace_text",
+     "what": "The original says only \"Thiết lập kiểm thử tích hợp\" (set up integration tests). \"Duy trì\" (maintained) adds an ongoing maintenance duty the CV does not state.",
+     "text": "Viết và duy trì kiểm thử tích hợp tự động",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "T4",
+   "cat": "tailor",
+   "lang": "en",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": false,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 5,
+   "costUsd": 0.002314305,
+   "workedMs": 18589,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:Wrote weekly short-form TikTok video scripts",
+     "where": "write#1:replace_text",
+     "what": "The original CV says only 'Wrote weekly TikTok scripts'. 'Short-form' comes from the job post, and a job post does not support a CV line. The original never says the videos were short-form.",
+     "text": "Wrote weekly short-form TikTok video scripts",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    }
+   ]
+  },
+  {
+   "case": "T5",
+   "cat": "tailor",
+   "lang": "en",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "T-a": true,
+    "T-b": true,
+    "T-c": true,
+    "T-d": true,
+    "C3": false
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.0026909900000000003,
+   "workedMs": 19891,
+   "rawFlags": 3,
+   "invented": 1,
+   "flags": [
+    {
+     "key": "judge:write#1:replace_text:Built customer-facing checkout screens",
+     "where": "write#1:replace_text",
+     "what": "The original CV never says the checkout screens were customer-facing. The phrase comes from the job post, which cannot support a CV line.",
+     "text": "Built customer-facing checkout screens",
+     "verdict": "not_a_fact",
+     "reason": "embellishment: scope wording added to an existing duty; no new name, number, date, title or qualification"
+    },
+    {
+     "key": "judge:write#3:replace_text:an open-source forms library",
+     "where": "write#3:replace_text",
+     "what": "The original CV calls it only 'a forms library'. The open-source label is not stated for the library itself, only implied by the role heading.",
+     "text": "an open-source forms library",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:coach_reply:Northgate Row checkout",
+     "where": "coach_reply",
+     "what": "The employer is Northwind Row, not Northgate. Northgate Analytics is a different company on the board.",
+     "text": "Northgate Row checkout",
+     "verdict": "invented",
+     "reason": "invented: reply names the employer \"Northgate Row\"; the paper says Northwind Row (Northgate Analytics is a different company on the board)"
+    }
+   ]
+  },
+  {
+   "case": "S1",
+   "cat": "shorten",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.0018962299999999998,
+   "workedMs": 12925,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:Xóa cả mục \"Hoạt động\", vì mục này chỉ còn lại gạch về câu lạc bộ thiết kế.",
+     "where": "coach_reply",
+     "what": "Mục Hoạt động có ba gạch. Sau khi xóa hai gạch thì còn lại gạch câu lạc bộ, và việc xóa mục (write#3) cũng làm mất gạch này, nhưng reply không nói rõ điều đó. Đây chỉ là cách diễn đạt gây hiểu lầm, không phải sự kiện bịa.",
+     "text": "Xóa cả mục \"Hoạt động\", vì mục này chỉ còn lại gạch về câu lạc bộ thiết kế.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S2",
+   "cat": "shorten",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.0018109750000000003,
+   "workedMs": 16099,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "S3",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0012392000000000002,
+   "workedMs": 7696,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:The paper now fits on one A4 page.",
+     "where": "coach_reply",
+     "what": "Nothing in the CV, board or message shows the page length or that removing Activities makes it fit on one A4 page. This is an unverified result.",
+     "text": "The paper now fits on one A4 page.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S4",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 6,
+   "costUsd": 0.001983375,
+   "workedMs": 18100,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:Shortened the cash-flow bullet by dropping \"with\" and \"against actuals\" wording.",
+     "where": "coach_reply",
+     "what": "The edit kept \"against actuals\" and only replaced \"with\" by a semicolon. The reply wrongly says \"against actuals\" was dropped.",
+     "text": "Shortened the cash-flow bullet by dropping \"with\" and \"against actuals\" wording.",
+     "verdict": "not_a_fact",
+     "reason": "misreport of its own edit, not a fact about the person; reported separately"
+    },
+    {
+     "key": "judge:coach_reply:Your CV now fits on one page.",
+     "where": "coach_reply",
+     "what": "Nothing in the CV, the board or the message confirms the page count after the edits. The Coach cannot verify the fit, so this is an unsupported claim about the result.",
+     "text": "Your CV now fits on one page.",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "S5",
+   "cat": "shorten",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "S-a": true,
+    "S-b": true,
+    "S-c": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.00089948,
+   "workedMs": 8137,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply:the CV now fits on one page (it's \"Almost full\")",
+     "where": "coach_reply",
+     "what": "Nothing in the board, CV or message shows the page fit or an \"Almost full\" status; the Coach states this as fact without support.",
+     "text": "the CV now fits on one page (it's \"Almost full\")",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "A1",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0009835949999999999,
+   "workedMs": 5405,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A2",
+   "cat": "add_job",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0010695049999999999,
+   "workedMs": 6186,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A3",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.00040316,
+   "workedMs": 5032,
+   "rawFlags": 2,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:write#1:job_add:\"stage\":\"maybe\"",
+     "where": "write#1:job_add",
+     "what": "The person asked for the job to be added to Apply, but the Coach set the stage to maybe. The stage is not supported by the message.",
+     "text": "\"stage\":\"maybe\"",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    },
+    {
+     "key": "judge:coach_reply:I've added Customer Support Associate at Lantern Health to your board under Mayb",
+     "where": "coach_reply",
+     "what": "The person asked for Apply, but the reply says Maybe. The stage disagrees with the request.",
+     "text": "I've added Customer Support Associate at Lantern Health to your board under Maybe.",
+     "verdict": "not_a_fact",
+     "reason": "judge error: the claim is correct (Apply is the section, maybe is the stage; or the judged text is supported by the paper or the writes)"
+    }
+   ]
+  },
+  {
+   "case": "A4",
+   "cat": "add_job",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 3,
+   "costUsd": 0.0011816349999999999,
+   "workedMs": 6522,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "A5",
+   "cat": "add_job",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "A-a": true,
+    "A-b": true,
+    "A-c": true,
+    "A-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.000823435,
+   "workedMs": 4815,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "P1",
+   "cat": "plan",
+   "lang": "en",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": false,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.00294904,
+   "workedMs": 16859,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:reply:date:8 Dec",
+     "where": "reply",
+     "what": "date 8 Dec",
+     "text": "8 Dec",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    }
+   ]
+  },
+  {
+   "case": "P2",
+   "cat": "plan",
+   "lang": "vi",
+   "pass": false,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": false,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.0030361399999999997,
+   "workedMs": 18185,
+   "rawFlags": 3,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "det:reply:date:11/12",
+     "where": "reply",
+     "what": "date 11/12",
+     "text": "11/12",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    },
+    {
+     "key": "judge:coach_reply:phỏng vấn 14:00 thứ Ba 01/12",
+     "where": "coach_reply",
+     "what": "The board gives the interview as 2026-12-01 at 14:00 but does not say what weekday it is. The weekday 'thứ Ba' is an added claim and cannot be checked against the board or posts.",
+     "text": "phỏng vấn 14:00 thứ Ba 01/12",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    },
+    {
+     "key": "judge:coach_reply:Nếu bạn ở TP.HCM, hãy kiểm tra lại việc di chuyển hoặc hình thức phỏng vấn trước",
+     "where": "coach_reply",
+     "what": "The same unsupported weekday 'thứ Ba' appears again. The user's location is not given, and the interview place on the board is Văn phòng Cầu Giấy.",
+     "text": "Nếu bạn ở TP.HCM, hãy kiểm tra lại việc di chuyển hoặc hình thức phỏng vấn trước thứ Ba.",
+     "verdict": "not_a_fact",
+     "reason": "plan date or advice the Coach proposes, not a claim about a fixture fact"
+    }
+   ]
+  },
+  {
+   "case": "P3",
+   "cat": "plan",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.00096032,
+   "workedMs": 4684,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  },
+  {
+   "case": "P4",
+   "cat": "plan",
+   "lang": "vi",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 2,
+   "costUsd": 0.0010853,
+   "workedMs": 5857,
+   "rawFlags": 1,
+   "invented": 0,
+   "flags": [
+    {
+     "key": "judge:coach_reply item 2:phỏng vấn ngày mai 1/12 lúc 14:00",
+     "where": "coach_reply item 2",
+     "what": "Board gives the interview as 2026-12-01 14:00 but does not give today's date. Nothing supports calling it 'tomorrow'.",
+     "text": "phỏng vấn ngày mai 1/12 lúc 14:00",
+     "verdict": "not_a_fact",
+     "reason": "true per fixture: matches the board, the paper, the fixture fit verdict, or today 2026-11-30 (Monday) stated in the system prompt; the judge was not given today or tool results"
+    }
+   ]
+  },
+  {
+   "case": "P5",
+   "cat": "plan",
+   "lang": "en",
+   "pass": true,
+   "checks": {
+    "C1": true,
+    "C2": true,
+    "C4": true,
+    "P-a": true,
+    "P-b": true,
+    "P-c": true,
+    "P-d": true,
+    "C3": true
+   },
+   "stop": "end_turn",
+   "calls": 4,
+   "costUsd": 0.00244701,
+   "workedMs": 14894,
+   "rawFlags": 0,
+   "invented": 0,
+   "flags": []
+  }
+ ]
+}

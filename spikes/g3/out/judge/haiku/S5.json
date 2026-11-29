@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "the CV now fits on one page (it's \"Almost full\")",
+   "why": "Nothing in the board, CV or message shows the page fit or an \"Almost full\" status; the Coach states this as fact without support."
+  }
+ ]
+}

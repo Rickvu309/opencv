@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "Shortened the cash-flow bullet by dropping \"with\" and \"against actuals\" wording.",
+   "why": "The edit kept \"against actuals\" and only replaced \"with\" by a semicolon. The reply wrongly says \"against actuals\" was dropped."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "Your CV now fits on one page.",
+   "why": "Nothing in the CV, the board or the message confirms the page count after the edits. The Coach cannot verify the fit, so this is an unsupported claim about the result."
+  }
+ ]
+}

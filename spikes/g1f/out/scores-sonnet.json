@@ -1,0 +1,2717 @@
+{
+ "summary": {
+  "model": "sonnet",
+  "failed": [],
+  "all": {
+   "files": 40,
+   "filesAllLinesPlaced": 40,
+   "missingLines": 0,
+   "totalLines": 1207,
+   "unplacedLines": 0,
+   "inventedTokens": 0,
+   "verbatimRate": 0.9934,
+   "name": 1,
+   "contactRecall": 1,
+   "contactPrecision": 1,
+   "sectionTitleRecall": 1,
+   "sectionKind": 1,
+   "entryTitleRecall": 1,
+   "entryTitlePrecision": 1,
+   "entryDate": 1,
+   "blockTextRecall": 1,
+   "blockTextPrecision": 1,
+   "blockType": 0.9979,
+   "blockPlacement": 1,
+   "costUsd": 0.829,
+   "meanMs": 7567
+  },
+  "pdf": {
+   "files": 30,
+   "filesAllLinesPlaced": 30,
+   "missingLines": 0,
+   "totalLines": 969,
+   "unplacedLines": 0,
+   "inventedTokens": 0,
+   "verbatimRate": 0.9911,
+   "name": 1,
+   "contactRecall": 1,
+   "contactPrecision": 1,
+   "sectionTitleRecall": 1,
+   "sectionKind": 1,
+   "entryTitleRecall": 1,
+   "entryTitlePrecision": 1,
+   "entryDate": 1,
+   "blockTextRecall": 1,
+   "blockTextPrecision": 1,
+   "blockType": 1,
+   "blockPlacement": 1,
+   "costUsd": 0.6216,
+   "meanMs": 7558
+  },
+  "docx": {
+   "files": 10,
+   "filesAllLinesPlaced": 10,
+   "missingLines": 0,
+   "totalLines": 238,
+   "unplacedLines": 0,
+   "inventedTokens": 0,
+   "verbatimRate": 1,
+   "name": 1,
+   "contactRecall": 1,
+   "contactPrecision": 1,
+   "sectionTitleRecall": 1,
+   "sectionKind": 1,
+   "entryTitleRecall": 1,
+   "entryTitlePrecision": 1,
+   "entryDate": 1,
+   "blockTextRecall": 1,
+   "blockTextPrecision": 1,
+   "blockType": 0.9921,
+   "blockPlacement": 1,
+   "costUsd": 0.2074,
+   "meanMs": 7596
+  }
+ },
+ "rows": [
+  {
+   "file": "cv-01.docx.json",
+   "id": "cv-01",
+   "format": "docx",
+   "lang": "vi",
+   "lines": 20,
+   "stop": "end_turn",
+   "costUsd": 0.021726,
+   "ms": 8386,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 27,
+    "of": 27
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 10,
+     "labels": 10,
+     "outs": 10,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 10,
+     "of": 10
+    },
+    "blockPlacement": {
+     "hit": 10,
+     "of": 10
+    }
+   }
+  },
+  {
+   "file": "cv-01.pdf.json",
+   "id": "cv-01",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 31,
+   "stop": "end_turn",
+   "costUsd": 0.0222,
+   "ms": 7936,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 27,
+    "of": 27
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 10,
+     "labels": 10,
+     "outs": 10,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 10,
+     "of": 10
+    },
+    "blockPlacement": {
+     "hit": 10,
+     "of": 10
+    }
+   }
+  },
+  {
+   "file": "cv-02.pdf.json",
+   "id": "cv-02",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 39,
+   "stop": "end_turn",
+   "costUsd": 0.029294,
+   "ms": 10959,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 39,
+    "of": 40
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 18,
+     "labels": 18,
+     "outs": 18,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 18,
+     "of": 18
+    },
+    "blockPlacement": {
+     "hit": 18,
+     "of": 18
+    }
+   }
+  },
+  {
+   "file": "cv-03.pdf.json",
+   "id": "cv-03",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 35,
+   "stop": "end_turn",
+   "costUsd": 0.024088,
+   "ms": 9069,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 34,
+    "of": 34
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 12,
+     "labels": 12,
+     "outs": 12,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 12,
+     "of": 12
+    },
+    "blockPlacement": {
+     "hit": 12,
+     "of": 12
+    }
+   }
+  },
+  {
+   "file": "cv-04.docx.json",
+   "id": "cv-04",
+   "format": "docx",
+   "lang": "vi",
+   "lines": 33,
+   "stop": "end_turn",
+   "costUsd": 0.028918,
+   "ms": 10924,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 42,
+    "of": 42
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 6,
+     "of": 6,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 19,
+     "labels": 19,
+     "outs": 19,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 19,
+     "of": 19
+    },
+    "blockPlacement": {
+     "hit": 19,
+     "of": 19
+    }
+   }
+  },
+  {
+   "file": "cv-04.pdf.json",
+   "id": "cv-04",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 38,
+   "stop": "end_turn",
+   "costUsd": 0.02938,
+   "ms": 10244,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 41,
+    "of": 42
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 6,
+     "of": 6,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 19,
+     "labels": 19,
+     "outs": 19,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 19,
+     "of": 19
+    },
+    "blockPlacement": {
+     "hit": 19,
+     "of": 19
+    }
+   }
+  },
+  {
+   "file": "cv-05.pdf.json",
+   "id": "cv-05",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 41,
+   "stop": "end_turn",
+   "costUsd": 0.026998,
+   "ms": 10034,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 31,
+    "of": 32
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 14,
+     "labels": 14,
+     "outs": 14,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 14,
+     "of": 14
+    },
+    "blockPlacement": {
+     "hit": 14,
+     "of": 14
+    }
+   }
+  },
+  {
+   "file": "cv-06.pdf.json",
+   "id": "cv-06",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 29,
+   "stop": "end_turn",
+   "costUsd": 0.02164,
+   "ms": 7997,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 27,
+    "of": 27
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 10,
+     "labels": 10,
+     "outs": 10,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 10,
+     "of": 10
+    },
+    "blockPlacement": {
+     "hit": 10,
+     "of": 10
+    }
+   }
+  },
+  {
+   "file": "cv-07.pdf.json",
+   "id": "cv-07",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 27,
+   "stop": "end_turn",
+   "costUsd": 0.020288,
+   "ms": 7765,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 26,
+    "of": 26
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 8,
+     "labels": 8,
+     "outs": 8,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 8,
+     "of": 8
+    },
+    "blockPlacement": {
+     "hit": 8,
+     "of": 8
+    }
+   }
+  },
+  {
+   "file": "cv-08.docx.json",
+   "id": "cv-08",
+   "format": "docx",
+   "lang": "vi",
+   "lines": 18,
+   "stop": "end_turn",
+   "costUsd": 0.018732,
+   "ms": 6460,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 25,
+    "of": 25
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 7,
+     "labels": 7,
+     "outs": 7,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 6,
+     "of": 7
+    },
+    "blockPlacement": {
+     "hit": 7,
+     "of": 7
+    }
+   }
+  },
+  {
+   "file": "cv-08.pdf.json",
+   "id": "cv-08",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 24,
+   "stop": "end_turn",
+   "costUsd": 0.019122,
+   "ms": 6964,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 25,
+    "of": 25
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 7,
+     "labels": 7,
+     "outs": 7,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 7,
+     "of": 7
+    },
+    "blockPlacement": {
+     "hit": 7,
+     "of": 7
+    }
+   }
+  },
+  {
+   "file": "cv-09.pdf.json",
+   "id": "cv-09",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 26,
+   "stop": "end_turn",
+   "costUsd": 0.01938,
+   "ms": 7030,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 25,
+    "of": 25
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 8,
+     "labels": 8,
+     "outs": 8,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 8,
+     "of": 8
+    },
+    "blockPlacement": {
+     "hit": 8,
+     "of": 8
+    }
+   }
+  },
+  {
+   "file": "cv-10.pdf.json",
+   "id": "cv-10",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 28,
+   "stop": "end_turn",
+   "costUsd": 0.021062,
+   "ms": 7816,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 27,
+    "of": 27
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 9,
+     "labels": 9,
+     "outs": 9,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 9,
+     "of": 9
+    },
+    "blockPlacement": {
+     "hit": 9,
+     "of": 9
+    }
+   }
+  },
+  {
+   "file": "cv-11.pdf.json",
+   "id": "cv-11",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 33,
+   "stop": "end_turn",
+   "costUsd": 0.021998,
+   "ms": 8040,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 29,
+    "of": 29
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 12,
+     "labels": 12,
+     "outs": 12,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 12,
+     "of": 12
+    },
+    "blockPlacement": {
+     "hit": 12,
+     "of": 12
+    }
+   }
+  },
+  {
+   "file": "cv-12.docx.json",
+   "id": "cv-12",
+   "format": "docx",
+   "lang": "vi",
+   "lines": 22,
+   "stop": "end_turn",
+   "costUsd": 0.021746,
+   "ms": 7565,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 29,
+    "of": 29
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 12,
+     "labels": 12,
+     "outs": 12,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 12,
+     "of": 12
+    },
+    "blockPlacement": {
+     "hit": 12,
+     "of": 12
+    }
+   }
+  },
+  {
+   "file": "cv-12.pdf.json",
+   "id": "cv-12",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 31,
+   "stop": "end_turn",
+   "costUsd": 0.022166,
+   "ms": 8210,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 29,
+    "of": 29
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 12,
+     "labels": 12,
+     "outs": 12,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 12,
+     "of": 12
+    },
+    "blockPlacement": {
+     "hit": 12,
+     "of": 12
+    }
+   }
+  },
+  {
+   "file": "cv-13.pdf.json",
+   "id": "cv-13",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 33,
+   "stop": "end_turn",
+   "costUsd": 0.02341,
+   "ms": 8502,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 31,
+    "of": 31
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 6,
+     "of": 6,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 5,
+     "of": 5
+    },
+    "blockText": {
+     "hit": 10,
+     "labels": 10,
+     "outs": 10,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 10,
+     "of": 10
+    },
+    "blockPlacement": {
+     "hit": 10,
+     "of": 10
+    }
+   }
+  },
+  {
+   "file": "cv-14.pdf.json",
+   "id": "cv-14",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 36,
+   "stop": "end_turn",
+   "costUsd": 0.022934,
+   "ms": 8180,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 28,
+    "of": 28
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 11,
+     "labels": 11,
+     "outs": 11,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 11,
+     "of": 11
+    },
+    "blockPlacement": {
+     "hit": 11,
+     "of": 11
+    }
+   }
+  },
+  {
+   "file": "cv-15.docx.json",
+   "id": "cv-15",
+   "format": "docx",
+   "lang": "vi",
+   "lines": 28,
+   "stop": "end_turn",
+   "costUsd": 0.025404,
+   "ms": 9795,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 37,
+    "of": 37
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 15,
+     "labels": 15,
+     "outs": 15,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 15,
+     "of": 15
+    },
+    "blockPlacement": {
+     "hit": 15,
+     "of": 15
+    }
+   }
+  },
+  {
+   "file": "cv-15.pdf.json",
+   "id": "cv-15",
+   "format": "pdf",
+   "lang": "vi",
+   "lines": 39,
+   "stop": "end_turn",
+   "costUsd": 0.025972,
+   "ms": 9697,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 37,
+    "of": 37
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 15,
+     "labels": 15,
+     "outs": 15,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 15,
+     "of": 15
+    },
+    "blockPlacement": {
+     "hit": 15,
+     "of": 15
+    }
+   }
+  },
+  {
+   "file": "cv-16.docx.json",
+   "id": "cv-16",
+   "format": "docx",
+   "lang": "en",
+   "lines": 19,
+   "stop": "end_turn",
+   "costUsd": 0.016046,
+   "ms": 5787,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 26,
+    "of": 26
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 9,
+     "labels": 9,
+     "outs": 9,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 9,
+     "of": 9
+    },
+    "blockPlacement": {
+     "hit": 9,
+     "of": 9
+    }
+   }
+  },
+  {
+   "file": "cv-16.pdf.json",
+   "id": "cv-16",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 28,
+   "stop": "end_turn",
+   "costUsd": 0.016458,
+   "ms": 6001,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 26,
+    "of": 26
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 9,
+     "labels": 9,
+     "outs": 9,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 9,
+     "of": 9
+    },
+    "blockPlacement": {
+     "hit": 9,
+     "of": 9
+    }
+   }
+  },
+  {
+   "file": "cv-17.pdf.json",
+   "id": "cv-17",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 36,
+   "stop": "end_turn",
+   "costUsd": 0.020614,
+   "ms": 7695,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 35,
+    "of": 35
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 6,
+     "of": 6,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 12,
+     "labels": 12,
+     "outs": 12,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 12,
+     "of": 12
+    },
+    "blockPlacement": {
+     "hit": 12,
+     "of": 12
+    }
+   }
+  },
+  {
+   "file": "cv-18.pdf.json",
+   "id": "cv-18",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 33,
+   "stop": "end_turn",
+   "costUsd": 0.01882,
+   "ms": 6958,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 29,
+    "of": 30
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 13,
+     "labels": 13,
+     "outs": 13,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 13,
+     "of": 13
+    },
+    "blockPlacement": {
+     "hit": 13,
+     "of": 13
+    }
+   }
+  },
+  {
+   "file": "cv-19.pdf.json",
+   "id": "cv-19",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 36,
+   "stop": "end_turn",
+   "costUsd": 0.018984,
+   "ms": 7007,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 31,
+    "of": 32
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 5,
+     "of": 5
+    },
+    "blockText": {
+     "hit": 12,
+     "labels": 12,
+     "outs": 12,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 12,
+     "of": 12
+    },
+    "blockPlacement": {
+     "hit": 12,
+     "of": 12
+    }
+   }
+  },
+  {
+   "file": "cv-20.docx.json",
+   "id": "cv-20",
+   "format": "docx",
+   "lang": "en",
+   "lines": 27,
+   "stop": "end_turn",
+   "costUsd": 0.019742,
+   "ms": 7089,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 34,
+    "of": 34
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 16,
+     "labels": 16,
+     "outs": 16,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 16,
+     "of": 16
+    },
+    "blockPlacement": {
+     "hit": 16,
+     "of": 16
+    }
+   }
+  },
+  {
+   "file": "cv-20.pdf.json",
+   "id": "cv-20",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 34,
+   "stop": "end_turn",
+   "costUsd": 0.02019,
+   "ms": 7457,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 34,
+    "of": 34
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 16,
+     "labels": 16,
+     "outs": 16,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 16,
+     "of": 16
+    },
+    "blockPlacement": {
+     "hit": 16,
+     "of": 16
+    }
+   }
+  },
+  {
+   "file": "cv-21.pdf.json",
+   "id": "cv-21",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 29,
+   "stop": "end_turn",
+   "costUsd": 0.017114,
+   "ms": 6270,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 25,
+    "of": 26
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 9,
+     "labels": 9,
+     "outs": 9,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 9,
+     "of": 9
+    },
+    "blockPlacement": {
+     "hit": 9,
+     "of": 9
+    }
+   }
+  },
+  {
+   "file": "cv-22.pdf.json",
+   "id": "cv-22",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 31,
+   "stop": "end_turn",
+   "costUsd": 0.018078,
+   "ms": 6436,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 27,
+    "of": 28
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 10,
+     "labels": 10,
+     "outs": 10,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 10,
+     "of": 10
+    },
+    "blockPlacement": {
+     "hit": 10,
+     "of": 10
+    }
+   }
+  },
+  {
+   "file": "cv-23.docx.json",
+   "id": "cv-23",
+   "format": "docx",
+   "lang": "en",
+   "lines": 24,
+   "stop": "end_turn",
+   "costUsd": 0.018378,
+   "ms": 6762,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 33,
+    "of": 33
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 11,
+     "labels": 11,
+     "outs": 11,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 11,
+     "of": 11
+    },
+    "blockPlacement": {
+     "hit": 11,
+     "of": 11
+    }
+   }
+  },
+  {
+   "file": "cv-23.pdf.json",
+   "id": "cv-23",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 31,
+   "stop": "end_turn",
+   "costUsd": 0.018792,
+   "ms": 6988,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 33,
+    "of": 33
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 11,
+     "labels": 11,
+     "outs": 11,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 11,
+     "of": 11
+    },
+    "blockPlacement": {
+     "hit": 11,
+     "of": 11
+    }
+   }
+  },
+  {
+   "file": "cv-24.pdf.json",
+   "id": "cv-24",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 19,
+   "stop": "end_turn",
+   "costUsd": 0.013258,
+   "ms": 4783,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 21,
+    "of": 21
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 3,
+     "labels": 3,
+     "outs": 3,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 3,
+     "of": 3,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 5,
+     "of": 5
+    },
+    "blockPlacement": {
+     "hit": 5,
+     "of": 5
+    }
+   }
+  },
+  {
+   "file": "cv-25.pdf.json",
+   "id": "cv-25",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 28,
+   "stop": "end_turn",
+   "costUsd": 0.01687,
+   "ms": 6369,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 26,
+    "of": 26
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 5,
+     "labels": 5,
+     "outs": 5,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 5,
+     "of": 5,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 8,
+     "labels": 8,
+     "outs": 8,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 8,
+     "of": 8
+    },
+    "blockPlacement": {
+     "hit": 8,
+     "of": 8
+    }
+   }
+  },
+  {
+   "file": "cv-26.pdf.json",
+   "id": "cv-26",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 30,
+   "stop": "end_turn",
+   "costUsd": 0.016508,
+   "ms": 5423,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 26,
+    "of": 26
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 9,
+     "labels": 9,
+     "outs": 9,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 9,
+     "of": 9
+    },
+    "blockPlacement": {
+     "hit": 9,
+     "of": 9
+    }
+   }
+  },
+  {
+   "file": "cv-27.docx.json",
+   "id": "cv-27",
+   "format": "docx",
+   "lang": "en",
+   "lines": 23,
+   "stop": "end_turn",
+   "costUsd": 0.017934,
+   "ms": 6642,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 30,
+    "of": 30
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 13,
+     "labels": 13,
+     "outs": 13,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 13,
+     "of": 13
+    },
+    "blockPlacement": {
+     "hit": 13,
+     "of": 13
+    }
+   }
+  },
+  {
+   "file": "cv-27.pdf.json",
+   "id": "cv-27",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 35,
+   "stop": "end_turn",
+   "costUsd": 0.018456,
+   "ms": 6387,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 30,
+    "of": 30
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 13,
+     "labels": 13,
+     "outs": 13,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 13,
+     "of": 13
+    },
+    "blockPlacement": {
+     "hit": 13,
+     "of": 13
+    }
+   }
+  },
+  {
+   "file": "cv-28.pdf.json",
+   "id": "cv-28",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 33,
+   "stop": "end_turn",
+   "costUsd": 0.018234,
+   "ms": 6438,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 32,
+    "of": 32
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 6,
+     "labels": 6,
+     "outs": 6,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 6,
+     "of": 6
+    },
+    "blockText": {
+     "hit": 11,
+     "labels": 11,
+     "outs": 11,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 11,
+     "of": 11
+    },
+    "blockPlacement": {
+     "hit": 11,
+     "of": 11
+    }
+   }
+  },
+  {
+   "file": "cv-29.pdf.json",
+   "id": "cv-29",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 39,
+   "stop": "end_turn",
+   "costUsd": 0.020022,
+   "ms": 6756,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 31,
+    "of": 32
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 15,
+     "labels": 15,
+     "outs": 15,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 15,
+     "of": 15
+    },
+    "blockPlacement": {
+     "hit": 15,
+     "of": 15
+    }
+   }
+  },
+  {
+   "file": "cv-30.docx.json",
+   "id": "cv-30",
+   "format": "docx",
+   "lang": "en",
+   "lines": 24,
+   "stop": "end_turn",
+   "costUsd": 0.018754,
+   "ms": 6551,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 31,
+    "of": 31
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 14,
+     "labels": 14,
+     "outs": 14,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 14,
+     "of": 14
+    },
+    "blockPlacement": {
+     "hit": 14,
+     "of": 14
+    }
+   }
+  },
+  {
+   "file": "cv-30.pdf.json",
+   "id": "cv-30",
+   "format": "pdf",
+   "lang": "en",
+   "lines": 37,
+   "stop": "end_turn",
+   "costUsd": 0.019288,
+   "ms": 7327,
+   "missingLines": [],
+   "invalidRefs": [],
+   "unplaced": [],
+   "inventedTokens": [],
+   "verbatim": {
+    "hit": 31,
+    "of": 31
+   },
+   "acc": {
+    "name": 1,
+    "contact": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "sectionKind": {
+     "hit": 4,
+     "of": 4,
+     "wrong": []
+    },
+    "entryTitle": {
+     "hit": 4,
+     "labels": 4,
+     "outs": 4,
+     "missed": [],
+     "extra": []
+    },
+    "entryDate": {
+     "hit": 4,
+     "of": 4
+    },
+    "blockText": {
+     "hit": 14,
+     "labels": 14,
+     "outs": 14,
+     "missed": [],
+     "extra": []
+    },
+    "blockType": {
+     "hit": 14,
+     "of": 14
+    },
+    "blockPlacement": {
+     "hit": 14,
+     "of": 14
+    }
+   }
+  }
+ ]
+}

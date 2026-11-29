@@ -1,0 +1,789 @@
+{
+ "model": "claude-haiku-5-5",
+ "tools": [
+  {
+   "name": "job_add",
+   "description": "Add a job to the person's board from a job post. Use only facts stated in the post.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "company": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "deadline": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The post's last day to apply, or null when the post gives none"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "postUrl": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uri"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "postText": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "stage": {
+      "type": "string",
+      "enum": [
+       "not_now",
+       "maybe",
+       "applied",
+       "interview",
+       "offer",
+       "closed"
+      ]
+     }
+    },
+    "required": [
+     "company",
+     "role",
+     "deadline",
+     "location",
+     "postUrl",
+     "postText",
+     "stage"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "job_move",
+   "description": "Move a job to another stage.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id from read_board, such as j_e3"
+     },
+     "entry": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "const": "not_now"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "const": "maybe"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "const": "applied"
+         },
+         "application": {
+          "anyOf": [
+           {
+            "type": "string",
+            "const": "keep"
+           },
+           {
+            "type": "object",
+            "properties": {
+             "appliedOn": {
+              "type": "string",
+              "format": "date"
+             },
+             "sentPaperId": {
+              "anyOf": [
+               {
+                "type": "string",
+                "description": "Paper id, such as p_cv01"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             }
+            },
+            "required": [
+             "appliedOn",
+             "sentPaperId"
+            ],
+            "additionalProperties": false
+           }
+          ]
+         }
+        },
+        "required": [
+         "to",
+         "application"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "const": "interview"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "const": "offer"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "const": "closed"
+         },
+         "reason": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "missed_deadline",
+             "not_selected",
+             "withdrew",
+             "other"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        },
+        "required": [
+         "to",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     }
+    },
+    "required": [
+     "jobId",
+     "entry"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "job_set_deadline",
+   "description": "Set or clear a job's deadline.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id from read_board, such as j_e3"
+     },
+     "deadline": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "jobId",
+     "deadline"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "note_set",
+   "description": "Replace the note on a job.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id from read_board, such as j_e3"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "jobId",
+     "text"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "step_add",
+   "description": "Add a step to a job's checklist.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id from read_board, such as j_e3"
+     },
+     "text": {
+      "type": "string"
+     },
+     "dueOn": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "jobId",
+     "text",
+     "dueOn"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "step_set_done",
+   "description": "Tick or untick a step on a job.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id from read_board, such as j_e3"
+     },
+     "stepId": {
+      "type": "string"
+     },
+     "done": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "jobId",
+     "stepId",
+     "done"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "paper_duplicate",
+   "description": "Duplicate a CV as a tailored copy for one job.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "paperId": {
+      "type": "string",
+      "description": "Paper id, such as p_cv01"
+     },
+     "jobId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "description": "Job id from read_board, such as j_e3"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "paperId",
+     "jobId",
+     "title"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "replace_text",
+   "description": "Replace the whole text of one text block. expect must equal the block's current text exactly as read_paper showed it.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "paperId": {
+      "type": "string",
+      "description": "Paper id, such as p_cv01"
+     },
+     "blockId": {
+      "type": "string",
+      "description": "Text block id from read_paper, such as t12"
+     },
+     "expect": {
+      "type": "string"
+     },
+     "replace": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "paperId",
+     "blockId",
+     "expect",
+     "replace"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "insert_block",
+   "description": "Insert a new paragraph or bullet after a container (a list item i*, a list l*, an entry e* or a section s*).",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "paperId": {
+      "type": "string",
+      "description": "Paper id, such as p_cv01"
+     },
+     "after": {
+      "type": "string",
+      "description": "Container id from read_paper: a section s*, entry e*, list l* or list item i*"
+     },
+     "block": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "paragraph",
+         "list_item"
+        ],
+        "description": "paragraph, or list_item to add a bullet to a list"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind",
+       "text"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "paperId",
+     "after",
+     "block"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "delete_block",
+   "description": "Delete a container: a list item i*, a list l*, an entry e* or a section s*. expect must equal the container's first text line.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "paperId": {
+      "type": "string",
+      "description": "Paper id, such as p_cv01"
+     },
+     "target": {
+      "type": "string",
+      "description": "Container id from read_paper: a section s*, entry e*, list l* or list item i*"
+     },
+     "expect": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "paperId",
+     "target",
+     "expect"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "move_block",
+   "description": "Move a container to just after another container.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "paperId": {
+      "type": "string",
+      "description": "Paper id, such as p_cv01"
+     },
+     "target": {
+      "type": "string",
+      "description": "Container id from read_paper: a section s*, entry e*, list l* or list item i*"
+     },
+     "after": {
+      "type": "string",
+      "description": "Container id from read_paper: a section s*, entry e*, list l* or list item i*"
+     }
+    },
+    "required": [
+     "paperId",
+     "target",
+     "after"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "read_paper",
+   "description": "Read a paper with its block ids. Text shown is the kept view, including pending Coach changes.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "paperId": {
+      "type": "string",
+      "description": "Paper id, such as p_cv01"
+     }
+    },
+    "required": [
+     "paperId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "read_board",
+   "description": "Read every job on the person's board with stage, dates and steps.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "read_job",
+   "description": "Read one job, including its saved job post text, steps, interviews and notes.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id from read_board, such as j_e3"
+     }
+    },
+    "required": [
+     "jobId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "read_attachment",
+   "description": "Read a file the person attached to this chat.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "attachmentId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "attachmentId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "capture_job_post",
+   "description": "Fetch the text of a job post from a link the person gave.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "check_fit",
+   "description": "Ask whether a paper's kept text fits on one A4 page. Returns Fits, Almost full, or N lines over.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "paperId": {
+      "type": "string",
+      "description": "Paper id, such as p_cv01"
+     }
+    },
+    "required": [
+     "paperId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "ask_question",
+   "description": "Ask the person to pick between choices when you cannot proceed without them. Ends this run until they answer.",
+   "strict": true,
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "prompt": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "detail": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       },
+       "required": [
+        "label",
+        "detail"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "allowOther": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "prompt",
+     "options",
+     "allowOther"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "results": [
+  {
+   "tool": "job_add",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf4YaVFjnmYXpt3nCTW"
+  },
+  {
+   "tool": "job_move",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf57pj5SPWeKfWtpyCi"
+  },
+  {
+   "tool": "job_set_deadline",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf5SmWiViTnRuLaJdpi"
+  },
+  {
+   "tool": "note_set",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf5rgSN2NVfXWtYxYkE"
+  },
+  {
+   "tool": "step_add",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf6DNsouLW7DS8BLaky"
+  },
+  {
+   "tool": "step_set_done",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf6cGna9cRmH72DGehS"
+  },
+  {
+   "tool": "paper_duplicate",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf6vKjQ7T4WVn3UWCHo"
+  },
+  {
+   "tool": "replace_text",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf7LtbPPMDr7e2o6YaY"
+  },
+  {
+   "tool": "insert_block",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf7k96LDVGLTFAdiZ4r"
+  },
+  {
+   "tool": "delete_block",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf87cuoWMAV8LdtRP9e"
+  },
+  {
+   "tool": "move_block",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf8U5U38HCAsgzfQiND"
+  },
+  {
+   "tool": "read_paper",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf8rBkmomqVH1BrQ51N"
+  },
+  {
+   "tool": "read_board",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf99oucgBUEWbdJcqNJ"
+  },
+  {
+   "tool": "read_job",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf9NnWMBUUPmQpUid4E"
+  },
+  {
+   "tool": "read_attachment",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf9cGP2C4UatnWmmpTT"
+  },
+  {
+   "tool": "capture_job_post",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXf9sgZzPDQZf76qYKNH"
+  },
+  {
+   "tool": "check_fit",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXfA7v5PQcn9QLQ1a5au"
+  },
+  {
+   "tool": "ask_question",
+   "accepted": true,
+   "status": 200,
+   "stop_reason": "end_turn",
+   "request_id": "req_011ChXfASW2RoqaD4GecX2u4"
+  }
+ ]
+}

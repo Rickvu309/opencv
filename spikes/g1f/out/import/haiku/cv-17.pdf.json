@@ -1,0 +1,324 @@
+{
+ "id": "cv-17",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2917,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2739,
+  "output_tokens_details": {
+   "thinking_tokens": 1261
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0016612,
+ "ms": 8846,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Mai Tran",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "tran.mai@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "092 107 4137",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Hanoi",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/mai-tran",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "SUMMARY",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Marketing graduate who likes telling brand stories with data, with hands-on experience running social channels and short-form content. Comfortable in fast-changing teams and used to working with designers, sales and outside partners. Looking for a Marketing Executive role at a consumer brand where results are measured and owned.",
+      "lines": [
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "EXPERIENCE",
+     "lines": [
+      8
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Marketing Intern, Orchard Pay",
+       "lines": [
+        9
+       ]
+      },
+      "date": {
+       "text": "Jun 2025 – now",
+       "lines": [
+        9
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Planned and ran 11 social campaigns and grew followers by 25% in four months, beating the department's quarterly target.",
+        "lines": [
+         10,
+         11
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Content Contributor, Bamboo Cloud",
+       "lines": [
+        12
+       ]
+      },
+      "date": {
+       "text": "Sep 2024 – May 2025",
+       "lines": [
+        12
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Edited more than 5 SEO articles on startups and personal finance and moved six to page one for their target keywords.",
+        "lines": [
+         13,
+         14
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Events Assistant, Mekong Analytics",
+       "lines": [
+        15
+       ]
+      },
+      "date": {
+       "text": "Jun 2024 – Aug 2024",
+       "lines": [
+        15
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Helped run two product experience events with about 600 guests, managing the guest list and gifts on site.",
+        "lines": [
+         16,
+         17
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "projects",
+    "title": {
+     "text": "PROJECTS",
+     "lines": [
+      18
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Summer campaign for a local shop",
+       "lines": [
+        19
+       ]
+      },
+      "date": {
+       "text": "2024",
+       "lines": [
+        19
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Designed a simple identity and a four-week posting plan that raised order messages through the shop page by 27%.",
+        "lines": [
+         20,
+         21
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Results and lessons: portfolio.example.com/mai-tran",
+        "lines": [
+         22
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Student career podcast",
+       "lines": [
+        23
+       ]
+      },
+      "date": {
+       "text": "2023 – 2024",
+       "lines": [
+        23
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Produced 12 interviews with working people, averaging 800 listens per episode across platforms.",
+        "lines": [
+         24
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Ran recording, editing and publishing with three classmates.",
+        "lines": [
+         25
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "EDUCATION",
+     "lines": [
+      26
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Hanoi University of Science and Technology, BA in Marketing",
+       "lines": [
+        27
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        27
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "GPA 3.3/4.0. Merit scholarship for three terms in a row.",
+        "lines": [
+         28
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "SKILLS",
+     "lines": [
+      29
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4).",
+      "lines": [
+       30,
+       31
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "ACTIVITIES",
+     "lines": [
+      32
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "President of the university creative media club, coordinating 24 members and six activities each semester.",
+      "lines": [
+       33,
+       34
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Led the organising committee of a campus job fair with more than 2,000 students and 45 employers.",
+      "lines": [
+       35,
+       36
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

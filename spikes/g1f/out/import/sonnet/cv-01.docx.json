@@ -1,0 +1,244 @@
+{
+ "id": "cv-01",
+ "format": "docx",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 3128,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1547,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.021726,
+ "ms": 8386,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Nguyễn Thuỳ Linh",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "linh.nguyen@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "091 100 4000",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận Bình Thạnh, TP. Hồ Chí Minh",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/nguyen-thuy-linh",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "Giới thiệu",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Cử nhân Marketing yêu thích kể chuyện thương hiệu bằng dữ liệu, có kinh nghiệm vận hành kênh mạng xã hội và nội dung ngắn. Làm việc tốt trong môi trường thay đổi nhanh, quen phối.",
+      "lines": [
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "Kinh nghiệm làm việc",
+     "lines": [
+      5
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Thực tập sinh Marketing, Lumière Việt Nam",
+       "lines": [
+        6
+       ]
+      },
+      "date": {
+       "text": "06/2025 – nay",
+       "lines": [
+        6
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Lên kế hoạch và triển khai 6 chiến dịch mạng xã hội, tăng 18% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban.",
+        "lines": [
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Viết kịch bản TikTok hằng tuần; 3 video đạt hơn 100.000 lượt xem, trong đó một video được đối tác thương hiệu chia sẻ lại.",
+        "lines": [
+         8
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Phối hợp với đội thiết kế và bán hàng để chuẩn bị nội dung ra mắt bộ sưu tập thu đông, đảm bảo đúng tiến độ và ngân sách được duyệt.",
+        "lines": [
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Cộng tác viên nội dung, Nami Labs",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "09/2024 – 05/2025",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Biên tập hơn 2 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu.",
+        "lines": [
+         11
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Xây dựng quy trình kiểm duyệt nội dung giúp giảm thời gian xuất bản trung bình từ năm ngày xuống còn hai ngày.",
+        "lines": [
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Trợ lý sự kiện, Kite Studio",
+       "lines": [
+        13
+       ]
+      },
+      "date": {
+       "text": "06/2024 – 08/2024",
+       "lines": [
+        13
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ.",
+        "lines": [
+         14
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Thu thập phản hồi của khách bằng biểu mẫu trực tuyến và tổng hợp thành báo cáo một trang cho trưởng nhóm.",
+        "lines": [
+         15
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "Học vấn",
+     "lines": [
+      16
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Kinh tế TP. Hồ Chí Minh, Cử nhân Marketing",
+       "lines": [
+        17
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        17
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,2/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         18
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "Kỹ năng",
+     "lines": [
+      19
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4).",
+      "lines": [
+       20
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

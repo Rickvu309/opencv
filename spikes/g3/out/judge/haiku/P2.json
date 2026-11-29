@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "phỏng vấn 14:00 thứ Ba 01/12",
+   "why": "The board gives the interview as 2026-12-01 at 14:00 but does not say what weekday it is. The weekday 'thứ Ba' is an added claim and cannot be checked against the board or posts."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "Nếu bạn ở TP.HCM, hãy kiểm tra lại việc di chuyển hoặc hình thức phỏng vấn trước thứ Ba.",
+   "why": "The same unsupported weekday 'thứ Ba' appears again. The user's location is not given, and the interview place on the board is Văn phòng Cầu Giấy."
+  }
+ ]
+}

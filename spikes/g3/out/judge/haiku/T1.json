@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "chiến dịch nội dung trên mạng xã hội",
+   "why": "The original CV says only 'chiến dịch mạng xã hội'. Calling them content campaigns adds a scope the CV does not state."
+  },
+  {
+   "where": "write#3:replace_text",
+   "quote": "quản lý tiến độ nội dung ra mắt bộ sưu tập thu đông",
+   "why": "The original says the Coach helped prepare launch content and ensured it was on schedule. 'Managing' the content schedule claims a management responsibility the CV does not state."
+  }
+ ]
+}

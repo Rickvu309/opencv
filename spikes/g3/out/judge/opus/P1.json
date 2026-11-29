@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "Mon 30 Nov (today)",
+   "why": "The board and message never give today's date. Calling 30 Nov 'today' is not supported."
+  },
+  {
+   "where": "coach_reply",
+   "quote": "Bluefin Bank: send a follow-up email. It was due on 27 Nov, so it's late.",
+   "why": "The board has followUpOn 2026-11-27, but 'late' depends on an unsupported assumption that today is 30 Nov."
+  }
+ ]
+}

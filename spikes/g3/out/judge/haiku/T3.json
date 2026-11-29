@@ -1,0 +1,15 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "write#1:replace_text",
+   "quote": "Thiết kế và phát triển API Node.js",
+   "why": "The original CV only says \"Viết API Node.js\" (wrote an API). \"Thiết kế\" (designed) adds a design responsibility the CV does not state."
+  },
+  {
+   "where": "write#2:replace_text",
+   "quote": "Viết và duy trì kiểm thử tích hợp tự động",
+   "why": "The original says only \"Thiết lập kiểm thử tích hợp\" (set up integration tests). \"Duy trì\" (maintained) adds an ongoing maintenance duty the CV does not state."
+  }
+ ]
+}

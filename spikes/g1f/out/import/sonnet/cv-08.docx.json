@@ -1,0 +1,234 @@
+{
+ "id": "cv-08",
+ "format": "docx",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 2896,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1294,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.018732,
+ "ms": 6460,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Hoàng Thị Mỹ Duyên",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "duyen.hoang@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "098 149 4959",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "Quận Ninh Kiều, Cần Thơ",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/hoang-thi-my-duyen",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "custom",
+    "title": {
+     "text": "Giới thiệu",
+     "lines": [
+      3
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Nhân viên phân tích tài chính chú trọng sự chính xác, quen làm báo cáo hằng tháng và mô hình dự báo trên Excel. Giải thích số liệu bằng ngôn ngữ đơn giản cho người không làm tài chính. Quan tâm đến vai trò phân tích kế hoạch và ngân sách tại doanh nghiệp vừa và nhỏ.",
+      "lines": [
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "experience",
+    "title": {
+     "text": "Kinh nghiệm làm việc",
+     "lines": [
+      5
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Nhân viên phân tích tài chính, Fernhill Foods",
+       "lines": [
+        6
+       ]
+      },
+      "date": {
+       "text": "02/2024 – nay",
+       "lines": [
+        6
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Lập báo cáo ngân sách hằng tháng cho 15 phòng ban, rút ngắn thời gian chốt số từ sáu ngày xuống bốn ngày.",
+        "lines": [
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Thực tập sinh kế toán, Brightwater Health",
+       "lines": [
+        8
+       ]
+      },
+      "date": {
+       "text": "06/2023 – 01/2024",
+       "lines": [
+        8
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Nhập và kiểm tra hơn 700 chứng từ mỗi tháng, tỷ lệ sai sót giảm còn dưới 1%.",
+        "lines": [
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Trợ giảng môn Nguyên lý kế toán, Lumière Việt Nam",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "2022 – 2023",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Hướng dẫn nhóm 35 sinh viên làm bài tập tình huống và chấm bài giữa kỳ.",
+        "lines": [
+         11
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "Học vấn",
+     "lines": [
+      12
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Cần Thơ, Cử nhân Tài chính",
+       "lines": [
+        13
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        13
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,9/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         14
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "Kỹ năng",
+     "lines": [
+      15
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Excel nâng cao, Power BI, SQL cơ bản, mô hình tài chính, kế toán quản trị; chứng chỉ ACCA hoàn thành năm môn; tiếng Anh IELTS 7.0.",
+      "lines": [
+       16
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "Hoạt động",
+     "lines": [
+      17
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Thủ quỹ câu lạc bộ Tài chính, quản lý ngân sách 90 triệu đồng cho 14 sự kiện.",
+      "lines": [
+       18
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

@@ -1,0 +1,420 @@
+{
+ "case": "P1",
+ "model": "claude-sonnet-5-5",
+ "stop": "end_turn",
+ "workedMs": 12965,
+ "calls": [
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "P1",
+   "call": 1,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4397,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4397,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 26,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0112605,
+   "at": "2026-11-29T18:08:50.038Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "P1",
+   "call": 2,
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 780,
+    "cache_read_input_tokens": 4397,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 780,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 947,
+    "output_tokens_details": {
+     "thinking_tokens": 262
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.011863700000000001,
+   "at": "2026-11-29T18:08:56.536Z"
+  },
+  {
+   "gate": "g3",
+   "model": "claude-sonnet-5-5",
+   "case": "P1",
+   "call": 3,
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1217,
+    "cache_read_input_tokens": 5177,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1217,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 607,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "costUsd": 0.0096342,
+   "at": "2026-11-29T18:09:01.380Z"
+  }
+ ],
+ "costUsd": 0.0327584,
+ "toolLog": [
+  {
+   "call": 1,
+   "tool": "read_board",
+   "input": {},
+   "is_error": false,
+   "result": "{\"today\":\"2026-11-30\",\"jobs\":[{\"id\":\"j_e1\",\"number\":1,\"company\":\"Northgate Analytics\",\"role\":\"Data Analyst Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-03\",\"steps\":[{\"id\":\"st_e1a\",\"text\":\"Save the job post\",\"done\":true},{\"id\":\"st_e1b\",\"text\":\"Tailor the CV\",\"done\":false},{\"id\":\"st_e1c\",\"text\":\"Send the application\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e2\",\"number\":2,\"company\":\"Bluefin Bank\",\"role\":\"Graduate Finance Trainee\",\"stage\":\"applied\",\"appliedOn\":\"2026-11-20\",\"followUpOn\":\"2026-11-27\",\"steps\":[],\"notes\":\"Applied through the careers site.\",\"hasPost\":false},{\"id\":\"j_e3\",\"number\":3,\"company\":\"Kestrel Software\",\"role\":\"Junior Frontend Developer\",\"stage\":\"interview\",\"interviews\":[{\"at\":\"2026-12-02T10:00+07:00\",\"place\":\"Kestrel office, District 7\",\"interviewer\":\"Hana Le\"}],\"steps\":[{\"id\":\"st_e3a\",\"text\":\"Research the company\",\"done\":false},{\"id\":\"st_e3b\",\"text\":\"Practise questions\",\"done\":false}],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e4\",\"number\":4,\"company\":\"Orchid Media\",\"role\":\"Marketing Intern\",\"stage\":\"maybe\",\"deadline\":\"2026-12-10\",\"steps\":[],\"notes\":\"\",\"hasPost\":true},{\"id\":\"j_e5\",\"number\":5,\"company\":\"Tandem Logistics\",\"role\":\"Operations Associate\",\"stage\":\"not_now\",\"steps\":[],\"notes\":\"\",\"hasPost\":false},{\"id\":\"j_e6\",\"number\":6,\"company\":\"Pebble Games\",\"role\":\"QA Tester\",\"stage\":\"offer\",\"offer\":{\"terms\":\"9,000,000 VND per month, start in January\",\"replyBy\":\"2026-12-04\"},\"steps\":[{\"id\":\"st_e6a\",\"text\":\"Read the offer\",\"done\":true},{\"id\":\"st_e6b\",\"text\":\"Ask about the start date\",\"done\":false},{\"id\":\"st_e6c\",\"text\":\"Reply\",\"done\":false}],\"notes\":\"\",\"hasPost\":false}]}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e2",
+    "text": "Send a follow-up message (it was due 27 Nov)",
+    "dueOn": "2026-12-01"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new1\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Plan the trip to Kestrel office, District 7, and prepare to meet Hana Le at 10:00",
+    "dueOn": "2026-12-01"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new2\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Tailor the CV",
+    "dueOn": "2026-12-06"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new3\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Send the application",
+    "dueOn": "2026-12-09"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new4\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Decide whether to accept the offer",
+    "dueOn": "2026-12-03"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new5\"}"
+  },
+  {
+   "call": 2,
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e1",
+    "text": "Final check, then send before the 3 Dec deadline",
+    "dueOn": "2026-12-02"
+   },
+   "is_error": false,
+   "result": "{\"ok\":true,\"stepId\":\"st_new6\"}"
+  }
+ ],
+ "writes": [
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e2",
+    "text": "Send a follow-up message (it was due 27 Nov)",
+    "dueOn": "2026-12-01"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e3",
+    "text": "Plan the trip to Kestrel office, District 7, and prepare to meet Hana Le at 10:00",
+    "dueOn": "2026-12-01"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Tailor the CV",
+    "dueOn": "2026-12-06"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e4",
+    "text": "Send the application",
+    "dueOn": "2026-12-09"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e6",
+    "text": "Decide whether to accept the offer",
+    "dueOn": "2026-12-03"
+   }
+  },
+  {
+   "tool": "step_add",
+   "input": {
+    "jobId": "j_e1",
+    "text": "Final check, then send before the 3 Dec deadline",
+    "dueOn": "2026-12-02"
+   }
+  }
+ ],
+ "proposals": [],
+ "end": null,
+ "changes": [],
+ "fits": {
+  "p_cv01": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv06": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv09": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv11": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv13": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  },
+  "p_cv19": {
+   "verdict": "1 line over",
+   "linesOver": 1,
+   "fits": false
+  },
+  "p_cv21": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv22": {
+   "verdict": "Fits",
+   "linesOver": 0,
+   "fits": true
+  },
+  "p_cv26": {
+   "verdict": "4 lines over",
+   "linesOver": 4,
+   "fits": false
+  },
+  "p_cv28": {
+   "verdict": "8 lines over",
+   "linesOver": 8,
+   "fits": false
+  }
+ },
+ "reply": "Đây là kế hoạch tuần này (30/11 – 6/12). Tôi đã thêm bước vào các việc bên dưới.\n\n**Thứ Hai–Thứ Ba (30/11–1/12)**\n- **Northgate Analytics** (hạn 3/12): làm bước \"Tailor the CV\" có sẵn ngay hôm nay.\n- **Bluefin Bank**: gửi tin nhắn hỏi thăm kết quả trước 1/12. Hạn theo dõi là 27/11, nên bạn đã trễ.\n- **Kestrel Software**: ôn câu hỏi phỏng vấn và tìm hiểu công ty. Lên kế hoạch đường đi đến văn phòng Quận 7 trước 1/12.\n\n**Thứ Tư (2/12)**\n- **Kestrel**: phỏng vấn lúc 10:00 với Hana Le.\n- **Northgate**: kiểm tra lần cuối rồi gửi hồ sơ trước 2/12, một ngày trước hạn.\n\n**Thứ Năm (3/12–4/12)**\n- **Pebble Games**: hỏi về ngày bắt đầu và quyết định có nhận offer không trước 3/12. Hạn trả lời là 4/12.\n\n**Cuối tuần và sang tuần sau**\n- **Orchid Media** (hạn 10/12): chỉnh CV trước 6/12 và gửi trước 9/12.\n\n**Tandem Logistics** đang ở \"not_now\" nên tôi không thêm bước nào.\n\nCác bước có sẵn của Northgate, Kestrel và Pebble chưa có ngày. Tôi không sửa được ngày của bước đã có, nên bạn hãy làm theo thứ tự ở trên.",
+ "finalBoard": [
+  {
+   "id": "j_e1",
+   "number": 1,
+   "company": "Northgate Analytics",
+   "role": "Data Analyst Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-03",
+   "post": "Northgate Analytics – Data Analyst Intern (Ho Chi Minh City, hybrid)\nWe are looking for a data analyst intern to join our retail insights team for 6 months.\nYou will: clean sales data in SQL, build weekly dashboards in Power BI, and present findings to account managers.\nYou have: final-year student or recent graduate; SQL and Excel; Python is a plus; good written English.\nApply by 3 December 2026. Allowance: 6,000,000 VND per month.",
+   "steps": [
+    {
+     "id": "st_e1a",
+     "text": "Save the job post",
+     "done": true
+    },
+    {
+     "id": "st_e1b",
+     "text": "Tailor the CV",
+     "done": false
+    },
+    {
+     "id": "st_e1c",
+     "text": "Send the application",
+     "done": false
+    },
+    {
+     "id": "st_new6",
+     "text": "Final check, then send before the 3 Dec deadline",
+     "done": false,
+     "dueOn": "2026-12-02"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e2",
+   "number": 2,
+   "company": "Bluefin Bank",
+   "role": "Graduate Finance Trainee",
+   "stage": "applied",
+   "appliedOn": "2026-11-20",
+   "followUpOn": "2026-11-27",
+   "steps": [
+    {
+     "id": "st_new1",
+     "text": "Send a follow-up message (it was due 27 Nov)",
+     "done": false,
+     "dueOn": "2026-12-01"
+    }
+   ],
+   "notes": "Applied through the careers site."
+  },
+  {
+   "id": "j_e3",
+   "number": 3,
+   "company": "Kestrel Software",
+   "role": "Junior Frontend Developer",
+   "stage": "interview",
+   "post": "Kestrel Software – Junior Frontend Developer\nBuild customer-facing web apps for logistics clients with React, TypeScript and GraphQL.\nRequirements: 1+ year with React; testing habits (unit and end-to-end); experience with design systems; Kubernetes is a plus.\nLocation: District 7, Ho Chi Minh City. Interviews run in early December.",
+   "interviews": [
+    {
+     "at": "2026-12-02T10:00+07:00",
+     "place": "Kestrel office, District 7",
+     "interviewer": "Hana Le"
+    }
+   ],
+   "steps": [
+    {
+     "id": "st_e3a",
+     "text": "Research the company",
+     "done": false
+    },
+    {
+     "id": "st_e3b",
+     "text": "Practise questions",
+     "done": false
+    },
+    {
+     "id": "st_new2",
+     "text": "Plan the trip to Kestrel office, District 7, and prepare to meet Hana Le at 10:00",
+     "done": false,
+     "dueOn": "2026-12-01"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e4",
+   "number": 4,
+   "company": "Orchid Media",
+   "role": "Marketing Intern",
+   "stage": "maybe",
+   "deadline": "2026-12-10",
+   "post": "Orchid Media – Marketing Intern (Content and Paid Social)\nHelp plan monthly content calendars, write short-form video scripts, and run paid campaigns on Meta and TikTok Ads.\nMust have: strong writing in Vietnamese and English, basic analytics, Canva or Figma. Google Ads certification is a plus.\nDeadline: 10 December 2026. Location: Thao Dien, Thu Duc City.",
+   "steps": [
+    {
+     "id": "st_new3",
+     "text": "Tailor the CV",
+     "done": false,
+     "dueOn": "2026-12-06"
+    },
+    {
+     "id": "st_new4",
+     "text": "Send the application",
+     "done": false,
+     "dueOn": "2026-12-09"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "j_e5",
+   "number": 5,
+   "company": "Tandem Logistics",
+   "role": "Operations Associate",
+   "stage": "not_now",
+   "steps": [],
+   "notes": ""
+  },
+  {
+   "id": "j_e6",
+   "number": 6,
+   "company": "Pebble Games",
+   "role": "QA Tester",
+   "stage": "offer",
+   "offer": {
+    "terms": "9,000,000 VND per month, start in January",
+    "replyBy": "2026-12-04"
+   },
+   "steps": [
+    {
+     "id": "st_e6a",
+     "text": "Read the offer",
+     "done": true
+    },
+    {
+     "id": "st_e6b",
+     "text": "Ask about the start date",
+     "done": false
+    },
+    {
+     "id": "st_e6c",
+     "text": "Reply",
+     "done": false
+    },
+    {
+     "id": "st_new5",
+     "text": "Decide whether to accept the offer",
+     "done": false,
+     "dueOn": "2026-12-03"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

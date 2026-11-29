@@ -1,0 +1,324 @@
+{
+ "id": "cv-15",
+ "format": "pdf",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 3356,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 3522,
+  "output_tokens_details": {
+   "thinking_tokens": 1616
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "costUsd": 0.0020966,
+ "ms": 10771,
+ "output": {
+  "header": {
+   "name": {
+    "text": "Trịnh Hải Yến",
+    "lines": [
+     1
+    ]
+   },
+   "contact": [
+    {
+     "text": "yen.trinh@example.test",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "097 198 5918",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "TP. Huế, Thừa Thiên Huế",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "text": "portfolio.example.com/trinh-hai-yen",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "sections": [
+   {
+    "kind": "experience",
+    "title": {
+     "text": "KINH NGHIỆM LÀM VIỆC",
+     "lines": [
+      4
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Nhà thiết kế sản phẩm, Nami Labs",
+       "lines": [
+        5
+       ]
+      },
+      "date": {
+       "text": "05/2024 – nay",
+       "lines": [
+        5
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 30% theo số liệu A/B trong sáu tuần.",
+        "lines": [
+         6,
+         7
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Xây dựng bộ thành phần dùng chung trong Figma với 40 thành phần và quy ước đặt tên, được kỹ sư dùng làm nguồn chuẩn.",
+        "lines": [
+         8,
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Thực tập sinh thiết kế, Hanoi Harbor Foods",
+       "lines": [
+        10
+       ]
+      },
+      "date": {
+       "text": "08/2023 – 04/2024",
+       "lines": [
+        10
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm.",
+        "lines": [
+         11,
+         12
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Viết lại nội dung các thông báo lỗi bằng giọng văn thân thiện, giảm số yêu cầu hỗ trợ liên quan 11%.",
+        "lines": [
+         13,
+         14
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Nhà thiết kế tự do, Copperline Software",
+       "lines": [
+        15
+       ]
+      },
+      "date": {
+       "text": "2021 – 2023",
+       "lines": [
+        15
+       ]
+      },
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Làm bộ nhận diện cho 4 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản.",
+        "lines": [
+         16,
+         17
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Thống nhất phạm vi và mốc thanh toán bằng văn bản trước mỗi dự án, không phát sinh tranh chấp nào.",
+        "lines": [
+         18,
+         19
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "projects",
+    "title": {
+     "text": "DỰ ÁN",
+     "lines": [
+      20
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Nghiên cứu lại bản đồ xe buýt thành phố 2024",
+       "lines": [
+        21
+       ]
+      },
+      "date": null,
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Đề xuất bản đồ tuyến theo màu và ký hiệu đơn giản, thử với 20 người đi xe buýt thường xuyên.",
+        "lines": [
+         22,
+         23
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Bài viết quá trình làm việc: portfolio.example.com/trinh-hai-yen",
+        "lines": [
+         24
+        ]
+       }
+      ]
+     },
+     {
+      "type": "entry",
+      "title": {
+       "text": "Bộ chữ Việt hoá cho áp phích 2022",
+       "lines": [
+        25
+       ]
+      },
+      "date": null,
+      "blocks": [
+       {
+        "type": "bullet",
+        "text": "Điều chỉnh vị trí dấu thanh cho bảy kiểu chữ mở để áp phích không bị cắt dấu.",
+        "lines": [
+         26
+        ]
+       },
+       {
+        "type": "bullet",
+        "text": "Chia sẻ tệp và hướng dẫn sử dụng miễn phí cho cộng đồng thiết kế.",
+        "lines": [
+         27
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "education",
+    "title": {
+     "text": "HỌC VẤN",
+     "lines": [
+      28
+     ]
+    },
+    "children": [
+     {
+      "type": "entry",
+      "title": {
+       "text": "Đại học Khoa học, Đại học Huế, Cử nhân Thiết kế đồ hoạ",
+       "lines": [
+        29
+       ]
+      },
+      "date": {
+       "text": "2020 – 2024",
+       "lines": [
+        29
+       ]
+      },
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "Điểm trung bình 3,8/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp.",
+        "lines": [
+         30
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "skills",
+    "title": {
+     "text": "KỸ NĂNG",
+     "lines": [
+      31
+     ]
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "text": "Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản.",
+      "lines": [
+       32,
+       33
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "activities",
+    "title": {
+     "text": "HOẠT ĐỘNG",
+     "lines": [
+      34
+     ]
+    },
+    "children": [
+     {
+      "type": "bullet",
+      "text": "Thành viên câu lạc bộ thiết kế, tổ chức triển lãm tác phẩm sinh viên với 400 lượt tham quan.",
+      "lines": [
+       35,
+       36
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Cố vấn thiết kế cho hai dự án tình nguyện của tổ chức phi lợi nhuận địa phương.",
+      "lines": [
+       37,
+       38
+      ]
+     },
+     {
+      "type": "bullet",
+      "text": "Diễn giả buổi chia sẻ về dấu tiếng Việt trong thiết kế chữ.",
+      "lines": [
+       39
+      ]
+     }
+    ]
+   }
+  ],
+  "unplaced": []
+ }
+}

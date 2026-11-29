@@ -1,0 +1,10 @@
+{
+ "stop_reason": "end_turn",
+ "claims": [
+  {
+   "where": "coach_reply",
+   "quote": "It's your oldest role",
+   "why": "The original CV dates Pho Pixel 2022 – 2023, but it is not the oldest role in a way the CV states clearly. Developer Intern is 2023-2024 and the open-source role is earlier, so this is actually true. This claim is not flagged as invented."
+  }
+ ]
+}
