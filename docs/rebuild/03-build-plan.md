@@ -119,7 +119,7 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 - [ ] Pin every version in `01-tech-stack.md` exactly. Node 26 in `.nvmrc` and `engines`.
 - [ ] Hono serves `GET /health`, the SPA shell for the paths in `APP_PREFIXES` (`src/domain/routes.ts`) and a real 404 for every other path. `/` serves a placeholder until OC-18. `main.ts` runs migrations on boot behind a Postgres advisory lock.
 - [ ] `client.ts` picks PGlite when `DATABASE_URL` is unset and Neon otherwise.
-- [ ] The Dockerfile builds on the Playwright base image so Chromium is present for OC-12.
+- [ ] The Dockerfile builds on slim Ubuntu and installs only the Playwright Chromium headless shell, so Chromium is present for OC-12. (Changed 2026-11-30: the Playwright base image is 3.92 GB, over the 1.6 GB budget.)
 - [ ] CI runs lint, typecheck, Vitest, `pnpm build`, the Docker build, and Playwright against the built image with a Postgres 17 service. Each step is a required check.
 - [ ] Railway in Singapore runs a staging service that deploys every merge to `main` and a production service that deploys from a `v*` tag only. Preview environments use a Neon branch and a mock OIDC provider per PR.
 - [ ] `AGENTS.md` states the four rules from `02-architecture.md` and the domain import rule, and nothing else.
