@@ -16,6 +16,8 @@ services:
   app:
     build:
       context: ../..
+      args:
+        VITE_DEV_KIT: "1"
     depends_on:
       postgres:
         condition: service_healthy

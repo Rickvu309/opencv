@@ -33,6 +33,7 @@ FROM node AS pnpm
 RUN npm install -g pnpm@12.23.0 && rm -rf /root/.npm
 
 FROM pnpm AS build
+ARG VITE_DEV_KIT
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
