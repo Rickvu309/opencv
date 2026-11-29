@@ -1,0 +1,20 @@
+{
+  "name": "candidate-3",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.web.json && node scripts/check-web-closure.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "private": true
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/stubs",
+    "src/kernel",
+    "src/*/shared.ts",
+    "src/usage/web-usage.ts"
+  ]
+}
