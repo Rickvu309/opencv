@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1c fit parity</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1b1f;--mut:#6b6b70;--line:#d4d4d8;--ok:#1f7a45;--bad:#c93c3c}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--fg:#ececee;--mut:#9a9aa2;--line:#3a3a40;--ok:#4cc38a;--bad:#ff7b7b}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+p{margin:4px 0 12px;color:var(--mut)}
+button{font:inherit;padding:10px 16px;margin:0 8px 8px 0;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+button.primary{background:var(--fg);color:var(--bg)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+#env,#status{font-size:13px;color:var(--mut);word-break:break-word}
+textarea{width:100%;height:120px;font:12px monospace;margin-top:8px;box-sizing:border-box}
+.scroll{overflow-x:auto}
+iframe{position:absolute;left:-10000px;top:0;width:794px;height:1200px;border:0}
+</style>
+</head>
+<body>
+<h1>G1c fit parity</h1>
+<p>Measures all 30 CVs in this browser. Run it, then press Copy results and paste the JSON back.</p>
+<button class="primary" id="run">Measure all</button>
+<button id="copy" disabled>Copy results</button>
+<div id="status">Loading corpus</div>
+<div id="env"></div>
+<div class="scroll"><table id="tbl"><thead><tr><th>CV</th><th>Class</th><th>Height px</th><th>Limit px</th><th>Over px</th><th>Lines over</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+<textarea id="out" readonly placeholder="Results JSON appears here" aria-label="Results JSON"></textarea>
+<iframe id="frame" title="measure frame"></iframe>
+<script type="module" src="app.js"></script>
+</body>
+</html>

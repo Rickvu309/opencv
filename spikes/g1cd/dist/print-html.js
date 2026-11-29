@@ -1,0 +1,93 @@
+export const A4_PX = { w: 794, h: 1122 };
+
+const FONT_STACK = {
+  "inter": '"Inter", sans-serif',
+  "be-vietnam-pro": '"Be Vietnam Pro", sans-serif',
+};
+const SIZE_PX = { 10: 13, 10.5: 14, 11: 15, 12: 16 };
+const LINE_RATIO = {
+  "inter": { roomy: 1.65, normal: 1.5, compact: 1.4 },
+  "be-vietnam-pro": { roomy: 1.8, normal: 1.65, compact: 1.55 },
+};
+const MARGIN_PX = { wide: { x: 96, y: 80 }, normal: { x: 88, y: 72 }, narrow: { x: 72, y: 56 } };
+
+export function layoutOf(design) {
+  const fs = SIZE_PX[design.size];
+  const lh = Math.round(fs * LINE_RATIO[design.font][design.density]);
+  const m = MARGIN_PX[design.margins];
+  return {
+    fs,
+    lh,
+    padX: m.x,
+    padY: m.y,
+    contentW: A4_PX.w - 2 * m.x,
+    limitPx: A4_PX.h - 2 * m.y,
+    gap: Math.round(lh / 2),
+  };
+}
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function inline(x) {
+  if (typeof x === "string") return esc(x);
+  return x
+    .map((r) => (typeof r === "string" ? esc(r) : `<a href="${esc(r.href)}">${esc(r.text)}</a>`))
+    .join("");
+}
+
+function block(b) {
+  if (b.type === "paragraph") return `<p>${inline(b.inline)}</p>`;
+  const items = b.items.map((t) => `<li><span class="mark">•</span><span class="txt">${inline(t)}</span></li>`);
+  return `<ul>${items.join("")}</ul>`;
+}
+
+function entry(e) {
+  return (
+    `<div class="entry"><div class="head"><h3>${inline(e.title)}</h3>` +
+    `<span class="date">${esc(e.date)}</span></div>${e.blocks.map(block).join("")}</div>`
+  );
+}
+
+export function bodyHtml(doc) {
+  const head = `<header><h1>${esc(doc.header.name)}</h1><p class="contact">${inline(doc.header.contact)}</p></header>`;
+  const sections = doc.sections.map(
+    (s) =>
+      `<section><h2>${esc(s.title)}</h2>${s.children.map((c) => (c.type === "entry" ? entry(c) : block(c))).join("")}</section>`,
+  );
+  return `<div class="sheet" id="sheet"><div class="content" id="content">${head}${sections.join("")}</div></div>`;
+}
+
+export function printDocument(doc, opts = {}) {
+  const L = layoutOf(doc.design);
+  const base = opts.baseHref ? `<base href="${esc(opts.baseHref)}">` : "";
+  const vars =
+    `:root{--ff:${FONT_STACK[doc.design.font]};--fs:${L.fs}px;--lh:${L.lh}px;--gap:${L.gap}px;` +
+    `--pad-x:${L.padX}px;--pad-y:${L.padY}px;--content-w:${L.contentW}px;--content-limit:${L.limitPx}px}` +
+    `@page{size:A4;margin:${L.padY}px ${L.padX}px}`;
+  return (
+    `<!doctype html><html lang="${doc.lang}"><head><meta charset="utf-8">${base}` +
+    `<meta name="viewport" content="width=794">` +
+    `<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="template.css">` +
+    `<style>${vars}</style></head><body>${bodyHtml(doc)}</body></html>`
+  );
+}
+
+export function expectedWords(doc) {
+  const text = (x) => (typeof x === "string" ? x : x.map((r) => (typeof r === "string" ? r : r.text)).join(""));
+  const out = [doc.header.name, text(doc.header.contact)];
+  for (const s of doc.sections) {
+    out.push(s.title.toLocaleUpperCase(doc.lang));
+    for (const c of s.children) {
+      if (c.type === "entry") {
+        out.push(text(c.title), c.date);
+        for (const b of c.blocks) pushBlock(out, b, text);
+      } else pushBlock(out, c, text);
+    }
+  }
+  return out.join(" ").normalize("NFC").split(/\s+/).filter(Boolean);
+}
+
+function pushBlock(out, b, text) {
+  if (b.type === "paragraph") out.push(text(b.inline));
+  else for (const i of b.items) out.push("•", text(i));
+}
