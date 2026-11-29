@@ -15,6 +15,13 @@
       "when": 1795974419064,
       "tag": "0001_real_thunderbird",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795975768848,
+      "tag": "0002_auth",
+      "breakpoints": true
     }
   ]
 }
