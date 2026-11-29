@@ -1,0 +1,1148 @@
+{
+  "label": "PROXY: Playwright synthetic input. Does not count for G1a.",
+  "chromium": "159.0.8154.6",
+  "runs": [
+    {
+      "key": "A",
+      "tick": "off",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "key": "B",
+      "tick": "off",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "key": "C",
+      "tick": "off",
+      "driver": "unikey",
+      "expected": "đ|d",
+      "actual": "đ|d",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "key": "D",
+      "tick": "off",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "driver": "unikey",
+      "tick": "off",
+      "final": {
+        "stats": {
+          "nfc": true,
+          "nbsp": 0,
+          "blockCount": 31,
+          "versions": {
+            "client": 102,
+            "server": 102
+          }
+        },
+        "remote": {
+          "landed": 2,
+          "maxHoldMs": 1,
+          "holds": [
+            1
+          ],
+          "byReason": {
+            "composition": 0,
+            "backspace": 1
+          }
+        },
+        "jumps": 0,
+        "nfcFold": {
+          "fixes": 0,
+          "nbspFixes": 0
+        },
+        "versions": {
+          "client": 102,
+          "server": 102
+        }
+      }
+    },
+    {
+      "key": "A",
+      "tick": "other",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 11
+      },
+      "errors": []
+    },
+    {
+      "key": "B",
+      "tick": "other",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 16
+      },
+      "errors": []
+    },
+    {
+      "key": "C",
+      "tick": "other",
+      "driver": "unikey",
+      "expected": "đ|d",
+      "actual": "đ|d",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 21
+      },
+      "errors": []
+    },
+    {
+      "key": "D",
+      "tick": "other",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 26
+      },
+      "errors": []
+    },
+    {
+      "driver": "unikey",
+      "tick": "other",
+      "final": {
+        "stats": {
+          "nfc": true,
+          "nbsp": 0,
+          "blockCount": 31,
+          "versions": {
+            "client": 126,
+            "server": 126
+          }
+        },
+        "remote": {
+          "landed": 26,
+          "maxHoldMs": 0,
+          "holds": [],
+          "byReason": {
+            "composition": 0,
+            "backspace": 0
+          }
+        },
+        "jumps": 0,
+        "nfcFold": {
+          "fixes": 0,
+          "nbspFixes": 0
+        },
+        "versions": {
+          "client": 126,
+          "server": 126
+        }
+      }
+    },
+    {
+      "key": "A",
+      "tick": "same",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 11
+      },
+      "errors": []
+    },
+    {
+      "key": "B",
+      "tick": "same",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 16
+      },
+      "errors": []
+    },
+    {
+      "key": "C",
+      "tick": "same",
+      "driver": "unikey",
+      "expected": "đ|d",
+      "actual": "đ|d",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 20
+      },
+      "errors": []
+    },
+    {
+      "key": "D",
+      "tick": "same",
+      "driver": "unikey",
+      "expected": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 0,
+        "backspace": 0,
+        "landed": 25
+      },
+      "errors": []
+    },
+    {
+      "driver": "unikey",
+      "tick": "same",
+      "final": {
+        "stats": {
+          "nfc": true,
+          "nbsp": 0,
+          "blockCount": 31,
+          "versions": {
+            "client": 125,
+            "server": 125
+          }
+        },
+        "remote": {
+          "landed": 25,
+          "maxHoldMs": 0,
+          "holds": [],
+          "byReason": {
+            "composition": 0,
+            "backspace": 0
+          }
+        },
+        "jumps": 0,
+        "nfcFold": {
+          "fixes": 0,
+          "nbspFixes": 0
+        },
+        "versions": {
+          "client": 125,
+          "server": 125
+        }
+      }
+    },
+    {
+      "key": "A",
+      "tick": "off",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 24,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "key": "B",
+      "tick": "off",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 24,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "key": "C",
+      "tick": "off",
+      "driver": "composition",
+      "expected": "đ|d",
+      "actual": "đ|d",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 24,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "key": "D",
+      "tick": "off",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 29,
+        "backspace": 0,
+        "landed": 0
+      },
+      "errors": []
+    },
+    {
+      "driver": "composition",
+      "tick": "off",
+      "final": {
+        "stats": {
+          "nfc": true,
+          "nbsp": 0,
+          "blockCount": 31,
+          "versions": {
+            "client": 74,
+            "server": 74
+          }
+        },
+        "remote": {
+          "landed": 0,
+          "maxHoldMs": 0,
+          "holds": [],
+          "byReason": {
+            "composition": 29,
+            "backspace": 0
+          }
+        },
+        "jumps": 0,
+        "nfcFold": {
+          "fixes": 0,
+          "nbspFixes": 0
+        },
+        "versions": {
+          "client": 74,
+          "server": 74
+        }
+      }
+    },
+    {
+      "key": "A",
+      "tick": "other",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 53,
+        "backspace": 0,
+        "landed": 14
+      },
+      "errors": []
+    },
+    {
+      "key": "B",
+      "tick": "other",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 53,
+        "backspace": 0,
+        "landed": 19
+      },
+      "errors": []
+    },
+    {
+      "key": "C",
+      "tick": "other",
+      "driver": "composition",
+      "expected": "đ|d",
+      "actual": "đ|d",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 53,
+        "backspace": 0,
+        "landed": 24
+      },
+      "errors": []
+    },
+    {
+      "key": "D",
+      "tick": "other",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 62,
+        "backspace": 0,
+        "landed": 31
+      },
+      "errors": []
+    },
+    {
+      "driver": "composition",
+      "tick": "other",
+      "final": {
+        "stats": {
+          "nfc": true,
+          "nbsp": 0,
+          "blockCount": 31,
+          "versions": {
+            "client": 108,
+            "server": 108
+          }
+        },
+        "remote": {
+          "landed": 31,
+          "maxHoldMs": 322,
+          "holds": [
+            138,
+            167,
+            322,
+            97,
+            83,
+            179,
+            292,
+            226,
+            174,
+            231,
+            169,
+            133
+          ],
+          "byReason": {
+            "composition": 62,
+            "backspace": 0
+          }
+        },
+        "jumps": 0,
+        "nfcFold": {
+          "fixes": 0,
+          "nbspFixes": 0
+        },
+        "versions": {
+          "client": 108,
+          "server": 108
+        }
+      }
+    },
+    {
+      "key": "A",
+      "tick": "same",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 52,
+        "backspace": 0,
+        "landed": 14
+      },
+      "errors": []
+    },
+    {
+      "key": "B",
+      "tick": "same",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "actual": "Nguyễn Văn Tuần, Đại học Bách khoa, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 52,
+        "backspace": 0,
+        "landed": 19
+      },
+      "errors": []
+    },
+    {
+      "key": "C",
+      "tick": "same",
+      "driver": "composition",
+      "expected": "đ|d",
+      "actual": "đ|d",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 52,
+        "backspace": 0,
+        "landed": 23
+      },
+      "errors": []
+    },
+    {
+      "key": "D",
+      "tick": "same",
+      "driver": "composition",
+      "expected": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "actual": "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
+      "match": true,
+      "nfc": true,
+      "nbsp": 0,
+      "caretJumps": 0,
+      "hold": {
+        "composition": 59,
+        "backspace": 0,
+        "landed": 29
+      },
+      "errors": []
+    },
+    {
+      "driver": "composition",
+      "tick": "same",
+      "final": {
+        "stats": {
+          "nfc": true,
+          "nbsp": 0,
+          "blockCount": 31,
+          "versions": {
+            "client": 107,
+            "server": 107
+          }
+        },
+        "remote": {
+          "landed": 30,
+          "maxHoldMs": 315,
+          "holds": [
+            141,
+            159,
+            315,
+            100,
+            85,
+            171,
+            293,
+            225,
+            170,
+            219,
+            142,
+            105
+          ],
+          "byReason": {
+            "composition": 59,
+            "backspace": 0
+          }
+        },
+        "jumps": 0,
+        "nfcFold": {
+          "fixes": 0,
+          "nbspFixes": 0
+        },
+        "versions": {
+          "client": 107,
+          "server": 107
+        }
+      }
+    }
+  ],
+  "undo": [
+    {
+      "driver": "unikey",
+      "tick": "off",
+      "at": "2026-11-29T17:17:37.249Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " sinh",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "off",
+      "at": "2026-11-29T17:17:37.383Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " tập",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "off",
+      "at": "2026-11-29T17:17:37.515Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " thực",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "off",
+      "at": "2026-11-29T17:17:37.645Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " khoa,",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "other",
+      "at": "2026-11-29T17:17:47.000Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " sinh",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "other",
+      "at": "2026-11-29T17:17:47.127Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " tập",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "other",
+      "at": "2026-11-29T17:17:47.255Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " thực",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "other",
+      "at": "2026-11-29T17:17:47.386Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " khoa,",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "same",
+      "at": "2026-11-29T17:17:56.770Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " sinh",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "same",
+      "at": "2026-11-29T17:17:56.903Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " tập",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "same",
+      "at": "2026-11-29T17:17:57.034Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " thực",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "unikey",
+      "tick": "same",
+      "at": "2026-11-29T17:17:57.167Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " khoa,",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "off",
+      "at": "2026-11-29T17:18:09.174Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " sinh",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "off",
+      "at": "2026-11-29T17:18:09.306Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " tập",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "off",
+      "at": "2026-11-29T17:18:09.436Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " thực",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "off",
+      "at": "2026-11-29T17:18:09.566Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " khoa,",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "other",
+      "at": "2026-11-29T17:18:22.324Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " sinh",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "other",
+      "at": "2026-11-29T17:18:22.451Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " tập",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "other",
+      "at": "2026-11-29T17:18:22.577Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " thực",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "other",
+      "at": "2026-11-29T17:18:22.708Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " khoa,",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "same",
+      "at": "2026-11-29T17:18:35.453Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " sinh",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "same",
+      "at": "2026-11-29T17:18:35.586Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " tập",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "same",
+      "at": "2026-11-29T17:18:35.718Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " thực",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    },
+    {
+      "driver": "composition",
+      "tick": "same",
+      "at": "2026-11-29T17:18:35.847Z",
+      "changes": [
+        {
+          "block": "scr-a",
+          "removed": " khoa,",
+          "added": ""
+        }
+      ],
+      "removedWords": 1,
+      "oneWord": true,
+      "coachMarksBefore": 2,
+      "coachMarksAfter": 2
+    }
+  ],
+  "summary": {
+    "scripts": 24,
+    "exactText": 24,
+    "nfc": 24,
+    "caretJumpsTotal": 0,
+    "remoteStepsLandedWhileTyping": 31,
+    "heldByComposition": 150,
+    "heldByBackspace": 1,
+    "backspaceHold": {
+      "heldNow": true,
+      "appliedInFrame": 0,
+      "caughtUpAfterFrame": true
+    },
+    "boundary": {
+      "nfdAndNbspTyped": {
+        "stored": "Nguyễn Tuấn ok",
+        "storedIsNfc": true,
+        "hasNbsp": false,
+        "folded": {
+          "fixes": 2,
+          "nbspFixes": 1
+        },
+        "synced": true
+      },
+      "pasteNfdAndDuplicateIds": {
+        "ids": 31,
+        "uniqueIds": 31,
+        "allNfc": true,
+        "missingIds": 0,
+        "synced": true,
+        "tail": [
+          [
+            "bg17s5",
+            "IME scripts"
+          ],
+          [
+            "scr-a",
+            "Nguyễn Tuấn ok"
+          ],
+          [
+            "scr-b",
+            "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh"
+          ],
+          [
+            "bk159x",
+            "Đại học Bách khoa"
+          ],
+          [
+            "bipn9e",
+            "second"
+          ],
+          [
+            "scr-d",
+            "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh"
+          ]
+        ]
+      },
+      "enterSplitIds": {
+        "ids": 32,
+        "uniqueIds": 32,
+        "missingIds": 0
+      }
+    },
+    "undoChecks": 24,
+    "undoRemovedOneWord": 24,
+    "failures": []
+  },
+  "boundary": {
+    "nfdAndNbspTyped": {
+      "stored": "Nguyễn Tuấn ok",
+      "storedIsNfc": true,
+      "hasNbsp": false,
+      "folded": {
+        "fixes": 2,
+        "nbspFixes": 1
+      },
+      "synced": true
+    },
+    "pasteNfdAndDuplicateIds": {
+      "ids": 31,
+      "uniqueIds": 31,
+      "allNfc": true,
+      "missingIds": 0,
+      "synced": true,
+      "tail": [
+        [
+          "bg17s5",
+          "IME scripts"
+        ],
+        [
+          "scr-a",
+          "Nguyễn Tuấn ok"
+        ],
+        [
+          "scr-b",
+          "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh"
+        ],
+        [
+          "bk159x",
+          "Đại học Bách khoa"
+        ],
+        [
+          "bipn9e",
+          "second"
+        ],
+        [
+          "scr-d",
+          "Nguyễn Văn Tuấn, Đại học Bách khoa, thực tập sinh"
+        ]
+      ]
+    },
+    "enterSplitIds": {
+      "ids": 32,
+      "uniqueIds": 32,
+      "missingIds": 0
+    }
+  },
+  "backspaceHold": {
+    "heldNow": true,
+    "appliedInFrame": 0,
+    "caughtUpAfterFrame": true
+  }
+}

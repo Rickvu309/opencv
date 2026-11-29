@@ -1,0 +1,32 @@
+{
+  "name": "opencv-spike-g1",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test:g1b": "node test/g1b.property.mjs",
+    "measure:g1e": "node measure/g1e.mjs",
+    "proxy:g1a": "node measure/g1a-proxy.mjs",
+    "all": "node run-all.mjs"
+  },
+  "dependencies": {
+    "@handlewithcare/prosemirror-suggest-changes": "0.1.8",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extension-bold": "3.35.1",
+    "@tiptap/extension-italic": "3.35.1",
+    "@tiptap/extension-underline": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "prosemirror-collab": "1.3.1",
+    "prosemirror-view": "1.44.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "vite": "8.4.0"
+  },
+  "overrides": {
+    "prosemirror-view": "1.44.0"
+  }
+}

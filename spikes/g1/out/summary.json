@@ -1,0 +1,71 @@
+{
+  "steps": [
+    {
+      "name": "build",
+      "status": 0
+    },
+    {
+      "name": "g1b property test",
+      "status": 0
+    },
+    {
+      "name": "g1a proxy (does not count)",
+      "status": 0
+    },
+    {
+      "name": "g1e keystroke cost",
+      "status": 0
+    }
+  ],
+  "g1b": {
+    "passed": true,
+    "runs": 1000,
+    "failedClauses": {}
+  },
+  "g1aProxy": {
+    "scripts": 24,
+    "exactText": 24,
+    "nfc": 24,
+    "caretJumpsTotal": 0,
+    "remoteStepsLandedWhileTyping": 31,
+    "heldByComposition": 152,
+    "heldByBackspace": 1,
+    "backspaceHold": {
+      "heldNow": true,
+      "appliedInFrame": 0,
+      "caughtUpAfterFrame": true
+    },
+    "undoChecks": 24,
+    "undoRemovedOneWord": 24,
+    "failures": []
+  },
+  "g1ePrimary": [
+    {
+      "label": "primary-4x-fill2-run1",
+      "editorP50": 3.4,
+      "editorP95": 5.1,
+      "bareP50": 2.6,
+      "bareP95": 4.2,
+      "deltaP50": 0.8,
+      "deltaP95": 0.9
+    },
+    {
+      "label": "primary-4x-fill2-run2",
+      "editorP50": 3.7,
+      "editorP95": 6.4,
+      "bareP50": 2.6,
+      "bareP95": 4.7,
+      "deltaP50": 1.1,
+      "deltaP95": 1.7
+    },
+    {
+      "label": "primary-4x-fill2-run3",
+      "editorP50": 3.7,
+      "editorP95": 5.6,
+      "bareP50": 2.7,
+      "bareP95": 4.8,
+      "deltaP50": 1,
+      "deltaP95": 0.8
+    }
+  ]
+}

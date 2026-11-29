@@ -1,0 +1,145 @@
+
+== build
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 63 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.67 kB │ gzip:   0.38 kB
+dist/assets/index-DvgCF2Dy.css    4.88 kB │ gzip:   1.61 kB
+dist/assets/index-CZLx0NJC.js   366.95 kB │ gzip: 114.72 kB
+
+✓ built in 65ms
+
+== g1b property test
+{
+  "passed": true,
+  "runs": 1000,
+  "stats": {
+    "runs": 1000,
+    "ops": {
+      "replace_text": 1163,
+      "insert_block": 595,
+      "delete_block": 578,
+      "move_block": 239
+    },
+    "opsSkippedByTool": 347,
+    "resolutions": {
+      "keep": 1296,
+      "revert": 1279
+    },
+    "runLevelResolutions": 210,
+    "secondRunRefusals": 1326,
+    "typistTokens": 7407,
+    "typistUndos": 2660,
+    "undoAllChecks": 1000,
+    "multiHunkReplaces": 234,
+    "moves": {
+      "keep": 108,
+      "revert": 131
+    }
+  },
+  "failedClauses": {}
+}
+
+== g1a proxy (does not count)
+{
+  "scripts": 24,
+  "exactText": 24,
+  "nfc": 24,
+  "caretJumpsTotal": 0,
+  "remoteStepsLandedWhileTyping": 31,
+  "heldByComposition": 152,
+  "heldByBackspace": 1,
+  "backspaceHold": {
+    "heldNow": true,
+    "appliedInFrame": 0,
+    "caughtUpAfterFrame": true
+  },
+  "undoChecks": 24,
+  "undoRemovedOneWord": 24,
+  "failures": []
+}
+
+== g1e keystroke cost
+chromium primary-4x-fill2-run1 editor {"n":200,"p50":3.4,"p95":5.1,"max":9.9,"mean":3.63,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.6,"p95":4.2,"max":19.5,"mean":3.06,"sources":{"keydown":200,"beforeinput":0}} dP50 0.8 dP95 0.9 throttle {"editorPage":2.68,"barePage":3.99}
+chromium primary-4x-fill2-run2 editor {"n":200,"p50":3.7,"p95":6.4,"max":16.9,"mean":4.12,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.6,"p95":4.7,"max":19.6,"mean":3.08,"sources":{"keydown":200,"beforeinput":0}} dP50 1.1 dP95 1.7 throttle {"editorPage":4,"barePage":4.01}
+chromium primary-4x-fill2-run3 editor {"n":200,"p50":3.7,"p95":5.6,"max":21.3,"mean":3.89,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.7,"p95":4.8,"max":18.4,"mean":3.13,"sources":{"keydown":200,"beforeinput":0}} dP50 1 dP95 0.8 throttle {"editorPage":4.01,"barePage":3.96}
+chromium fill1-4x editor {"n":200,"p50":3.5,"p95":5.1,"max":9.3,"mean":3.69,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.7,"p95":4.2,"max":20.8,"mean":3.08,"sources":{"keydown":200,"beforeinput":0}} dP50 0.8 dP95 0.9 throttle {"editorPage":4.05,"barePage":3.83}
+chromium fill2-4x-remote-steps-on editor {"n":200,"p50":3.6,"p95":5.3,"max":12.4,"mean":3.81,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.6,"p95":4.5,"max":22.1,"mean":3.11,"sources":{"keydown":200,"beforeinput":0}} dP50 1 dP95 0.8 throttle {"editorPage":3.98,"barePage":3.95}
+chromium fill2-4x-library-plugin editor {"n":200,"p50":3.4,"p95":5.2,"max":7,"mean":3.66,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.6,"p95":4.4,"max":20.3,"mean":3.12,"sources":{"keydown":200,"beforeinput":0}} dP50 0.8 dP95 0.8 throttle {"editorPage":4.03,"barePage":3.98}
+chromium fill2-1x-reference editor {"n":200,"p50":4.5,"p95":5.5,"max":21.8,"mean":4.16,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":3.5,"p95":4.9,"max":19,"mean":3.57,"sources":{"keydown":200,"beforeinput":0}} dP50 1 dP95 0.6 throttle {"editorPage":0.97,"barePage":0.98}
+chromium sensitivity-burn-8ms-in-keydown editor {"n":200,"p50":11.7,"p95":13.6,"max":30.5,"mean":11.92,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.7,"p95":6.8,"max":18.9,"mean":3.29,"sources":{"keydown":200,"beforeinput":0}} dP50 9 dP95 6.8 throttle {"editorPage":4.17,"barePage":3.99}
+headless-shell fill2-4x editor {"n":200,"p50":3.1,"p95":4.5,"max":9.4,"mean":3.18,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.3,"p95":6.2,"max":17.8,"mean":2.84,"sources":{"keydown":200,"beforeinput":0}} dP50 0.8 dP95 -1.7 throttle {"editorPage":3.15,"barePage":3.95}
+chromium-headed fill2-4x editor {"n":200,"p50":3.1,"p95":4.9,"max":10.5,"mean":3.34,"sources":{"keydown":200,"beforeinput":0}} bare {"n":200,"p50":2.3,"p95":4.8,"max":15.5,"mean":2.81,"sources":{"keydown":200,"beforeinput":0}} dP50 0.8 dP95 0.1 throttle {"editorPage":2.52,"barePage":3.97}
+{
+  "steps": [
+    {
+      "name": "build",
+      "status": 0
+    },
+    {
+      "name": "g1b property test",
+      "status": 0
+    },
+    {
+      "name": "g1a proxy (does not count)",
+      "status": 0
+    },
+    {
+      "name": "g1e keystroke cost",
+      "status": 0
+    }
+  ],
+  "g1b": {
+    "passed": true,
+    "runs": 1000,
+    "failedClauses": {}
+  },
+  "g1aProxy": {
+    "scripts": 24,
+    "exactText": 24,
+    "nfc": 24,
+    "caretJumpsTotal": 0,
+    "remoteStepsLandedWhileTyping": 31,
+    "heldByComposition": 152,
+    "heldByBackspace": 1,
+    "backspaceHold": {
+      "heldNow": true,
+      "appliedInFrame": 0,
+      "caughtUpAfterFrame": true
+    },
+    "undoChecks": 24,
+    "undoRemovedOneWord": 24,
+    "failures": []
+  },
+  "g1ePrimary": [
+    {
+      "label": "primary-4x-fill2-run1",
+      "editorP50": 3.4,
+      "editorP95": 5.1,
+      "bareP50": 2.6,
+      "bareP95": 4.2,
+      "deltaP50": 0.8,
+      "deltaP95": 0.9
+    },
+    {
+      "label": "primary-4x-fill2-run2",
+      "editorP50": 3.7,
+      "editorP95": 6.4,
+      "bareP50": 2.6,
+      "bareP95": 4.7,
+      "deltaP50": 1.1,
+      "deltaP95": 1.7
+    },
+    {
+      "label": "primary-4x-fill2-run3",
+      "editorP50": 3.7,
+      "editorP95": 5.6,
+      "bareP50": 2.7,
+      "bareP95": 4.8,
+      "deltaP50": 1,
+      "deltaP95": 0.8
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "gate": "G1b",
+  "seed": 20261129,
+  "runs": 1000,
+  "node": "v26.13.1",
+  "durationMs": 1184,
+  "stats": {
+    "runs": 1000,
+    "ops": {
+      "replace_text": 1163,
+      "insert_block": 595,
+      "delete_block": 578,
+      "move_block": 239
+    },
+    "opsSkippedByTool": 347,
+    "resolutions": {
+      "keep": 1296,
+      "revert": 1279
+    },
+    "runLevelResolutions": 210,
+    "secondRunRefusals": 1326,
+    "typistTokens": 7407,
+    "typistUndos": 2660,
+    "undoAllChecks": 1000,
+    "multiHunkReplaces": 234,
+    "moves": {
+      "keep": 108,
+      "revert": 131
+    }
+  },
+  "unit": [
+    {
+      "name": "headless_no_dom",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "library_accepts_string_changeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "runId_kept_on_marks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "same_run_second_op_replaces_first",
+      "ok": true,
+      "detail": "{\"ok\":true,\"changeId\":\"chg_u70\",\"version\":3,\"named\":[\"u12\"],\"before\":{\"type\":\"doc\",\"content\":[{\"type\":\"header\",\"content\":[{\"type\":\"name\",\"attrs\":{\"id\":\"u0\"},\"content\":[{\"type\":\"text\",\"text\":\"Nguyễn tập x\"}]},{\"type\":\"contact\",\"attrs\":{\"id\":\"u1\"},\"content\":[{\"type\":\"text\",\"text\":\"và of campaigns học x Kinh\"}]}]},{\"type\":\"section\",\"attrs\":{\"id\":\"u2\",\"suggest\":null,\"kind\":\"custom\"},\"content\":[{\"type\":\"sectionTitle\",\"attrs\":{\"id\":\"u3\"},\"content\":[{\"type\":\"text\",\"text\":\"Đại\"}]},{\"type\":\"entry\",\"attrs\":{\"id\":\"u4\",\"suggest\":null},\"content\":[{\"type\":\"entryTitle\",\"attrs\":{\"id\":\"u5\"},\"content\":[{\"type\":\"text\",\"text\":\"Thuỳ 40%\"}]},{\"type\":\"entryDate\",\"attrs\":{\"id\":\"u6\"},\"content\":[{\"type\":\"text\",\"text\":\"và quản\"}]}]}]},{\"type\":\"section\",\"attrs\":{\"id\":\"u7\",\"suggest\":null,\"kind\":\"custom\"},\"content\":[{\"type\":\"sectionTitle\",\"attrs\":{\"id\":\"u8\"},\"content\":[{\"type\":\"text\",\"text\":\"team\"}]},{\"type\":\"entry\",\"attrs\":{\"id\":\"u9\",\"suggest\":null},\"content\":[{\"type\":\"entryTitle\",\"attrs\":{\"id\":\"u10\"},\"content\":[{\"type\":\"text\",\"text\":\"Ran\"}]},{\"type\":\"entryDate\",\"attrs\":{\"id\":\"u11\"},\"content\":[{\"type\":\"text\",\"text\":\"100k quản\"}]},{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u12\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"dự 100k 3 tăng Đại dự 3 views. team three án Thị\"},{\"type\":\"text\",\"marks\":[{\"type\":\"insertion\",\"attrs\":{\"id\":\"chg-string-id\",\"runId\":\"R\"}}],\"text\":\" one\"}]},{\"type\":\"list\",\"attrs\":{\"id\":\"u13\",\"suggest\":null,\"style\":\"check\"},\"content\":[{\"type\":\"listItem\",\"attrs\":{\"id\":\"u14\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u15\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Đại tăng 12 the Nội 12 Nội hàng a\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u16\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u17\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"khách và\"}]}]}]}]},{\"type\":\"list\",\"attrs\":{\"id\":\"u18\",\"suggest\":null,\"style\":\"check\"},\"content\":[{\"type\":\"listItem\",\"attrs\":{\"id\":\"u19\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u20\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"a three x 3 40% đã Đại tăng Ran\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u21\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u22\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Linh bán khách án 3 tăng Hà\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u23\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u24\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Ran tập tăng\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u25\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u26\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Thuỳ tăng 12\"}]}]}]},{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u27\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"lý Lumière, án x the khách Nguyễn\"}]},{\"type\":\"entry\",\"attrs\":{\"id\":\"u28\",\"suggest\":null},\"content\":[{\"type\":\"entryTitle\",\"attrs\":{\"id\":\"u29\"},\"content\":[{\"type\":\"text\",\"text\":\"x\"}]},{\"type\":\"entryDate\",\"attrs\":{\"id\":\"u30\"},\"content\":[{\"type\":\"text\",\"text\":\"campaigns\"}]},{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u31\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Lumière, Lumière, lý Linh three Đại tập và Hà tăng Nội\"}]},{\"type\":\"list\",\"attrs\":{\"id\":\"u32\",\"suggest\":null,\"style\":\"numbered\"},\"content\":[{\"type\":\"listItem\",\"attrs\":{\"id\":\"u33\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u34\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"tăng lý án a the 3\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u35\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u36\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Thị Lumière,\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u37\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u38\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"three bán tăng Hà\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u39\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u40\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"12 doanh dự tập 100k Lumière,\"}]}]}]},{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u41\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"led Thị doanh học khách led thu thu\"}]}]}]},{\"type\":\"section\",\"attrs\":{\"id\":\"u42\",\"suggest\":null,\"kind\":\"custom\"},\"content\":[{\"type\":\"sectionTitle\",\"attrs\":{\"id\":\"u43\"},\"content\":[{\"type\":\"text\",\"text\":\"Nguyễn Nội\"}]},{\"type\":\"entry\",\"attrs\":{\"id\":\"u44\",\"suggest\":null},\"content\":[{\"type\":\"entryTitle\",\"attrs\":{\"id\":\"u45\"},\"content\":[{\"type\":\"text\",\"text\":\"đã Thuỳ bán\"}]},{\"type\":\"entryDate\",\"attrs\":{\"id\":\"u46\"},\"content\":[{\"type\":\"text\",\"text\":\"campaigns\"}]},{\"type\":\"list\",\"attrs\":{\"id\":\"u47\",\"suggest\":null,\"style\":\"bullet\"},\"content\":[{\"type\":\"listItem\",\"attrs\":{\"id\":\"u48\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u49\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"đã 3\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u50\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u51\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"tập 40%\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u52\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u53\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Linh x x Nguyễn\"}]}]}]}]},{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u54\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"thực 40% campaigns three và the of tập\"}]},{\"type\":\"entry\",\"attrs\":{\"id\":\"u55\",\"suggest\":null},\"content\":[{\"type\":\"entryTitle\",\"attrs\":{\"id\":\"u56\"},\"content\":[{\"type\":\"text\",\"text\":\"of\"}]},{\"type\":\"entryDate\",\"attrs\":{\"id\":\"u57\"},\"content\":[{\"type\":\"text\",\"text\":\"3\"}]},{\"type\":\"list\",\"attrs\":{\"id\":\"u58\",\"suggest\":null,\"style\":\"bullet\"},\"content\":[{\"type\":\"listItem\",\"attrs\":{\"id\":\"u59\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u60\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"}}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u61\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u62\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Ran Lumière, led Ran the Nguyễn khách Nội Thị\"}]}]}]},{\"type\":\"list\",\"attrs\":{\"id\":\"u63\",\"suggest\":null,\"style\":\"numbered\"},\"content\":[{\"type\":\"listItem\",\"attrs\":{\"id\":\"u64\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u65\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"Linh 12 40%\"}]}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u66\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u67\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"}}]},{\"type\":\"listItem\",\"attrs\":{\"id\":\"u68\",\"suggest\":null,\"checked\":null},\"content\":[{\"type\":\"paragraph\",\"attrs\":{\"id\":\"u69\",\"suggest\":null,\"style\":\"normal\",\"align\":\"left\"},\"content\":[{\"type\":\"text\",\"text\":\"12 khách tế 100k Thuỳ 40% views. lý\"}]}]}]}]}]}]}}"
+    },
+    {
+      "name": "same_run_kept_view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "same_run_revert_restores",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "out_of_date_refused_with_current",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nfd_replace_refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown_block_refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "client_nfd_step_refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "client_nfd_then_normalized_batch_accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "client_nfc_step_accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stale_client_step_behind",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "client_change_mark_refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "library_mark_has_no_runId_attr",
+      "ok": true,
+      "detail": "{\"id\":\"chg-1\"}"
+    },
+    {
+      "name": "library_headless_revert_with_string_id",
+      "ok": true,
+      "detail": "keep old"
+    },
+    {
+      "name": "library_0_1_8_has_no_preventJoin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "adjacent_changes_resolve_independently",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "idTests": [
+    {
+      "name": "ids_unique_after_split",
+      "ok": true
+    },
+    {
+      "name": "ids_unique_after_paste_duplicate",
+      "ok": true
+    },
+    {
+      "name": "ids_assigned_on_create",
+      "ok": true
+    }
+  ],
+  "extraProbes": {
+    "typeInNamedBlock": {
+      "runs": 200,
+      "lost": 0,
+      "wrongText": 0
+    },
+    "typeInMovedBlock": {
+      "runs": 75,
+      "tokenLost": 75
+    }
+  },
+  "failedClauses": {},
+  "passed": true
+}
