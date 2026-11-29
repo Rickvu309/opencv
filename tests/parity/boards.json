@@ -1,0 +1,502 @@
+{
+  "canvas": "main.bl",
+  "boards": [
+    {
+      "id": "W1.1",
+      "name": "Continue",
+      "width": 1440,
+      "height": 900,
+      "route": "/login"
+    },
+    {
+      "id": "W1.2",
+      "name": "Google not ready",
+      "width": 1440,
+      "height": 900,
+      "route": "/login"
+    },
+    {
+      "id": "W1.3",
+      "name": "Enter code",
+      "width": 1440,
+      "height": 900,
+      "route": "/login/code"
+    },
+    {
+      "id": "W1.4",
+      "name": "Verifying",
+      "width": 1440,
+      "height": 900,
+      "route": "/login/code"
+    },
+    {
+      "id": "W1.5",
+      "name": "Code wrong or expired",
+      "width": 1440,
+      "height": 900,
+      "route": "/login/code"
+    },
+    {
+      "id": "W1.6",
+      "name": "Your name",
+      "width": 1440,
+      "height": 900,
+      "route": "/welcome"
+    },
+    {
+      "id": "W1.7",
+      "name": "Welcome",
+      "width": 1440,
+      "height": 900,
+      "route": "/welcome"
+    },
+    {
+      "id": "W2.1",
+      "name": "New chat",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.2",
+      "name": "Chat history",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.3",
+      "name": "More ideas",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.4",
+      "name": "Composer menus",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.5",
+      "name": "Coach working",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.6",
+      "name": "Coach limit reached",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.7",
+      "name": "Coach panel",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.8",
+      "name": "Finished reply",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.9",
+      "name": "Coach asks",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W2.10",
+      "name": "File attached",
+      "width": 1440,
+      "height": 900,
+      "route": "/coach"
+    },
+    {
+      "id": "W3.1",
+      "name": "Paper library, empty",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper"
+    },
+    {
+      "id": "W3.2",
+      "name": "Paper library",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper"
+    },
+    {
+      "id": "W3.3",
+      "name": "Paper menus",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper"
+    },
+    {
+      "id": "W3.4",
+      "name": "No results",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper"
+    },
+    {
+      "id": "W3.5",
+      "name": "Delete confirm",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper"
+    },
+    {
+      "id": "W3.6",
+      "name": "Rename",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper"
+    },
+    {
+      "id": "W3.7",
+      "name": "Search results",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper"
+    },
+    {
+      "id": "W4.1",
+      "name": "Editor (Coach has one pending suggestion)",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.2",
+      "name": "New paper",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.3",
+      "name": "Coach closed",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.4",
+      "name": "File menu",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.5",
+      "name": "More tools",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.6",
+      "name": "Text style menu",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.7",
+      "name": "Font menu",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.8",
+      "name": "Align",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.9",
+      "name": "Checklist styles",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.10",
+      "name": "Numbered list styles",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.11",
+      "name": "Coach working",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.12",
+      "name": "Ask Coach on selection",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.13",
+      "name": "Chat list",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.14",
+      "name": "Usage",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.15",
+      "name": "Coach limit reached",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.16",
+      "name": "File menu, Download",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W4.17",
+      "name": "Downloaded",
+      "width": 1440,
+      "height": 900,
+      "route": "/paper/:id"
+    },
+    {
+      "id": "W5.1",
+      "name": "Board empty",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.2",
+      "name": "Add a job",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.3",
+      "name": "Board",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.4",
+      "name": "Job card (detail page, Maybe?)",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply/:jobNumber"
+    },
+    {
+      "id": "W5.5",
+      "name": "Not now",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.6",
+      "name": "Drag to stage",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.7",
+      "name": "Applied",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.8",
+      "name": "Card menu",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.9",
+      "name": "Filter",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.10",
+      "name": "Already on your board",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.11",
+      "name": "Role missing",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.12",
+      "name": "Job card, interview",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply/:jobNumber"
+    },
+    {
+      "id": "W5.13",
+      "name": "Closed, undo",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.14",
+      "name": "Delete job",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.15",
+      "name": "Add a CV",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.16",
+      "name": "Offer",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.17",
+      "name": "Job card, offer",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply/:jobNumber"
+    },
+    {
+      "id": "W5.18",
+      "name": "Mark as applied",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.19",
+      "name": "Moved to Not now",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.20",
+      "name": "Edge cases",
+      "width": 1440,
+      "height": 900,
+      "route": "/apply"
+    },
+    {
+      "id": "W5.21",
+      "name": "Narrow screen",
+      "width": 1280,
+      "height": 800,
+      "route": "/apply"
+    },
+    {
+      "id": "W6.1",
+      "name": "Preferences",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.2",
+      "name": "Usage & limits",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.3",
+      "name": "Billing",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.4",
+      "name": "Account",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.5",
+      "name": "Delete account",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.6",
+      "name": "Session expired",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.7",
+      "name": "Pro coming soon",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.8",
+      "name": "On the waitlist",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    },
+    {
+      "id": "W6.9",
+      "name": "Waitlist, long email",
+      "width": 1440,
+      "height": 900,
+      "route": "/settings"
+    }
+  ]
+}
