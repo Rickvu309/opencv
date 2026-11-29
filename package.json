@@ -1,0 +1,51 @@
+{
+  "name": "opencv",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.13.1 <27"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/server/main.ts",
+    "start": "node --env-file-if-exists=.env src/server/main.ts",
+    "build": "vite build",
+    "lint": "oxlint --type-aware",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "seed": "node scripts/seed.mjs",
+    "dev-login": "node scripts/dev-login.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "@electric-sql/pglite": "0.6.1",
+    "@tanstack/react-router": "1.170.46",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.23",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "1.65.1",
+    "@tanstack/router-plugin": "1.170.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "drizzle-kit": "0.31.11",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
