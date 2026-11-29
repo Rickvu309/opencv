@@ -1,0 +1,105 @@
+{
+ "id": "cv-01",
+ "lang": "vi",
+ "name": "Nguyễn Thuỳ Linh",
+ "contact": [
+  "linh.nguyen@example.test",
+  "091 100 4000",
+  "Quận Bình Thạnh, TP. Hồ Chí Minh",
+  "portfolio.example.com/nguyen-thuy-linh"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Giới thiệu",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Cử nhân Marketing yêu thích kể chuyện thương hiệu bằng dữ liệu, có kinh nghiệm vận hành kênh mạng xã hội và nội dung ngắn. Làm việc tốt trong môi trường thay đổi nhanh, quen phối."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Kinh nghiệm làm việc",
+   "entries": [
+    {
+     "title": "Thực tập sinh Marketing, Lumière Việt Nam",
+     "date": "06/2025 – nay",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Lên kế hoạch và triển khai 6 chiến dịch mạng xã hội, tăng 18% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban."
+      },
+      {
+       "type": "bullet",
+       "text": "Viết kịch bản TikTok hằng tuần; 3 video đạt hơn 100.000 lượt xem, trong đó một video được đối tác thương hiệu chia sẻ lại."
+      },
+      {
+       "type": "bullet",
+       "text": "Phối hợp với đội thiết kế và bán hàng để chuẩn bị nội dung ra mắt bộ sưu tập thu đông, đảm bảo đúng tiến độ và ngân sách được duyệt."
+      }
+     ]
+    },
+    {
+     "title": "Cộng tác viên nội dung, Nami Labs",
+     "date": "09/2024 – 05/2025",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Biên tập hơn 2 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu."
+      },
+      {
+       "type": "bullet",
+       "text": "Xây dựng quy trình kiểm duyệt nội dung giúp giảm thời gian xuất bản trung bình từ năm ngày xuống còn hai ngày."
+      }
+     ]
+    },
+    {
+     "title": "Trợ lý sự kiện, Kite Studio",
+     "date": "06/2024 – 08/2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ."
+      },
+      {
+       "type": "bullet",
+       "text": "Thu thập phản hồi của khách bằng biểu mẫu trực tuyến và tổng hợp thành báo cáo một trang cho trưởng nhóm."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Học vấn",
+   "entries": [
+    {
+     "title": "Đại học Kinh tế TP. Hồ Chí Minh, Cử nhân Marketing",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Điểm trung bình 3,2/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Kỹ năng",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4)."
+    }
+   ]
+  }
+ ]
+}

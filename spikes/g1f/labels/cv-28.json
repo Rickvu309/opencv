@@ -1,0 +1,121 @@
+{
+ "id": "cv-28",
+ "lang": "en",
+ "name": "Oliver Hughes",
+ "contact": [
+  "hughes.oliver@example.test",
+  "095 184 5644",
+  "Ho Chi Minh City",
+  "portfolio.example.com/oliver-hughes"
+ ],
+ "sections": [
+  {
+   "kind": "experience",
+   "title": "Experience",
+   "entries": [
+    {
+     "title": "Financial Analyst, Fernhill Foods",
+     "date": "Feb 2024 – now",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Prepared monthly budget reports for 14 departments and shortened the close from six days to four."
+      },
+      {
+       "type": "bullet",
+       "text": "Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals."
+      }
+     ]
+    },
+    {
+     "title": "Accounting Intern, Nami Labs",
+     "date": "Jun 2023 – Jan 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Entered and checked more than 600 vouchers a month and brought the error rate below 1%."
+      },
+      {
+       "type": "bullet",
+       "text": "Helped prepare VAT returns and tracked filing deadlines on a shared sheet."
+      }
+     ]
+    },
+    {
+     "title": "Teaching Assistant, Principles of Accounting, Northwind Row",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Guided a group of 35 students through case exercises and marked midterm papers."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "projects",
+   "title": "Projects",
+   "entries": [
+    {
+     "title": "Equity valuation model for a student contest",
+     "date": "2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Built a discounted cash flow model for a retailer and won third prize university-wide."
+      },
+      {
+       "type": "bullet",
+       "text": "Workbook and report: portfolio.example.com/oliver-hughes"
+      }
+     ]
+    },
+    {
+     "title": "Spending tracker for small shops",
+     "date": "2022",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Designed a sheet that sorts spending and warns when the budget is passed, tested in three shops."
+      },
+      {
+       "type": "bullet",
+       "text": "Wrote a one-page guide for owners who are new to Excel."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Education",
+   "entries": [
+    {
+     "title": "Ton Duc Thang University, BA in Finance",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "GPA 3.6/4.0. Merit scholarship for three terms in a row."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Skills",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+    }
+   ]
+  }
+ ]
+}

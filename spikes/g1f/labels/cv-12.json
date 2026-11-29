@@ -1,0 +1,113 @@
+{
+ "id": "cv-12",
+ "lang": "vi",
+ "name": "Dương Hà My",
+ "contact": [
+  "my.duong@example.test",
+  "094 177 5507",
+  "Quận Phú Nhuận, TP. Hồ Chí Minh",
+  "portfolio.example.com/duong-ha-my"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Giới thiệu",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Nhân viên phân tích tài chính chú trọng sự chính xác, quen làm báo cáo hằng tháng và mô hình dự báo trên Excel. Giải thích số liệu bằng ngôn ngữ đơn giản cho người không làm tài chính. Quan tâm đến vai trò phân tích kế hoạch và ngân sách tại doanh nghiệp vừa và nhỏ."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Kinh nghiệm làm việc",
+   "entries": [
+    {
+     "title": "Nhân viên phân tích tài chính, Alder & Finch",
+     "date": "02/2024 – nay",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Lập báo cáo ngân sách hằng tháng cho 9 phòng ban, rút ngắn thời gian chốt số từ sáu ngày xuống bốn ngày."
+      },
+      {
+       "type": "bullet",
+       "text": "Xây dựng mô hình dự báo dòng tiền 12 tháng trên Excel, sai số trung bình dưới 52% so với thực tế."
+      },
+      {
+       "type": "bullet",
+       "text": "Đối chiếu sổ phụ với sổ cái, tìm ra ba khoản bút toán trùng tổng cộng 420 triệu đồng."
+      }
+     ]
+    },
+    {
+     "title": "Thực tập sinh kế toán, Pho Pixel",
+     "date": "06/2023 – 01/2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Nhập và kiểm tra hơn 300 chứng từ mỗi tháng, tỷ lệ sai sót giảm còn dưới 1%."
+      },
+      {
+       "type": "bullet",
+       "text": "Hỗ trợ lập tờ khai thuế giá trị gia tăng và theo dõi hạn nộp trên bảng tính chung."
+      },
+      {
+       "type": "bullet",
+       "text": "Chuẩn hoá danh mục tài khoản trong bảng tính để các bạn sau dùng lại."
+      }
+     ]
+    },
+    {
+     "title": "Trợ giảng môn Nguyên lý kế toán, Fernhill Foods",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Hướng dẫn nhóm 35 sinh viên làm bài tập tình huống và chấm bài giữa kỳ."
+      },
+      {
+       "type": "bullet",
+       "text": "Soạn bộ câu hỏi ôn tập kèm đáp án giải thích từng bước."
+      },
+      {
+       "type": "bullet",
+       "text": "Tổ chức buổi giải đáp trước kỳ thi, có 80% sinh viên tham dự."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Học vấn",
+   "entries": [
+    {
+     "title": "Đại học Hoa Sen, Cử nhân Tài chính",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Điểm trung bình 3,5/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Kỹ năng",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Excel nâng cao, Power BI, SQL cơ bản, mô hình tài chính, kế toán quản trị; chứng chỉ ACCA hoàn thành năm môn; tiếng Anh IELTS 7.0."
+    }
+   ]
+  }
+ ]
+}

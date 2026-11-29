@@ -1,0 +1,117 @@
+{
+ "id": "cv-18",
+ "lang": "en",
+ "name": "Daniel Pham",
+ "contact": [
+  "pham.daniel@example.test",
+  "093 114 4274",
+  "Da Nang",
+  "portfolio.example.com/daniel-pham"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Summary",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents so the next person can take over quickly. Looking for a software."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Experience",
+   "entries": [
+    {
+     "title": "Software Engineer, Copperline Software",
+     "date": "Mar 2024 – now",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 32% within two months of release."
+      },
+      {
+       "type": "bullet",
+       "text": "Wrote a Node.js API handling about 8,000 requests an hour and added caching that cut response time from 420 ms to 160 ms."
+      },
+      {
+       "type": "bullet",
+       "text": "Set up integration tests in CI that caught 14 regressions before they reached production."
+      },
+      {
+       "type": "bullet",
+       "text": "Reviewed code daily for two new teammates and wrote the setup guide for the development environment."
+      }
+     ]
+    },
+    {
+     "title": "Developer Intern, Harbor Light Studio",
+     "date": "Jul 2023 – Feb 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms."
+      },
+      {
+       "type": "bullet",
+       "text": "Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two."
+      },
+      {
+       "type": "bullet",
+       "text": "Joined the support rotation and resolved 16 internal customer requests."
+      }
+     ]
+    },
+    {
+     "title": "Open-source Contributor, Northwind Row",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs."
+      },
+      {
+       "type": "bullet",
+       "text": "Added examples and Vietnamese documentation that the maintainer merged into the main release."
+      },
+      {
+       "type": "bullet",
+       "text": "Answered questions from new users on the discussion channel every week."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Education",
+   "entries": [
+    {
+     "title": "Duy Tan University, BEng in Information Technology",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "GPA 3.4/4.0. Merit scholarship for three terms in a row."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Skills",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease."
+    }
+   ]
+  }
+ ]
+}

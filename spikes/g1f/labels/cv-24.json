@@ -1,0 +1,78 @@
+{
+ "id": "cv-24",
+ "lang": "en",
+ "name": "Rahul Menon",
+ "contact": [
+  "menon.rahul@example.test",
+  "091 156 5096",
+  "Ho Chi Minh City",
+  "portfolio.example.com/rahul-menon"
+ ],
+ "sections": [
+  {
+   "kind": "experience",
+   "title": "Experience",
+   "entries": [
+    {
+     "title": "Financial Analyst, Bamboo Cloud",
+     "date": "Feb 2024 – now",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Prepared monthly budget reports for 7 departments and shortened the close from six days to four."
+      }
+     ]
+    },
+    {
+     "title": "Accounting Intern, Copperline Software",
+     "date": "Jun 2023 – Jan 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Entered and checked more than 200 vouchers a month and brought the error rate below 1%."
+      }
+     ]
+    },
+    {
+     "title": "Teaching Assistant, Principles of Accounting, Lotus Bank",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Guided a group of 35 students through case exercises and marked midterm papers."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Education",
+   "entries": [
+    {
+     "title": "Fulbright University Vietnam, BA in Finance",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "GPA 3.2/4.0. Merit scholarship for three terms in a row."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Skills",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "cv-26",
+ "lang": "en",
+ "name": "Tomás Rivera",
+ "contact": [
+  "rivera.tomas@example.test",
+  "093 170 5370",
+  "Ho Chi Minh City",
+  "portfolio.example.com/tomas-rivera"
+ ],
+ "sections": [
+  {
+   "kind": "experience",
+   "title": "Experience",
+   "entries": [
+    {
+     "title": "Software Engineer, Meridian Co-op",
+     "date": "Mar 2024 – now",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 45% within two months of release."
+      },
+      {
+       "type": "bullet",
+       "text": "Wrote a Node.js API handling about 8,000 requests an hour and added caching that cut response time from 420 ms to 160 ms."
+      }
+     ]
+    },
+    {
+     "title": "Developer Intern, Kite Studio",
+     "date": "Jul 2023 – Feb 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms."
+      }
+     ]
+    },
+    {
+     "title": "Open-source Contributor, Pho Pixel",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Education",
+   "entries": [
+    {
+     "title": "International University, VNU-HCM, BEng in Information Technology",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "GPA 3.4/4.0. Merit scholarship for three terms in a row."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Skills",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease."
+    }
+   ]
+  },
+  {
+   "kind": "activities",
+   "title": "Activities",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "bullet",
+     "text": "Mentored first-year students in web development and ran a workshop for 60 of them."
+    },
+    {
+     "type": "bullet",
+     "text": "Joined the engineering team of the campus hackathon and helped 18 teams finish a demo."
+    },
+    {
+     "type": "bullet",
+     "text": "Wrote a technical blog on handling Vietnamese in forms, with more than 5,000 reads."
+    }
+   ]
+  }
+ ]
+}

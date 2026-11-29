@@ -1,0 +1,31 @@
+{
+ "id": "cv-23",
+ "format": "docx",
+ "pages": null,
+ "lines": [
+  "Amelia Brooks",
+  "brooks.amelia@example.test · 098 149 4959 · Hanoi · portfolio.example.com/amelia-brooks",
+  "Summary",
+  "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to.",
+  "Experience",
+  "Product Designer, Alder & Finch\tMay 2024 – now",
+  "Redesigned a three-step sign-up flow into two steps and raised completion by 24% in a six-week A/B test.",
+  "Built a shared Figma component set of 70 components with naming rules that engineers now use as the source of truth.",
+  "Design Intern, Lumière\tAug 2023 – Apr 2024",
+  "Designed seven screens for a booking app, from wireframes to a clickable prototype.",
+  "Freelance Designer, Hanoi Harbor Foods\t2021 – 2023",
+  "Created identities for 7 small shops, including logo, palette, packaging and a simple landing page.",
+  "Projects",
+  "City bus map study\t2024",
+  "Proposed a colour-coded route map with simple symbols and tested it with 20 regular riders.",
+  "Write-up of the process: portfolio.example.com/amelia-brooks",
+  "Vietnamese poster type kit\t2022",
+  "Adjusted tone-mark positions in seven open typefaces so posters do not clip diacritics.",
+  "Shared the files and a usage guide for free with the design community.",
+  "Education",
+  "British University Vietnam, BA in Graphic Design\t2020 – 2024",
+  "GPA 3.9/4.0. Merit scholarship for three terms in a row.",
+  "Skills",
+  "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS."
+ ]
+}

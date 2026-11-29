@@ -1,0 +1,128 @@
+{
+ "id": "cv-23",
+ "lang": "en",
+ "name": "Amelia Brooks",
+ "contact": [
+  "brooks.amelia@example.test",
+  "098 149 4959",
+  "Hanoi",
+  "portfolio.example.com/amelia-brooks"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Summary",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Experience",
+   "entries": [
+    {
+     "title": "Product Designer, Alder & Finch",
+     "date": "May 2024 – now",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Redesigned a three-step sign-up flow into two steps and raised completion by 24% in a six-week A/B test."
+      },
+      {
+       "type": "bullet",
+       "text": "Built a shared Figma component set of 70 components with naming rules that engineers now use as the source of truth."
+      }
+     ]
+    },
+    {
+     "title": "Design Intern, Lumière",
+     "date": "Aug 2023 – Apr 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Designed seven screens for a booking app, from wireframes to a clickable prototype."
+      }
+     ]
+    },
+    {
+     "title": "Freelance Designer, Hanoi Harbor Foods",
+     "date": "2021 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Created identities for 7 small shops, including logo, palette, packaging and a simple landing page."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "projects",
+   "title": "Projects",
+   "entries": [
+    {
+     "title": "City bus map study",
+     "date": "2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Proposed a colour-coded route map with simple symbols and tested it with 20 regular riders."
+      },
+      {
+       "type": "bullet",
+       "text": "Write-up of the process: portfolio.example.com/amelia-brooks"
+      }
+     ]
+    },
+    {
+     "title": "Vietnamese poster type kit",
+     "date": "2022",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Adjusted tone-mark positions in seven open typefaces so posters do not clip diacritics."
+      },
+      {
+       "type": "bullet",
+       "text": "Shared the files and a usage guide for free with the design community."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Education",
+   "entries": [
+    {
+     "title": "British University Vietnam, BA in Graphic Design",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "GPA 3.9/4.0. Merit scholarship for three terms in a row."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Skills",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS."
+    }
+   ]
+  }
+ ]
+}

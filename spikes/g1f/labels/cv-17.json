@@ -1,0 +1,139 @@
+{
+ "id": "cv-17",
+ "lang": "en",
+ "name": "Mai Tran",
+ "contact": [
+  "tran.mai@example.test",
+  "092 107 4137",
+  "Hanoi",
+  "portfolio.example.com/mai-tran"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Summary",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Marketing graduate who likes telling brand stories with data, with hands-on experience running social channels and short-form content. Comfortable in fast-changing teams and used to working with designers, sales and outside partners. Looking for a Marketing Executive role at a consumer brand where results are measured and owned."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Experience",
+   "entries": [
+    {
+     "title": "Marketing Intern, Orchard Pay",
+     "date": "Jun 2025 – now",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Planned and ran 11 social campaigns and grew followers by 25% in four months, beating the department's quarterly target."
+      }
+     ]
+    },
+    {
+     "title": "Content Contributor, Bamboo Cloud",
+     "date": "Sep 2024 – May 2025",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Edited more than 5 SEO articles on startups and personal finance and moved six to page one for their target keywords."
+      }
+     ]
+    },
+    {
+     "title": "Events Assistant, Mekong Analytics",
+     "date": "Jun 2024 – Aug 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Helped run two product experience events with about 600 guests, managing the guest list and gifts on site."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "projects",
+   "title": "Projects",
+   "entries": [
+    {
+     "title": "Summer campaign for a local shop",
+     "date": "2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Designed a simple identity and a four-week posting plan that raised order messages through the shop page by 27%."
+      },
+      {
+       "type": "bullet",
+       "text": "Results and lessons: portfolio.example.com/mai-tran"
+      }
+     ]
+    },
+    {
+     "title": "Student career podcast",
+     "date": "2023 – 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Produced 12 interviews with working people, averaging 800 listens per episode across platforms."
+      },
+      {
+       "type": "bullet",
+       "text": "Ran recording, editing and publishing with three classmates."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Education",
+   "entries": [
+    {
+     "title": "Hanoi University of Science and Technology, BA in Marketing",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "GPA 3.3/4.0. Merit scholarship for three terms in a row."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Skills",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4)."
+    }
+   ]
+  },
+  {
+   "kind": "activities",
+   "title": "Activities",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "bullet",
+     "text": "President of the university creative media club, coordinating 24 members and six activities each semester."
+    },
+    {
+     "type": "bullet",
+     "text": "Led the organising committee of a campus job fair with more than 2,000 students and 45 employers."
+    }
+   ]
+  }
+ ]
+}

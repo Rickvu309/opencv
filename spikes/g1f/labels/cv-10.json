@@ -1,0 +1,108 @@
+{
+ "id": "cv-10",
+ "lang": "vi",
+ "name": "Đỗ Thảo Nguyên",
+ "contact": [
+  "nguyen.do@example.test",
+  "092 163 5233",
+  "Quận Hai Bà Trưng, Hà Nội",
+  "portfolio.example.com/do-thao-nguyen"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Giới thiệu",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Kinh nghiệm làm việc",
+   "entries": [
+    {
+     "title": "Kỹ sư phần mềm, Saigon Loom",
+     "date": "03/2024 – nay",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 38% sau hai tháng triển khai."
+      },
+      {
+       "type": "bullet",
+       "text": "Viết API Node.js xử lý trung bình 5.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms."
+      }
+     ]
+    },
+    {
+     "title": "Lập trình viên thực tập, Cầu Vồng Media",
+     "date": "07/2023 – 02/2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính."
+      }
+     ]
+    },
+    {
+     "title": "Cộng tác viên mã nguồn mở, Lotus Bank",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Học vấn",
+   "entries": [
+    {
+     "title": "Đại học Kinh tế Quốc dân, Kỹ sư Công nghệ thông tin",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Điểm trung bình 3,3/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Kỹ năng",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt."
+    }
+   ]
+  },
+  {
+   "kind": "activities",
+   "title": "Hoạt động",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "bullet",
+     "text": "Mentor nhóm sinh viên năm nhất về lập trình web, tổ chức buổi workshop cho 60 bạn."
+    },
+    {
+     "type": "bullet",
+     "text": "Tham gia ban kỹ thuật cuộc thi hackathon của trường, hỗ trợ 18 đội hoàn thành bản demo."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "id": "cv-06",
+ "lang": "vi",
+ "name": "Võ Ngọc Hân",
+ "contact": [
+  "han.vo@example.test",
+  "096 135 4685",
+  "TP. Thủ Đức, TP. Hồ Chí Minh",
+  "portfolio.example.com/vo-ngoc-han"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Giới thiệu",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Kinh nghiệm làm việc",
+   "entries": [
+    {
+     "title": "Kỹ sư phần mềm, Pho Pixel",
+     "date": "03/2024 – nay",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 53% sau hai tháng triển khai."
+      },
+      {
+       "type": "bullet",
+       "text": "Viết API Node.js xử lý trung bình 9.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms."
+      },
+      {
+       "type": "bullet",
+       "text": "Thiết lập kiểm thử tích hợp chạy trong CI, bắt được 14 lỗi hồi quy trước khi lên môi trường thật."
+      }
+     ]
+    },
+    {
+     "title": "Lập trình viên thực tập, Alder & Finch",
+     "date": "07/2023 – 02/2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính."
+      },
+      {
+       "type": "bullet",
+       "text": "Tối ưu truy vấn PostgreSQL cho trang báo cáo, giảm thời gian tải từ chín giây xuống hai giây."
+      }
+     ]
+    },
+    {
+     "title": "Cộng tác viên mã nguồn mở, Nami Labs",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản."
+      },
+      {
+       "type": "bullet",
+       "text": "Viết thêm ví dụ và tài liệu bằng tiếng Việt, được người bảo trì gộp vào bản phát hành chính."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Học vấn",
+   "entries": [
+    {
+     "title": "Đại học Khoa học Tự nhiên TP. Hồ Chí Minh, Kỹ sư Công nghệ thông tin",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Điểm trung bình 3,7/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Kỹ năng",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt."
+    }
+   ]
+  }
+ ]
+}

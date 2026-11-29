@@ -1,0 +1,112 @@
+{
+ "id": "cv-22",
+ "lang": "en",
+ "name": "Jonas Weber",
+ "contact": [
+  "weber.jonas@example.test",
+  "097 142 4822",
+  "Ho Chi Minh City",
+  "portfolio.example.com/jonas-weber"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Summary",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents so the next person can take over quickly. Looking for a software engineer role on a product with real users and a serious code."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Experience",
+   "entries": [
+    {
+     "title": "Software Engineer, Northwind Row",
+     "date": "Mar 2024 – now",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release."
+      },
+      {
+       "type": "bullet",
+       "text": "Wrote a Node.js API handling about 4,000 requests an hour and added caching that cut response time from 420 ms to 160 ms."
+      }
+     ]
+    },
+    {
+     "title": "Developer Intern, Fernhill Foods",
+     "date": "Jul 2023 – Feb 2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms."
+      },
+      {
+       "type": "bullet",
+       "text": "Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two."
+      }
+     ]
+    },
+    {
+     "title": "Open-source Contributor, Orchard Pay",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Education",
+   "entries": [
+    {
+     "title": "RMIT University Vietnam, BEng in Information Technology",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "GPA 3.8/4.0. Merit scholarship for three terms in a row."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Skills",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease."
+    }
+   ]
+  },
+  {
+   "kind": "activities",
+   "title": "Activities",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "bullet",
+     "text": "Mentored first-year students in web development and ran a workshop for 60 of them."
+    },
+    {
+     "type": "bullet",
+     "text": "Joined the engineering team of the campus hackathon and helped 18 teams finish a demo."
+    }
+   ]
+  }
+ ]
+}

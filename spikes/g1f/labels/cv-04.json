@@ -1,0 +1,167 @@
+{
+ "id": "cv-04",
+ "lang": "vi",
+ "name": "Phạm Quỳnh Chi",
+ "contact": [
+  "chi.pham@example.test",
+  "094 121 4411",
+  "Quận 3, TP. Hồ Chí Minh",
+  "portfolio.example.com/pham-quynh-chi"
+ ],
+ "sections": [
+  {
+   "kind": "custom",
+   "title": "Giới thiệu",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Nhân viên phân tích tài chính chú trọng sự chính xác, quen làm báo cáo hằng tháng và mô hình dự báo trên Excel. Giải thích số liệu bằng ngôn ngữ đơn giản cho người không làm tài chính. Quan tâm đến vai trò phân tích kế hoạch."
+    }
+   ]
+  },
+  {
+   "kind": "experience",
+   "title": "Kinh nghiệm làm việc",
+   "entries": [
+    {
+     "title": "Nhân viên phân tích tài chính, Lotus Bank",
+     "date": "02/2024 – nay",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Lập báo cáo ngân sách hằng tháng cho 8 phòng ban, rút ngắn thời gian chốt số từ sáu ngày xuống bốn ngày."
+      },
+      {
+       "type": "bullet",
+       "text": "Xây dựng mô hình dự báo dòng tiền 12 tháng trên Excel, sai số trung bình dưới 39% so với thực tế."
+      },
+      {
+       "type": "bullet",
+       "text": "Đối chiếu sổ phụ với sổ cái, tìm ra ba khoản bút toán trùng tổng cộng 420 triệu đồng."
+      }
+     ]
+    },
+    {
+     "title": "Thực tập sinh kế toán, Saigon Loom",
+     "date": "06/2023 – 01/2024",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Nhập và kiểm tra hơn 300 chứng từ mỗi tháng, tỷ lệ sai sót giảm còn dưới 1%."
+      },
+      {
+       "type": "bullet",
+       "text": "Hỗ trợ lập tờ khai thuế giá trị gia tăng và theo dõi hạn nộp trên bảng tính chung."
+      },
+      {
+       "type": "bullet",
+       "text": "Chuẩn hoá danh mục tài khoản trong bảng tính để các bạn sau dùng lại."
+      }
+     ]
+    },
+    {
+     "title": "Trợ giảng môn Nguyên lý kế toán, Cầu Vồng Media",
+     "date": "2022 – 2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Hướng dẫn nhóm 35 sinh viên làm bài tập tình huống và chấm bài giữa kỳ."
+      },
+      {
+       "type": "bullet",
+       "text": "Soạn bộ câu hỏi ôn tập kèm đáp án giải thích từng bước."
+      },
+      {
+       "type": "bullet",
+       "text": "Tổ chức buổi giải đáp trước kỳ thi, có 80% sinh viên tham dự."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "projects",
+   "title": "Dự án",
+   "entries": [
+    {
+     "title": "Mô hình định giá cổ phiếu cho cuộc thi sinh viên",
+     "date": "2023",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Xây dựng mô hình chiết khấu dòng tiền cho một doanh nghiệp bán lẻ, đạt giải ba toàn trường."
+      },
+      {
+       "type": "bullet",
+       "text": "Bảng tính và báo cáo: portfolio.example.com/pham-quynh-chi"
+      }
+     ]
+    },
+    {
+     "title": "Bảng theo dõi chi tiêu cho hộ kinh doanh",
+     "date": "2022",
+     "blocks": [
+      {
+       "type": "bullet",
+       "text": "Thiết kế bảng tính phân loại chi tiêu và cảnh báo khi vượt ngân sách, dùng thử tại ba cửa hàng."
+      },
+      {
+       "type": "bullet",
+       "text": "Viết hướng dẫn một trang cho chủ cửa hàng không quen dùng Excel."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "education",
+   "title": "Học vấn",
+   "entries": [
+    {
+     "title": "Đại học Ngoại thương cơ sở II, Cử nhân Tài chính",
+     "date": "2020 – 2024",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Điểm trung bình 3,5/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+      }
+     ]
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "kind": "skills",
+   "title": "Kỹ năng",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Excel nâng cao, Power BI, SQL cơ bản, mô hình tài chính, kế toán quản trị; chứng chỉ ACCA hoàn thành năm môn; tiếng Anh IELTS 7.0."
+    }
+   ]
+  },
+  {
+   "kind": "activities",
+   "title": "Hoạt động",
+   "entries": [],
+   "blocks": [
+    {
+     "type": "bullet",
+     "text": "Thủ quỹ câu lạc bộ Tài chính, quản lý ngân sách 90 triệu đồng cho 14 sự kiện."
+    },
+    {
+     "type": "bullet",
+     "text": "Tình nguyện viên hướng dẫn người cao tuổi dùng ví điện tử an toàn."
+    },
+    {
+     "type": "bullet",
+     "text": "Thành viên đội thi phân tích tình huống đầu tư cấp thành phố."
+    }
+   ]
+  }
+ ]
+}

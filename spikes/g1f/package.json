@@ -1,0 +1,7 @@
+{
+  "name": "spike-g1f",
+  "private": true,
+  "type": "module",
+  "scripts": { "labels": "node labels.mjs", "render": "node render.mjs", "import": "node import.mjs", "score": "node score.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "1.14.0", "zod": "4.6.7", "unpdf": "2.2.3", "mammoth": "1.13.0", "docx": "9.16.2" }
+}
