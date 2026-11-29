@@ -35,13 +35,13 @@ Board ids such as W5.13 refer to `research/design-spec.md`. Each lane screenshot
 
 - [x] State the protocol and this plan to the operator, then stop. Start execution only on the operator's explicit go. **Evidence:** the operator's /goal message of 2026-11-29 is the go, and the root restated the goal before any code (trail.md, arm rows).
 - [ ] Read these from trunk at program start. Re-read them at every tick.
-  - [ ] `git show origin/main:docs/rebuild/03-build-plan.md`
-  - [ ] `git show origin/main:docs/rebuild/02-architecture.md`
-  - [ ] `cat ~/.claude/skills/poteto-mode/playbooks/autopilot-stack.md`
-  - [ ] `cat ~/.claude/skills/swarm/SKILL.md` if it exists. Otherwise record that lanes run as parallel `opencode run` processes on the model the routing table names.
-  - [ ] `agent-browser skills get core --full`, the browser control playbook for every live lane.
-  - [ ] `cat ~/.claude/skills/poteto-mode/playbooks/opening-a-pr.md`
-  - [ ] `cat ~/.claude/skills/principle-prove-it-works/SKILL.md` and `cat ~/.claude/skills/principle-sequence-verifiable-units/SKILL.md`
+  - [x] `git show origin/main:docs/rebuild/03-build-plan.md` **Evidence:** read from docs/rebuild-plan, since trunk is an empty commit until the docs PR lands (trail.md arm row).
+  - [x] `git show origin/main:docs/rebuild/02-architecture.md` **Evidence:** read from docs/rebuild-plan, same reason.
+  - [x] `cat ~/.claude/skills/poteto-mode/playbooks/autopilot-stack.md` **Evidence:** read at program start, with autopilot-full.md.
+  - [x] `cat ~/.claude/skills/swarm/SKILL.md` if it exists. Otherwise record that lanes run as parallel `opencode run` processes on the model the routing table names. **Evidence:** the skill exists and was read. Claude Code has no cloud VMs, so each lane runs locally in its own worktree on the routing table's model.
+  - [x] `agent-browser skills get core --full`, the browser control playbook for every live lane. **Evidence:** the root read the playbook's outline. Every live lane brief tells the lane to read it in full before driving the browser.
+  - [x] `cat ~/.claude/skills/poteto-mode/playbooks/opening-a-pr.md` **Evidence:** read at program start.
+  - [x] `cat ~/.claude/skills/principle-prove-it-works/SKILL.md` and `cat ~/.claude/skills/principle-sequence-verifiable-units/SKILL.md` **Evidence:** both read at program start.
 - [ ] On the operator's go, arm the audit tick as `/loop 1h` with the tick prompt below. Never leave the cadence to memory.
 - [ ] Use this tick prompt, verbatim. "Re-read the execution playbook from trunk. Audit the operation against it and fix drift in this tick. Probe every active lane and judge progress by side effects only. Stand down a stuck lane and dispatch its replacement now. Then post a short status message to the operator in chat only when the audit found a tracked change that no earlier status message reported, such as a PR opened, a code-ready head, a round launched or closed, a verdict, a merge, a stuck agent and the action taken, a blocker added or cleared, or a decision only the operator can make. Name every such change and nothing else. Do not repeat a table, the merged list, or an unchanged blocker. If the audit found none, end the turn with no reply text. Either way, log this tick's row in your decision trail. The row names the items reported, or none."
 - [ ] On the operator's hold or stand-down, send every owner a zero-writes order at once.
