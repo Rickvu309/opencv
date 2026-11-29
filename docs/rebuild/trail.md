@@ -41,8 +41,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 |---|---|---|---|---|
 | docs | `docs/rebuild-plan` | `main` | see the PR | docs only, no verdict needed |
 | OC-01 [#2351](https://github.com/Rickvu309/opencv/pull/2351) | `oc-01-scaffold` | `main` | `cc021698` | CI green 9/9, verification running |
-| OC-02 [#2353](https://github.com/Rickvu309/opencv/pull/2353) | `oc-02-design-kit` | `oc-01-scaffold` | `e627dba2` | CI green 7/7, restack then verification |
-| OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-01-scaffold` | `8e559d88` | CI green 8/8, verification running |
+| OC-02 [#2353](https://github.com/Rickvu309/opencv/pull/2353) | `oc-02-design-kit` | `oc-01-scaffold` | `e627dba2` | CI green 7/7, already on OC-01 cc021698, verification next |
+| OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-02-design-kit` | `cbf0f8a0` | restacked onto OC-02, CI pending. Verification ran at 8e559d88 and carries over only if patch-id is unchanged |
 
 ## Decision log
 
@@ -90,3 +90,4 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | 2026-11-30T03:05:00Z | gate | G1c server clause passes 30/30 and the Linux proxies agree 30/30. Device rows stay the operator's | measured | spike/g1cd 1d962f92e, spikes/g1cd.md | partial |
 | 2026-11-30T03:05:00Z | gate | G1d fails reading order on the current template. Spawned one more measured try to keep right-aligned dates and pass all three readers. If it fails, OC-12 uses inline dates, which pass 30/30 | the design spec draws right-aligned dates, but text a recruiter's parser scrambles costs the user more than the look | spikes/g1cd.md variants table | decision: try, then inline |
 | 2026-11-30T03:05:00Z | gate | OC-12's PDF worker launches Chromium with `--font-render-hinting=none` | without it Linux Chromium breaks lines on 5 of 30 CVs differently from Firefox and WebKit | spikes/g1cd.md finding 1 | decided |
+| 2026-11-30T03:10:00Z | handover | the operator moved this thread to Opus 5.5 high. Same goal, same trail | operator message | chat | continuing |
