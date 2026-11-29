@@ -1,9 +1,16 @@
 import type { MiddlewareHandler } from "hono"
 
+// Sonner appends an empty inline <style> element, then fills it with its stylesheet.
+// These are the hashes of the empty text and of that stylesheet.
+export const SONNER_STYLE_HASHES = [
+  "'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='",
+  "'sha256-StEaX+se6YS7pqjzrzMIA0KaX9zF/8zAhvQXZAe5epY='",
+]
+
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self'",
+  `style-src 'self' ${SONNER_STYLE_HASHES.join(" ")}`,
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
