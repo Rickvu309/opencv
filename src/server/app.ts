@@ -13,18 +13,21 @@ export type WebHost = {
 export type AppOptions = {
   web: WebHost
   api?: ApiDeps
+  /** Log-in, session and first-run routes, mounted under /api. */
+  auth?: Hono
   dev?: boolean
 }
 
 const NOT_FOUND_HTML =
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not found</title></head><body><h1>Not found</h1></body></html>'
 
-export function createApp({ web, api, dev = false }: AppOptions): Hono {
+export function createApp({ web, api, auth, dev = false }: AppOptions): Hono {
   const app = new Hono()
 
   app.use(securityHeaders({ dev }))
 
   app.get("/health", (c) => c.text("ok"))
+  if (auth) app.route("/api", auth)
   if (api) app.route("/api", registryRoutes(api))
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 

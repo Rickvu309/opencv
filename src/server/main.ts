@@ -1,9 +1,10 @@
 import { fileURLToPath } from "node:url"
 import { serve } from "@hono/node-server"
-import { UserId } from "../domain/ids.ts"
 import { createApp } from "./app.ts"
+import { createAuth } from "./auth.ts"
 import { openDatabase } from "./db/client.ts"
 import { parseEnv } from "./env.ts"
+import { logMailer, resendMailer } from "./mail.ts"
 import { startPulseHub } from "./pulse.ts"
 import { devWeb, prodWeb } from "./web.ts"
 
@@ -21,16 +22,31 @@ console.log(applied === 0 ? "migrations: up to date" : `migrations: applied ${ap
 
 const pulses = await startPulseHub(database)
 
-if (env.DEV_USER_HEADER) console.warn("DEV_USER_HEADER is on: x-dev-user names the person")
-const identify = (request: Request) => {
-  if (!env.DEV_USER_HEADER) return null
-  const parsed = UserId.safeParse(request.headers.get("x-dev-user"))
-  return parsed.success ? parsed.data : null
-}
+const mailer =
+  env.MAIL_TRANSPORT === "resend" && env.RESEND_API_KEY
+    ? resendMailer(env.RESEND_API_KEY, env.MAIL_FROM)
+    : logMailer()
+if (env.MOCK_OIDC) console.warn("MOCK_OIDC is on: Continue with Google opens the mock provider")
+const auth = createAuth({
+  db: database.db,
+  mailer,
+  appUrl: env.APP_URL ?? `http://localhost:${env.PORT}`,
+  secret: env.AUTH_SECRET,
+  google:
+    env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+      ? { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET }
+      : undefined,
+  mockOidc: env.MOCK_OIDC,
+})
 
 const dev = production ? null : await devWeb()
 const web = dev?.host ?? (await prodWeb(fileURLToPath(new URL("../../dist/web", import.meta.url))))
-const app = createApp({ web, api: { db: database.db, pulses, identify }, dev: !production })
+const app = createApp({
+  web,
+  auth: auth.routes,
+  api: { db: database.db, pulses, identify: auth.identify },
+  dev: !production,
+})
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
   console.log(`listening on :${info.port}`)

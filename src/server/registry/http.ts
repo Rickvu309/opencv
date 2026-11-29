@@ -12,8 +12,8 @@ import { dispatch, dispatchRead } from "./dispatch.ts"
 export type ApiDeps = {
   db: Db
   pulses: PulseHub
-  /** The person behind a request, or null. Log-in replaces the dev header with the session. */
-  identify(request: Request): UserId | null
+  /** The person behind a request, from the session cookie, or null. */
+  identify(request: Request): UserId | null | Promise<UserId | null>
 }
 
 const STATUS: Record<Refusal["code"], 400 | 403 | 404 | 409 | 422 | 429> = {
@@ -40,7 +40,7 @@ export function registryRoutes(deps: ApiDeps): Hono {
   })
 
   api.post("/commands/:name", limit, async (c) => {
-    const userId = deps.identify(c.req.raw)
+    const userId = await deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
     const body = await readJson(c)
     if (body === NOT_JSON) return refuse(c, notJson)
@@ -58,7 +58,7 @@ export function registryRoutes(deps: ApiDeps): Hono {
   })
 
   api.post("/reads/:name", limit, async (c) => {
-    const userId = deps.identify(c.req.raw)
+    const userId = await deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
     const body = await readJson(c)
     if (body === NOT_JSON) return refuse(c, notJson)
@@ -66,8 +66,8 @@ export function registryRoutes(deps: ApiDeps): Hono {
     return res.ok ? c.json(res.value) : refuse(c, res.error)
   })
 
-  api.get("/pulse", (c) => {
-    const userId = deps.identify(c.req.raw)
+  api.get("/pulse", async (c) => {
+    const userId = await deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
     return streamSSE(c, async (stream) => {
       const unsubscribe = deps.pulses.subscribe(userId, (pulse) => {
