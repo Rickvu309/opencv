@@ -8,7 +8,26 @@ The goal, as the root restated it on 2026-11-29: run the rebuild plan top to bot
 
 | Gate | What it needs from the operator | What blocks on it | What is already done |
 |---|---|---|---|
+| Disk space on the local Mac | About 15 GB free. On 2026-11-30 the data volume had 1.1 GB free of 228 GB, and three spikes stopped on ENOSPC. The operator is moving the run to the cloud, which clears this | Docker, so every live lane, G2c, the image build and the lanes' compose stack | The root deleted only its own failed colima VM (1.6 GB). No operator file was deleted |
+| G1a. Vietnamese input | Run rows 1, 2, 4, 5, 7 and 8 of [spikes/g1a-checklist.md](spikes/g1a-checklist.md) on the Mac, the Windows PC, an iPhone and two Android phones, at https://rickvu309.github.io/opencv/g1/, and paste each row's Copy results JSON back | OC-11, so OC-12, OC-14, OC-15, OC-16 and OC-17 | Sheet built and hosted. Synthetic proxy passed 24 of 24 (does not count). G1b passed. See [spikes/g1.md](spikes/g1.md) |
+| G1e, phone half | Run the sheet's keystroke probe on a mid-range Android phone, per the checklist | OC-11 | Chrome half passed on Chromium 159 at 4x throttle |
+| G1c and G1d, device half | Real Safari, Windows Chrome and Edge, iOS Safari, and the DOCX in Word and Google Docs | OC-12 | Spike in progress on `spike/g1cd`. Corpus of 30 CVs and server verdicts done. PDF page count equals the server verdict in 30 of 30 |
+| G2b, real laptop | Run the board page's frame meter on a 2020 laptop | the G2b box (OC-07 can start on the 4x-throttle proxy) | Spike code started on `spike/g2`, not yet run |
+| Anthropic API key | Declined on 2026-11-30 through the secret card. The operator asked the root to read it from the `airdesign` Railway project with the Railway CLI. The CLI's saved login had expired, so the root started `railway login --browserless` (code GRCF-DXNJ). Not approved when this was written | G3, so OC-13 to OC-17. G1f. G4 on the API (the G4 spike uses `claude -p` with Haiku 5.5 instead) | nothing |
+| Railway and Neon | A Railway login and a Neon API key, then a staging service (deploys every merge to `main`), a production service (deploys from `v*` tags, which the operator pushes), and per-PR previews with a Neon branch and a mock OIDC provider | OC-01 lane 8 (preview), OC-04 lane 9, OC-13 real-model perf, OC-17, OC-18 lane 5 | OC-01 ships `railway.json` and a tag-only release workflow that moves a `production` branch. No workflow needs secrets |
+| Terms and Privacy text | The legal text for `/terms` and `/privacy` | OC-18, whose build fails while either page is empty | nothing |
+| The 7 stories | Confirm each person is real and agreed to be shown | OC-18 shows them only when marked `keep` | nothing |
 | Review gate | Review screenshots and a video in chat, then land the PR | OC-02, OC-04 to OC-18 merge | nothing yet |
+
+## Where the run stands (2026-11-30, handed to the cloud)
+
+- **Docs PR.** https://github.com/Rickvu309/opencv/pull/2350, branch `docs/rebuild-plan`. This file, the plan with checked boxes, the briefs in `briefs/`, and the gate reports in `spikes/`.
+- **OC-01.** https://github.com/Rickvu309/opencv/pull/2351, branch `oc-01-scaffold`, head `63d23198`. Code, unit tests, CI and deploy config are committed. Not code-ready: the owner never ran the Docker build, the image size and boot time, or Playwright against the image, because the Mac's Docker had no disk. CI on the PR is the first real run of those. Next: an owner fixes CI to green, measures the image (1.6 GB budget) and boot time, then the root runs the ten live lanes and the perf lane.
+- **spike/g1.** Done except the operator rows. See the gates table.
+- **spike/g1cd.** Work in progress, head `e8540220`. Done: corpus, print builder, fonts, server verdicts (`out/server-verdicts.json`). Left: the three-engine measurement and comparison, all of G1d, the operator checklist, `REPORT.md`, a rerun script. LibreOffice must be installed for the DOCX check.
+- **spike/g2.** Work in progress, head `fae3dd3f`. Done: `decideSnapshot`, the server, the client model, the harness, all unrun. Left: G2b board on both libraries and its measurement, running G2c on Postgres 17, the report. Open question from the agent: the literal snapshot rule lets two out-of-order refetches regress the board, so its client advances `lastAcked` to each applied snapshot's version. The harness must run the literal rule first to show it.
+- **spike/g4.** Work in progress, head `d88fe8de`. Done: candidate links for TopCV and ITviec, and proof that `claude -p --model claude-haiku-5-5 --json-schema` works. Left: everything else. Headless browsers get Cloudflare blocks on TopCV and ITviec and a 403 on VietnamWorks. A headed browser loads them at a slow pace. LinkedIn search needs a login, its public `/jobs/view/` pages do not.
+- **Not started.** G1f and G3 (no API key). OC-02 onward (they stack on OC-01).
 
 ## Stack
 
@@ -16,6 +35,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 
 | PR | Branch | Base | Head | Verdict |
 |---|---|---|---|---|
+| docs | `docs/rebuild-plan` | `main` | see the PR | docs only, no verdict needed |
+| OC-01 [#2351](https://github.com/Rickvu309/opencv/pull/2351) | `oc-01-scaffold` | `main` | `63d23198` | not yet verified |
 
 ## Decision log
 
@@ -29,3 +50,12 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | 2026-11-29T16:14:48Z | env | local toolchain: Node 26.13.1 through mise, pnpm 12.23.0 through corepack, colima for the Docker daemon | the Mac had Node 22, pnpm 10 and only the Docker CLI. The plan pins Node 26 and the boot recipe needs docker compose | mise where node@26.13.1 | node ok, colima installing |
 | 2026-11-29T16:14:48Z | models | opencode/hy4-flash-free is listed by opencode models, so lanes run on it | routing table in 03-build-plan.md | opencode models output 2026-11-29 | no fallback needed |
 | 2026-11-29T16:18:04Z | gate | G2a passes | npm shows 4.0.0 from 2026-09-24 with no deprecated field, and the atlassian.design deprecated labels belong to other components | docs/rebuild/spikes/g2a.md | pass |
+| 2026-11-29T17:30:34Z | spawn | ran the OC-01 owner and four spike agents (G1abe, G1cd, G2bc, G4) at once on sonnet | spikes and OC-01 do not depend on each other, and the routing table puts builders on sonnet | agent ids a82c984d, a0f61e88, a9ab249b, aa6ff1a4, a2003f43 | G1 done, three stopped on ENOSPC |
+| 2026-11-29T17:30:34Z | gate | G1b passes. The root reran the property test and matched every count | prove-it-works: a gate result is not trusted from the agent's summary | spike/g1 061125401539, npm run test:g1b, failedClauses {} | pass |
+| 2026-11-29T17:30:34Z | gate | adopt the G1 spike's nine editor rules as defaults, including a document-level NFC check in place of the per-step refusal | each one came from a measured failure or a missing library feature, and each is reversible by the operator | docs/rebuild/spikes/g1.md | defaults recorded |
+| 2026-11-29T17:30:34Z | gate | G1e Chrome half passes on Chromium 159, phone half stays with the operator | the plan needs a mid-range Android phone, which only the operator has | docs/rebuild/spikes/g1.md, out/g1e-results.json | partial |
+| 2026-11-29T17:30:34Z | host | host the G1 sheet on GitHub Pages from a new gh-pages branch | G1a needs a public URL the operator's phones can open, and Railway was not logged in | https://rickvu309.github.io/opencv/g1/ returned 200, gh-pages 664b2a6c, the activity log shows a branch creation | hosted |
+| 2026-11-29T17:30:34Z | secrets | the operator declined the secret card for the Anthropic, Railway and Neon keys | the operator's choice. They asked the root to read the key from the airdesign Railway project instead | request_secret status declined | G3 open |
+| 2026-11-29T17:30:34Z | secrets | started railway login --browserless and showed the operator the activation link | the CLI's saved login had expired, so it could not read the airdesign variables | railway whoami: Unauthorized | waiting on the operator |
+| 2026-11-29T17:30:34Z | disk | stopped all Docker work and deleted only the root's own failed colima VM | the data volume had 1.1 GB free, which is the operator's data, so the root freed nothing else | df -h /System/Volumes/Data, colima delete | 3.3 GB free |
+| 2026-11-29T17:30:34Z | handoff | commit and push every branch, open the OC-01 PR so CI builds the image, write the resume notes, remove local worktrees | the operator is moving the run to the cloud and asked for everything committed and the worktrees cleaned | PR 2351, spike/g1cd e8540220, spike/g2 fae3dd3f, spike/g4 d88fe8de | handed off |
