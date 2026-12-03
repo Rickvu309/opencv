@@ -1,4 +1,3 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { columnsOf, defaultExpanded } from "../../../domain/apply/order.ts"
@@ -15,38 +14,38 @@ import {
   StageId as StageIdSchema,
 } from "../../../domain/apply/stages.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
-import { apiFetch, postJson } from "../../lib/session.ts"
+import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
+import { postJson } from "../../lib/session.ts"
 import { COMMAND_SCOPE } from "../../lib/use-command.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { QuietMovesBanner } from "./banner.tsx"
 import { CollapsedColumn } from "./collapsed-column.tsx"
 import { Column } from "./column.tsx"
 
-export const BOARD_KEY = ["board"] as const
+const BOARD: DataKey = ["board"]
 const NO_CARDS: readonly BoardCard[] = []
 
 /**
  * `board.read` through the snap-back rule: a snapshot older than the floor, or one that
- * lands while a command is pending, keeps the cached board.
+ * lands while a command is pending, keeps the cached board. The floor belongs to one person:
+ * the next person's first snapshot starts from their own cache, never the last person's floor.
  */
-function useBoard() {
-  const client = useQueryClient()
-  const sync = useRef<BoardSync | null>(null)
-  return useQuery({
-    queryKey: BOARD_KEY,
-    queryFn: async () => {
-      const res = await apiFetch("/api/reads/board.read", { method: "POST", body: "{}" })
-      if (!res.ok) throw new Error(`board.read ${res.status}`)
-      const board = (await res.json()) as Board
-      const cached = client.getQueryData<Board>(BOARD_KEY)
-      const pending = client.isMutating({
-        predicate: (m) => m.options.scope?.id === COMMAND_SCOPE.id,
-      })
-      const state = { ...(sync.current ?? startSync(cached?.version ?? board.version)), pending }
-      if (cached && !decideSnapshot(state, board).apply) return cached
-      sync.current = appliedSnapshot(state, board.version)
-      return board
-    },
+function useBoard(personId: string) {
+  const cache = usePersonCache(personId)
+  const sync = useRef<{ readonly personId: string; readonly state: BoardSync } | null>(null)
+  return usePersonQuery(personId, BOARD, async (request) => {
+    const res = await request("/api/reads/board.read", { method: "POST", body: "{}" })
+    if (!res.ok) throw new Error(`board.read ${res.status}`)
+    const board = (await res.json()) as Board
+    const cached = cache.get<Board>(BOARD)
+    const pending = cache.isMutating({
+      predicate: (m) => m.options.scope?.id === COMMAND_SCOPE.id,
+    })
+    const last = sync.current?.personId === personId ? sync.current.state : null
+    const state = { ...(last ?? startSync(cached?.version ?? board.version)), pending }
+    if (cached && !decideSnapshot(state, board).apply) return cached
+    sync.current = { personId, state: appliedSnapshot(state, board.version) }
+    return board
   })
 }
 
@@ -87,8 +86,8 @@ function storeColumns(stages: readonly StageId[]) {
 }
 
 /** W5.1 to W5.21: six stage columns, opened and folded per person, from real jobs. */
-export function ApplyBoard() {
-  const board = useBoard()
+export function ApplyBoard({ personId }: { readonly personId: string }) {
+  const board = useBoard(personId)
   const clock = useClock((board.data?.zone as Zone | undefined) ?? DEFAULT_ZONE)
   const [chosen, setChosen] = useState<StageId[] | null>(storedColumns)
   const [seen, setSeen] = useState<ReadonlySet<string>>(new Set())
