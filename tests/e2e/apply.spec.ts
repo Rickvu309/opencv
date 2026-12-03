@@ -126,6 +126,59 @@ async function moveByKeyboard(page: Page, role: string, digit: string) {
 
 const liveRegion = (page: Page) => page.locator(".sr-only[role=status]")
 
+test("a tab left on Apply after a move reads the next person's board a few times, and Z leaves the last person's move", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const headers = { origin: baseURL! }
+  const alice = `Alice Co ${randomUUID().slice(0, 8)}`
+  const bao = `Bao Co ${randomUUID().slice(0, 8)}`
+  await personWithJobs(page.request, headers, "Alice Tran", alice, 7)
+
+  await page.goto("/apply")
+  const nav = page.getByRole("navigation", { name: "App" })
+  await expect(nav.getByText("Alice Tran")).toBeVisible()
+  // Alice moves a job, so the tab holds her board cache and a receipt `Z` would undo.
+  await page
+    .getByRole("article", { name: new RegExp(`, ${alice}$`) })
+    .first()
+    .focus()
+  await page.keyboard.press("s")
+  await page.getByRole("menu").waitFor()
+  await page.keyboard.press("4")
+  await expect(liveRegion(page)).toHaveText(/moved to Interview\.$/)
+
+  const reads: string[] = []
+  const undos: string[] = []
+  page.on("request", (req) => {
+    if (req.url().endsWith("/api/reads/board.read")) reads.push(req.url())
+    if (req.url().endsWith("/api/commands/receipt.undo")) undos.push(req.url())
+  })
+
+  // Bao logs in from a second tab. The cookie changes for both tabs and the first is not told.
+  const second = await context.newPage()
+  await personWithJobs(second.request, headers, "Bao Le", bao, 1)
+
+  await page.bringToFront()
+  await page.evaluate(() => {
+    document.dispatchEvent(new Event("visibilitychange", { bubbles: true }))
+    window.dispatchEvent(new Event("focus"))
+  })
+  await expect(nav.getByText("Bao Le")).toBeVisible()
+  await expect(page.getByText(bao).first()).toBeVisible()
+  await expect(page.getByText(alice)).toHaveCount(0)
+
+  // A snapshot dropped against Alice's floor would queue another read, about 50 a second.
+  await page.waitForTimeout(5_000)
+  await expect(page.getByText(bao).first()).toBeVisible()
+  expect(reads.length).toBeLessThanOrEqual(3)
+
+  await page.locator("body").press("z")
+  await page.waitForTimeout(500)
+  expect(undos).toEqual([])
+})
+
 test("Mark as applied is announced, and its failure names the stage the job went back to", async ({
   page,
   baseURL,

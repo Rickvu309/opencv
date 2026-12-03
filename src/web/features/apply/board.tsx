@@ -16,7 +16,7 @@ import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
 import { STAGE_LABELS } from "../../i18n/apply.ts"
 import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
-import { postJson } from "../../lib/session.ts"
+import { onPersonChange, postJson } from "../../lib/session.ts"
 import { COMMAND_SCOPE, CommandRefused, postCommand } from "../../lib/use-command.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { toast } from "../../ui/toast.tsx"
@@ -47,12 +47,11 @@ const BOARD: DataKey = ["board"]
 const NO_CARDS: readonly BoardCard[] = []
 
 // The cache outlives the board's mount, so a command still in flight after the person
-// leaves Apply settles into the same cache they come back to.
-let boardCache: BoardCache | null = null
-const cacheOf = () => boardCache
-const keepCache = (cache: BoardCache) => {
-  boardCache = cache
-}
+// leaves Apply settles into the same cache they come back to. It belongs to one person: the
+// next person's first snapshot must never meet the last person's floor.
+const caches = new Map<UserId, BoardCache>()
+const cacheOf = (userId: UserId) => caches.get(userId) ?? null
+const keepCache = (userId: UserId, cache: BoardCache) => caches.set(userId, cache)
 
 /** The person's last receipt from this board, which `Z` undoes, and what to say each way. */
 type LastReceipt = {
@@ -60,7 +59,12 @@ type LastReceipt = {
   readonly undone: string
   readonly redone: string
 }
-let lastReceipt: LastReceipt | null = null
+const lastReceipts = new Map<UserId, LastReceipt>()
+
+onPersonChange(() => {
+  caches.clear()
+  lastReceipts.clear()
+})
 const receiptOf = (receiptId: ReceiptId, what: "Move" | "Delete"): LastReceipt => ({
   receiptId,
   undone: `${what} undone.`,
@@ -77,9 +81,9 @@ function useBoard(actor: Actor) {
     const res = await request("/api/reads/board.read", { method: "POST", body: "{}" })
     if (!res.ok) throw new Error(`board.read ${res.status}`)
     const board = (await res.json()) as Board
-    const cached = cacheOf()
+    const cached = cacheOf(actor.userId)
     const next = drain(cached ? received(cached, board) : startCache(board))
-    keepCache(next.cache)
+    keepCache(actor.userId, next.cache)
     // A snapshot older than one already shown is dropped; fetch the current one.
     if (next.fetch) setTimeout(() => void entries.invalidate(BOARD), 0)
     return shown(next.cache, systemClock(zoneOf(board)), actor)
@@ -108,7 +112,7 @@ function useBoardCommands(actor: Actor) {
   const entries = usePersonCache(actor.userId)
   const publish = useCallback(
     (cache: BoardCache) => {
-      keepCache(cache)
+      keepCache(actor.userId, cache)
       const clock = systemClock(zoneOf(cache.confirmed))
       entries.set<Board>(BOARD, () => shown(cache, clock, actor))
     },
@@ -122,27 +126,27 @@ function useBoardCommands(actor: Actor) {
       return postCommand(name, { commandId: op.commandId, input })
     },
     onSuccess: (response, op) => {
-      const cache = cacheOf()
+      const cache = cacheOf(actor.userId)
       if (!cache) return
       const clock = systemClock(zoneOf(cache.confirmed))
       publish(acked(cache, op.commandId, response.board, clock, actor))
     },
     onError: (_error, op) => {
-      const cache = cacheOf()
+      const cache = cacheOf(actor.userId)
       if (cache) publish(failed(cache, op.commandId))
     },
     onSettled: () => {
-      const cache = cacheOf()
+      const cache = cacheOf(actor.userId)
       if (!cache) return
       const next = drain(cache)
-      keepCache(next.cache)
+      keepCache(actor.userId, next.cache)
       if (next.fetch) void entries.invalidate(BOARD)
     },
   })
   const { mutateAsync } = mutation
   return useCallback(
     async (op: BoardOp): Promise<Sent> => {
-      const cache = cacheOf()
+      const cache = cacheOf(actor.userId)
       if (!cache) return { ok: false, error: new Error("board not loaded") }
       publish(sent(cache, op))
       try {
@@ -151,7 +155,7 @@ function useBoardCommands(actor: Actor) {
         return { ok: false, error: error instanceof Error ? error : new Error(String(error)) }
       }
     },
-    [publish, mutateAsync],
+    [actor, publish, mutateAsync],
   )
 }
 
@@ -163,11 +167,11 @@ function usePulse(personId: UserId) {
     const source = new EventSource("/api/pulse")
     source.addEventListener("pulse", (event) => {
       const { version } = JSON.parse((event as MessageEvent<string>).data) as { version: number }
-      const known = cacheOf()?.sync.lastKnown ?? 0
+      const known = cacheOf(personId)?.sync.lastKnown ?? 0
       if (version > known) void entries.invalidate(BOARD)
     })
     return () => source.close()
-  }, [entries])
+  }, [entries, personId])
 }
 
 const newCommandId = () => crypto.randomUUID() as CommandId
@@ -243,14 +247,18 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   const land = (jobId: string) => setLanding((l) => ({ jobId, n: (l?.n ?? 0) + 1 }))
 
   const remember = (receiptId: ReceiptId, what: "Move" | "Delete") => {
-    lastReceipt = receiptOf(receiptId, what)
+    lastReceipts.set(actor.userId, receiptOf(receiptId, what))
   }
 
   /** The toast's Undo and `Z` both send the generic receipt undo. */
   const undo = async ({ receiptId, undone, redone }: LastReceipt) => {
     const res = await send({ kind: "undo", commandId: newCommandId(), receiptId })
     if (res.ok) {
-      lastReceipt = { receiptId: res.response.receiptId, undone: redone, redone: undone }
+      lastReceipts.set(actor.userId, {
+        receiptId: res.response.receiptId,
+        undone: redone,
+        redone: undone,
+      })
       announce(undone)
     } else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
       toast("This job changed since. Undo skipped.")
@@ -349,7 +357,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   // `Z` undoes the person's last receipt, as the toast's Undo does. Text fields keep their `z`.
   useHotkeys("z", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-    const last = lastReceipt
+    const last = lastReceipts.get(actor.userId)
     if (!last) return
     event.preventDefault()
     void undo(last)

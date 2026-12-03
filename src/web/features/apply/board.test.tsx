@@ -41,9 +41,11 @@ const PEOPLE = {
 } as const
 
 let person: keyof typeof PEOPLE = "alice"
+let boardReads = 0
 
 beforeEach(() => {
   person = "alice"
+  boardReads = 0
   vi.stubGlobal("fetch", async (path: string) => {
     if (path === "/api/me") {
       return Response.json({
@@ -57,6 +59,7 @@ beforeEach(() => {
       })
     }
     if (path === "/api/reads/board.read") {
+      boardReads++
       const board: Board = { zone: "Asia/Ho_Chi_Minh", quietMoves: [], ...PEOPLE[person].board }
       return Response.json(board)
     }
@@ -119,3 +122,23 @@ test.each([
     stop()
   },
 )
+
+test("after the tab's person changes, the board reads the new person's board a bounded number of times", async () => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const stop = onPersonChange(() => client.clear())
+  await fetchMe()
+  renderBoard(client)
+  expect(await screen.findByText("Associate PM intern")).toBeTruthy()
+
+  person = "bao"
+  boardReads = 0
+  await act(async () => {
+    await fetchMe()
+    showPerson("bao")
+  })
+  expect(await screen.findByText("Data intern")).toBeTruthy()
+  // A snapshot dropped against the last person's floor queues another read, forever.
+  await act(() => new Promise((resolve) => setTimeout(resolve, 500)))
+  expect(boardReads).toBeLessThanOrEqual(2)
+  stop()
+})
