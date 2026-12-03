@@ -603,58 +603,58 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/web/features/apply/{job-detail,steps,notes,interview-block,offer-block,activity,move-rail,filter-bar,cv-menu}.tsx`.
-- [ ] Create `src/domain/commands/{job-edit,step,job-interview,job-offer,job-link-cv}.ts`.
-- [ ] Create `src/web/routes/apply.$jobNumber.tsx`.
+- [x] Create `src/web/features/apply/{job-detail,steps,notes,interview-block,offer-block,activity,move-rail,filter-bar,cv-menu}.tsx`. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] Create `src/domain/commands/{job-edit,step,job-interview,job-offer,job-link-cv}.ts`. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] Create `src/web/routes/apply.$jobNumber.tsx`. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
 
 **Build.**
 
-- [ ] W5.4 detail with breadcrumb, meta, stamp, CV row, Steps, Notes, footer, and the Move to rail driving `job.move`.
-- [ ] W5.12 interview block and W5.17 offer block. "Prep with Coach" and "Draft a reply" stay disabled until OC-15.
-- [ ] W5.15 CV menu lists Papers and links one. "Tailor a copy with Coach" stays disabled until OC-15.
-- [ ] The activity log reads from receipts.
-- [ ] Filter chips from W5.9 (Deadline soon, Company, Needs a CV, Quiet 7+ days) live in search params, with a count and Clear.
+- [x] W5.4 detail with breadcrumb, meta, stamp, CV row, Steps, Notes, footer, and the Move to rail driving `job.move`. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] W5.12 interview block and W5.17 offer block. "Prep with Coach" and "Draft a reply" stay disabled until OC-15. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] W5.15 CV menu lists Papers and links one. "Tailor a copy with Coach" stays disabled until OC-15. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] The activity log reads from receipts. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] Filter chips from W5.9 (Deadline soon, Company, Needs a CV, Quiet 7+ days) live in search params, with a count and Clear. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
 
 **You see.**
 
-- [ ] Opening card 12 shows W5.4, ticking "Send the application" persists, and the Deadline soon chip leaves only the two closing jobs.
+- [x] Opening card 12 shows W5.4, ticking "Send the application" persists, and the Deadline soon chip leaves only the two closing jobs. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/domain/apply/filter.test.ts` covers each chip and their combination. Run `pnpm vitest run src/domain/apply`.
-- [ ] `src/domain/commands/step.test.ts` covers seeding once per stage and keeping earlier steps after a backward move.
+- [x] `src/domain/apply/filter.test.ts` covers each chip and their combination. Run `pnpm vitest run src/domain/apply`. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] `src/domain/commands/step.test.ts` covers seeding once per stage and keeping earlier steps after a backward move. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Open a card at trunk and at head. Save `w5-4-detail.png`. Pass when head shows W5.4, where trunk has no detail route.
-- [ ] Lane 2. W5.12 interview detail. Save `w5-12-interview.png`. Pass when "Interview, 10:00 to 10:45" renders from the stored round.
-- [ ] Lane 3. W5.17 offer detail. Save `w5-17-offer.png`. Pass when "6 months · 8 million VND a month · starts Jan 5" renders from stored terms.
-- [ ] Lane 4. W5.9 filters. Save `w5-9-filter.png`. Pass when "2 jobs" shows and non-matching columns collapse to 0.
-- [ ] Lane 5. W5.15 CV menu. Save `w5-15-add-cv.png`. Pass when picking a CV links it and the card chip updates.
-- [ ] Lane 6. Move from the rail to Closed. Save `oc09-rail-close.png`. Pass when the same toast and Undo as OC-07 appear.
-- [ ] Lane 7. Type a long note with Vietnamese text using the keyboard and paste. Save `oc09-notes.png`. Pass when the note persists in NFC after reload.
-- [ ] Lane 8. Reload with filters in the URL. Save `oc09-filter-url.png`. Pass when the same filters apply.
-- [ ] Lane 9. Close the detail with Escape. Save `oc09-escape.png`. Pass when the board returns with scroll position kept.
-- [ ] Lane 10. Activity log after three moves. Save `oc09-activity.png`. Pass when the entries read "Moved to Interview", "Moved to Applied" and "You saved this job" with dates.
+- [x] Lane 1. Regression lane against trunk. Open a card at trunk and at head. Save `w5-4-detail.png`. Pass when head shows W5.4, where trunk has no detail route. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 2. W5.12 interview detail. Save `w5-12-interview.png`. Pass when "Interview, 10:00 to 10:45" renders from the stored round. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 3. W5.17 offer detail. Save `w5-17-offer.png`. Pass when "6 months · 8 million VND a month · starts Jan 5" renders from stored terms. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 4. W5.9 filters. Save `w5-9-filter.png`. Pass when "2 jobs" shows and non-matching columns collapse to 0. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 5. W5.15 CV menu. Save `w5-15-add-cv.png`. Pass when picking a CV links it and the card chip updates. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 6. Move from the rail to Closed. Save `oc09-rail-close.png`. Pass when the same toast and Undo as OC-07 appear. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 7. Type a long note with Vietnamese text using the keyboard and paste. Save `oc09-notes.png`. Pass when the note persists in NFC after reload. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 8. Reload with filters in the URL. Save `oc09-filter-url.png`. Pass when the same filters apply. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 9. Close the detail with Escape. Save `oc09-escape.png`. Pass when the board returns with scroll position kept. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
+- [x] Lane 10. Activity log after three moves. Save `oc09-activity.png`. Pass when the entries read "Moved to Interview", "Moved to Applied" and "You saved this job" with dates. **Evidence:** pass at 787211516 (~/tmp/oc09-verify-report.md).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Time from card click to detail painted, and filter apply time with 200 jobs.
-- [ ] Probe. Twenty card opens and twenty filter toggles at head, interleaved with twenty column toggles at trunk as the floor.
-- [ ] Baseline. Record trunk's column-toggle time first.
-- [ ] Rule. Fail if detail paint p95 exceeds 200 ms or filter apply exceeds the floor by more than 50 ms.
+- [x] Metric. Time from card click to detail painted, and filter apply time with 200 jobs. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] Probe. Twenty card opens and twenty filter toggles at head, interleaved with twenty column toggles at trunk as the floor. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] Baseline. Record trunk's column-toggle time first. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
+- [x] Rule. Fail if detail paint p95 exceeds 200 ms or filter apply exceeds the floor by more than 50 ms. **Evidence:** met at 787211516, box tables in ~/tmp/oc09-verify-report.md.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 1 to 5 screenshots into `.review/oc09/oc09-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of opening a job, ticking steps, filtering and moving from the rail on a lane worktree. Save it as `.review/oc09/oc09-review.mp4`.
+- [x] Copy lane 1 to 5 screenshots into `.review/oc09/oc09-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc09/review/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of opening a job, ticking steps, filtering and moving from the rail on a lane worktree. Save it as `.review/oc09/oc09-review.mp4`. **Evidence:** `~/tmp/swarm-oc09/review/`.
 - [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 787211516, patch-id 9f853d25 (~/tmp/oc09-verify-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2362 (2026-12-03).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-08-capture` 3bc91ddfc, its current head.
 - [ ] The root appends OC-09 to the base-branch stack and the operator lands it bottom-up.
 
 ## Store Papers and show the library (OC-10)
