@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Editor, Extension } from "@tiptap/core"
 import { baseKeymap } from "@tiptap/pm/commands"
 import { closeHistory, history, redo, undo } from "@tiptap/pm/history"
@@ -72,7 +73,7 @@ export const EDITABLE_ATTRIBUTES = {
   spellcheck: "true",
   translate: "no",
   class: "paper-editable",
-  "aria-label": "Paper",
+  "aria-label": t`Paper`,
   "aria-multiline": "true",
   role: "textbox",
 }

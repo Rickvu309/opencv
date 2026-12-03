@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useNavigate } from "@tanstack/react-router"
 import { CornerDownRight, FileUp } from "lucide-react"
 import { type ReactNode, useRef, useState } from "react"
@@ -87,7 +88,7 @@ export function CvIdeas({
         </h2>
         <p className="text-13 text-ink-muted">{CV_IDEAS.hint}</p>
       </div>
-      <ul className="flex flex-col gap-2" aria-label="Ideas">
+      <ul className="flex flex-col gap-2" aria-label={t`Ideas`}>
         <li>
           <IdeaButton
             icon={<FileUp aria-hidden size={14} strokeWidth={1.5} />}
@@ -234,7 +235,10 @@ export function ImportReview({ imported, onClose }: { imported: Imported; onClos
             {unplaced.length > 0 && (
               <>
                 <p className="text-13 text-ink-muted">{IMPORT.unplacedHint}</p>
-                <ol aria-label="Unplaced lines" className="flex flex-col gap-1.5 overflow-y-auto">
+                <ol
+                  aria-label={t`Unplaced lines`}
+                  className="flex flex-col gap-1.5 overflow-y-auto"
+                >
                   {unplaced.map((u) => (
                     <li
                       key={u.line}

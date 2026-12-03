@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { ArrowUp, Briefcase, FileText, Link2, Mail, Paperclip, Plus, Square } from "lucide-react"
 import { type ReactNode, type Ref, useEffect, useRef, useState } from "react"
 import { COACH, uploadingLine } from "../../i18n/coach.ts"
@@ -74,7 +75,7 @@ export function Composer({
   onStop,
   mode = "idle",
   placeholder = COACH.placeholder,
-  backLine = "Coach is back Monday",
+  backLine = t`Coach is back Monday`,
   notice,
   inputRef,
   autoFocus,
@@ -183,7 +184,7 @@ export function Composer({
         }}
       >
         {files.length > 0 && (
-          <ul className="flex flex-wrap gap-2" aria-label="Files">
+          <ul className="flex flex-wrap gap-2" aria-label={t`Files`}>
             {files.map((f) => (
               <li key={f.key}>
                 <FileChipView

@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useState } from "react"
 import type { Job } from "../../../domain/apply/job.ts"
 import type { Clock } from "../../../domain/time.ts"
@@ -59,7 +60,7 @@ export function OfferBlock({ job, clock, send }: { job: Job; clock: Clock; send:
   return (
     <EventBand
       tile={dateTile(job.replyBy, "month")}
-      title={`Reply by ${longWeekdayDate(job.replyBy, clock.today)}`}
+      title={t`Reply by ${longWeekdayDate(job.replyBy, clock.today)}`}
       detail={[
         job.offerTerms,
         job.offerStartsOn && `starts ${monthDay(job.offerStartsOn, clock.today)}`,

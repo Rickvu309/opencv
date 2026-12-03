@@ -1,10 +1,12 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Check, LoaderCircle } from "lucide-react"
 import { useEffect, useState } from "react"
 import { cx } from "../../ui/cx.ts"
 import { postJson } from "../../lib/session.ts"
 import { AuthTitle, ErrorRow, Mark } from "./layout.tsx"
 
-const STEPS = ["Account created", "Workspace ready", "Getting your Coach ready"] as const
+const STEPS = [t`Account created`, t`Workspace ready`, t`Getting your Coach ready`] as const
 
 /** Long enough to read each line, short enough not to stall a first log-in. */
 const STEP_MS = 450
@@ -41,13 +43,15 @@ export function Welcome({ onReady }: { onReady: (startPath: string) => void }) {
   return (
     <>
       <AuthTitle>
-        Welcome to
+        <Trans>Welcome to</Trans>
         <span className="flex items-center gap-1.5">
           <Mark size={26} />
-          opencv
+          <Trans>opencv</Trans>
         </span>
       </AuthTitle>
-      <p className="mt-2 text-15 text-ink-secondary">Setting up your space.</p>
+      <p className="mt-2 text-15 text-ink-secondary">
+        <Trans>Setting up your space.</Trans>
+      </p>
       <ol className="mt-8 flex flex-col gap-3" aria-live="polite">
         {STEPS.map((label, index) => {
           const state = index < done ? "done" : index === done ? "current" : "waiting"
@@ -72,12 +76,20 @@ export function Welcome({ onReady }: { onReady: (startPath: string) => void }) {
                 ) : null}
               </span>
               {label}
-              {state === "done" && <span className="sr-only">, done</span>}
+              {state === "done" && (
+                <span className="sr-only">
+                  <Trans>, done</Trans>
+                </span>
+              )}
             </li>
           )
         })}
       </ol>
-      {failed && <ErrorRow>We couldn't finish setting up. Reload the page to try again.</ErrorRow>}
+      {failed && (
+        <ErrorRow>
+          <Trans>We couldn't finish setting up. Reload the page to try again.</Trans>
+        </ErrorRow>
+      )}
     </>
   )
 }

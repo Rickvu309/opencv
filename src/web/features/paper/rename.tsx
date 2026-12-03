@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useRef } from "react"
 import { toNfc } from "../../../domain/text.ts"
 import { Input } from "../../ui/input.tsx"
@@ -20,7 +21,7 @@ export function RenameInput({
   return (
     <Input
       size="xs"
-      aria-label="Paper title"
+      aria-label={t`Paper title`}
       defaultValue={title}
       maxLength={200}
       autoFocus

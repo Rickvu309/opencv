@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Copy, Download, Ellipsis, ExternalLink, Pencil, Plus, Trash2 } from "lucide-react"
 import type { PaperKind } from "../../../domain/paper/templates.ts"
 import { HrefLink } from "../../shell/nav-item.tsx"
@@ -10,6 +12,7 @@ import "./templates/sheet.css"
 import "./templates/classic.css"
 import "./templates/modern.css"
 import "./templates/compact.css"
+import { shortDate } from "../../i18n/format.ts"
 
 /** One card of GET /api/papers. */
 export type PaperCardView = {
@@ -63,7 +66,9 @@ export function NewPaperTile({ onCreate, busy }: { onCreate: () => void; busy: b
         )}
       >
         <Plus size={20} strokeWidth={1.75} aria-hidden />
-        <span className="text-13 font-medium">New paper</span>
+        <span className="text-13 font-medium">
+          <Trans>New paper</Trans>
+        </span>
       </button>
     </li>
   )
@@ -115,20 +120,20 @@ export function PaperCard({
         />
         <MenuPopup align="end">
           <MenuItem icon={icon(ExternalLink)} shortcut="↵" onClick={() => actions.open(card.id)}>
-            Open
+            <Trans>Open</Trans>
           </MenuItem>
           <MenuItem icon={icon(Pencil)} onClick={() => actions.startRename(card.id)}>
-            Rename
+            <Trans>Rename</Trans>
           </MenuItem>
           <MenuItem icon={icon(Copy)} onClick={() => actions.duplicate(card.id)}>
-            Duplicate
+            <Trans>Duplicate</Trans>
           </MenuItem>
           <MenuItem icon={icon(Download)} onClick={() => actions.download(card)}>
-            Download PDF
+            <Trans>Download PDF</Trans>
           </MenuItem>
           <MenuSeparator />
           <MenuItem icon={icon(Trash2)} onClick={() => actions.askDelete(card)}>
-            Delete
+            <Trans>Delete</Trans>
           </MenuItem>
         </MenuPopup>
       </Menu>
@@ -154,14 +159,13 @@ const DAY = 24 * 60 * 60_000
 export function relativeTime(then: Date, now: Date): string {
   const minutes = Math.floor((now.getTime() - then.getTime()) / 60_000)
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
-  if (minutes < 1) return "Just now"
-  if (minutes < 60) return `${minutes}m ago`
-  if (then.getTime() >= startOfToday) return `${Math.floor(minutes / 60)}h ago`
-  if (then.getTime() >= startOfToday - DAY) return "Yesterday"
+  if (minutes < 1) return t`Just now`
+  if (minutes < 60) return t`${minutes}m ago`
+  if (then.getTime() >= startOfToday) return t`${Math.floor(minutes / 60)}h ago`
+  if (then.getTime() >= startOfToday - DAY) return t`Yesterday`
   const sameYear = then.getFullYear() === now.getFullYear()
-  return then.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    ...(sameYear ? {} : { year: "numeric" }),
-  })
+  return shortDate(
+    { year: then.getFullYear(), month: then.getMonth() + 1, day: then.getDate() },
+    !sameYear,
+  )
 }

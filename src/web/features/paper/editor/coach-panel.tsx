@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import type { Editor } from "@tiptap/core"
 import { SquarePen } from "lucide-react"
 import { type RefObject, useState } from "react"
@@ -37,7 +38,7 @@ export function EditorCoachPanel({
 
   return (
     <aside
-      aria-label="Coach"
+      aria-label={t`Coach`}
       className="flex h-full w-[360px] shrink-0 flex-col overflow-hidden rounded-18 border border-line bg-card shadow-card"
     >
       <header className="flex h-12 shrink-0 items-center gap-1 px-3">

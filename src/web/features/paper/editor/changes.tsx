@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import type { Editor } from "@tiptap/core"
 import { Check, Undo2 } from "lucide-react"
 import { useEffect, useState, useSyncExternalStore } from "react"
@@ -71,7 +72,7 @@ export function ChangePopover({ editor, paperId }: { editor: Editor; paperId: st
   return (
     <div
       role="dialog"
-      aria-label="Coach change"
+      aria-label={t`Coach change`}
       style={{ top: shown.top, left: shown.left }}
       className="fixed z-40 flex items-center gap-1 rounded-10 border border-line bg-card p-1 shadow-menu"
     >

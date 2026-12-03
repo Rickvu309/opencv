@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { ArrowUpRight, CircleAlert, Clipboard, FileText, X } from "lucide-react"
 import {
   type FormEvent,
@@ -471,7 +472,7 @@ function AddJobForm({
             id={`${ids}-deadline`}
             autoComplete="off"
             inputMode="numeric"
-            placeholder="DD/MM/YYYY"
+            placeholder={t`DD/MM/YYYY`}
             value={fields.deadline}
             aria-invalid={deadlineBad || undefined}
             aria-describedby={deadlineBad ? deadlineError : undefined}

@@ -1,0 +1,2096 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-03 21:30+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: src/web/i18n/settings.ts
+msgid "Enter an email address like name@example.com."
+msgstr "Enter an email address like name@example.com."
+
+#: src/web/features/paper/editor/list-styles.tsx
+msgid "Numbered list style"
+msgstr "Numbered list style"
+
+#: src/web/i18n/apply.ts
+msgid "{n, plural, one {day} other {days}}"
+msgstr "{n, plural, one {day} other {days}}"
+
+#: src/web/i18n/settings.ts
+msgid "You're on the waitlist. We'll email {email} when your spot is ready."
+msgstr "You're on the waitlist. We'll email {email} when your spot is ready."
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Text style"
+msgstr "Text style"
+
+#: src/web/i18n/coach.ts
+msgid "Older"
+msgstr "Older"
+
+#. placeholder {0}: label.toLowerCase()
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "No {0}"
+msgstr "No {0}"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Template"
+msgstr "Template"
+
+#: src/web/features/paper/paper-card.tsx
+msgid "{minutes}m ago"
+msgstr "{minutes}m ago"
+
+#: src/web/i18n/settings.ts
+msgid "All plans"
+msgstr "All plans"
+
+#: src/web/i18n/coach.ts
+msgid "Keep all"
+msgstr "Keep all"
+
+#: src/web/i18n/settings.ts
+msgid "We'll email you once, when your spot is ready."
+msgstr "We'll email you once, when your spot is ready."
+
+#: src/web/i18n/settings.ts
+msgid "That email belongs to another account."
+msgstr "That email belongs to another account."
+
+#. placeholder {0}: monthDay(job.appliedOn, clock.today)
+#: src/web/features/apply/job-detail.tsx
+msgid "Sent {0}"
+msgstr "Sent {0}"
+
+#: src/web/i18n/apply.ts
+msgid "This job isn't on your board."
+msgstr "This job isn't on your board."
+
+#: src/web/i18n/settings.ts
+msgid "Browser"
+msgstr "Browser"
+
+#: src/web/i18n/settings.ts
+msgid "Three times the Weekly limit"
+msgstr "Three times the Weekly limit"
+
+#: src/web/i18n/coach.ts
+msgid "Plan my week"
+msgstr "Plan my week"
+
+#. placeholder {0}: STAGE_LABELS[STAGE.closed]
+#. placeholder {0}: STAGE_LABELS[entry.to]
+#: src/web/features/apply/board.tsx
+#: src/web/i18n/apply.ts
+msgid "Moved to {0}"
+msgstr "Moved to {0}"
+
+#: src/web/features/auth/layout.tsx
+msgid "Track every application."
+msgstr "Track every application."
+
+#: src/web/i18n/coach.ts
+msgid "Or type your answer"
+msgstr "Or type your answer"
+
+#: src/web/features/paper/editor/font-menu.tsx
+msgid "RECENT"
+msgstr "RECENT"
+
+#: src/web/i18n/apply.ts
+msgid "Add the offer"
+msgstr "Add the offer"
+
+#: src/web/features/auth/name.tsx
+msgid "Full name"
+msgstr "Full name"
+
+#. placeholder {0}: event.days
+#: src/web/i18n/apply.ts
+msgid "{0, plural, one {Moves to Not now in # day} other {Moves to Not now in # days}}"
+msgstr "{0, plural, one {Moves to Not now in # day} other {Moves to Not now in # days}}"
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Options"
+msgstr "Options"
+
+#: src/web/features/paper/editor/align.tsx
+msgid "Justify"
+msgstr "Justify"
+
+#: src/web/i18n/apply.ts
+msgid "Notes"
+msgstr "Notes"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Classic"
+msgstr "Classic"
+
+#: src/web/i18n/apply.ts
+msgid "Quiet {QUIET_STAMP_DAYS}+ days"
+msgstr "Quiet {QUIET_STAMP_DAYS}+ days"
+
+#: src/web/features/apply/banner.tsx
+msgid "Dismiss"
+msgstr "Dismiss"
+
+#: src/web/features/apply/card-menu.tsx
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/paper-card.tsx
+#: src/web/i18n/coach.ts
+msgid "Open"
+msgstr "Open"
+
+#. placeholder {0}: seconds(ms)
+#: src/web/i18n/coach.ts
+msgid "Working, {0}"
+msgstr "Working, {0}"
+
+#: src/web/i18n/settings.ts
+msgid "Removes your Paper and Apply jobs"
+msgstr "Removes your Paper and Apply jobs"
+
+#: src/web/i18n/coach.ts
+msgid "{n, plural, one {Uploading # file} other {Uploading # files}}"
+msgstr "{n, plural, one {Uploading # file} other {Uploading # files}}"
+
+#: src/web/i18n/apply.ts
+msgid "Moves to Not now today"
+msgstr "Moves to Not now today"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Fit to one page"
+msgstr "Fit to one page"
+
+#: src/web/i18n/settings.ts
+msgid "Free"
+msgstr "Free"
+
+#: src/web/features/paper/import.tsx
+msgid "Unplaced lines"
+msgstr "Unplaced lines"
+
+#: src/web/features/paper/paper-card.tsx
+msgid "Rename"
+msgstr "Rename"
+
+#: src/web/i18n/coach.ts
+msgid "WEBP"
+msgstr "WEBP"
+
+#. placeholder {0}: monthDay(card.deadline, clock.today)
+#: src/web/i18n/apply.ts
+msgid "Deadline {0}"
+msgstr "Deadline {0}"
+
+#: src/web/i18n/apply.ts
+msgid "All companies"
+msgstr "All companies"
+
+#: src/web/i18n/settings.ts
+msgid "Pro"
+msgstr "Pro"
+
+#: src/web/features/auth/login.tsx
+msgid "Continue with email"
+msgstr "Continue with email"
+
+#: src/web/i18n/coach.ts
+msgid "runs past one page"
+msgstr "runs past one page"
+
+#: src/web/i18n/coach.ts
+msgid "{name} is too long for a CV."
+msgstr "{name} is too long for a CV."
+
+#: src/web/i18n/settings.ts
+msgid "The export didn't finish. Try again."
+msgstr "The export didn't finish. Try again."
+
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Email  |  Phone  |  City"
+msgstr "Email  |  Phone  |  City"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Remove link"
+msgstr "Remove link"
+
+#: src/web/features/apply/job-card.tsx
+msgid "Last activity"
+msgstr "Last activity"
+
+#: src/web/i18n/apply.ts
+msgid "Research the company"
+msgstr "Research the company"
+
+#: src/web/i18n/settings.ts
+msgid "Need more?"
+msgstr "Need more?"
+
+#: src/web/i18n/settings.ts
+msgid "Sorry, we're full"
+msgstr "Sorry, we're full"
+
+#: src/web/i18n/apply.ts
+msgid "Maybe?"
+msgstr "Maybe?"
+
+#. placeholder {0}: longWeekdayDate(job.replyBy, clock.today)
+#. placeholder {0}: monthDay(job.replyBy, today)
+#. placeholder {0}: weekdayDate(event.date, clock.today)
+#: src/web/features/apply/offer-block.tsx
+#: src/web/i18n/apply.ts
+msgid "Reply by {0}"
+msgstr "Reply by {0}"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Paragraph styles"
+msgstr "Paragraph styles"
+
+#: src/web/features/apply/cv-menu.tsx
+msgid "Made for {role}"
+msgstr "Made for {role}"
+
+#: src/web/i18n/apply.ts
+msgid "Terms"
+msgstr "Terms"
+
+#. placeholder {0}: relativeDay(day, clock.today)
+#: src/web/i18n/apply.ts
+msgid "Edited {0}"
+msgstr "Edited {0}"
+
+#: src/web/features/paper/editor/font-menu.tsx
+msgid "Font"
+msgstr "Font"
+
+#: src/web/i18n/apply.ts
+msgid "Missed the deadline"
+msgstr "Missed the deadline"
+
+#: src/web/i18n/settings.ts
+msgid "Pro has three times the Weekly limit."
+msgstr "Pro has three times the Weekly limit."
+
+#: src/web/i18n/settings.ts
+msgid "$0 a month. Limited Coach chats on the basic model."
+msgstr "$0 a month. Limited Coach chats on the basic model."
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Normal text"
+msgstr "Normal text"
+
+#: src/web/i18n/apply.ts
+msgid "Add a note"
+msgstr "Add a note"
+
+#: src/web/features/coach/step-list.tsx
+msgid ", working"
+msgstr ", working"
+
+#: src/web/features/apply/banner.tsx
+msgid "See them"
+msgstr "See them"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Clear formatting"
+msgstr "Clear formatting"
+
+#: src/web/features/apply/board.tsx
+msgid "Retry"
+msgstr "Retry"
+
+#: src/web/i18n/apply.ts
+msgid "Add the interview time"
+msgstr "Add the interview time"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Favorite"
+msgstr "Favorite"
+
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn't add the close reason to {0}."
+msgstr "Couldn't add the close reason to {0}."
+
+#. placeholder {0}: card.role
+#. placeholder {1}: card.company
+#: src/web/features/apply/delete-dialog.tsx
+msgid "{0} at {1}, its steps and notes will be gone. Your CV stays in Paper."
+msgstr "{0} at {1}, its steps and notes will be gone. Your CV stays in Paper."
+
+#: src/web/i18n/coach.ts
+msgid "Copied"
+msgstr "Copied"
+
+#: src/web/features/paper/editor/list-styles.tsx
+msgid "Strike checked items"
+msgstr "Strike checked items"
+
+#: src/web/i18n/settings.ts
+msgid "Name"
+msgstr "Name"
+
+#: src/web/i18n/apply.ts
+msgid "Company"
+msgstr "Company"
+
+#: src/web/i18n/apply.ts
+msgid "Couldn't add this job. Try again."
+msgstr "Couldn't add this job. Try again."
+
+#: src/web/i18n/settings.ts
+msgid "Confirm"
+msgstr "Confirm"
+
+#: src/web/i18n/coach.ts
+msgid "Coach couldn't get that message. Try again."
+msgstr "Coach couldn't get that message. Try again."
+
+#: src/web/features/paper/editor/editor.tsx
+msgid "Coach changes are still pending. The file leaves them out."
+msgstr "Coach changes are still pending. The file leaves them out."
+
+#: src/web/i18n/coach.ts
+msgid "Chats"
+msgstr "Chats"
+
+#: src/web/features/paper/editor/align.tsx
+msgid "Center align"
+msgstr "Center align"
+
+#: src/web/i18n/apply.ts
+msgid "Deadline soon"
+msgstr "Deadline soon"
+
+#: src/web/i18n/apply.ts
+msgid "Offer"
+msgstr "Offer"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Align"
+msgstr "Align"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Spelling"
+msgstr "Spelling"
+
+#: src/web/features/auth/layout.tsx
+msgid "Write your CV with a coach."
+msgstr "Write your CV with a coach."
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Compact"
+msgstr "Compact"
+
+#: src/web/features/apply/board.tsx
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+#: src/web/i18n/coach.ts
+msgid "Undo"
+msgstr "Undo"
+
+#: src/web/i18n/apply.ts
+msgid "6 months · 8 million VND a month"
+msgstr "6 months · 8 million VND a month"
+
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Increase font size"
+msgstr "Increase font size"
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Subtitle"
+msgstr "Subtitle"
+
+#: src/web/features/paper/search.tsx
+msgid "Search"
+msgstr "Search"
+
+#: src/web/i18n/coach.ts
+msgid "Search chats"
+msgstr "Search chats"
+
+#: src/web/i18n/settings.ts
+msgid "Exporting…"
+msgstr "Exporting…"
+
+#: src/web/i18n/apply.ts
+msgid "Steps"
+msgstr "Steps"
+
+#: src/web/features/auth/welcome.tsx
+msgid "Workspace ready"
+msgstr "Workspace ready"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/zoom.tsx
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/web/i18n/apply.ts
+msgid "Paste the whole job post here"
+msgstr "Paste the whole job post here"
+
+#: src/web/features/settings/account.tsx
+#: src/web/shell/settings-nav.tsx
+msgid "Account"
+msgstr "Account"
+
+#: src/web/i18n/apply.ts
+msgid "Open CV"
+msgstr "Open CV"
+
+#. placeholder {0}: Math.floor(minutes / 60)
+#: src/web/i18n/apply.ts
+msgid "Edited {0}h ago"
+msgstr "Edited {0}h ago"
+
+#: src/web/i18n/coach.ts
+msgid "Write a first draft from my notes"
+msgstr "Write a first draft from my notes"
+
+#: src/web/i18n/settings.ts
+msgid "Wait a minute before asking for another code."
+msgstr "Wait a minute before asking for another code."
+
+#: src/web/i18n/coach.ts
+msgid "Improve my LinkedIn"
+msgstr "Improve my LinkedIn"
+
+#: src/web/features/paper/editor/list-styles.tsx
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Checklist"
+msgstr "Checklist"
+
+#: src/web/i18n/coach.ts
+msgid "Something else"
+msgstr "Something else"
+
+#: src/web/i18n/apply.ts
+msgid "Job link"
+msgstr "Job link"
+
+#: src/web/features/auth/layout.tsx
+#: src/web/features/auth/login.tsx
+#: src/web/features/auth/welcome.tsx
+#: src/web/shell/sidebar.tsx
+msgid "opencv"
+msgstr "opencv"
+
+#: src/web/features/auth/welcome.tsx
+msgid "We couldn't finish setting up. Reload the page to try again."
+msgstr "We couldn't finish setting up. Reload the page to try again."
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "Mark as applied"
+msgstr "Mark as applied"
+
+#. placeholder {0}: input.role
+#. placeholder {1}: STAGE_LABELS[STAGE.maybe]
+#: src/web/features/apply/board.tsx
+msgid "{0} added to {1}."
+msgstr "{0} added to {1}."
+
+#: src/web/i18n/settings.ts
+msgid "Off"
+msgstr "Off"
+
+#: src/web/i18n/coach.ts
+msgid "Review my CV"
+msgstr "Review my CV"
+
+#: src/web/i18n/apply.ts
+msgid "Add the role to save this job."
+msgstr "Add the role to save this job."
+
+#: src/web/features/paper/editor/list-styles.tsx
+msgid "Keep checked items plain"
+msgstr "Keep checked items plain"
+
+#: src/web/i18n/coach.ts
+msgid "Paste a job link"
+msgstr "Paste a job link"
+
+#: src/web/i18n/apply.ts
+msgid "I withdrew"
+msgstr "I withdrew"
+
+#: src/web/i18n/coach.ts
+msgid "Pick one, or ask anything below."
+msgstr "Pick one, or ask anything below."
+
+#: src/web/i18n/apply.ts
+msgid "Add job"
+msgstr "Add job"
+
+#: src/web/features/auth/code.tsx
+msgid "Verifying"
+msgstr "Verifying"
+
+#: src/web/features/auth/name.tsx
+msgid "What's your name?"
+msgstr "What's your name?"
+
+#: src/web/features/auth/session-expired.tsx
+msgid "Email me a code"
+msgstr "Email me a code"
+
+#. placeholder {0}: query.trim()
+#: src/web/features/paper/search.tsx
+msgid "for “{0}”"
+msgstr "for “{0}”"
+
+#: src/web/i18n/apply.ts
+msgid "Reply by"
+msgstr "Reply by"
+
+#: src/web/features/auth/login.tsx
+msgid "or"
+msgstr "or"
+
+#: src/web/i18n/coach.ts
+msgid "Discard"
+msgstr "Discard"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Print"
+msgstr "Print"
+
+#: src/web/i18n/coach.ts
+msgid "PDF"
+msgstr "PDF"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Paste a link"
+msgstr "Paste a link"
+
+#: src/web/i18n/coach.ts
+msgid "Recent"
+msgstr "Recent"
+
+#: src/web/features/paper/editor/chat-list.tsx
+msgid "Now"
+msgstr "Now"
+
+#: src/web/features/paper/delete-dialog.tsx
+msgid "This can't be undone."
+msgstr "This can't be undone."
+
+#: src/web/features/apply/card-menu.tsx
+#: src/web/features/paper/delete-dialog.tsx
+#: src/web/features/paper/paper-card.tsx
+msgid "Delete"
+msgstr "Delete"
+
+#: src/web/i18n/apply.ts
+msgid "Reply in"
+msgstr "Reply in"
+
+#: src/web/i18n/apply.ts
+msgid "Filters"
+msgstr "Filters"
+
+#: src/web/shell/settings-nav.tsx
+msgid "Back to app"
+msgstr "Back to app"
+
+#: src/web/i18n/coach.ts
+msgid "Last 7 days"
+msgstr "Last 7 days"
+
+#: src/web/i18n/apply.ts
+msgid "Edited {minutes}m ago"
+msgstr "Edited {minutes}m ago"
+
+#: src/web/features/auth/welcome.tsx
+#: src/web/features/coach/step-list.tsx
+msgid ", done"
+msgstr ", done"
+
+#: src/web/i18n/coach.ts
+msgid "{name} is over 10 MB."
+msgstr "{name} is over 10 MB."
+
+#: src/web/i18n/settings.ts
+msgid "Something went wrong. Try again."
+msgstr "Something went wrong. Try again."
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Justified"
+msgstr "Justified"
+
+#: src/web/i18n/apply.ts
+msgid "Closed"
+msgstr "Closed"
+
+#: src/web/features/apply/card-menu.tsx
+msgid "Pin to bottom bar"
+msgstr "Pin to bottom bar"
+
+#: src/web/i18n/settings.ts
+msgid "Export your data"
+msgstr "Export your data"
+
+#: src/web/features/paper/download.ts
+msgid "Couldn't download {name}. Try again."
+msgstr "Couldn't download {name}. Try again."
+
+#: src/web/features/apply/board.tsx
+#: src/web/features/apply/job-detail.tsx
+#: src/web/features/paper/editor/more-tools.tsx
+#: src/web/i18n/settings.ts
+#: src/web/shell/sidebar.tsx
+msgid "Apply"
+msgstr "Apply"
+
+#. placeholder {0}: relativeDay(dayOf(card.createdAt, clock), clock.today)
+#: src/web/i18n/apply.ts
+msgid "Saved {0}"
+msgstr "Saved {0}"
+
+#: src/web/features/apply/delete-dialog.tsx
+#: src/web/features/apply/mark-applied-dialog.tsx
+#: src/web/features/paper/delete-dialog.tsx
+#: src/web/i18n/apply.ts
+#: src/web/i18n/settings.ts
+#: src/web/ui/dialog.tsx
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/web/i18n/coach.ts
+msgid "Coach is working. You can keep typing."
+msgstr "Coach is working. You can keep typing."
+
+#: src/web/i18n/settings.ts
+msgid "Thanks for waiting. Keep using Free until your spot is ready."
+msgstr "Thanks for waiting. Keep using Free until your spot is ready."
+
+#: src/web/i18n/apply.ts
+msgid "Draft a reply"
+msgstr "Draft a reply"
+
+#: src/web/i18n/apply.ts
+msgid "Not selected"
+msgstr "Not selected"
+
+#. placeholder {0}: card.role
+#. placeholder {1}: STAGE_LABELS[card.stage]
+#: src/web/features/apply/board.tsx
+msgid "{0} couldn't move. It's back in {1}."
+msgstr "{0} couldn't move. It's back in {1}."
+
+#: src/web/i18n/coach.ts
+msgid "What should a student CV include?"
+msgstr "What should a student CV include?"
+
+#: src/web/i18n/apply.ts
+msgid "No activity for {QUIET_MOVE_DAYS} days."
+msgstr "No activity for {QUIET_MOVE_DAYS} days."
+
+#: src/web/i18n/apply.ts
+msgid "Follow up a week later"
+msgstr "Follow up a week later"
+
+#: src/web/i18n/settings.ts
+msgid "That code isn't right. Check it and try again."
+msgstr "That code isn't right. Check it and try again."
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "Tailored for this job"
+msgstr "Tailored for this job"
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "No CV"
+msgstr "No CV"
+
+#: src/web/i18n/coach.ts
+msgid "Word"
+msgstr "Word"
+
+#: src/web/features/apply/delete-dialog.tsx
+msgid "Delete this job?"
+msgstr "Delete this job?"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Increase indent"
+msgstr "Increase indent"
+
+#: src/web/i18n/coach.ts
+msgid "Today"
+msgstr "Today"
+
+#. placeholder {0}: wallTimeOf(event.startsAt, clock.zone)
+#: src/web/i18n/apply.ts
+msgid "Interview {weekday}, {0}"
+msgstr "Interview {weekday}, {0}"
+
+#: src/web/i18n/coach.ts
+msgid "Set a weekly goal"
+msgstr "Set a weekly goal"
+
+#: src/web/features/auth/session-expired.tsx
+msgid "You've been logged out"
+msgstr "You've been logged out"
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Heading 2"
+msgstr "Heading 2"
+
+#: src/web/i18n/apply.ts
+msgid "Add a step"
+msgstr "Add a step"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Edit"
+msgstr "Edit"
+
+#: src/web/i18n/apply.ts
+msgid "Marketing intern"
+msgstr "Marketing intern"
+
+#: src/web/features/paper/paper-card.tsx
+msgid "Duplicate"
+msgstr "Duplicate"
+
+#: src/web/i18n/apply.ts
+msgid "Paste the job text"
+msgstr "Paste the job text"
+
+#: src/web/i18n/settings.ts
+msgid "Code"
+msgstr "Code"
+
+#: src/web/i18n/coach.ts
+msgid "Couldn't undo those changes. Try again."
+msgstr "Couldn't undo those changes. Try again."
+
+#: src/web/i18n/coach.ts
+msgid "Add from Paper"
+msgstr "Add from Paper"
+
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn't delete {0}."
+msgstr "Couldn't delete {0}."
+
+#: src/web/i18n/settings.ts
+msgid "While opencv is open"
+msgstr "While opencv is open"
+
+#: src/web/features/paper/editor/list-styles.tsx
+msgid "Checklist style"
+msgstr "Checklist style"
+
+#: src/web/features/auth/code.tsx
+msgid "We sent a 6-digit code to"
+msgstr "We sent a 6-digit code to"
+
+#: src/web/i18n/apply.ts
+msgid "Your CVs"
+msgstr "Your CVs"
+
+#: src/web/i18n/settings.ts
+msgid "Change email"
+msgstr "Change email"
+
+#: src/web/i18n/settings.ts
+msgid "That code expired. Send a new one."
+msgstr "That code expired. Send a new one."
+
+#: src/web/features/auth/session-expired.tsx
+#: src/web/i18n/settings.ts
+msgid "Log out"
+msgstr "Log out"
+
+#: src/web/i18n/apply.ts
+msgid "Deadline"
+msgstr "Deadline"
+
+#: src/web/features/paper/search.tsx
+msgid "Try another word, or clear the search."
+msgstr "Try another word, or clear the search."
+
+#: src/web/i18n/coach.ts
+msgid "Every line of your file found a place."
+msgstr "Every line of your file found a place."
+
+#: src/web/i18n/coach.ts
+msgid "{pages, plural, one {# page} other {# pages}}"
+msgstr "{pages, plural, one {# page} other {# pages}}"
+
+#: src/web/features/auth/login.tsx
+msgid "Log in to"
+msgstr "Log in to"
+
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Formatting"
+msgstr "Formatting"
+
+#: src/web/i18n/settings.ts
+msgid "That's already your email."
+msgstr "That's already your email."
+
+#: src/web/i18n/coach.ts
+msgid "Line {n}"
+msgstr "Line {n}"
+
+#: src/web/features/paper/editor/coach-panel.tsx
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/i18n/coach.ts
+#: src/web/i18n/settings.ts
+#: src/web/shell/bottom-bar.tsx
+#: src/web/shell/coach-panel.tsx
+#: src/web/shell/sidebar.tsx
+msgid "Coach"
+msgstr "Coach"
+
+#: src/web/i18n/coach.ts
+msgid "{name} didn't upload. Try again."
+msgstr "{name} didn't upload. Try again."
+
+#: src/web/i18n/coach.ts
+msgid "Paper discarded"
+msgstr "Paper discarded"
+
+#: src/web/i18n/settings.ts
+msgid "$9 a month. Cancel anytime."
+msgstr "$9 a month. Cancel anytime."
+
+#: src/web/i18n/coach.ts
+msgid "Coach couldn't read that file. Try again."
+msgstr "Coach couldn't read that file. Try again."
+
+#: src/web/i18n/apply.ts
+msgid "Role"
+msgstr "Role"
+
+#: src/web/features/apply/board.tsx
+msgid "Your board didn't load. Reload the page to try again."
+msgstr "Your board didn't load. Reload the page to try again."
+
+#: src/web/i18n/settings.ts
+msgid "Interface"
+msgstr "Interface"
+
+#. placeholder {0}: monthDay(card.appliedOn, clock.today)
+#. placeholder {0}: recentDay(card.appliedOn, clock.today)
+#: src/web/i18n/apply.ts
+msgid "Applied {0}"
+msgstr "Applied {0}"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "If a form asks for .docx"
+msgstr "If a form asks for .docx"
+
+#: src/web/i18n/coach.ts
+msgid "Chats on this letter"
+msgstr "Chats on this letter"
+
+#: src/web/i18n/settings.ts
+msgid "Export"
+msgstr "Export"
+
+#: src/web/i18n/settings.ts
+msgid "PRO"
+msgstr "PRO"
+
+#: src/web/i18n/settings.ts
+msgid "{percent}% used"
+msgstr "{percent}% used"
+
+#: src/web/i18n/coach.ts
+msgid "See all"
+msgstr "See all"
+
+#: src/web/features/paper/editor/setup.ts
+#: src/web/features/paper/library.tsx
+#: src/web/i18n/settings.ts
+#: src/web/shell/sidebar.tsx
+msgid "Paper"
+msgstr "Paper"
+
+#: src/web/features/auth/code.tsx
+msgid "That code is wrong or expired."
+msgstr "That code is wrong or expired."
+
+#: src/web/i18n/settings.ts
+msgid "Deleting…"
+msgstr "Deleting…"
+
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn't move {0}."
+msgstr "Couldn't move {0}."
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Redo"
+msgstr "Redo"
+
+#: src/web/i18n/settings.ts
+msgid "Change photo"
+msgstr "Change photo"
+
+#: src/web/i18n/settings.ts
+msgid "On the waitlist"
+msgstr "On the waitlist"
+
+#: src/web/i18n/settings.ts
+msgid "Enter the 6-digit code we sent to {email}."
+msgstr "Enter the 6-digit code we sent to {email}."
+
+#: src/web/i18n/coach.ts
+msgid "Copy"
+msgstr "Copy"
+
+#: src/web/i18n/apply.ts
+msgid "New jobs land here. Apply, or move to Not now."
+msgstr "New jobs land here. Apply, or move to Not now."
+
+#: src/web/i18n/coach.ts
+msgid "Undo changes"
+msgstr "Undo changes"
+
+#: src/web/i18n/apply.ts
+msgid "Practise interview questions"
+msgstr "Practise interview questions"
+
+#: src/web/i18n/coach.ts
+#: src/web/shell/sidebar.tsx
+msgid "New chat"
+msgstr "New chat"
+
+#: src/web/i18n/settings.ts
+msgid "Data"
+msgstr "Data"
+
+#: src/web/i18n/coach.ts
+msgid "Remove {name}"
+msgstr "Remove {name}"
+
+#: src/web/i18n/apply.ts
+msgid "Closes in"
+msgstr "Closes in"
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "We keep a copy of the CV you sent, so later edits don't change it."
+msgstr "We keep a copy of the CV you sent, so later edits don't change it."
+
+#: src/web/i18n/apply.ts
+msgid "No CVs yet. Make one in Paper."
+msgstr "No CVs yet. Make one in Paper."
+
+#: src/web/i18n/coach.ts
+msgid "This chat isn't here. It may have been deleted."
+msgstr "This chat isn't here. It may have been deleted."
+
+#: src/web/i18n/coach.ts
+msgid "Copy a job link first, then paste it here."
+msgstr "Copy a job link first, then paste it here."
+
+#: src/web/i18n/apply.ts
+msgid "Paste"
+msgstr "Paste"
+
+#: src/web/i18n/settings.ts
+msgid "Used for menus, buttons and messages"
+msgstr "Used for menus, buttons and messages"
+
+#: src/web/i18n/settings.ts
+msgid "Notifications"
+msgstr "Notifications"
+
+#: src/web/i18n/settings.ts
+msgid "Upgrade to Pro"
+msgstr "Upgrade to Pro"
+
+#. placeholder {0}: cards.length
+#: src/web/features/apply/column.tsx
+msgid "{0, plural, one {# job} other {# jobs}}"
+msgstr "{0, plural, one {# job} other {# jobs}}"
+
+#: src/web/i18n/coach.ts
+msgid "fits one page"
+msgstr "fits one page"
+
+#: src/web/features/apply/delete-dialog.tsx
+msgid "Delete job"
+msgstr "Delete job"
+
+#. placeholder {0}: wallTimeOf(endsAt, clock.zone)
+#: src/web/i18n/apply.ts
+msgid "{start} to {0}"
+msgstr "{start} to {0}"
+
+#: src/web/i18n/apply.ts
+msgid "{days} days ago"
+msgstr "{days} days ago"
+
+#: src/web/i18n/apply.ts
+msgid "Prep with Coach"
+msgstr "Prep with Coach"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/library.tsx
+msgid "New"
+msgstr "New"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Modern"
+msgstr "Modern"
+
+#: src/web/features/apply/job-detail.tsx
+msgid "Breadcrumb"
+msgstr "Breadcrumb"
+
+#: src/web/i18n/settings.ts
+msgid "Upgrade now"
+msgstr "Upgrade now"
+
+#: src/web/features/coach/home.tsx
+#: src/web/features/paper/import.tsx
+msgid "Ideas"
+msgstr "Ideas"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/i18n/coach.ts
+msgid "File"
+msgstr "File"
+
+#: src/web/features/apply/job-card.tsx
+#: src/web/i18n/apply.ts
+msgid "CV deleted"
+msgstr "CV deleted"
+
+#: src/web/features/auth/code.tsx
+msgid "6-digit code"
+msgstr "6-digit code"
+
+#: src/web/i18n/coach.ts
+msgid "Negotiate an offer"
+msgstr "Negotiate an offer"
+
+#: src/web/i18n/coach.ts
+msgid "Send"
+msgstr "Send"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "View"
+msgstr "View"
+
+#: src/web/i18n/coach.ts
+msgid "Turn my old CV into a Paper"
+msgstr "Turn my old CV into a Paper"
+
+#: src/web/features/paper/editor/editor.tsx
+#: src/web/features/paper/library.tsx
+#: src/web/i18n/apply.ts
+msgid "Couldn't save that change. Try again."
+msgstr "Couldn't save that change. Try again."
+
+#: src/web/features/auth/welcome.tsx
+msgid "Welcome to"
+msgstr "Welcome to"
+
+#: src/web/features/auth/welcome.tsx
+msgid "Getting your Coach ready"
+msgstr "Getting your Coach ready"
+
+#: src/web/features/auth/code.tsx
+msgid "Too many tries from this network. Wait a few minutes, then try again."
+msgstr "Too many tries from this network. Wait a few minutes, then try again."
+
+#: src/web/i18n/coach.ts
+msgid "JPEG"
+msgstr "JPEG"
+
+#: src/web/features/apply/board.tsx
+msgid "Couldn't undo. Try again."
+msgstr "Couldn't undo. Try again."
+
+#: src/web/i18n/settings.ts
+msgid "Priority support"
+msgstr "Priority support"
+
+#: src/web/i18n/coach.ts
+msgid "{n, plural, one {# change} other {# changes}}"
+msgstr "{n, plural, one {# change} other {# changes}}"
+
+#: src/web/routes/paper.$id.tsx
+msgid "This paper isn't here. It may have been deleted."
+msgstr "This paper isn't here. It may have been deleted."
+
+#: src/web/i18n/settings.ts
+msgid "Coach usage"
+msgstr "Coach usage"
+
+#. placeholder {0}: monthDay(dayOf(card.stageEnteredAt, clock), clock.today)
+#: src/web/i18n/apply.ts
+msgid "Offer {0}"
+msgstr "Offer {0}"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Format"
+msgstr "Format"
+
+#: src/web/features/paper/paper-card.tsx
+msgid "Download PDF"
+msgstr "Download PDF"
+
+#: src/web/features/apply/job-card.tsx
+#: src/web/features/apply/job-detail.tsx
+msgid "Job"
+msgstr "Job"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Bold"
+msgstr "Bold"
+
+#: src/web/routes/__root.tsx
+msgid "Not found"
+msgstr "Not found"
+
+#. placeholder {0}: card.company
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "Applied to {0}?"
+msgstr "Applied to {0}?"
+
+#: src/web/i18n/coach.ts
+msgid "Upgrade"
+msgstr "Upgrade"
+
+#: src/web/i18n/settings.ts
+msgid "Start page"
+msgstr "Start page"
+
+#: src/web/i18n/coach.ts
+msgid "{changes, plural, one {# change} other {# changes}}"
+msgstr "{changes, plural, one {# change} other {# changes}}"
+
+#: src/web/i18n/apply.ts
+msgid "{count, plural, one {# quiet job moved to Not now} other {# quiet jobs moved to Not now}}"
+msgstr "{count, plural, one {# quiet job moved to Not now} other {# quiet jobs moved to Not now}}"
+
+#: src/web/i18n/coach.ts
+msgid "Turn my LinkedIn into a CV"
+msgstr "Turn my LinkedIn into a CV"
+
+#: src/web/features/auth/layout.tsx
+msgid "Privacy Policy"
+msgstr "Privacy Policy"
+
+#: src/web/features/coach/step-list.tsx
+msgid ", next"
+msgstr ", next"
+
+#: src/web/features/auth/welcome.tsx
+msgid "Account created"
+msgstr "Account created"
+
+#: src/web/features/paper/search.tsx
+msgid "{count, plural, one {# result} other {# results}}"
+msgstr "{count, plural, one {# result} other {# results}}"
+
+#: src/web/shell/sidebar.tsx
+msgid "App"
+msgstr "App"
+
+#: src/web/i18n/settings.ts
+msgid "Delete your account?"
+msgstr "Delete your account?"
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "Applied on"
+msgstr "Applied on"
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Heading 1"
+msgstr "Heading 1"
+
+#: src/web/features/paper/editor/list-styles.tsx
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Numbered list"
+msgstr "Numbered list"
+
+#: src/web/features/apply/card-menu.tsx
+#: src/web/i18n/apply.ts
+msgid "Move to"
+msgstr "Move to"
+
+#: src/web/i18n/coach.ts
+msgid "Close Coach"
+msgstr "Close Coach"
+
+#: src/web/i18n/coach.ts
+msgid "Chats on this CV"
+msgstr "Chats on this CV"
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Title"
+msgstr "Title"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Insert image"
+msgstr "Insert image"
+
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Tools, software and languages"
+msgstr "Tools, software and languages"
+
+#: src/web/i18n/coach.ts
+msgid "Reading {name}…"
+msgstr "Reading {name}…"
+
+#: src/web/i18n/coach.ts
+msgid "Reply…"
+msgstr "Reply…"
+
+#: src/web/i18n/coach.ts
+msgid "No chats match."
+msgstr "No chats match."
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Double"
+msgstr "Double"
+
+#: src/web/features/auth/code.tsx
+msgid "Open email"
+msgstr "Open email"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Best for applying"
+msgstr "Best for applying"
+
+#: src/web/routes/paper.$id.tsx
+msgid "Back to Papers"
+msgstr "Back to Papers"
+
+#: src/web/features/paper/paper-card.tsx
+msgid "New paper"
+msgstr "New paper"
+
+#: src/web/i18n/apply.ts
+msgid "Date"
+msgstr "Date"
+
+#: src/web/features/auth/code.tsx
+msgid "Resend"
+msgstr "Resend"
+
+#. placeholder {0}: clock(left)
+#: src/web/features/auth/code.tsx
+msgid "Resend in {0}"
+msgstr "Resend in {0}"
+
+#: src/web/i18n/settings.ts
+msgid "Time zone"
+msgstr "Time zone"
+
+#: src/web/features/paper/editor/editor.tsx
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Download"
+msgstr "Download"
+
+#: src/web/i18n/coach.ts
+msgid "How can I help?"
+msgstr "How can I help?"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Comment"
+msgstr "Comment"
+
+#: src/web/i18n/settings.ts
+msgid "Used for interviews and deadlines"
+msgstr "Used for interviews and deadlines"
+
+#: src/web/i18n/settings.ts
+msgid "What opens when you log in"
+msgstr "What opens when you log in"
+
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Section title"
+msgstr "Section title"
+
+#: src/web/i18n/apply.ts
+msgid "Tailor my CV"
+msgstr "Tailor my CV"
+
+#: src/web/i18n/apply.ts
+msgid "This link can't be read here. Paste the job text and the fields fill in."
+msgstr "This link can't be read here. Paste the job text and the fields fill in."
+
+#: src/web/i18n/coach.ts
+msgid "Stopped"
+msgstr "Stopped"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Right"
+msgstr "Right"
+
+#: src/web/i18n/apply.ts
+msgid "Quiet for"
+msgstr "Quiet for"
+
+#: src/web/features/auth/session-expired.tsx
+msgid "Log in again. Your work is saved."
+msgstr "Log in again. Your work is saved."
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Menus"
+msgstr "Menus"
+
+#. placeholder {0}: monthDay(appliedOn, today)
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "Today, {0}"
+msgstr "Today, {0}"
+
+#: src/web/features/auth/code.tsx
+msgid "Change"
+msgstr "Change"
+
+#: src/web/i18n/coach.ts
+msgid "These are left out of the Paper. Copy any you want to keep."
+msgstr "These are left out of the Paper. Copy any you want to keep."
+
+#: src/web/features/auth/login.tsx
+#: src/web/i18n/settings.ts
+msgid "Email"
+msgstr "Email"
+
+#: src/web/features/paper/search.tsx
+msgid "Search papers"
+msgstr "Search papers"
+
+#: src/web/features/apply/board.tsx
+msgid "This job changed since. Undo skipped."
+msgstr "This job changed since. Undo skipped."
+
+#: src/web/i18n/apply.ts
+msgid "Edit the offer"
+msgstr "Edit the offer"
+
+#: src/web/i18n/coach.ts
+msgid "Follow up on an application"
+msgstr "Follow up on an application"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Decrease indent"
+msgstr "Decrease indent"
+
+#. placeholder {0}: Math.floor(minutes / 60)
+#: src/web/features/paper/paper-card.tsx
+msgid "{0}h ago"
+msgstr "{0}h ago"
+
+#: src/web/features/paper/paper-card.tsx
+msgid "Just now"
+msgstr "Just now"
+
+#: src/web/i18n/apply.ts
+msgid "Reading the job post…"
+msgstr "Reading the job post…"
+
+#: src/web/i18n/apply.ts
+msgid "Write the deadline as DD/MM/YYYY."
+msgstr "Write the deadline as DD/MM/YYYY."
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Apply ‘Normal text’"
+msgstr "Apply ‘Normal text’"
+
+#: src/web/i18n/apply.ts
+msgid "Closes"
+msgstr "Closes"
+
+#. placeholder {0}: card.role
+#. placeholder {1}: STAGE_LABELS[entry.to]
+#: src/web/features/apply/board.tsx
+msgid "{0} moved to {1}."
+msgstr "{0} moved to {1}."
+
+#: src/web/features/auth/login.tsx
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
+#: src/web/i18n/settings.ts
+msgid "Stronger Coach model"
+msgstr "Stronger Coach model"
+
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Decrease font size"
+msgstr "Decrease font size"
+
+#: src/web/i18n/coach.ts
+msgid "Selection"
+msgstr "Selection"
+
+#. placeholder {0}: clock(left)
+#: src/web/features/auth/code.tsx
+msgid "Send a new code in {0}"
+msgstr "Send a new code in {0}"
+
+#: src/web/i18n/apply.ts
+msgid "Edit the interview"
+msgstr "Edit the interview"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Add to favorites"
+msgstr "Add to favorites"
+
+#: src/web/features/apply/card-menu.tsx
+#: src/web/i18n/apply.ts
+#: src/web/i18n/settings.ts
+msgid "Not now"
+msgstr "Not now"
+
+#: src/web/features/apply/card-menu.tsx
+msgid "Unpin from bottom bar"
+msgstr "Unpin from bottom bar"
+
+#: src/web/i18n/settings.ts
+msgid "Send code"
+msgstr "Send code"
+
+#: src/web/i18n/settings.ts
+msgid "Join waitlist"
+msgstr "Join waitlist"
+
+#: src/web/features/paper/editor/list-styles.tsx
+msgid "Numbered {numbering}"
+msgstr "Numbered {numbering}"
+
+#: src/web/i18n/settings.ts
+msgid "Logged in on this device"
+msgstr "Logged in on this device"
+
+#. placeholder {0}: seconds(ms)
+#: src/web/i18n/coach.ts
+msgid "Worked for {0}"
+msgstr "Worked for {0}"
+
+#: src/web/features/paper/editor/placeholders.ts
+msgid "What you did, and what changed because of it"
+msgstr "What you did, and what changed because of it"
+
+#: src/web/i18n/apply.ts
+msgid "Remove step"
+msgstr "Remove step"
+
+#: src/web/i18n/coach.ts
+msgid "Ask Coach anything"
+msgstr "Ask Coach anything"
+
+#: src/web/i18n/coach.ts
+msgid "Keep"
+msgstr "Keep"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Italic"
+msgstr "Italic"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/library.tsx
+msgid "Papers"
+msgstr "Papers"
+
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Font size"
+msgstr "Font size"
+
+#: src/web/features/settings/preferences.tsx
+#: src/web/shell/settings-nav.tsx
+msgid "Preferences"
+msgstr "Preferences"
+
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Your name"
+msgstr "Your name"
+
+#: src/web/i18n/coach.ts
+msgid "{name} isn't a PDF or Word file."
+msgstr "{name} isn't a PDF or Word file."
+
+#. placeholder {0}: job.role
+#. placeholder {1}: job.company
+#: src/web/shell/bottom-bar.tsx
+msgid "{0} at {1}"
+msgstr "{0} at {1}"
+
+#. placeholder {0}: planLabel(plan)
+#: src/web/i18n/settings.ts
+msgid "You're on the {0} plan."
+msgstr "You're on the {0} plan."
+
+#: src/web/i18n/apply.ts
+msgid "Change CV"
+msgstr "Change CV"
+
+#: src/web/i18n/settings.ts
+msgid "All your Paper and Apply jobs go with it. This can't be undone."
+msgstr "All your Paper and Apply jobs go with it. This can't be undone."
+
+#: src/web/i18n/coach.ts
+msgid "You've used this week's Coach chats."
+msgstr "You've used this week's Coach chats."
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/i18n/coach.ts
+msgid "Ask Coach"
+msgstr "Ask Coach"
+
+#. placeholder {0}: weekdayName(weekday, "long")
+#: src/web/i18n/coach.ts
+msgid "Coach is back {0}"
+msgstr "Coach is back {0}"
+
+#: src/web/features/paper/editor/changes.tsx
+msgid "Coach change"
+msgstr "Coach change"
+
+#: src/web/i18n/apply.ts
+msgid "Needs a CV"
+msgstr "Needs a CV"
+
+#: src/web/i18n/apply.ts
+msgid "Save the job post"
+msgstr "Save the job post"
+
+#: src/web/features/settings/billing.tsx
+#: src/web/shell/settings-nav.tsx
+msgid "Billing"
+msgstr "Billing"
+
+#: src/web/features/settings/usage.tsx
+#: src/web/shell/settings-nav.tsx
+msgid "Usage & limits"
+msgstr "Usage & limits"
+
+#: src/web/i18n/apply.ts
+msgid "Add a job"
+msgstr "Add a job"
+
+#: src/web/i18n/coach.ts
+msgid "No chats yet."
+msgstr "No chats yet."
+
+#: src/web/i18n/settings.ts
+msgid "Pro plan"
+msgstr "Pro plan"
+
+#: src/web/i18n/coach.ts
+msgid "Changes undone"
+msgstr "Changes undone"
+
+#: src/web/i18n/apply.ts
+msgid "With"
+msgstr "With"
+
+#: src/web/ui/select.tsx
+msgid "Select"
+msgstr "Select"
+
+#: src/web/i18n/coach.ts
+msgid "Write a cover letter"
+msgstr "Write a cover letter"
+
+#. placeholder {0}: card.role
+#: src/web/features/apply/card-menu.tsx
+msgid "Actions for {0}"
+msgstr "Actions for {0}"
+
+#: src/web/i18n/settings.ts
+msgid "$9 a month. A higher Weekly limit and the stronger Coach model."
+msgstr "$9 a month. A higher Weekly limit and the stronger Coach model."
+
+#: src/web/i18n/coach.ts
+msgid "Upload a file"
+msgstr "Upload a file"
+
+#: src/web/i18n/apply.ts
+msgid "yesterday"
+msgstr "yesterday"
+
+#: src/web/features/auth/layout.tsx
+msgid " and "
+msgstr " and "
+
+#: src/web/i18n/apply.ts
+msgid "You saved this job"
+msgstr "You saved this job"
+
+#: src/web/i18n/settings.ts
+msgid "Enabled"
+msgstr "Enabled"
+
+#: src/web/features/coach/follow-ups.tsx
+msgid "Follow-ups"
+msgstr "Follow-ups"
+
+#: src/web/i18n/apply.ts
+msgid "Follow up today"
+msgstr "Follow up today"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Single"
+msgstr "Single"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Insert"
+msgstr "Insert"
+
+#: src/web/i18n/settings.ts
+msgid "Type DELETE to confirm"
+msgstr "Type DELETE to confirm"
+
+#: src/web/i18n/coach.ts
+msgid "{name} isn't a file Coach can read."
+msgstr "{name} isn't a file Coach can read."
+
+#: src/web/features/coach/composer.tsx
+#: src/web/features/coach/message.tsx
+msgid "Files"
+msgstr "Files"
+
+#: src/web/i18n/coach.ts
+msgid "{undone, plural, one {Undid # change.} other {Undid # changes.}}"
+msgstr "{undone, plural, one {Undid # change.} other {Undid # changes.}}"
+
+#: src/web/features/paper/editor/style-menu.tsx
+msgid "Heading 3"
+msgstr "Heading 3"
+
+#: src/web/features/auth/welcome.tsx
+msgid "Setting up your space."
+msgstr "Setting up your space."
+
+#: src/web/features/auth/layout.tsx
+msgid "By continuing, you agree to the "
+msgstr "By continuing, you agree to the "
+
+#: src/web/features/auth/login.tsx
+msgid "We couldn't send the code. Check your connection and try again."
+msgstr "We couldn't send the code. Check your connection and try again."
+
+#: src/web/i18n/apply.ts
+msgid "This job is already on your board"
+msgstr "This job is already on your board"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Remove from favorites"
+msgstr "Remove from favorites"
+
+#. placeholder {0}: recentDay(card.closedOn, clock.today)
+#: src/web/i18n/apply.ts
+msgid "Closed {0}"
+msgstr "Closed {0}"
+
+#: src/web/i18n/coach.ts
+msgid "Companies hiring now"
+msgstr "Companies hiring now"
+
+#: src/web/i18n/coach.ts
+msgid "Attach a file"
+msgstr "Attach a file"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Version history"
+msgstr "Version history"
+
+#: src/web/i18n/apply.ts
+msgid "Save"
+msgstr "Save"
+
+#: src/web/i18n/apply.ts
+msgid "Read the offer letter"
+msgstr "Read the offer letter"
+
+#: src/web/i18n/coach.ts
+msgid "Coach copies each line into your new Paper. Nothing is added."
+msgstr "Coach copies each line into your new Paper. Nothing is added."
+
+#: src/web/i18n/coach.ts
+msgid "Prep an interview"
+msgstr "Prep an interview"
+
+#: src/web/i18n/apply.ts
+msgid "Filter jobs"
+msgstr "Filter jobs"
+
+#: src/web/features/apply/job-card.tsx
+#: src/web/i18n/apply.ts
+msgid "Add a CV"
+msgstr "Add a CV"
+
+#: src/web/i18n/coach.ts
+msgid "Compare two offers"
+msgstr "Compare two offers"
+
+#: src/web/shell/settings-nav.tsx
+#: src/web/shell/sidebar.tsx
+msgid "Settings"
+msgstr "Settings"
+
+#: src/web/i18n/coach.ts
+msgid "More ideas"
+msgstr "More ideas"
+
+#: src/web/shell/sidebar.tsx
+msgid "Your work"
+msgstr "Your work"
+
+#: src/web/i18n/apply.ts
+msgid "Write a step"
+msgstr "Write a step"
+
+#: src/web/i18n/coach.ts
+msgid "{n, plural, one {# line didn't find a place} other {# lines didn't find a place}}"
+msgstr "{n, plural, one {# line didn't find a place} other {# lines didn't find a place}}"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Left"
+msgstr "Left"
+
+#: src/web/i18n/apply.ts
+msgid "Interview"
+msgstr "Interview"
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "CV you sent"
+msgstr "CV you sent"
+
+#: src/web/i18n/coach.ts
+msgid "Check your new Paper"
+msgstr "Check your new Paper"
+
+#: src/web/i18n/settings.ts
+msgid "Pro filled up faster than we planned. Join the waitlist and we'll save you the next spot."
+msgstr "Pro filled up faster than we planned. Join the waitlist and we'll save you the next spot."
+
+#: src/web/i18n/apply.ts
+msgid "Clear the link"
+msgstr "Clear the link"
+
+#: src/web/features/coach/composer.tsx
+msgid "Coach is back Monday"
+msgstr "Coach is back Monday"
+
+#: src/web/features/auth/code.tsx
+msgid "Check your email"
+msgstr "Check your email"
+
+#: src/web/features/paper/search.tsx
+msgid "Clear search"
+msgstr "Clear search"
+
+#: src/web/i18n/coach.ts
+msgid "Start your CV with Coach"
+msgstr "Start your CV with Coach"
+
+#. placeholder {0}: event.round
+#. placeholder {1}: monthDay(date, clock.today)
+#: src/web/i18n/apply.ts
+msgid "Round {0}, {1}"
+msgstr "Round {0}, {1}"
+
+#: src/web/i18n/settings.ts
+msgid "Profile"
+msgstr "Profile"
+
+#: src/web/features/paper/editor/align.tsx
+msgid "Left align"
+msgstr "Left align"
+
+#: src/web/i18n/apply.ts
+msgid "Place"
+msgstr "Place"
+
+#: src/web/features/paper/delete-dialog.tsx
+msgid "Delete this paper?"
+msgstr "Delete this paper?"
+
+#: src/web/i18n/settings.ts
+msgid "Couldn't save that. Try again."
+msgstr "Couldn't save that. Try again."
+
+#: src/web/features/paper/editor/align.tsx
+msgid "Right align"
+msgstr "Right align"
+
+#: src/web/i18n/coach.ts
+msgid "You're sending quickly. Wait a few seconds, then send again."
+msgstr "You're sending quickly. Wait a few seconds, then send again."
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Center"
+msgstr "Center"
+
+#: src/web/features/paper/rename.tsx
+msgid "Paper title"
+msgstr "Paper title"
+
+#: src/web/i18n/settings.ts
+msgid "Language"
+msgstr "Language"
+
+#: src/web/i18n/settings.ts
+msgid "Same as this browser"
+msgstr "Same as this browser"
+
+#: src/web/features/paper/editor/editor.tsx
+msgid "Couldn't save your latest changes, so the file leaves them out."
+msgstr "Couldn't save your latest changes, so the file leaves them out."
+
+#: src/web/i18n/settings.ts
+msgid "We send log-in codes here"
+msgstr "We send log-in codes here"
+
+#: src/web/i18n/apply.ts
+msgid "Starts"
+msgstr "Starts"
+
+#: src/web/i18n/settings.ts
+msgid "Your email is now {email}."
+msgstr "Your email is now {email}."
+
+#: src/web/i18n/apply.ts
+msgid "Linked to this job"
+msgstr "Linked to this job"
+
+#: src/web/features/auth/login.tsx
+msgid "name@example.com"
+msgstr "name@example.com"
+
+#: src/web/features/apply/column.tsx
+msgid "{hidden} more"
+msgstr "{hidden} more"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Select all"
+msgstr "Select all"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Strikethrough"
+msgstr "Strikethrough"
+
+#: src/web/i18n/coach.ts
+msgid "{name} has no text Coach can read."
+msgstr "{name} has no text Coach can read."
+
+#: src/web/i18n/apply.ts
+msgid "Applied"
+msgstr "Applied"
+
+#: src/web/i18n/apply.ts
+msgid "Send the application"
+msgstr "Send the application"
+
+#: src/web/i18n/coach.ts
+msgid "Find roles"
+msgstr "Find roles"
+
+#: src/web/i18n/apply.ts
+msgid "Ends"
+msgstr "Ends"
+
+#: src/web/i18n/settings.ts
+msgid "Pro is full right now"
+msgstr "Pro is full right now"
+
+#: src/web/i18n/apply.ts
+msgid "today"
+msgstr "today"
+
+#: src/web/i18n/apply.ts
+msgid "Reply to the offer"
+msgstr "Reply to the offer"
+
+#: src/web/shell/sidebar.tsx
+msgid "Favorites"
+msgstr "Favorites"
+
+#: src/web/i18n/apply.ts
+msgid "This job didn't load. Reload the page to try again."
+msgstr "This job didn't load. Reload the page to try again."
+
+#: src/web/features/paper/search.tsx
+#: src/web/i18n/apply.ts
+msgid "Clear"
+msgstr "Clear"
+
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Tools"
+msgstr "Tools"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/i18n/coach.ts
+msgid "Text"
+msgstr "Text"
+
+#: src/web/features/auth/name.tsx
+msgid "Continue"
+msgstr "Continue"
+
+#: src/web/i18n/apply.ts
+msgid "Activity"
+msgstr "Activity"
+
+#: src/web/i18n/settings.ts
+msgid "That photo didn't upload. Use a PNG, JPEG or WebP under 5 MB."
+msgstr "That photo didn't upload. Use a PNG, JPEG or WebP under 5 MB."
+
+#: src/web/features/apply/job-card.tsx
+msgid "Add a reason"
+msgstr "Add a reason"
+
+#: src/web/i18n/apply.ts
+msgid "{n, plural, one {# job} other {# jobs}}"
+msgstr "{n, plural, one {# job} other {# jobs}}"
+
+#: src/web/features/auth/layout.tsx
+msgid "Terms of Service"
+msgstr "Terms of Service"
+
+#: src/web/i18n/settings.ts
+msgid "New email"
+msgstr "New email"
+
+#: src/web/features/apply/collapsed-column.tsx
+msgid "{count, plural, one {# job} other {# jobs}}"
+msgstr "{count, plural, one {# job} other {# jobs}}"
+
+#: src/web/i18n/apply.ts
+msgid "Lumière"
+msgstr "Lumière"
+
+#: src/web/i18n/coach.ts
+msgid "Add a job from Apply"
+msgstr "Add a job from Apply"
+
+#: src/web/i18n/coach.ts
+msgid "PNG"
+msgstr "PNG"
+
+#: src/web/i18n/apply.ts
+msgid "Jobs move here after {QUIET_MOVE_DAYS} quiet days"
+msgstr "Jobs move here after {QUIET_MOVE_DAYS} quiet days"
+
+#: src/web/i18n/settings.ts
+msgid "Free plan"
+msgstr "Free plan"
+
+#: src/web/features/paper/editor/chat-list.tsx
+#: src/web/features/paper/paper-card.tsx
+#: src/web/i18n/coach.ts
+msgid "Yesterday"
+msgstr "Yesterday"
+
+#. placeholder {0}: weekdayName(weekday, "long")
+#. placeholder {1}: clockTime(resetsAt, zone)
+#: src/web/i18n/coach.ts
+msgid "Resets {0} at {1}."
+msgstr "Resets {0} at {1}."
+
+#: src/web/features/apply/card-menu.tsx
+msgid "Copy link"
+msgstr "Copy link"
+
+#: src/web/i18n/apply.ts
+msgid "Tailor a copy with Coach"
+msgstr "Tailor a copy with Coach"
+
+#: src/web/i18n/settings.ts
+msgid "This week"
+msgstr "This week"
+
+#. placeholder {0}: last.email
+#: src/web/features/auth/session-expired.tsx
+msgid "Continue as {0}"
+msgstr "Continue as {0}"
+
+#: src/web/i18n/coach.ts
+msgid "Stop"
+msgstr "Stop"
+
+#: src/web/i18n/coach.ts
+msgid "Weekly usage"
+msgstr "Weekly usage"
+
+#: src/web/features/paper/library.tsx
+msgid "Your papers didn't load. Reload the page to try again."
+msgstr "Your papers didn't load. Reload the page to try again."
+
+#: src/web/features/auth/code.tsx
+msgid "This code was sent to another browser. Send a new code here."
+msgstr "This code was sent to another browser. Send a new code here."
+
+#: src/web/features/paper/editor/list-styles.tsx
+#: src/web/features/paper/editor/menubar.tsx
+msgid "Bulleted list"
+msgstr "Bulleted list"
+
+#: src/web/i18n/settings.ts
+msgid "Your account wasn't deleted. Try again."
+msgstr "Your account wasn't deleted. Try again."
+
+#: src/web/i18n/apply.ts
+msgid "Edited just now"
+msgstr "Edited just now"
+
+#: src/web/features/auth/code.tsx
+msgid "Send a new code"
+msgstr "Send a new code"
+
+#. placeholder {0}: query.trim()
+#: src/web/features/paper/search.tsx
+msgid "No results for “{0}”"
+msgstr "No results for “{0}”"
+
+#: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Underline"
+msgstr "Underline"
+
+#: src/web/i18n/apply.ts
+msgid "Close"
+msgstr "Close"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Link"
+msgstr "Link"
+
+#: src/web/i18n/apply.ts
+msgid "Ask about the start date"
+msgstr "Ask about the start date"
+
+#: src/web/i18n/settings.ts
+msgid "Paper and Apply as files"
+msgstr "Paper and Apply as files"
+
+#: src/web/i18n/settings.ts
+msgid "Delete account"
+msgstr "Delete account"
+
+#: src/web/i18n/apply.ts
+msgid "Starts on"
+msgstr "Starts on"
+
+#: src/web/i18n/coach.ts
+msgid "{kept, plural, one {# was already kept or undone.} other {# were already kept or undone.}}"
+msgstr "{kept, plural, one {# was already kept or undone.} other {# were already kept or undone.}}"
+
+#: src/web/features/auth/code.tsx
+msgid "Didn't get it? "
+msgstr "Didn't get it? "
+
+#: src/web/features/apply/add-job.tsx
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"

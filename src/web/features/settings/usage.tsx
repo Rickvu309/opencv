@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRight } from "lucide-react"
 import { browserZone, resetsLine } from "../../i18n/coach.ts"
@@ -12,7 +13,7 @@ export function Usage() {
   const usage = useUsage()
   const data = usage.data
   return (
-    <SettingsPage title="Usage & limits" subtitle={data ? onPlan(data.plan) : null}>
+    <SettingsPage title={t`Usage & limits`} subtitle={data ? onPlan(data.plan) : null}>
       {data && (
         <>
           <Group label={COPY.coachUsage}>

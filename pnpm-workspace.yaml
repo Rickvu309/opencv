@@ -2,6 +2,20 @@ minimumReleaseAgeExclude:
   - "@tanstack/router-generator@1.169.0"
   - "@tanstack/router-plugin@1.170.0"
   - lucide-react@1.84.0
+  - "@babel/code-frame@8.1.5"
+  - "@babel/compat-data@8.1.5"
+  - "@babel/core@8.1.5"
+  - "@babel/generator@8.1.5"
+  - "@babel/helper-compilation-targets@8.1.5"
+  - "@babel/helper-globals@8.1.5"
+  - "@babel/helper-string-parser@8.1.5"
+  - "@babel/helper-validator-identifier@8.1.5"
+  - "@babel/helper-validator-option@8.1.5"
+  - "@babel/helpers@8.1.5"
+  - "@babel/parser@8.1.5"
+  - "@babel/template@8.1.5"
+  - "@babel/traverse@8.1.5"
+  - "@babel/types@8.1.5"
 allowBuilds:
   esbuild: false
 # One copy of each ProseMirror package, so steps and nodes from the domain and from Tiptap mix.

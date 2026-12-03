@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Link, useNavigate } from "@tanstack/react-router"
 import {
   ChevronDown,
@@ -82,13 +84,18 @@ function initials(name: string): string {
 export function Sidebar({ name, favorites }: { name: string; favorites: readonly FavoriteView[] }) {
   const navigate = useNavigate()
   return (
-    <nav aria-label="App" className="flex h-full min-h-0 w-[244px] flex-col gap-px p-[10px] pb-3">
+    <nav
+      aria-label={t`App`}
+      className="flex h-full min-h-0 w-[244px] flex-col gap-px p-[10px] pb-3"
+    >
       <div className="mb-1 flex h-9 shrink-0 items-center gap-2 pl-2">
         <Mark />
-        <span className="text-14 font-semibold text-action">opencv</span>
+        <span className="text-14 font-semibold text-action">
+          <Trans>opencv</Trans>
+        </span>
         <div className="ml-auto flex items-center gap-1">
           <IconButton
-            label="New chat"
+            label={t`New chat`}
             icon={<SquarePen size={14} strokeWidth={1.5} />}
             onClick={() => void navigate({ to: "/coach" })}
             className="rounded-full border border-line-soft bg-card shadow-card hover:bg-card"
@@ -97,21 +104,21 @@ export function Sidebar({ name, favorites }: { name: string; favorites: readonly
       </div>
       <Link to="/coach" className={navItemClass}>
         <MessageCircle size={16} strokeWidth={1.5} aria-hidden />
-        Coach
+        <Trans>Coach</Trans>
       </Link>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <Section id="work" label="Your work">
+        <Section id="work" label={t`Your work`}>
           <Link to="/paper" className={navItemClass}>
             <FileText size={16} strokeWidth={1.5} aria-hidden />
-            Paper
+            <Trans>Paper</Trans>
           </Link>
           <Link to="/apply" className={navItemClass}>
             <SquareKanban size={16} strokeWidth={1.5} aria-hidden />
-            Apply
+            <Trans>Apply</Trans>
           </Link>
         </Section>
         {favorites.length > 0 && (
-          <Section id="favorites" label="Favorites">
+          <Section id="favorites" label={t`Favorites`}>
             <FavoriteList favorites={favorites} />
           </Section>
         )}
@@ -127,7 +134,7 @@ export function Sidebar({ name, favorites }: { name: string; favorites: readonly
         <Link
           to="/settings/$section"
           params={{ section: "preferences" }}
-          aria-label="Settings"
+          aria-label={t`Settings`}
           className="ml-auto inline-flex size-7 shrink-0 items-center justify-center rounded-6 text-ink-secondary transition-colors duration-150 ease-micro hover:bg-selected/60 hover:text-ink"
         >
           <Settings size={16} strokeWidth={1.5} aria-hidden />

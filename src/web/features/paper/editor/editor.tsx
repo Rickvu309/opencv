@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useNavigate } from "@tanstack/react-router"
 import type { Editor } from "@tiptap/core"
 import { getVersion } from "prosemirror-collab"
@@ -351,12 +352,12 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
   const download = (file: PaperFile) => {
     const go = async () => {
       if (!(await saved(sync)))
-        toast("Couldn't save your latest changes, so the file leaves them out.")
+        toast(t`Couldn't save your latest changes, so the file leaves them out.`)
       await downloadPaper(userId, paper.id, paper.title, file)
     }
     if (editor && hasPendingChanges(editor.state.doc)) {
-      toast("Coach changes are still pending. The file leaves them out.", {
-        action: { label: "Download", onClick: () => void go() },
+      toast(t`Coach changes are still pending. The file leaves them out.`, {
+        action: { label: t`Download`, onClick: () => void go() },
       })
     } else void go()
   }
@@ -365,7 +366,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
     try {
       await sent
     } catch {
-      toast("Couldn't save that change. Try again.")
+      toast(t`Couldn't save that change. Try again.`)
     }
     await Promise.all(keys.map((key) => cache.invalidate(key)))
   }

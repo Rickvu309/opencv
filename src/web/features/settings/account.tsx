@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useRouter } from "@tanstack/react-router"
 import { useRef, useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
@@ -26,7 +27,7 @@ export function AccountSettings({ userId }: { userId: UserId }) {
   const [deleting, setDeleting] = useState(false)
   const data = account.data
   return (
-    <SettingsPage title="Account">
+    <SettingsPage title={t`Account`}>
       {data && (
         <>
           <Group label={COPY.profile}>

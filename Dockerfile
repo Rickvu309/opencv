@@ -41,7 +41,7 @@ RUN if [ -n "${RAILWAY_ENVIRONMENT_NAME}" ] && [ -n "${VITE_DEV_KIT}" ]; then \
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
-COPY tsconfig.json vite.config.ts ./
+COPY tsconfig.json vite.config.ts lingui.config.ts ./
 COPY src ./src
 RUN pnpm build
 

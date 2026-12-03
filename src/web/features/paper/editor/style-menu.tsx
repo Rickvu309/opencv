@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import type { Editor } from "@tiptap/core"
 import { ChevronDown } from "lucide-react"
 import { PARAGRAPH_STYLES, type ParagraphStyle } from "../../../../domain/paper/schema.ts"
@@ -15,12 +17,12 @@ import { runCommand } from "./toolbar-state.ts"
 import { toEditor } from "./tool-button.tsx"
 
 export const STYLE_LABELS: Record<ParagraphStyle, string> = {
-  normal: "Normal text",
-  title: "Title",
-  subtitle: "Subtitle",
-  h1: "Heading 1",
-  h2: "Heading 2",
-  h3: "Heading 3",
+  normal: t`Normal text`,
+  title: t`Title`,
+  subtitle: t`Subtitle`,
+  h1: t`Heading 1`,
+  h2: t`Heading 2`,
+  h3: t`Heading 3`,
 }
 
 /** W4.6: each row in its own size, as it renders on the sheet. */
@@ -37,7 +39,7 @@ export function StyleMenu({ editor, current }: { editor: Editor; current: Paragr
   return (
     <Menu>
       <MenuTrigger
-        aria-label="Text style"
+        aria-label={t`Text style`}
         onMouseDown={(e) => e.preventDefault()}
         className="inline-flex h-8 w-[118px] shrink-0 items-center justify-between rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
       >
@@ -55,10 +57,12 @@ export function StyleMenu({ editor, current }: { editor: Editor; current: Paragr
           </MenuItem>
         ))}
         <MenuSubmenu>
-          <MenuSubmenuTrigger>Options</MenuSubmenuTrigger>
+          <MenuSubmenuTrigger>
+            <Trans>Options</Trans>
+          </MenuSubmenuTrigger>
           <MenuPopup finalFocus={toEditor} side="right">
             <MenuItem shortcut="⌘⌥0" onClick={() => runCommand(editor, setStyle("normal"))}>
-              Apply ‘Normal text’
+              <Trans>Apply ‘Normal text’</Trans>
             </MenuItem>
           </MenuPopup>
         </MenuSubmenu>

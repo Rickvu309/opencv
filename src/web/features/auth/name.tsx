@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { useId, useState } from "react"
 import { Button } from "../../ui/button.tsx"
 import { Input } from "../../ui/input.tsx"
@@ -30,9 +31,11 @@ export function Name({
 
   return (
     <form onSubmit={(event) => void submit(event)} noValidate>
-      <AuthTitle>What's your name?</AuthTitle>
+      <AuthTitle>
+        <Trans>What's your name?</Trans>
+      </AuthTitle>
       <label htmlFor={inputId} className="mt-8 block text-13 font-medium text-ink-secondary">
-        Full name
+        <Trans>Full name</Trans>
       </label>
       <Input
         id={inputId}
@@ -52,7 +55,7 @@ export function Name({
         className="mt-4 w-full"
         disabled={saving || name.trim() === ""}
       >
-        Continue
+        <Trans>Continue</Trans>
       </Button>
     </form>
   )

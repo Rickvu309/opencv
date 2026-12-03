@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Circle, CircleCheck, LoaderCircle } from "lucide-react"
 import type { RunStep } from "../../../domain/coach/events.ts"
 import { cx } from "../../ui/cx.ts"
@@ -35,7 +36,11 @@ export function StepList({ steps, id }: { steps: readonly RunStep[]; id?: string
           </span>
           {step.detail && <span className="truncate text-13 text-ink-muted">{step.detail}</span>}
           <span className="sr-only">
-            {step.status === "done" ? ", done" : step.status === "active" ? ", working" : ", next"}
+            {step.status === "done"
+              ? t`, done`
+              : step.status === "active"
+                ? t`, working`
+                : t`, next`}
           </span>
         </li>
       ))}

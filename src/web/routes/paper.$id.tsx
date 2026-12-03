@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { PaperEditor, type EditablePaper } from "../features/paper/editor/editor.tsx"
 import type { UserId } from "../../domain/ids.ts"
@@ -29,9 +30,9 @@ function PaperRoute() {
   if (!paper.data) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-3 bg-editor text-14 text-ink-secondary">
-        This paper isn't here. It may have been deleted.
+        <Trans>This paper isn't here. It may have been deleted.</Trans>
         <Link to="/paper" className="text-ink underline">
-          Back to Papers
+          <Trans>Back to Papers</Trans>
         </Link>
       </div>
     )

@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Select as BaseSelect } from "@base-ui/react/select"
 import { Calendar, Check, ChevronDown, FileText } from "lucide-react"
 import { useState } from "react"
@@ -83,14 +85,14 @@ function ApplicationForm({
     >
       <DialogTitle className="flex items-center gap-2 text-18">
         <span aria-hidden className={`size-2 rounded-full ${TONES.blue.dot}`} />
-        Applied to {card.company}?
+        <Trans>Applied to {card.company}?</Trans>
       </DialogTitle>
       <DialogDescription className="mt-1.5">
-        We keep a copy of the CV you sent, so later edits don't change it.
+        <Trans>We keep a copy of the CV you sent, so later edits don't change it.</Trans>
       </DialogDescription>
 
       <p id="sent-cv-label" className="mt-5 text-13 font-medium text-ink-secondary">
-        CV you sent
+        <Trans>CV you sent</Trans>
       </p>
       <BaseSelect.Root
         value={chosen ? cvId : NO_CV}
@@ -104,9 +106,11 @@ function ApplicationForm({
             <FileText aria-hidden className="size-4" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-14 text-ink">{chosen?.title ?? "No CV"}</span>
+            <span className="block truncate text-14 text-ink">{chosen?.title ?? t`No CV`}</span>
             {chosen && chosen.id === card.cvPaperId && (
-              <span className="block text-12 text-ink-muted">Tailored for this job</span>
+              <span className="block text-12 text-ink-muted">
+                <Trans>Tailored for this job</Trans>
+              </span>
             )}
           </span>
           <ChevronDown aria-hidden className="size-4 text-ink-muted" />
@@ -116,7 +120,7 @@ function ApplicationForm({
             <BaseSelect.Popup className="max-h-72 min-w-(--anchor-width) overflow-y-auto rounded-10 border border-line bg-card p-1 shadow-menu outline-none">
               {[
                 ...cvs.map((cv) => ({ value: cv.id, label: cv.title })),
-                { value: NO_CV, label: "No CV" },
+                { value: NO_CV, label: t`No CV` },
               ].map((option) => (
                 <BaseSelect.Item
                   key={option.value}
@@ -137,12 +141,12 @@ function ApplicationForm({
       </BaseSelect.Root>
 
       <label htmlFor="applied-on" className="mt-4 block text-13 font-medium text-ink-secondary">
-        Applied on
+        <Trans>Applied on</Trans>
       </label>
       <div className="relative mt-1.5 flex h-10 items-center rounded-10 border border-line bg-card px-3 text-14 text-ink focus-within:border-line-strong">
         <span aria-hidden className="flex-1">
           {appliedOn === today
-            ? `Today, ${monthDay(appliedOn, today)}`
+            ? t`Today, ${monthDay(appliedOn, today)}`
             : weekdayDate(appliedOn, today)}
         </span>
         <Calendar aria-hidden className="size-4 text-ink-muted" />
@@ -163,9 +167,11 @@ function ApplicationForm({
       </div>
 
       <DialogActions>
-        <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+        <DialogClose render={<Button variant="outline" />}>
+          <Trans>Cancel</Trans>
+        </DialogClose>
         <Button variant="dark" type="submit">
-          Mark as applied
+          <Trans>Mark as applied</Trans>
         </Button>
       </DialogActions>
     </form>

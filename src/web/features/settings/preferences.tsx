@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Mail, Monitor } from "lucide-react"
 import { useMemo } from "react"
 import type { PrefsPatch } from "../../../domain/commands/prefs-set.ts"
@@ -11,6 +12,7 @@ import { Select } from "../../ui/select.tsx"
 import { Switch } from "../../ui/switch.tsx"
 import { toast } from "../../ui/toast.tsx"
 import { ACCOUNT, type Account, Group, Row, SettingsPage, useAccount } from "./page.tsx"
+import { type LanguageChoice, chooseLanguage, languageChoice } from "../../i18n/locale.ts"
 
 const COPY = SETTINGS.preferences
 
@@ -67,10 +69,24 @@ export function Preferences({ userId }: { userId: UserId }) {
 
   const data = account.data
   return (
-    <SettingsPage title="Preferences">
+    <SettingsPage title={t`Preferences`}>
       {data && (
         <>
           <Group label={COPY.interface}>
+            <Row title={COPY.language} hint={COPY.languageHint}>
+              <Select
+                aria-label={COPY.language}
+                className="w-[240px]"
+                options={[
+                  { value: "browser", label: COPY.browserLanguage },
+                  // Each language is named in itself, so a person can find their own.
+                  { value: "en", label: "English" },
+                  { value: "vi", label: "Tiếng Việt" },
+                ]}
+                value={languageChoice()}
+                onValueChange={(choice) => choice && chooseLanguage(choice as LanguageChoice)}
+              />
+            </Row>
             <Row title={COPY.timeZone} hint={COPY.timeZoneHint}>
               <Select
                 aria-label={COPY.timeZone}

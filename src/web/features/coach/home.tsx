@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useNavigate } from "@tanstack/react-router"
 import {
   Briefcase,
@@ -123,7 +124,7 @@ export function CoachHome() {
             ref={row}
             className="-mt-1 w-full overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none]"
           >
-            <ul className="flex w-max gap-2 pr-16" aria-label="Ideas">
+            <ul className="flex w-max gap-2 pr-16" aria-label={t`Ideas`}>
               <li>
                 <button
                   type="button"

@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { ChevronDown } from "lucide-react"
 import { useState } from "react"
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../../../ui/menu.tsx"
@@ -35,7 +36,7 @@ export function ZoomMenu({ zoom, onZoom }: { zoom: number; onZoom: (zoom: number
   return (
     <Menu>
       <MenuTrigger
-        aria-label="Zoom"
+        aria-label={t`Zoom`}
         onMouseDown={(e) => e.preventDefault()}
         className="inline-flex h-8 w-[68px] shrink-0 items-center justify-between rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
       >

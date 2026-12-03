@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import type { ComponentProps, ReactElement, ReactNode } from "react"
 import { Button } from "./button.tsx"
@@ -70,7 +71,7 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
-  cancelLabel = "Cancel",
+  cancelLabel = t`Cancel`,
   onConfirm,
 }: ConfirmDialogProps) {
   return (

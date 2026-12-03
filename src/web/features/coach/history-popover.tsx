@@ -5,6 +5,7 @@ import { useHotkeys } from "react-hotkeys-hook"
 import { type Instant, type Zone, systemClock } from "../../../domain/time.ts"
 import {
   CHAT_GROUPS,
+  CHAT_GROUP_LABELS,
   COACH,
   type ChatGroup,
   browserZone,
@@ -67,8 +68,10 @@ export function HistoryList({
   return (
     <div className="flex flex-col">
       {groups.map(({ group, chats: rows }) => (
-        <section key={group} aria-label={group}>
-          <h3 className="px-2.5 pt-2.5 pb-1 text-12 font-medium text-ink-muted">{group}</h3>
+        <section key={group} aria-label={CHAT_GROUP_LABELS[group]}>
+          <h3 className="px-2.5 pt-2.5 pb-1 text-12 font-medium text-ink-muted">
+            {CHAT_GROUP_LABELS[group]}
+          </h3>
           <ul>
             {rows.map((chat) => (
               <li key={chat.id}>

@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { SquarePen, X } from "lucide-react"
 import { useState, useSyncExternalStore } from "react"
 import { COACH } from "../i18n/coach.ts"
@@ -59,7 +60,7 @@ export function FloatingCoachPanel() {
   const title = (picked ? chats.data?.find((c) => c.id === picked) : latest)?.title
   return (
     <aside
-      aria-label="Coach"
+      aria-label={t`Coach`}
       className="fixed right-5 bottom-12 z-30 flex h-[600px] max-h-[calc(100dvh-96px)] w-[400px] flex-col overflow-hidden rounded-18 border border-line bg-card shadow-menu"
     >
       <header className="flex h-12 shrink-0 items-center gap-1 pr-2 pl-4">

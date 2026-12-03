@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Link, getRouteApi } from "@tanstack/react-router"
 import { ChevronRight, FileText, Link2, X } from "lucide-react"
 import { type RefObject, createContext, useContext, useEffect, useRef } from "react"
@@ -142,7 +144,7 @@ export function JobDetailPage() {
     <div className="absolute inset-0 flex min-h-0 min-w-0 flex-col">
       <MainPanel>
         <header className="sticky top-0 z-10 flex h-11 shrink-0 items-center gap-2 border-b border-rule bg-panel px-4">
-          <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+          <nav aria-label={t`Breadcrumb`} className="min-w-0 flex-1">
             <ol className="flex min-w-0 items-center gap-2 text-13">
               <li>
                 <Link
@@ -151,7 +153,7 @@ export function JobDetailPage() {
                   resetScroll={false}
                   className="rounded-4 text-ink-muted hover:text-ink"
                 >
-                  Apply
+                  <Trans>Apply</Trans>
                 </Link>
               </li>
               {card && (
@@ -216,7 +218,9 @@ function JobSheet({
     <article className="relative w-160 max-w-full min-w-0 rounded-18 border border-line bg-card px-7.5 pt-6 pb-7 shadow-card">
       <p className="flex items-center gap-2 text-12">
         <span className="text-ink-muted tabular-nums">
-          <span className="sr-only">Job </span>
+          <span className="sr-only">
+            <Trans>Job</Trans>{" "}
+          </span>
           {card.number}
         </span>
         <span aria-hidden className="h-3 w-px bg-line" />
@@ -313,7 +317,7 @@ function CvRow({ card, detail, clock }: { card: BoardCard; detail: JobDetail; cl
   let open: string | null = null
   if (sent && job.appliedOn) {
     title = sent.title
-    line = `Sent ${monthDay(job.appliedOn, clock.today)}`
+    line = t`Sent ${monthDay(job.appliedOn, clock.today)}`
     open = sent.paperId
   } else if (cv && "title" in cv) {
     title = cv.title

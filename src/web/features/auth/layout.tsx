@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import type { ReactNode } from "react"
 import photo from "../../ui/photos/working-kounotori-unsplash.jpg"
 
@@ -48,19 +49,19 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       <section className="flex min-w-0 flex-col px-4 py-6 sm:px-10 sm:py-8">
         <div className="flex items-center gap-2 text-15 font-semibold text-action">
           <Mark />
-          opencv
+          <Trans>opencv</Trans>
         </div>
         <div className="flex flex-1 items-center justify-center py-10">
           <div className="w-[360px] max-w-full">
             {children}
             <p className="mt-8 text-12 text-ink-muted">
-              By continuing, you agree to the{" "}
+              <Trans>By continuing, you agree to the </Trans>
               <a href="/terms" className="underline-offset-2 hover:underline">
-                Terms of Service
-              </a>{" "}
-              and{" "}
+                <Trans>Terms of Service</Trans>
+              </a>
+              <Trans> and </Trans>
               <a href="/privacy" className="underline-offset-2 hover:underline">
-                Privacy Policy
+                <Trans>Privacy Policy</Trans>
               </a>
               .
             </p>
@@ -72,9 +73,11 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-linear-to-b from-black/80 to-transparent to-45%" />
           <p className="absolute top-10 right-10 left-10 text-[30px] leading-tight font-semibold text-white">
-            Write your CV with a coach.
+            <Trans>Write your CV with a coach.</Trans>
             <br />
-            <span className="text-white/60">Track every application.</span>
+            <span className="text-white/60">
+              <Trans>Track every application.</Trans>
+            </span>
           </p>
         </div>
       </aside>

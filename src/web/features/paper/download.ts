@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { personFetch } from "../../lib/session.ts"
 import { toast } from "../../ui/toast.tsx"
 
@@ -22,7 +23,7 @@ export async function downloadPaper(
     setTimeout(() => URL.revokeObjectURL(url), 60_000)
     toast(`${name} downloaded`)
   } catch {
-    toast(`Couldn't download ${name}. Try again.`)
+    toast(t`Couldn't download ${name}. Try again.`)
   }
 }
 
