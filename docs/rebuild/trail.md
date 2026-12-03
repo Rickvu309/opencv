@@ -60,7 +60,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `e52fff7c` | CI green on OC-10 48873812. Full swarm queued |
 | OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `309d27d1` | stamps fixed, rebased onto OC-10 48873812 by the root (lint, typecheck, format, 234 tests pass). Full swarm queued |
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `e89d0f59` | CI green, scripts A to D pass. Keystroke probe fails, perf fix owner running |
-| OC-07 | `oc-07-move` | `oc-06-board` | building | owner running |
+| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `5f6acc6a` | CI green, G2c replay 0 of 1,000. Full swarm queued |
+| OC-08 | `oc-08-capture` | `oc-07-move` | building | owner running |
 
 ## Decision log
 
@@ -196,3 +197,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T11:00:00Z | verdict | the root raises the verifier's "fix in the same round" finding to a blocker: after Log out and a different Log in on one tab, the new person briefly sees the previous person's favorites | one person seeing another's data is a bug a person hits | verify report | B2 |
 | 2026-12-03T11:00:00Z | spawn | OC-05 fix owner: preload the start route and shell chunks on the code screen, clear every per-person cache on session change, an e2e test across the first frames | | delegate_task, ~/tmp/oc05-fix-report.md | running |
 | 2026-12-03T11:40:00Z | fix | OC-05 fix: the code screen preloads the start pages (40ca1b8a7), session changes clear the query cache, `knownMe()` and `lastAppPath` (f4da706c7). Perf gap p50 -461 ms (1374 vs 1835). The B2 test fails on the old head and passes now. The root added a82e9d868: `opencv.sidebar.collapsed` is parsed as a list of known sections, since a stored `null` crashed the shell (lint, typecheck, format, shell tests pass) | Boundary Discipline: parse what storage hands back at the edge | ~/tmp/oc05-fix-report.md | single verifier spawned |
+| 2026-12-03T12:10:00Z | pr | OC-07 open as #2360 at 5f6acc6a7 on `oc-06-board` 309d27d1c, CI 8/8. G2c replay 0 of 1,000 on idle and busy. The owner fixed a base bug: the Toaster was mounted only on `/dev/kit`, so app toasts never showed. Open, Copy link and pinned jobs point at `/apply/<number>`, which OC-09 adds | owner finished | ~/tmp/oc07-report.md | open |
+| 2026-12-03T12:10:00Z | spawn | started the OC-08 owner on `oc-08-capture` from `oc-07-move`, with the G4 decisions | OC-13 needs OC-06, OC-08 and OC-10 under one base, so OC-08 continues the chain | delegate_task, ~/tmp/oc08-report.md | running |
