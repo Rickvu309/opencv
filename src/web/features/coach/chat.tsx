@@ -9,7 +9,7 @@ import {
 } from "react"
 import { type RunView, isFinished } from "../../../domain/coach/events.ts"
 import { systemClock } from "../../../domain/time.ts"
-import { COACH, backLine, browserZone, chatStamp, limitStopLine } from "../../i18n/coach.ts"
+import { COACH, backLine, browserZone, chatStamp, runStopLine } from "../../i18n/coach.ts"
 import { usePersonCache } from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { cx } from "../../ui/cx.ts"
@@ -119,9 +119,7 @@ export function ChatThread({
     liveView?.question && liveView.question.id !== answered ? liveView.question : null
   const working = liveView?.end.kind === "working" || shownPending.length > 0
   const limit = usage.data?.reached ? usage.data : null
-  const limitLine = usage.data
-    ? limitStopLine(usage.data.resetsAt, browserZone(), usage.data.reached)
-    : undefined
+  const limitLine = usage.data ? runStopLine(usage.data, browserZone()) : undefined
   const writing =
     liveView?.end.kind === "working"
       ? (liveView.steps.findLast(

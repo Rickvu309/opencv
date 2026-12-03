@@ -1,5 +1,7 @@
 import { plural, t } from "@lingui/core/macro"
 import type { StepCopy } from "../../domain/coach/events.ts"
+import type { WeeklyUsage } from "../../domain/coach/limit.ts"
+import { PLANS, type PlanId } from "../../domain/coach/plans.ts"
 import { type Instant, type Zone, dateParts, daysBetween, localDateOf } from "../../domain/time.ts"
 import { STAGE_LABELS } from "./stages.ts"
 import { shortDate, weekdayName } from "./format.ts"
@@ -230,10 +232,28 @@ export function resetsLine(resetsAt: Instant, zone: Zone): string {
  */
 export function limitStopLine(resetsAt: Instant, zone: Zone, reached: boolean): string {
   const { weekday } = dateParts(localDateOf(resetsAt, zone))
-  const when = `${LONG_WEEKDAYS[weekday - 1]} at ${clockTime(resetsAt, zone)}`
+  const day = weekdayName(weekday, "long")
+  const time = clockTime(resetsAt, zone)
   return reached
-    ? `Stopped because your Weekly limit is used up; it resets ${when}.`
-    : `Stopped because your Weekly limit is nearly used; it resets ${when}.`
+    ? t`Stopped because your Weekly limit is used up; it resets ${day} at ${time}.`
+    : t`Stopped because your Weekly limit is nearly used; it resets ${day} at ${time}.`
+}
+
+/**
+ * Under a Coach reply that stopped at its cap. The run's event says only `limit`, so the cause
+ * comes from the week: with room left for another full run, the reply hit the per-run ceiling.
+ */
+export function runStopLine(
+  usage: Pick<WeeklyUsage, "usedMicros" | "limitMicros" | "reached" | "resetsAt"> & {
+    readonly plan: PlanId
+  },
+  zone: Zone,
+): string {
+  const room = usage.limitMicros - usage.usedMicros
+  if (!usage.reached && room >= PLANS[usage.plan].perRunCeilingMicros) {
+    return t`This reply reached the most one reply can use. Send another message to continue.`
+  }
+  return limitStopLine(usage.resetsAt, zone, usage.reached)
 }
 
 /** W2.6's composer: "Coach is back Monday". */

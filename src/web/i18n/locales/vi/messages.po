@@ -1085,6 +1085,10 @@ msgstr "Làm lại"
 msgid "Change photo"
 msgstr "Đổi ảnh"
 
+#: src/web/i18n/coach.ts
+msgid "Stopped because your Weekly limit is nearly used; it resets {day} at {time}."
+msgstr "Đã dừng vì hạn mức tuần của bạn sắp hết; hạn mức đặt lại vào {day} lúc {time}."
+
 #: src/web/i18n/settings.ts
 msgid "On the waitlist"
 msgstr "Trong danh sách chờ"
@@ -1234,6 +1238,10 @@ msgstr "Đã xóa CV"
 #: src/web/features/auth/code.tsx
 msgid "6-digit code"
 msgstr "Mã 6 chữ số"
+
+#: src/web/i18n/coach.ts
+msgid "Stopped because your Weekly limit is used up; it resets {day} at {time}."
+msgstr "Đã dừng vì hạn mức tuần của bạn đã hết; hạn mức đặt lại vào {day} lúc {time}."
 
 #: src/web/i18n/coach.ts
 msgid "Negotiate an offer"
@@ -2307,6 +2315,10 @@ msgstr "Tuần này"
 #: src/web/features/paper/editor/editor.tsx
 msgid "Couldn't save your changes. They're kept in this browser."
 msgstr "Không lưu được thay đổi của bạn. Chúng vẫn được giữ trong trình duyệt này."
+
+#: src/web/i18n/coach.ts
+msgid "This reply reached the most one reply can use. Send another message to continue."
+msgstr "Câu trả lời này đã dùng hết mức tối đa cho một câu trả lời. Hãy gửi tin nhắn khác để tiếp tục."
 
 #. placeholder {0}: last.email
 #: src/web/features/auth/session-expired.tsx

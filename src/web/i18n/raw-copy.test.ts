@@ -87,11 +87,25 @@ export function rawCopy(file: string, src = readFileSync(file, "utf8")): string[
     for (const [key, value] of Object.entries(n)) if (key !== "parent") visitToastOptions(value)
   }
   const domain = file.startsWith("src/domain/")
-  const visit = (n: unknown): void => {
-    if (Array.isArray(n)) return n.forEach(visit)
+  const i18n = file.startsWith("src/web/i18n/")
+  // Words a domain function hands back end up on screen; domain/ returns data instead. An i18n
+  // function typed to return a string puts its words on screen too, so they come from Lingui.
+  // One typed to return an id union, such as `chatGroup`, returns data.
+  const returnsWords = (fn: Node) => {
+    const type = (fn.returnType as Node | undefined)?.typeAnnotation as Node | undefined
+    return !type || type.type === "TSStringKeyword"
+  }
+  const visit = (n: unknown, checking = domain || i18n): void => {
+    if (Array.isArray(n)) return n.forEach((c) => visit(c, checking))
     if (!isNode(n)) return
-    if (domain) {
-      // Words a domain function hands back end up on screen; domain/ returns data instead.
+    if (
+      i18n &&
+      (n.type === "FunctionDeclaration" ||
+        n.type === "FunctionExpression" ||
+        n.type === "ArrowFunctionExpression")
+    )
+      checking = returnsWords(n)
+    if (checking) {
       const returned =
         n.type === "ReturnStatement"
           ? n.argument
@@ -99,9 +113,11 @@ export function rawCopy(file: string, src = readFileSync(file, "utf8")): string[
             ? n.body
             : undefined
       flag(rawStrings(returned).filter((r) => isProse(textOf(r))))
-      for (const [key, value] of Object.entries(n)) if (key !== "parent") visit(value)
-      return
     }
+    const children = () => {
+      for (const [key, value] of Object.entries(n)) if (key !== "parent") visit(value, checking)
+    }
+    if (domain) return children()
     if (n.type === "JSXElement" && MACROS.has(nameOf((n.openingElement as Node).name) ?? "")) return
     if (n.type === "JSXText") flag([n])
     if (n.type === "JSXAttribute" && COPY_KEYS.has(nameOf(n.name) ?? "")) flag(rawStrings(n.value))
@@ -110,7 +126,7 @@ export function rawCopy(file: string, src = readFileSync(file, "utf8")): string[
       flag(rawStrings(message))
       options.forEach(visitToastOptions)
     }
-    for (const [key, value] of Object.entries(n)) if (key !== "parent") visit(value)
+    children()
   }
   visit(parseAst(src, { lang: file.endsWith("x") ? "tsx" : "ts" }))
   return found
@@ -127,7 +143,7 @@ describe("copy outside Lingui", () => {
     ])
   })
 
-  it("finds JSX text, and words a domain function returns", () => {
+  it("finds JSX text, and words a domain or i18n function returns outside Lingui", () => {
     const jsx = `const a = <p className="flex gap-2">Interview with Mi <b>{name}</b> · Coach</p>`
     expect(rawCopy("src/web/probe.tsx", jsx).map((f) => f.split(" ").slice(1).join(" "))).toEqual([
       '"Interview with Mi "',
@@ -141,6 +157,13 @@ describe("copy outside Lingui", () => {
     expect(
       rawCopy("src/domain/probe.ts", domain).map((f) => f.split(" ").slice(1).join(" ")),
     ).toEqual(['"Fits"', '"1 line over"', '" lines over"'])
+    const i18n = `export function stopLine(reached, when): string {
+      return reached ? t\`Used up; it resets \${when}.\` : \`Stopped because your Weekly limit is nearly used; it resets \${when}.\`
+    }
+    export function group(days): Group { return days ? "Last 7 days" : "Today" }`
+    expect(
+      rawCopy("src/web/i18n/probe.ts", i18n).map((f) => f.split(" ").slice(1).join(" ")),
+    ).toEqual(['"Stopped because your Weekly limit is nearly used; it resets "'])
   })
 
   // Every label, aria-label, title, placeholder, toast and JSX text in the app goes through

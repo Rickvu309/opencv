@@ -1085,6 +1085,10 @@ msgstr "Redo"
 msgid "Change photo"
 msgstr "Change photo"
 
+#: src/web/i18n/coach.ts
+msgid "Stopped because your Weekly limit is nearly used; it resets {day} at {time}."
+msgstr "Stopped because your Weekly limit is nearly used; it resets {day} at {time}."
+
 #: src/web/i18n/settings.ts
 msgid "On the waitlist"
 msgstr "On the waitlist"
@@ -1234,6 +1238,10 @@ msgstr "CV deleted"
 #: src/web/features/auth/code.tsx
 msgid "6-digit code"
 msgstr "6-digit code"
+
+#: src/web/i18n/coach.ts
+msgid "Stopped because your Weekly limit is used up; it resets {day} at {time}."
+msgstr "Stopped because your Weekly limit is used up; it resets {day} at {time}."
 
 #: src/web/i18n/coach.ts
 msgid "Negotiate an offer"
@@ -2307,6 +2315,10 @@ msgstr "This week"
 #: src/web/features/paper/editor/editor.tsx
 msgid "Couldn't save your changes. They're kept in this browser."
 msgstr "Couldn't save your changes. They're kept in this browser."
+
+#: src/web/i18n/coach.ts
+msgid "This reply reached the most one reply can use. Send another message to continue."
+msgstr "This reply reached the most one reply can use. Send another message to continue."
 
 #. placeholder {0}: last.email
 #: src/web/features/auth/session-expired.tsx
