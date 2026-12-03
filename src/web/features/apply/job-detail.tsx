@@ -295,9 +295,11 @@ function CvRow({ card, detail, clock }: { card: BoardCard; detail: JobDetail; cl
   }
   const menu = (label: string, variant: "outline" | "text") => (
     <CvMenu
+      jobId={job.id}
       role={job.role}
       linkedId={job.cvPaperId}
       onPick={link}
+      onTailored={() => void cache.invalidate(jobKey(card.number))}
       trigger={
         <Button size="sm" variant={variant}>
           {label}

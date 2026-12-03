@@ -240,6 +240,7 @@ function CvChip({ card }: { card: BoardCard }) {
   )
   const menu = (trigger: ReactElement<Record<string, unknown>>) => (
     <CvMenu
+      jobId={card.id}
       role={card.role}
       linkedId={null}
       trigger={trigger}

@@ -1,5 +1,10 @@
 import { useRouterState } from "@tanstack/react-router"
-import { type RunStatus, type RunView, isFinished } from "../../../domain/coach/events.ts"
+import {
+  type ProposalStatus,
+  type RunStatus,
+  type RunView,
+  isFinished,
+} from "../../../domain/coach/events.ts"
 import type { WeeklyUsage } from "../../../domain/coach/limit.ts"
 import type { PlanId } from "../../../domain/coach/plans.ts"
 import type { Instant } from "../../../domain/time.ts"
@@ -27,7 +32,13 @@ export type ChatMessage = {
   readonly createdAt: Instant
 }
 
-export type ChatRun = { readonly id: string; readonly status: RunStatus; readonly view: RunView }
+export type ChatRun = {
+  readonly id: string
+  readonly status: RunStatus
+  readonly view: RunView
+  readonly decisions: Readonly<Record<string, ProposalStatus>>
+  readonly changed: boolean
+}
 
 export type ChatItem = { readonly message: ChatMessage; readonly run: ChatRun | null }
 
@@ -150,10 +161,15 @@ export function useSendMessage() {
 export const stopRun = (runId: string) =>
   postJson(`/api/coach/runs/${encodeURIComponent(runId)}/stop`, {}, { credentials: "same-origin" })
 
-export const answerQuestion = (runId: string, questionId: string, text: string) =>
+export const answerQuestion = (
+  runId: string,
+  questionId: string,
+  text: string,
+  optionId?: string,
+) =>
   postJson(
     `/api/coach/runs/${encodeURIComponent(runId)}/answer`,
-    { questionId, text },
+    { questionId, text, ...(optionId ? { optionId } : {}) },
     { credentials: "same-origin" },
   )
 
@@ -215,4 +231,37 @@ export async function resolveChanges(paperId: string, body: ResolveBody): Promis
     credentials: "same-origin",
   })
   return res.ok
+}
+
+/** Approve or Deny of a Proposal. `stale` means the job changed since the Coach read it. */
+export async function decideProposal(
+  proposalId: string,
+  decision: "approve" | "deny",
+): Promise<ProposalStatus | null> {
+  const res = await postJson(
+    `/api/coach/proposals/${encodeURIComponent(proposalId)}/${decision}`,
+    {},
+    { credentials: "same-origin" },
+  )
+  if (!res.ok && res.status !== 409) return null
+  return ((await res.json()) as { status: ProposalStatus }).status
+}
+
+export type TailorResult =
+  | { readonly kind: "started" | "queued"; readonly chatId: string; readonly paperId: string }
+  | { readonly kind: "limit_reached"; readonly resetsAt: Instant }
+
+/** W5.15: a Tailored copy of the CV, linked to the job, with a chat about the job on it. */
+export async function tailorForJob(body: {
+  readonly chatId: string
+  readonly jobId: string
+  readonly paperId: string
+}): Promise<TailorResult | null> {
+  const res = await postJson(
+    "/api/coach/tailor",
+    { messageId: crypto.randomUUID(), ...body },
+    { credentials: "same-origin" },
+  )
+  if (res.status !== 200 && res.status !== 429) return null
+  return (await res.json()) as TailorResult
 }

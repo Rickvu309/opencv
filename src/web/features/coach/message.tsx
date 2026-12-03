@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronRight, CircleAlert, Copy, Lightbulb } from "lucide-react"
 import { type ReactNode, useEffect, useId, useState } from "react"
-import type { RunView } from "../../../domain/coach/events.ts"
+import type { ProposalStatus, RunView } from "../../../domain/coach/events.ts"
 import type { Instant } from "../../../domain/time.ts"
 import { COACH, workedFor, workingFor } from "../../i18n/coach.ts"
 import { IconButton } from "../../ui/button.tsx"
@@ -8,6 +8,7 @@ import { toast } from "../../ui/toast.tsx"
 import type { ChatMessage } from "./api.ts"
 import { ArtifactCard, UndoChanges } from "./artifact-card.tsx"
 import { FileChipView } from "./file-chip.tsx"
+import { ProposalCard } from "./proposal-card.tsx"
 import { StepList } from "./step-list.tsx"
 
 /** What the person sent, right aligned. */
@@ -97,16 +98,22 @@ function Skeleton() {
   )
 }
 
-/** Coach's side of one Run: activity line, Run steps, reply text, changed Paper. */
+/** Coach's side of one Run: activity line, Run steps, reply text, changed Paper, Proposals. */
 export function RunReply({
   view,
   runId,
+  decisions = {},
+  changed = false,
   paperId,
   startedAt,
   children,
 }: {
   view: RunView
   runId?: string
+  /** Each Proposal's decision as last read. */
+  decisions?: Readonly<Record<string, ProposalStatus>>
+  /** The Run wrote something, so "Undo changes" shows even with no Paper card. */
+  changed?: boolean
   /** The Paper open beside the chat: its own card would only point back at it. */
   paperId?: string
   startedAt: Instant
@@ -117,6 +124,8 @@ export function RunReply({
   const expanded = open ?? working
   const stepsId = useId()
   const waiting = working && !view.text && !view.question
+  const [approved, setApproved] = useState(false)
+  const undoable = view.artifacts.length > 0 || changed || approved
 
   const copy = async () => {
     await navigator.clipboard.writeText(view.text)
@@ -153,7 +162,15 @@ export function RunReply({
         .map((a) => (
           <ArtifactCard key={`${a.paperId}-${a.title}`} artifact={a} />
         ))}
-      {!working && (view.text || view.artifacts.length > 0) && (
+      {view.proposals.map((p) => (
+        <ProposalCard
+          key={p.proposalId}
+          proposal={p}
+          status={decisions[p.proposalId] ?? "open"}
+          onDecided={(status) => status === "approved" && setApproved(true)}
+        />
+      ))}
+      {!working && (view.text || undoable) && (
         <div className="-ml-1.5 flex items-center gap-1">
           {view.text && (
             <IconButton
@@ -162,7 +179,7 @@ export function RunReply({
               onClick={() => void copy()}
             />
           )}
-          {view.artifacts.length > 0 && runId && <UndoChanges runId={runId} />}
+          {undoable && runId && <UndoChanges runId={runId} />}
         </div>
       )}
       {children}
