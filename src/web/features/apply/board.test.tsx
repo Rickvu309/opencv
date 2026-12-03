@@ -1,14 +1,17 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import {
+  Outlet,
   RouterProvider,
   createMemoryHistory,
   createRootRoute,
+  createRoute,
   createRouter,
 } from "@tanstack/react-router"
 import { act, cleanup, render, screen } from "@testing-library/react"
 import { useEffect, useState } from "react"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
+import { BoardFilter } from "../../../domain/apply/filter.ts"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { fetchMe, onPersonChange } from "../../lib/session.ts"
 import { ApplyBoard } from "./board.tsx"
@@ -83,9 +86,19 @@ function Shell() {
   return <ApplyBoard personId={personId} />
 }
 
+/** The board reads its filter and the open job from the app's routes, so the test has the same ones. */
 function renderBoard(client: QueryClient) {
+  const root = createRootRoute({ component: Outlet })
+  const app = createRoute({ getParentRoute: () => root, id: "_app", component: Outlet })
+  const apply = createRoute({
+    getParentRoute: () => app,
+    path: "apply",
+    validateSearch: (search): BoardFilter => BoardFilter.parse(search),
+    component: Shell,
+  })
+  const job = createRoute({ getParentRoute: () => apply, path: "$jobNumber" })
   const router = createRouter({
-    routeTree: createRootRoute({ component: Shell }),
+    routeTree: root.addChildren([app.addChildren([apply.addChildren([job])])]),
     history: createMemoryHistory({ initialEntries: ["/apply"] }),
   })
   return render(
