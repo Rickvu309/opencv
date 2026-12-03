@@ -1,6 +1,7 @@
 import { createHash, createHmac } from "node:crypto"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
+import { Worker } from "node:worker_threads"
 import { and, eq, inArray } from "drizzle-orm"
 import type { UserId } from "../../domain/ids.ts"
 import type { Db } from "../db/client.ts"
@@ -104,22 +105,53 @@ function hmac(key: string | Buffer, data: string): Buffer {
   return createHmac("sha256", key).update(data).digest()
 }
 
+const PDF_WORKER = new URL("./pdf-pages-worker.ts", import.meta.url)
+const PDF_TIMEOUT_MS = 5_000
+const PDF_WORKERS = 2
+let pdfBusy = 0
+const pdfQueue: (() => void)[] = []
+
 /**
- * Pages in a PDF: the largest `/Count` of a `/Type /Pages` node, else the number of page
- * objects. A PDF that packs its page tree into compressed object streams reads as null.
+ * Pages in a PDF, read by `unpdf` in a worker thread so a crafted file can't block the event
+ * loop. A file over the size limit, a parse error, a parse over the time limit or a worker
+ * over its heap limit all read as null.
  */
-export function pdfPages(bytes: Uint8Array): number | null {
-  const text = Buffer.from(bytes).toString("latin1")
-  let count = 0
-  for (const match of text.matchAll(/\/Type\s*\/Pages\b[^>]*?\/Count\s+(\d+)/g)) {
-    count = Math.max(count, Number(match[1]))
+export async function pdfPages(
+  bytes: Uint8Array,
+  options: { readonly timeoutMs?: number } = {},
+): Promise<number | null> {
+  if (bytes.byteLength === 0 || bytes.byteLength > MAX_FILE_BYTES) return null
+  if (pdfBusy >= PDF_WORKERS) await new Promise<void>((resolve) => pdfQueue.push(resolve))
+  pdfBusy++
+  try {
+    return await countInWorker(bytes, options.timeoutMs ?? PDF_TIMEOUT_MS)
+  } finally {
+    pdfBusy--
+    pdfQueue.shift()?.()
   }
-  for (const match of text.matchAll(/\/Count\s+(\d+)[^>]*?\/Type\s*\/Pages\b/g)) {
-    count = Math.max(count, Number(match[1]))
-  }
-  if (count > 0) return count
-  const pages = text.match(/\/Type\s*\/Page\b(?!s)/g)?.length ?? 0
-  return pages > 0 ? pages : null
+}
+
+function countInWorker(bytes: Uint8Array, timeoutMs: number): Promise<number | null> {
+  return new Promise((resolve) => {
+    const worker = new Worker(PDF_WORKER, {
+      workerData: bytes,
+      resourceLimits: { maxOldGenerationSizeMb: 256 },
+      stdout: true,
+      stderr: true,
+    })
+    const finish = (pages: number | null) => {
+      clearTimeout(timer)
+      worker.removeAllListeners()
+      void worker.terminate()
+      resolve(pages)
+    }
+    const timer = setTimeout(() => finish(null), timeoutMs)
+    worker.once("message", (n: unknown) =>
+      finish(typeof n === "number" && Number.isInteger(n) && n > 0 ? n : null),
+    )
+    worker.once("error", () => finish(null))
+    worker.once("exit", () => finish(null))
+  })
 }
 
 export type FileChip = {
@@ -139,12 +171,13 @@ export async function saveFile(
   const id = crypto.randomUUID()
   const storageKey = `coach/${userId}/${id}`
   await store.put(storageKey, file.bytes, file.mediaType)
+  const pages = file.mediaType === "application/pdf" ? await pdfPages(file.bytes) : null
   const chip: FileChip = {
     id,
     name: file.name.normalize("NFC").slice(0, 200),
     mediaType: file.mediaType,
     size: file.bytes.byteLength,
-    pages: file.mediaType === "application/pdf" ? pdfPages(file.bytes) : null,
+    pages,
   }
   await db.insert(files).values({ ...chip, userId, storageKey })
   return chip
