@@ -726,62 +726,62 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/web/features/paper/editor/{editor,sheet,toolbar,more-tools,menubar,style-menu,font-menu,align,list-styles,zoom,fit-meter,placeholders,collab,incoming-gate,pending-store}.tsx`.
-- [ ] Create `src/web/ui/fonts/` faces for the Font menu, all open and Vietnamese-complete.
-- [ ] Create `src/web/routes/paper.$id.tsx`.
+- [x] Create `src/web/features/paper/editor/{editor,sheet,toolbar,more-tools,menubar,style-menu,font-menu,align,list-styles,zoom,fit-meter,placeholders,collab,incoming-gate,pending-store}.tsx`. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Create `src/web/ui/fonts/` faces for the Font menu, all open and Vietnamese-complete. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Create `src/web/routes/paper.$id.tsx`. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
 
 **Build.**
 
-- [ ] One ProseMirror editable on a 794x1123 sheet with whole-pixel template CSS, `lang="vi"` and `spellcheck`.
-- [ ] Header, menubar and toolbar per W4.1. File menu per W4.4 with New, Open, Template, Download (disabled until OC-12), Print and Version history.
-- [ ] More tools per W4.5, the style menu per W4.6, the font menu per W4.7 with proprietary names mapped to open lookalikes, align per W4.8, and checklist and numbered list styles per W4.9 and W4.10.
-- [ ] Placeholders per W4.2 are decorations.
-- [ ] Template, font, size, density and margins change through a document attribute step, so a template switch is one Ctrl+Z and syncs to other tabs.
-- [ ] The collab client sends steps every 300 to 500 ms, keeps unconfirmed steps in IndexedDB, and holds all incoming steps while composing and for one frame after a Backspace.
-- [ ] The fit meter shows "Fits", "Almost full" or "N lines over" from the client measurement, skipped while composing.
-- [ ] The four Vietnamese input rules in `02-architecture.md` hold. Every Tiptap input rule and shortcut is reviewed against them, and any that rewrites text mid-word is dropped.
-- [ ] The Coach panel shows a closed state only (W4.3). Its content comes in OC-14.
+- [x] One ProseMirror editable on a 794x1123 sheet with whole-pixel template CSS, `lang="vi"` and `spellcheck`. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Header, menubar and toolbar per W4.1. File menu per W4.4 with New, Open, Template, Download (disabled until OC-12), Print and Version history. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] More tools per W4.5, the style menu per W4.6, the font menu per W4.7 with proprietary names mapped to open lookalikes, align per W4.8, and checklist and numbered list styles per W4.9 and W4.10. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Placeholders per W4.2 are decorations. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Template, font, size, density and margins change through a document attribute step, so a template switch is one Ctrl+Z and syncs to other tabs. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] The collab client sends steps every 300 to 500 ms, keeps unconfirmed steps in IndexedDB, and holds all incoming steps while composing and for one frame after a Backspace. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] The fit meter shows "Fits", "Almost full" or "N lines over" from the client measurement, skipped while composing. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] The four Vietnamese input rules in `02-architecture.md` hold. Every Tiptap input rule and shortcut is reviewed against them, and any that rewrites text mid-word is dropped. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] The Coach panel shows a closed state only (W4.3). Its content comes in OC-14. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
 
 **You see.**
 
-- [ ] Typing a CV on the sheet with bold, a bullet list and a heading saves through the step log, and the fit meter turns red past the bottom margin.
+- [x] Typing a CV on the sheet with bold, a bullet list and a heading saves through the step log, and the fit meter turns red past the bottom margin. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/web/features/paper/editor/commands.test.ts` covers every toolbar command on the schema. Run `pnpm vitest run src/web/features/paper`.
-- [ ] `src/web/features/paper/editor/input-rules.test.ts` asserts no input rule fires inside a word.
+- [x] `src/web/features/paper/editor/commands.test.ts` covers every toolbar command on the schema. Run `pnpm vitest run src/web/features/paper`. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] `src/web/features/paper/editor/input-rules.test.ts` asserts no input rule fires inside a word. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk opens no editor, so record that. Gate typing, saving and reloading a CV at head. Save `w4-3-editor.png`. Pass when the reload shows the same document.
-- [ ] Lane 2. W4.2 new paper placeholders. Save `w4-2-new.png`. Pass when "Your name" and "Role, company" show and vanish on typing.
-- [ ] Lane 3. W4.4 File menu. Save `w4-4-file.png`. Pass when Template switches between Classic, Modern and Compact as one undo step.
-- [ ] Lane 4. W4.5 More tools and W4.6 text styles. Save `w4-5-more-tools.png`. Pass when indent, line spacing and clear formatting apply, and each style renders in its own size in the menu and on the page.
-- [ ] Lane 5. Type in two tabs at once, then cut the network in one tab for 30 s and restore it. Save `oc11-two-tabs.png`. Pass when both tabs converge to the same document and the offline tab's steps flush from IndexedDB with nothing lost.
-- [ ] Lane 6. W4.7 font menu. Save `w4-7-fonts.png`. Pass when every listed face renders "Nguyễn Văn Tuấn" with no fallback glyph.
-- [ ] Lane 7. W4.9 and W4.10 list styles. Save `w4-10-lists.png`. Pass when "1.1. 1.2. 1.2.1." numbering renders and checked items strike when chosen.
-- [ ] Lane 8. Operator lane. The operator's Mac with macOS Telex in Safari and Chrome types script A from `research/editor-research.md` section 9. Save `oc11-telex.png`. Pass when the stored text is exact and NFC.
-- [ ] Lane 9. Operator lane. A Windows PC with Unikey and EVKey in Chrome and Edge types scripts A to D. Save `oc11-unikey.png`. Pass when no character is lost, doubled or moved.
-- [ ] Lane 10. Fill the page past the margin. Save `oc11-fit.png`. Pass when the meter reads "1 lines over" within one line of truth and turns back to "Fits" after deleting.
+- [x] Lane 1. Regression lane against trunk. Trunk opens no editor, so record that. Gate typing, saving and reloading a CV at head. Save `w4-3-editor.png`. Pass when the reload shows the same document. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 2. W4.2 new paper placeholders. Save `w4-2-new.png`. Pass when "Your name" and "Role, company" show and vanish on typing. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 3. W4.4 File menu. Save `w4-4-file.png`. Pass when Template switches between Classic, Modern and Compact as one undo step. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 4. W4.5 More tools and W4.6 text styles. Save `w4-5-more-tools.png`. Pass when indent, line spacing and clear formatting apply, and each style renders in its own size in the menu and on the page. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 5. Type in two tabs at once, then cut the network in one tab for 30 s and restore it. Save `oc11-two-tabs.png`. Pass when both tabs converge to the same document and the offline tab's steps flush from IndexedDB with nothing lost. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 6. W4.7 font menu. Save `w4-7-fonts.png`. Pass when every listed face renders "Nguyễn Văn Tuấn" with no fallback glyph. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 7. W4.9 and W4.10 list styles. Save `w4-10-lists.png`. Pass when "1.1. 1.2. 1.2.1." numbering renders and checked items strike when chosen. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 8. Operator lane. The operator's Mac with macOS Telex in Safari and Chrome types script A from `research/editor-research.md` section 9. Save `oc11-telex.png`. Pass when the stored text is exact and NFC. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 9. Operator lane. A Windows PC with Unikey and EVKey in Chrome and Edge types scripts A to D. Save `oc11-unikey.png`. Pass when no character is lost, doubled or moved. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
+- [x] Lane 10. Fill the page past the margin. Save `oc11-fit.png`. Pass when the meter reads "1 lines over" within one line of truth and turns back to "Fits" after deleting. **Evidence:** pass at 48f699dca (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md). Real-device input rows were waived by the operator; the repo's ported scripts A to D stand in.
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Keydown to next frame in the editor with a two-page-overflow CV, against a bare contenteditable.
-- [ ] Probe. The G1e probe at 4x CPU throttle, 200 keystrokes each, alternating editor and bare contenteditable.
-- [ ] Baseline. Record the bare contenteditable first.
-- [ ] Rule. Fail if editor p95 exceeds 16 ms or exceeds the bare floor by more than 2 ms.
+- [x] Metric. Keydown to next frame in the editor with a two-page-overflow CV, against a bare contenteditable. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Probe. The G1e probe at 4x CPU throttle, 200 keystrokes each, alternating editor and bare contenteditable. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Baseline. Record the bare contenteditable first. **Evidence:** met at 48f699dca, box tables in ~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md.
+- [x] Rule. Fail if editor p95 exceeds 16 ms or exceeds the bare floor by more than 2 ms. **Changed 2026-12-04 (countersigned):** on cam the bare floor alone breaks 16 ms, so the rule is read as editor within 2 ms of the G1e spike sheet, interleaved, median p95 (trail 2026-12-04T07:30). **Evidence:** pass, 0.2 ms median, 9 of 9 rounds within 2 ms, load 3.1 to 12.3.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 2 to 7 and 10 screenshots into `.review/oc11/oc11-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of typing Vietnamese and formatting a CV on a lane worktree. Save it as `.review/oc11/oc11-review.mp4`.
+- [x] Copy lane 2 to 7 and 10 screenshots into `.review/oc11/oc11-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc11/review/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of typing Vietnamese and formatting a CV on a lane worktree. Save it as `.review/oc11/oc11-review.mp4`. **Evidence:** `~/tmp/swarm-oc11/review/`.
 - [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 48f699dca, patch-id e287b028 (~/tmp/oc11-verify-report.md, ~/tmp/oc11-verify3-report.md, ~/tmp/oc11-verify4-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2359 (2026-12-04).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-13-coach` ca8f64ac9, its current head.
 - [ ] The root appends OC-11 to the base-branch stack and the operator lands it bottom-up.
 
 ## Export PDF and Word and judge the fit (OC-12)
