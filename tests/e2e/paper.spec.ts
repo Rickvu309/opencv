@@ -67,7 +67,10 @@ test("the library creates, renames, finds, duplicates and deletes Papers", async
   expect(errors).toEqual([])
 })
 
-test("the step log answers behind and refuses NFD text", async ({ page, baseURL }) => {
+test("the step log answers behind, retries and reused seqs, and refuses NFD text", async ({
+  page,
+  baseURL,
+}) => {
   const api = page.request
   const headers = { origin: baseURL! }
   await logIn(api, `steps-${randomUUID()}@example.test`)
@@ -82,17 +85,22 @@ test("the step log answers behind and refuses NFD text", async ({ page, baseURL 
     to: 1,
     slice: { content: [{ type: "text", text }] },
   })
-  const post = (version: number, text: string) =>
+  const post = (version: number, text: string, clientId = "tab") =>
     api.post(`/api/paper/${paperId}/steps`, {
       headers,
-      data: { version, clientId: "tab", steps: [{ seq: version, step: typed(text) }] },
+      data: { version, clientId, steps: [{ seq: version, step: typed(text) }] },
     })
 
-  expect(await (await post(0, "Dear Hiring Team")).json()).toEqual({
-    status: "accepted",
-    version: 1,
-  })
-  const behind = await post(0, "Again")
+  const accepted = { status: "accepted", version: 1 }
+  expect(await (await post(0, "Dear Hiring Team")).json()).toEqual(accepted)
+  const retry = await post(0, "Dear Hiring Team")
+  expect(retry.status()).toBe(200)
+  expect(await retry.json()).toEqual(accepted)
+  const reused = await post(0, "Again")
+  expect(reused.status()).toBe(409)
+  expect(await reused.json()).toMatchObject({ code: "seq_reused" })
+
+  const behind = await post(0, "Again", "other-tab")
   expect(behind.status()).toBe(409)
   expect(await behind.json()).toMatchObject({
     status: "behind",
