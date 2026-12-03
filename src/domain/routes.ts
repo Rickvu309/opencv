@@ -24,17 +24,22 @@ const AUTH_PREFIXES: readonly AppPrefix[] = ["/login", "/welcome"]
 /**
  * `?next=` after logging in. Only same-origin app paths pass, so logging in is never an
  * open redirect, and the log-in screens themselves are dropped to avoid a loop.
+ * Whitespace and control characters are refused because browsers strip them from URLs,
+ * which can turn `/\t/host` into `//host`.
  */
-export function safeNext(next: string | null | undefined): string | null {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return null
-  let url: URL
-  try {
-    url = new URL(next, "http://opencv.invalid")
-  } catch {
-    return null
+function hasUnsafeChar(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    if (code <= 0x20 || code === 0x7f || code === 0x5c) return true
   }
-  if (url.origin !== "http://opencv.invalid") return null
-  const prefix = APP_PREFIXES.find((p) => url.pathname === p || url.pathname.startsWith(`${p}/`))
+  return false
+}
+
+export function safeNext(next: string | null | undefined): string | null {
+  if (!next?.startsWith("/") || next.startsWith("//") || hasUnsafeChar(next)) return null
+  const pathname = next.split(/[?#]/, 1)[0] ?? ""
+  if (pathname.split("/").some((segment) => segment === "." || segment === "..")) return null
+  const prefix = APP_PREFIXES.find((p) => pathname === p || pathname.startsWith(`${p}/`))
   if (!prefix || AUTH_PREFIXES.includes(prefix)) return null
-  return url.pathname + url.search + url.hash
+  return next
 }
