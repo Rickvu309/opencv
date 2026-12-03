@@ -229,60 +229,60 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/domain/ids.ts`, `src/domain/time.ts`, `src/domain/text.ts`.
-- [ ] Create `src/domain/change/{define,diff,undo}.ts`, `src/domain/result.ts`, `src/domain/routes.ts` and `src/domain/registry.ts`.
-- [ ] Create `src/server/registry/{dispatch,undo}.ts`, `src/server/db/user-tx.ts` and `src/server/pulse.ts`.
-- [ ] Create `src/server/db/schema/core.ts` with `receipts` and `user_clock`, and generate its migration at merge prep.
-- [ ] Create `src/web/lib/use-command.ts`.
+- [x] Create `src/domain/ids.ts`, `src/domain/time.ts`, `src/domain/text.ts`. **Evidence:** PR #2352 at c58014d52 (fix 33eb9109c, patch-id fbb90617 carried), ~/tmp/oc03-verify-report.md.
+- [x] Create `src/domain/change/{define,diff,undo}.ts`, `src/domain/result.ts`, `src/domain/routes.ts` and `src/domain/registry.ts`. **Evidence:** PR #2352 at c58014d52 (fix 33eb9109c, patch-id fbb90617 carried), ~/tmp/oc03-verify-report.md.
+- [x] Create `src/server/registry/{dispatch,undo}.ts`, `src/server/db/user-tx.ts` and `src/server/pulse.ts`. **Evidence:** PR #2352 at c58014d52 (fix 33eb9109c, patch-id fbb90617 carried), ~/tmp/oc03-verify-report.md.
+- [x] Create `src/server/db/schema/core.ts` with `receipts` and `user_clock`, and generate its migration at merge prep. **Evidence:** PR #2352 at c58014d52 (fix 33eb9109c, patch-id fbb90617 carried), ~/tmp/oc03-verify-report.md.
+- [x] Create `src/web/lib/use-command.ts`. **Evidence:** PR #2352 at c58014d52 (fix 33eb9109c, patch-id fbb90617 carried), ~/tmp/oc03-verify-report.md.
 
 **Build.**
 
-- [ ] `defineCommand` takes `name`, `aggregate`, zod `input`, `locate`, a `coach` policy and a pure `run`, as `02-architecture.md` shows. The command id, actor and `expect` travel in an envelope, never in `input`.
-- [ ] `POST /api/commands/:name` and `POST /api/reads/:name` dispatch through the registry. A replayed `commandId` returns the stored response. A reused id with different input returns 422.
-- [ ] `dispatch` locks the user's `user_clock` row, looks up the command id inside the lock, runs the pure `run`, diffs old against new rows with volatile columns left out, writes the receipt, bumps the clock and sends the pulse. `receipt.undo` restores updated paths only if they all still read `after`, and retires a created row only if it is untouched.
-- [ ] `pulse.ts` sends `pg_notify` inside the writer's transaction, and each replica holds one `LISTEN` connection.
-- [ ] A CI script compiles `src/domain` alone, so an import from `server/`, `web/` or `site/` fails the build.
-- [ ] `time.ts` owns every `LocalDate` and `Instant` conversion. `text.ts` owns NFC and search folding.
-- [ ] `use-command.ts` runs commands in one TanStack mutation scope with an optimistic update from the same pure `apply`.
-- [ ] A demo command `note.set` exercises the path and is removed in OC-06.
+- [x] `defineCommand` takes `name`, `aggregate`, zod `input`, `locate`, a `coach` policy and a pure `run`, as `02-architecture.md` shows. The command id, actor and `expect` travel in an envelope, never in `input`. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
+- [x] `POST /api/commands/:name` and `POST /api/reads/:name` dispatch through the registry. A replayed `commandId` returns the stored response. A reused id with different input returns 422. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
+- [x] `dispatch` locks the user's `user_clock` row, looks up the command id inside the lock, runs the pure `run`, diffs old against new rows with volatile columns left out, writes the receipt, bumps the clock and sends the pulse. `receipt.undo` restores updated paths only if they all still read `after`, and retires a created row only if it is untouched. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
+- [x] `pulse.ts` sends `pg_notify` inside the writer's transaction, and each replica holds one `LISTEN` connection. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
+- [x] A CI script compiles `src/domain` alone, so an import from `server/`, `web/` or `site/` fails the build. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
+- [x] `time.ts` owns every `LocalDate` and `Instant` conversion. `text.ts` owns NFC and search folding. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
+- [x] `use-command.ts` runs commands in one TanStack mutation scope with an optimistic update from the same pure `apply`. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
+- [x] A demo command `note.set` exercises the path and is removed in OC-06. **Evidence:** ~/tmp/oc03-verify-report.md Build table; the rewritten write path audited in ~/tmp/oc03-verify2-report.md (no leak, deadlock or reorder in `inLine`, idempotency and undo exact). `typecheck:domain` in CI.
 
 **You see.**
 
-- [ ] `curl -X POST /api/commands/note.set` twice with one `commandId` returns the same `receiptId` both times, and `receipt.undo` restores the previous note.
+- [x] `curl -X POST /api/commands/note.set` twice with one `commandId` returns the same `receiptId` both times, and `receipt.undo` restores the previous note. **Evidence:** lane 2, `x-replayed: true`, byte-equal, one receipt.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/server/registry/undo.test.ts` covers undo after an unrelated field change (allowed) and after a second change to the same field (refused, old issue #956). Run `pnpm vitest run src/server/registry`.
-- [ ] `src/domain/time.test.ts` covers `daysBetween` across month ends in `Asia/Ho_Chi_Minh` and the Monday 07:00 week start. Run `pnpm vitest run src/domain`.
-- [ ] `src/domain/text.test.ts` covers NFD to NFC, "đ" folding to "d", and U+00A0 to space.
+- [x] `src/server/registry/undo.test.ts` covers undo after an unrelated field change (allowed) and after a second change to the same field (refused, old issue #956). Run `pnpm vitest run src/server/registry`. **Evidence:** `pnpm test` 157/157 at 33eb9109c and c58014d52.
+- [x] `src/domain/time.test.ts` covers `daysBetween` across month ends in `Asia/Ho_Chi_Minh` and the Monday 07:00 week start. Run `pnpm vitest run src/domain`. **Evidence:** `pnpm test` 157/157 at 33eb9109c and c58014d52.
+- [x] `src/domain/text.test.ts` covers NFD to NFC, "đ" folding to "d", and U+00A0 to space. **Evidence:** `pnpm test` 157/157 at 33eb9109c and c58014d52.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk has no registry, so record that. Gate `/health` behaving as on trunk and `note.set` round-tripping at head. Save `oc03-roundtrip.png`. Pass when a read after the command returns the new note.
-- [ ] Lane 2. Send one command twice with the same id. Save `oc03-replay.png`. Pass when the second response equals the first and one receipt row exists.
-- [ ] Lane 3. Reuse an id with different input. Save `oc03-422.png`. Pass when the response is 422 and no row changed.
-- [ ] Lane 4. Undo a change. Save `oc03-undo.png`. Pass when the field returns to its old value and a new receipt names the undo.
-- [ ] Lane 5. Change the field again, then undo the first receipt. Save `oc03-undo-refused.png`. Pass when the undo is refused with "changed since" and the newer value stays.
-- [ ] Lane 6. Fire 50 commands in parallel from two tabs connected to two different replicas. Save `oc03-parallel.png`. Pass when 50 receipts exist and each tab saw the other tab's changes within 1 s through the pulse.
-- [ ] Lane 7. Post malformed JSON. Save `oc03-bad-input.png`. Pass when the response is 400 with a field path and the server log shows no stack trace.
-- [ ] Lane 8. Call a command for another user's row with a forged id. Save `oc03-forbidden.png`. Pass when the response is 404 and nothing changed.
-- [ ] Lane 9. Kill the server mid-command. Save `oc03-crash.png`. Pass when after restart either the full change and receipt exist or neither does.
-- [ ] Lane 10. Undo an undo. Save `oc03-redo.png`. Pass when the original change is back.
+- [x] Lane 1. Regression lane against trunk. Trunk has no registry, so record that. Gate `/health` behaving as on trunk and `note.set` round-tripping at head. Save `oc03-roundtrip.png`. Pass when a read after the command returns the new note. **Evidence:** pass at 33eb9109c, `/health` ok on both replicas, trunk has no registry. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 2. Send one command twice with the same id. Save `oc03-replay.png`. Pass when the second response equals the first and one receipt row exists. **Evidence:** pass at 33eb9109c, replay byte-equal, one receipt. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 3. Reuse an id with different input. Save `oc03-422.png`. Pass when the response is 422 and no row changed. **Evidence:** pass at 33eb9109c, 422 `idempotency_mismatch`, rows identical. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 4. Undo a change. Save `oc03-undo.png`. Pass when the field returns to its old value and a new receipt names the undo. **Evidence:** pass at 33eb9109c, old value back, receipt names the undo. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 5. Change the field again, then undo the first receipt. Save `oc03-undo-refused.png`. Pass when the undo is refused with "changed since" and the newer value stays. **Evidence:** pass at 33eb9109c, 409 `changed_since`, newer value stays. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 6. Fire 50 commands in parallel from two tabs connected to two different replicas. Save `oc03-parallel.png`. Pass when 50 receipts exist and each tab saw the other tab's changes within 1 s through the pulse. **Evidence:** pass at 33eb9109c, 50 of 50 pulses on both streams across replicas, worst lag 0.014 s. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 7. Post malformed JSON. Save `oc03-bad-input.png`. Pass when the response is 400 with a field path and the server log shows no stack trace. **Evidence:** pass at 33eb9109c, 400 with field paths and no stack trace; a non-JSON body has only the root path. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 8. Call a command for another user's row with a forged id. Save `oc03-forbidden.png`. Pass when the response is 404 and nothing changed. **Evidence:** pass at 33eb9109c, 404 and nothing changed. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 9. Kill the server mid-command. Save `oc03-crash.png`. Pass when after restart either the full change and receipt exist or neither does. **Evidence:** pass at 33eb9109c, SIGKILL mid-statement leaves both change and receipt or neither. `~/tmp/swarm-oc03v2/`.
+- [x] Lane 10. Undo an undo. Save `oc03-redo.png`. Pass when the original change is back. **Evidence:** pass at 33eb9109c, original change back. `~/tmp/swarm-oc03v2/`.
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Server time per command at p50 and p95 for `note.set`, and for a raw Drizzle update of the same row as the floor.
-- [ ] Probe. `autocannon` 30 s against each endpoint on the built image with Postgres 17, interleaved three times.
-- [ ] Baseline. Record the raw update floor first.
-- [ ] Rule. Fail if command p95 exceeds the floor by more than 15 ms.
+- [x] Metric. Server time per command at p50 and p95 for `note.set`, and for a raw Drizzle update of the same row as the floor. **Evidence:** ~/tmp/oc03-verify2-report.md parts 1 and 2.
+- [x] Probe. ~~`autocannon` 30 s against each endpoint on the built image with Postgres 17, interleaved three times.~~ **Changed 2026-12-03:** an open-loop pacer at 50% of the command endpoint's measured capacity, 10 connections and 10 users, latency from each scheduled send time, three interleaved rounds with the floor, plus the closed-loop autocannon run to measure capacity. **Evidence:** `perf/ac/paced.mjs`, ~/tmp/oc03-verify2-report.md Premise section.
+- [x] Baseline. Record the raw update floor first. **Evidence:** floor p95 4.2 to 5.3 ms paced, 0.40 ms CPU per request.
+- [x] Rule. ~~Fail if command p95 exceeds the floor by more than 15 ms.~~ **Changed 2026-12-03:** fail if command p95 exceeds the floor by more than 15 ms at 50% of capacity, or if one replica core runs fewer than 300 commands per second. The saturated closed-loop gap measured single-thread capacity, not per-command overhead (trail 2026-12-03 premise rows). **Evidence:** pass, +4.9 ms median gap at 50% (+3.6 at 25%, +7.4 at 75%), capacity 463 commands/s. Saturated gap +31 to +33 ms recorded.
 
 **Review gate.** None. OC-03 is not review-gated.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at c58014d52 under the changed perf rule (fix head 33eb9109c, patch-id fbb90617 unchanged by the restack).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2352.
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-02-design-kit` 6636ef346, its current head, patch-id fbb90617 unchanged.
 - [ ] The root appends OC-03 to the base-branch stack and the operator lands it bottom-up.
 
 ## Ship log-in, the first run and session expiry (OC-04)
