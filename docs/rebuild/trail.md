@@ -65,7 +65,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `ca8f64ac` | B1' (late worker OOM crashed the replica) fixed by the root. Single verifier running |
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `1766fd24` | on OC-11 537de937, CI green, patch-id unchanged. Full swarm queued |
-| OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `8f7ef5c0` | CI green. Import (a Build box) being added, then full swarm |
+| OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `d78f7c1e` | import built, CI green. Restack after OC-11 and OC-12, then full swarm |
+| OC-15 | `oc-15-coach-board` | `oc-14-coach-papers` | building | owner running |
 
 ## Decision log
 
@@ -285,3 +286,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T03:30:00Z | verdict | OC-11 blocked at 537de9373 (patch-id ce294a9a). B2: the Paper editor page has no `<Toaster />` (the fifth restack dropped OC-11's because OC-12 mounts one at the root, but OC-12 sits above), so the refusal message and Discard never show. Keystroke: median editor minus spike sheet 2.4 ms, 3 of 7 rounds within 2 ms; editor minus bare 3.3 ms interleaved (11.8 on the in-repo probe) | a person is not told their text failed to save | ~/tmp/oc11-verify2-report.md | blocked |
 | 2026-12-04T03:30:00Z | perf | the root does not countersign: the decision written before the run was a median of at most 2 ms against the spike sheet, and 2.4 ms fails it. The rule stays. The fix round profiles both editors per keystroke and removes the remaining difference | moving a threshold after seeing the number would make it meaningless | | not countersigned |
 | 2026-12-04T03:30:00Z | spawn | OC-11 fix round: rebase onto OC-13 ca8f64ac9, one root Toaster in OC-11, profile-diff against the spike sheet and fix the limiter, same probe and rule | | delegate_task, ~/tmp/oc11-fix2-report.md | running |
+| 2026-12-04T04:00:00Z | pr | OC-14 import at d78f7c1e0: `import.test.ts` 13/13 including a fake model that invents text, which is dropped with its lines listed as unplaced; lane 9 e2e (2-page PDF, DOCX, Discard) 3/3; 529 unit, e2e 38 pass and 1 skipped; CI 8/8. Deviations for the swarm: the Paper is created before review and Discard soft-deletes it, no import-review board exists so it follows the app's dialog style, no fallback when the import model call is refused | | ~/tmp/oc14-import-report.md | done |
+| 2026-12-04T04:00:00Z | spawn | started the OC-15 owner on `oc-15-coach-board` from `oc-14-coach-papers`. The stack ends OC-14, 15, 16, 17 | OC-15 needs OC-09 and OC-14, both below | delegate_task, ~/tmp/oc15-report.md | running |
