@@ -1,7 +1,9 @@
 import { useRouter } from "@tanstack/react-router"
 import { ArrowRight, ArrowUpRight, Clock3, Link2, MoreHorizontal, Pin, Trash2 } from "lucide-react"
 import { type KeyboardEvent, createContext, useContext, useSyncExternalStore } from "react"
-import type { BoardCard } from "../../../domain/apply/job.ts"
+import type { BoardCard, CvChoice } from "../../../domain/apply/job.ts"
+import type { CommandId } from "../../../domain/ids.ts"
+import type { CommandName } from "../../../domain/registry.ts"
 import { type CloseReason, STAGE, STAGES, type StageId } from "../../../domain/apply/stages.ts"
 import { STAGE_LABELS } from "../../i18n/apply.ts"
 import { cx } from "../../ui/cx.ts"
@@ -16,11 +18,22 @@ import {
 } from "../../ui/menu.tsx"
 import { toast } from "../../ui/toast.tsx"
 
+/** A job command from the job page or a card, with what it changes on the card. */
+export type JobEdit = {
+  readonly commandId: CommandId
+  readonly name: CommandName
+  readonly input: { readonly jobId: string; readonly [field: string]: unknown }
+  readonly card: Partial<BoardCard>
+}
+
 /** What a card can ask the board to do. Every move path ends in the board's one `move`. */
 export type BoardActions = {
   move(card: BoardCard, to: StageId): void
   setReason(card: BoardCard, reason: CloseReason): void
   remove(card: BoardCard): void
+  /** Sends a job command in the board's order. Resolves false when it failed. */
+  edit(edit: JobEdit): Promise<boolean>
+  linkCv(card: BoardCard, cv: CvChoice): void
 }
 
 export const BoardActionsContext = createContext<BoardActions | null>(null)

@@ -12,6 +12,7 @@ import {
   startSync,
 } from "../../../domain/apply/snapshot.ts"
 import { STAGE } from "../../../domain/apply/stages.ts"
+import type { CommandName } from "../../../domain/registry.ts"
 import type { Clock, LocalDate } from "../../../domain/time.ts"
 
 /** A board command waiting for its acknowledgement, in the order it was sent. */
@@ -25,6 +26,14 @@ export type BoardOp =
   | { readonly kind: "add"; readonly commandId: CommandId; readonly input: JobAddInput }
   | { readonly kind: "delete"; readonly commandId: CommandId; readonly jobId: string }
   | { readonly kind: "undo"; readonly commandId: CommandId; readonly receiptId: ReceiptId }
+  | {
+      readonly kind: "edit"
+      readonly commandId: CommandId
+      readonly name: CommandName
+      readonly input: { readonly jobId: string; readonly [field: string]: unknown }
+      /** What the edit changes on the job's card, worked out by the job page. */
+      readonly card: Partial<BoardCard>
+    }
 
 /**
  * The browser's board. `confirmed` is the last board the server stood behind; what the
@@ -82,6 +91,8 @@ function runOp(board: Board, op: BoardOp, clock: Clock, actor: Actor): Board {
     }
     case "delete":
       return { ...board, cards: board.cards.filter((c) => c.id !== op.jobId) }
+    case "edit":
+      return withCard(board, op.input.jobId, (card) => ({ ...card, ...op.card }))
     case "undo":
       return board
   }

@@ -8,11 +8,13 @@ export type FavoriteView = {
   readonly targetId: string
   readonly kind: FavoriteKind
   readonly title: string
+  /** A job's number, which its page is addressed by. Null for a paper. */
+  readonly number: number | null
 }
 
-const KINDS: Record<FavoriteKind, { icon: LucideIcon; href: (targetId: string) => string }> = {
-  paper: { icon: FileText, href: (id) => `/paper/${id}` },
-  job: { icon: Briefcase, href: (id) => `/apply/${id}` },
+const KINDS: Record<FavoriteKind, { icon: LucideIcon; href: (f: FavoriteView) => string }> = {
+  paper: { icon: FileText, href: (f) => `/paper/${f.targetId}` },
+  job: { icon: Briefcase, href: (f) => `/apply/${f.number}` },
 }
 
 export const FAVORITES: DataKey = ["favorites"]
@@ -30,7 +32,7 @@ export function FavoriteList({ favorites }: { favorites: readonly FavoriteView[]
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   return favorites.map((favorite) => {
     const { icon: Icon, href } = KINDS[favorite.kind]
-    const to = href(favorite.targetId)
+    const to = href(favorite)
     return (
       <HrefLink
         key={favorite.targetId}

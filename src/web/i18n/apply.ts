@@ -1,14 +1,18 @@
-import type { BoardCard } from "../../domain/apply/job.ts"
+import type { JobActivity } from "../../domain/apply/activity.ts"
+import type { BoardCard, Job, Step } from "../../domain/apply/job.ts"
 import {
   QUIET_MOVE_DAYS,
+  QUIET_STAMP_DAYS,
   STAGE,
   type CloseReason,
   type StageId,
+  type StepTemplate,
 } from "../../domain/apply/stages.ts"
 import type { CardEvent, Stamp } from "../../domain/apply/stamps.ts"
 import {
   type Clock,
   type Instant,
+  compareInstants,
   type LocalDate,
   dateParts,
   daysBetween,
@@ -45,11 +49,11 @@ export const EMPTY_HINT = "New jobs land here. Apply, or move to Not now."
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-/** "Dec 6", with the year when it is not this year's. */
+/** "Dec 6", with the year when the date is more than half a year from today. */
 export function monthDay(date: LocalDate, today: LocalDate): string {
   const d = dateParts(date)
   const text = `${MONTHS[d.month - 1]} ${d.day}`
-  return d.year === dateParts(today).year ? text : `${text}, ${d.year}`
+  return Math.abs(daysBetween(today, date)) <= 182 ? text : `${text}, ${d.year}`
 }
 
 /** "Sun, Dec 6". */
@@ -189,3 +193,143 @@ export const ADD_JOB = {
   cancel: "Cancel",
   submit: "Add job",
 } as const
+
+/** Seeded steps are stored as these keys, so OC-17 can translate them. */
+export const STEP_LABELS: Record<StepTemplate, string> = {
+  save_post: "Save the job post",
+  tailor_cv: "Tailor my CV",
+  send_application: "Send the application",
+  follow_up: "Follow up a week later",
+  research_company: "Research the company",
+  practise_questions: "Practise interview questions",
+  read_offer: "Read the offer letter",
+  ask_start_date: "Ask about the start date",
+  reply: "Reply to the offer",
+}
+
+/** A step as the person reads it. "Reply" names the reply-by date once the job has one. */
+export function stepLabel(step: Step, job: Pick<Job, "replyBy">, today: LocalDate): string {
+  if (!step.template) return step.label ?? ""
+  if (step.template === "reply" && job.replyBy) return `Reply by ${monthDay(job.replyBy, today)}`
+  return STEP_LABELS[step.template]
+}
+
+export function activityLine(entry: JobActivity): string {
+  return entry.kind === "saved" ? "You saved this job" : `Moved to ${STAGE_LABELS[entry.to]}`
+}
+
+/** "2h ago", "yesterday", "Oct 14": when a CV was last edited, for the W5.15 menu. */
+export function editedAgo(at: Instant, clock: Clock): string {
+  const minutes = Math.max(0, Math.round(-compareInstants(at, clock.now) / 60_000))
+  if (minutes < 1) return "Edited just now"
+  if (minutes < 60) return `Edited ${minutes}m ago`
+  const day = dayOf(at, clock)
+  if (day === clock.today) return `Edited ${Math.floor(minutes / 60)}h ago`
+  return `Edited ${relativeDay(day, clock.today)}`
+}
+
+/** The time of an interview round: "10:00 to 10:45". */
+export function roundTime(startsAt: Instant, endsAt: Instant | null, clock: Clock): string {
+  const start = wallTimeOf(startsAt, clock.zone)
+  return endsAt ? `${start} to ${wallTimeOf(endsAt, clock.zone)}` : start
+}
+
+/** W5.4, W5.12, W5.15 and W5.17. */
+export const JOB_PAGE = {
+  steps: "Steps",
+  addStep: "Add a step",
+  stepPlaceholder: "Write a step",
+  removeStep: "Remove step",
+  notes: "Notes",
+  notePlaceholder: "Add a note",
+  activity: "Activity",
+  moveTo: "Move to",
+  close: "Close",
+  openCv: "Open CV",
+  addCv: "Add a CV",
+  changeCv: "Change CV",
+  cvDeleted: "CV deleted",
+  linkedCv: "Linked to this job",
+  yourCvs: "Your CVs",
+  noCvs: "No CVs yet. Make one in Paper.",
+  tailor: "Tailor a copy with Coach",
+  prepWithCoach: "Prep with Coach",
+  draftReply: "Draft a reply",
+  addTime: "Add the interview time",
+  editTime: "Edit the interview",
+  addOffer: "Add the offer",
+  editOffer: "Edit the offer",
+  interviewDate: "Date",
+  interviewStart: "Starts",
+  interviewEnd: "Ends",
+  interviewPlace: "Place",
+  interviewWith: "With",
+  replyBy: "Reply by",
+  offerTerms: "Terms",
+  offerTermsPlaceholder: "6 months · 8 million VND a month",
+  startsOn: "Starts on",
+  save: "Save",
+  cancel: "Cancel",
+  notFound: "This job isn't on your board.",
+  didntLoad: "This job didn't load. Reload the page to try again.",
+  saveFailed: "Couldn't save that change. Try again.",
+} as const
+
+export const FILTERS = {
+  show: "Filter jobs",
+  label: "Filters",
+  deadline: "Deadline soon",
+  company: "Company",
+  allCompanies: "All companies",
+  cv: "Needs a CV",
+  quiet: `Quiet ${QUIET_STAMP_DAYS}+ days`,
+  clear: "Clear",
+  count: (n: number) => (n === 1 ? "1 job" : `${n} jobs`),
+} as const
+
+const LONG_WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+/** "Sunday, Dec 6". */
+export function longWeekdayDate(date: LocalDate, today: LocalDate): string {
+  return `${LONG_WEEKDAYS[dateParts(date).weekday - 1]}, ${monthDay(date, today)}`
+}
+
+/** The small date tile on the interview and offer blocks: "THU" over 3, or "DEC" over 6. */
+export function dateTile(date: LocalDate, top: "weekday" | "month") {
+  const d = dateParts(date)
+  return {
+    top: top === "weekday" ? (WEEKDAYS[d.weekday - 1] ?? "") : (MONTHS[d.month - 1] ?? ""),
+    day: d.day,
+  }
+}
+
+/** A job post's link as the meta line shows it: "lumiere.vn/careers". */
+export function linkLabel(url: string): string {
+  try {
+    const { host, pathname } = new URL(url)
+    return `${host.replace(/^www\./, "")}${pathname === "/" ? "" : pathname.replace(/\/$/, "")}`
+  } catch {
+    return url
+  }
+}
+
+/** The job page's meta line, left to right, as W5.4, W5.12 and W5.17 write it. */
+export function detailFacts(card: BoardCard, clock: Clock): string[] {
+  const applied = card.appliedOn ? `Applied ${monthDay(card.appliedOn, clock.today)}` : null
+  switch (card.stage) {
+    case STAGE.applied:
+    case STAGE.interview:
+      if (applied) return [applied]
+      break
+    case STAGE.offer:
+      return [`Offer ${monthDay(dayOf(card.stageEnteredAt, clock), clock.today)}`, applied].filter(
+        (f): f is string => f !== null,
+      )
+    case STAGE.closed:
+      return [stageFact(card, clock), activityFact(card, clock)]
+    default:
+      break
+  }
+  const saved = `Saved ${relativeDay(dayOf(card.createdAt, clock), clock.today)}`
+  return card.deadline ? [saved, `Deadline ${monthDay(card.deadline, clock.today)}`] : [saved]
+}
