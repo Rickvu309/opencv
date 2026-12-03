@@ -134,8 +134,8 @@ export function corpusCv(cv: SpikeCv): CorpusCv {
       attrs: {
         design: {
           template: "classic",
-          // Be Vietnam Pro is not in the Font menu. Noto Sans keeps a second Vietnamese face.
-          font: design.font === "inter" ? "inter" : "noto-sans",
+          // Be Vietnam Pro is not in the Font menu. Open Sans keeps a second Vietnamese face.
+          font: design.font === "inter" ? "inter" : "open-sans",
           size: design.size,
           density: design.density,
           margins: design.margins,

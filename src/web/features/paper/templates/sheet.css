@@ -136,23 +136,23 @@
 .paper-sheet[data-font="lora"] {
   --paper-font: "Lora";
 }
+.paper-sheet[data-font="mali"] {
+  --paper-font: "Mali";
+}
 .paper-sheet[data-font="merriweather"] {
   --paper-font: "Merriweather";
 }
 .paper-sheet[data-font="montserrat"] {
   --paper-font: "Montserrat";
 }
-.paper-sheet[data-font="noto-sans"] {
-  --paper-font: "Noto Sans";
-}
 .paper-sheet[data-font="nunito"] {
   --paper-font: "Nunito";
 }
+.paper-sheet[data-font="open-sans"] {
+  --paper-font: "Open Sans";
+}
 .paper-sheet[data-font="patrick-hand"] {
   --paper-font: "Patrick Hand";
-}
-.paper-sheet[data-font="playpen-sans"] {
-  --paper-font: "Playpen Sans";
 }
 .paper-sheet[data-font="tinos"] {
   --paper-font: "Tinos";

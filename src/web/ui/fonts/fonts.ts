@@ -28,12 +28,12 @@ export const FONT_FACES: Readonly<Record<FontId, FontFace>> = {
   lexend: face("Lexend"),
   lobster: face("Lobster"),
   lora: face("Lora"),
+  mali: face("Comic Sans MS", "Mali"),
   merriweather: face("Merriweather"),
   montserrat: face("Montserrat"),
-  "noto-sans": face("Tahoma", "Noto Sans"),
   nunito: face("Nunito"),
+  "open-sans": face("Tahoma", "Open Sans"),
   "patrick-hand": face("Patrick Hand"),
-  "playpen-sans": face("Comic Sans MS", "Playpen Sans"),
   tinos: face("Times New Roman", "Tinos"),
 }
 
