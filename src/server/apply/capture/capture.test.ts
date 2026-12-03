@@ -34,6 +34,7 @@ function counting(inner: ModelClient = fakeClient()): ModelClient & { calls: Str
   const calls: StructuredCall[] = []
   return {
     runtime: "fake",
+    coachTurn: (call) => fakeClient().coachTurn(call),
     calls,
     structured(call) {
       calls.push(call)

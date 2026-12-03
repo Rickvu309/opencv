@@ -4,10 +4,13 @@ import { createApp } from "./app.ts"
 import { startQuietSweep } from "./apply/sweep.ts"
 import { createAuth } from "./auth.ts"
 import { anthropicClient } from "./coach/anthropic.ts"
+import { diskStore, r2Store } from "./coach/attachments.ts"
 import { fakeClient } from "./coach/fake.ts"
+import { buildCatalog } from "./coach/tools.ts"
 import { openDatabase } from "./db/client.ts"
 import { parseEnv, servesDevRoutes } from "./env.ts"
 import { logMailer, resendMailer } from "./mail.ts"
+import { startCoachRecovery } from "./jobs/coach.ts"
 import { startPulseHub } from "./pulse.ts"
 import { devWeb, prodWeb } from "./web.ts"
 
@@ -50,6 +53,24 @@ const model =
     : fakeClient()
 console.log(`model runtime: ${model.runtime}`)
 
+const catalog = buildCatalog()
+const store =
+  env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET
+    ? r2Store({
+        accountId: env.R2_ACCOUNT_ID,
+        accessKeyId: env.R2_ACCESS_KEY_ID,
+        secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+        bucket: env.R2_BUCKET,
+      })
+    : diskStore(".data/files")
+console.log(`coach: ${catalog.size} tools, files in ${store.kind}`)
+const stopCoach = await startCoachRecovery(env.DATABASE_URL, {
+  db: database.db,
+  model,
+  catalog,
+  store,
+})
+
 const dev = production ? null : await devWeb()
 const web = dev?.host ?? (await prodWeb(fileURLToPath(new URL("../../dist/web", import.meta.url))))
 const app = createApp({
@@ -57,6 +78,7 @@ const app = createApp({
   auth: auth.routes,
   api: { db: database.db, pulses, identify: auth.identify },
   model,
+  coach: { catalog, store },
   dev: !production,
   seedRoutes: env.DEPLOY_ENV === "local" || env.DEPLOY_ENV === "preview",
 })
@@ -72,6 +94,7 @@ async function stop() {
   server.close()
   await dev?.close()
   await stopSweep?.()
+  await stopCoach()
   await pulses.close()
   await database.close()
   process.exit(0)

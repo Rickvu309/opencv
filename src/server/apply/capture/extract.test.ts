@@ -30,6 +30,7 @@ function replay(): ModelClient & { calls: StructuredCall[] } {
   const calls: StructuredCall[] = []
   return {
     runtime: "fake",
+    coachTurn: (call) => fakeClient().coachTurn(call),
     calls,
     async structured(call) {
       calls.push(call)
@@ -167,6 +168,7 @@ describe("extractJobFields with the fake runtime", () => {
   it("ignores an answer that does not match the schema", async () => {
     const broken: ModelClient = {
       runtime: "fake",
+      coachTurn: (call) => fakeClient().coachTurn(call),
       async structured() {
         return {
           ok: true,

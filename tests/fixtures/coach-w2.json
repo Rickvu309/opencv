@@ -1,0 +1,45 @@
+{
+  "email": "linh@example.test",
+  "name": "Linh Nguyen",
+  "papers": [
+    {
+      "kind": "cv",
+      "title": "Junior Marketing CV",
+      "name": "Linh Nguyen",
+      "contact": "Marketing  |  Ho Chi Minh City",
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "EXPERIENCE",
+          "entries": [
+            {
+              "title": "Marketing Intern, Lumière",
+              "date": "2025",
+              "bullets": ["Ran 12 social campaigns and grew followers by 38% in four months."]
+            },
+            {
+              "title": "Content Lead, Business Club",
+              "date": "2024",
+              "bullets": ["Wrote a weekly newsletter for 1,200 students."]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "EDUCATION",
+          "entries": [
+            {
+              "title": "University of Economics",
+              "date": "2026"
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "SKILLS",
+          "paragraphs": ["Figma, SQL, Google Analytics, Canva, Vietnamese, English"]
+        }
+      ]
+    }
+  ]
+}

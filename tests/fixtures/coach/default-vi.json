@@ -1,0 +1,31 @@
+{
+  "name": "default-vi",
+  "match": [],
+  "turns": [
+    {
+      "script": [
+        {
+          "waitMs": 300,
+          "event": {
+            "t": "run_step",
+            "id": "think",
+            "label": "Đọc tin nhắn của bạn",
+            "status": "active"
+          }
+        },
+        {
+          "waitMs": 1200,
+          "event": {
+            "t": "run_step",
+            "id": "think",
+            "label": "Đọc tin nhắn của bạn",
+            "status": "done"
+          }
+        },
+        {
+          "text": "Mình gợi ý bắt đầu như sau: chọn hai công việc sắp hết hạn nộp, chỉnh CV cho việc đầu tiên và gửi trong tuần này."
+        }
+      ]
+    }
+  ]
+}

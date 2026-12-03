@@ -1,0 +1,102 @@
+{
+  "name": "tailor-lumiere",
+  "match": [
+    "Tailor my CV for the Lumière marketing intern role.",
+    "Tailor my CV for the Lumière posting."
+  ],
+  "turns": [
+    { "script": [{ "waitMs": 300 }], "tools": [{ "name": "read_paper", "input": {} }] },
+    {
+      "script": [{ "waitMs": 2500 }],
+      "tools": [{ "name": "read_job", "input": { "jobNumber": 12 } }]
+    },
+    {
+      "script": [
+        {
+          "event": {
+            "t": "run_step",
+            "id": "draft",
+            "label": "Drafting bullet rewrites",
+            "detail": "1 of 6",
+            "status": "active"
+          }
+        },
+        {
+          "event": {
+            "t": "run_step",
+            "id": "fit",
+            "label": "Check it still fits one page",
+            "status": "pending"
+          }
+        },
+        {
+          "waitMs": 9000,
+          "event": {
+            "t": "run_step",
+            "id": "draft",
+            "label": "Drafting bullet rewrites",
+            "detail": "3 of 6",
+            "status": "active"
+          }
+        },
+        {
+          "waitMs": 9000,
+          "event": {
+            "t": "run_step",
+            "id": "draft",
+            "label": "Drafting bullet rewrites",
+            "detail": "5 of 6",
+            "status": "active"
+          }
+        },
+        {
+          "waitMs": 6000,
+          "event": {
+            "t": "run_step",
+            "id": "draft",
+            "label": "Drafting bullet rewrites",
+            "detail": "6 of 6",
+            "status": "done"
+          }
+        },
+        {
+          "event": {
+            "t": "run_step",
+            "id": "fit",
+            "label": "Check it still fits one page",
+            "status": "active"
+          }
+        },
+        {
+          "waitMs": 7000,
+          "event": {
+            "t": "run_step",
+            "id": "fit",
+            "label": "Check it still fits one page",
+            "detail": "Fits one page",
+            "status": "done"
+          }
+        },
+        {
+          "waitMs": 2000,
+          "text": "Done. I rewrote 3 bullets to match what Lumière asks for and moved your TikTok result to the top. It still fits on one page."
+        },
+        {
+          "event": {
+            "t": "artifact",
+            "paperId": "$paper.id",
+            "title": "$paper.title",
+            "changes": 3,
+            "fits": true
+          }
+        }
+      ],
+      "tools": [
+        {
+          "name": "offer_follow_ups",
+          "input": { "prompts": ["Write a cover letter for Lumière", "Prep me for the interview"] }
+        }
+      ]
+    }
+  ]
+}

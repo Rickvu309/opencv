@@ -35,6 +35,11 @@ const schema = z.object({
   /** `fake` answers every model call with a script, for tests and lanes. Production refuses it. */
   COACH_RUNTIME: z.enum(["anthropic", "fake"]).optional(),
   ANTHROPIC_API_KEY: optional,
+  /** Attached files go to R2 when all four are set, else to a local folder. */
+  R2_ACCOUNT_ID: optional,
+  R2_ACCESS_KEY_ID: optional,
+  R2_SECRET_ACCESS_KEY: optional,
+  R2_BUCKET: optional,
 })
 
 export type Env = z.infer<typeof schema> & { DEPLOY_ENV: DeployEnv; COACH_RUNTIME: CoachRuntime }

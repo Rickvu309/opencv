@@ -1,0 +1,31 @@
+{
+  "name": "default-en",
+  "match": [],
+  "turns": [
+    {
+      "script": [
+        {
+          "waitMs": 300,
+          "event": {
+            "t": "run_step",
+            "id": "think",
+            "label": "Reading your message",
+            "status": "active"
+          }
+        },
+        {
+          "waitMs": 1200,
+          "event": {
+            "t": "run_step",
+            "id": "think",
+            "label": "Reading your message",
+            "status": "done"
+          }
+        },
+        {
+          "text": "Here is where I would start: pick the two jobs that close soonest, tailor your CV for the first one, and send it this week."
+        }
+      ]
+    }
+  ]
+}
