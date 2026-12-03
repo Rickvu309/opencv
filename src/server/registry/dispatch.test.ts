@@ -149,7 +149,7 @@ describe("dispatch", () => {
       const added = await run(
         {
           commandId: jobId,
-          input: { role: "Designer", company: "Lumière", deadline: null, url: null },
+          input: { jobs: [{ role: "Designer", company: "Lumière", deadline: null, url: null }] },
         },
         userId,
         "job.add",

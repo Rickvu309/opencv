@@ -24,7 +24,7 @@ const send = (userId, i) =>
       commandId: crypto.randomUUID(),
       input:
         i % 2
-          ? { role: `Role ${i}`, company: "Lumière", deadline: null, url: null }
+          ? { jobs: [{ role: `Role ${i}`, company: "Lumière", deadline: null, url: null }] }
           : { kind: "cv", title: `CV ${i}` },
     },
     { kind: "person", userId },
