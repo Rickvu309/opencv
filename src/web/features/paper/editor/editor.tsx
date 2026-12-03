@@ -1,15 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import type { Editor } from "@tiptap/core"
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import type { UserId } from "../../../../domain/ids.ts"
 import type { PaperDocJson } from "../../../../domain/paper/json.ts"
 import type { PaperId } from "../../../../domain/paper/ids.ts"
@@ -27,7 +19,7 @@ import "./editor.css"
 import { papersKey } from "../library.tsx"
 import { type AppendAnswer, PaperSync, type StepsSince, type Transport } from "./collab.ts"
 
-import { type Fit, FitMeter, fitLabel, fitPlugin } from "./fit-meter.tsx"
+import { FitMeter, FitStore, fitPlugin } from "./fit-meter.tsx"
 import { IncomingGate } from "./incoming-gate.ts"
 import { PaperHeader } from "./menubar.tsx"
 import { type PendingRecord, type PendingStore, indexedDbStore } from "./pending-store.ts"
@@ -99,18 +91,29 @@ function reloadSoon(message: string) {
   setTimeout(() => window.location.reload(), 1500)
 }
 
+/**
+ * The sheet's text events, stopped once ProseMirror has handled them. React has no handler
+ * inside the sheet, and its root listener would otherwise walk the tree on every keystroke.
+ * Keydown still bubbles, for the app's shortcuts.
+ */
+const SHEET_ONLY_EVENTS = [
+  "keypress",
+  "keyup",
+  "beforeinput",
+  "textInput",
+  "input",
+  "compositionstart",
+  "compositionupdate",
+  "compositionend",
+] as const
+
 /** Builds the editor and its sync for one Paper, and tears both down on leave. */
-function usePaperEditor(current: EditablePaper, onFit: (fit: Fit) => void) {
+function usePaperEditor(current: EditablePaper, fit: FitStore) {
   const mount = useRef<HTMLDivElement>(null)
   // The editor owns the text once open, so a refetch after a rename never rebuilds it.
   // The route keys this component by Paper id, so another Paper mounts a fresh one.
   const [opened] = useState(current)
   const [editor, setEditor] = useState<Editor | null>(null)
-  const fitRef = useRef(onFit)
-  useLayoutEffect(() => {
-    fitRef.current = onFit
-  })
-  const lastFit = useRef("")
 
   useEffect(() => {
     const element = mount.current
@@ -137,14 +140,10 @@ function usePaperEditor(current: EditablePaper, onFit: (fit: Fit) => void) {
         onInput: () => {
           lastInput = performance.now()
         },
-        plugins: [
-          fitPlugin((fit) => {
-            if (fitLabel(fit) === lastFit.current) return
-            lastFit.current = fitLabel(fit)
-            fitRef.current(fit)
-          }),
-        ],
+        plugins: [fitPlugin(fit)],
       })
+      const stop = (e: Event) => e.stopPropagation()
+      for (const type of SHEET_ONLY_EVENTS) element.addEventListener(type, stop)
       const created = instance
       if (record) replaySteps(created.view, record.steps)
       const sync = new PaperSync({
@@ -176,6 +175,7 @@ function usePaperEditor(current: EditablePaper, onFit: (fit: Fit) => void) {
       cleanup = () => {
         clearInterval(timer)
         document.removeEventListener("visibilitychange", onHide)
+        for (const type of SHEET_ONLY_EVENTS) element.removeEventListener(type, stop)
         void sync.tick().finally(() => {
           sync.stop()
           release()
@@ -188,7 +188,7 @@ function usePaperEditor(current: EditablePaper, onFit: (fit: Fit) => void) {
       cleanup()
       setEditor(null)
     }
-  }, [opened])
+  }, [opened, fit])
 
   return { mount, editor }
 }
@@ -208,8 +208,8 @@ function useSpellcheck(editor: Editor | null): [boolean, (on: boolean) => void] 
 
 /** W4.1 to W4.10 with the Coach panel closed (W4.3): header, toolbar and the sheet. */
 export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: UserId }) {
-  const [fit, setFit] = useState<Fit | null>(null)
-  const { mount, editor } = usePaperEditor(paper, setFit)
+  const [fit] = useState(() => new FitStore())
+  const { mount, editor } = usePaperEditor(paper, fit)
   const design = useDesign(editor, paper)
   const [zoom, setZoom] = useZoom()
   const [spellcheck, setSpellcheck] = useSpellcheck(editor)
@@ -287,7 +287,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
       <main className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
         <div className="mx-auto w-fit">
           <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
-            {editor && <FitMeter fit={fit} />}
+            {editor && <FitMeter store={fit} />}
           </Sheet>
         </div>
       </main>

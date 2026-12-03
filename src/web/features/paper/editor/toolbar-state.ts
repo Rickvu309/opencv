@@ -1,11 +1,12 @@
 import type { Editor } from "@tiptap/core"
 import { redoDepth, undoDepth } from "@tiptap/pm/history"
 import type { EditorState } from "@tiptap/pm/state"
-import { useCallback, useRef, useSyncExternalStore } from "react"
+import { useCallback, useSyncExternalStore } from "react"
 import type { Numbering } from "../../../../domain/paper/lists.ts"
 import type { Align, ParagraphStyle, Spacing } from "../../../../domain/paper/schema.ts"
 import type { Design } from "../../../../domain/paper/templates.ts"
 import { type Command, designOf } from "./commands.ts"
+import { whenIdle } from "./idle.ts"
 
 /** What the toolbar shows for the current selection. */
 export type ToolbarState = {
@@ -74,31 +75,61 @@ export function toolbarState(state: EditorState): ToolbarState {
   }
 }
 
+type ToolbarStore = {
+  value: ToolbarState
+  key: string
+  readonly listeners: Set<() => void>
+}
+
+const stores = new WeakMap<Editor, ToolbarStore>()
+
+/** How long a typed letter may leave the toolbar unrefreshed while the thread is busy. */
+const REFRESH_TIMEOUT_MS = 100
+
 /**
- * The toolbar state, re-rendering only when what the toolbar shows changes, so typing a
- * letter costs a comparison and no React render.
+ * One toolbar state per editor, shared by the header and the toolbar. A selection or mark
+ * change refreshes it at once; a document change refreshes it when the thread is idle, so a
+ * typed letter costs no toolbar work in its own frame.
  */
+function storeFor(editor: Editor): ToolbarStore {
+  const known = stores.get(editor)
+  if (known) return known
+  const value = toolbarState(editor.state)
+  const store: ToolbarStore = { value, key: JSON.stringify(value), listeners: new Set() }
+  let cancel: (() => void) | null = null
+  const refresh = () => {
+    cancel?.()
+    cancel = null
+    if (editor.isDestroyed) return
+    const next = toolbarState(editor.state)
+    const key = JSON.stringify(next)
+    if (key === store.key) return
+    store.value = next
+    store.key = key
+    for (const listener of store.listeners) listener()
+  }
+  editor.on("transaction", ({ transaction }) => {
+    if (!transaction.docChanged) refresh()
+    else cancel ??= whenIdle(refresh, REFRESH_TIMEOUT_MS)
+  })
+  editor.on("destroy", () => cancel?.())
+  stores.set(editor, store)
+  return store
+}
+
+/** The toolbar state, re-rendering only when what the toolbar shows changes. */
 export function useToolbarState(editor: Editor): ToolbarState {
-  const last = useRef<{ state: EditorState; key: string; value: ToolbarState } | null>(null)
+  const store = storeFor(editor)
   const subscribe = useCallback(
     (onChange: () => void) => {
-      editor.on("transaction", onChange)
+      store.listeners.add(onChange)
       return () => {
-        editor.off("transaction", onChange)
+        store.listeners.delete(onChange)
       }
     },
-    [editor],
+    [store],
   )
-  const read = useCallback(() => {
-    const state = editor.state
-    if (last.current?.state === state) return last.current.value
-    const value = toolbarState(state)
-    const key = JSON.stringify(value)
-    if (last.current?.key !== key) last.current = { state, key, value }
-    else last.current = { ...last.current, state }
-    return last.current.value
-  }, [editor])
-  return useSyncExternalStore(subscribe, read)
+  return useSyncExternalStore(subscribe, () => store.value)
 }
 
 /** Runs a command on the editor and returns focus to the page. */
