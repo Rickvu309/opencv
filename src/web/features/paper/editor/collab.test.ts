@@ -57,6 +57,19 @@ class Authority {
     this.doc = cvSchema.nodeFromJSON(doc.toJSON())
   }
   append(clientId: string, version: number, steps: { seq: number; step: unknown }[]): AppendAnswer {
+    // As the server does: a batch under held seqs replays its first answer when every step
+    // matches, and is refused as `seq_reused` otherwise.
+    const held = steps.map((s) => this.log.find((l) => l.clientId === clientId && l.seq === s.seq))
+    if (held.some(Boolean)) {
+      const same = held.every(
+        (h, i) =>
+          h?.version === version + i + 1 &&
+          JSON.stringify(h.step) === JSON.stringify(steps[i]!.step),
+      )
+      return same
+        ? { status: "accepted", version: version + steps.length }
+        : { status: "seq_reused" }
+    }
     if (version !== this.log.length) {
       return { status: "behind", version: this.log.length, steps: this.log.slice(version) }
     }
@@ -311,6 +324,33 @@ describe("the Paper collab client", () => {
       expect(count(auth.doc.textContent, word), word).toBe(expected)
     }
     expect(await store.list("p1")).toEqual([])
+  })
+
+  it("confirms a resend whose answer was lost, alone or with steps typed since", async () => {
+    let n = 0
+    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const { tab } = openTab(auth, "tab-a")
+    const rng = mulberry32(11)
+    const sync = tab.sync as unknown as { o: { transport: { post: Transport["post"] } } }
+    const { post } = sync.o.transport
+    const losesAnswer: Transport["post"] = async (batch) => {
+      sync.o.transport.post = post
+      await post(batch)
+      throw new Error("connection reset")
+    }
+
+    sync.o.transport.post = losesAnswer
+    typeWord(tab, rng)
+    await tab.sync.tick()
+    await settle([tab], auth)
+    expect(tab.state.doc.toJSON()).toEqual(auth.doc.toJSON())
+
+    sync.o.transport.post = losesAnswer
+    typeWord(tab, rng)
+    await tab.sync.tick()
+    typeWord(tab, rng)
+    await settle([tab], auth)
+    expect(tab.state.doc.toJSON()).toEqual(auth.doc.toJSON())
   })
 
   it("folds a typed NFD word to NFC before sending it", async () => {

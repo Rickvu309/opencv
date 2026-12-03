@@ -46,7 +46,9 @@ function transportFor(paperId: string): Transport {
       const res = await postJson(path, batch)
       if (res.status === 401) throw new Error("unauthenticated")
       if (![200, 409, 422].includes(res.status)) throw new Error(`steps ${res.status}`)
-      return (await res.json()) as AppendAnswer
+      const answer = (await res.json()) as AppendAnswer | { code: string }
+      if ("code" in answer && answer.code === "seq_reused") return { status: "seq_reused" }
+      return answer as AppendAnswer
     },
     async since(version) {
       const res = await apiFetch(`${path}?since=${version}`)

@@ -27,6 +27,8 @@ export type AppendAnswer =
   | { readonly status: "behind"; readonly version: number; readonly steps: StoredStep[] }
   | { readonly status: "gap"; readonly version: number; readonly recovered: boolean }
   | { readonly status: "refused"; readonly version: number; readonly code: string }
+  /** The route's 409 `seq_reused`: some of the batch's seqs are held under other steps. */
+  | { readonly status: "seq_reused" }
 
 export type StepsSince =
   | { readonly status: "steps"; readonly version: number; readonly steps: StoredStep[] }
@@ -166,6 +168,17 @@ export class PaperSync {
         this.stop()
         this.o.onRefused(answer.code)
         return
+      case "seq_reused": {
+        // A resend that grew after a lost answer holds steps the server already has. Reading
+        // the log confirms those, and the rest go next tick under new seqs.
+        const confirmed = this.confirmed
+        await this.pull()
+        if (this.confirmed === confirmed) {
+          this.stop()
+          this.o.onRefused(answer.status)
+        }
+        return
+      }
     }
   }
 
