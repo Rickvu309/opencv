@@ -16,7 +16,7 @@ const face = (label: string, family = label): FontFace => ({
 })
 
 export const FONT_FACES: Readonly<Record<FontId, FontFace>> = {
-  inter: face("Inter"),
+  inter: { label: "Inter", family: "Inter Sheet", files: "inter" },
   "amatic-sc": face("Amatic SC"),
   anton: face("Impact", "Anton"),
   carlito: face("Calibri", "Carlito"),

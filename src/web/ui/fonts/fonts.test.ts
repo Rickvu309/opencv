@@ -20,7 +20,7 @@ describe("the Font menu's faces", () => {
 
   for (const id of FONTS) {
     it(`${FONT_FACES[id].label} covers Vietnamese at every shipped weight`, () => {
-      const dir = id === "inter" ? here : join(here, "faces")
+      const dir = join(here, "faces")
       const files = readdirSync(dir).filter(
         (f) => f.startsWith(`${FONT_FACES[id].files}-`) && f.endsWith(".woff2"),
       )

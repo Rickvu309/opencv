@@ -11,7 +11,7 @@
   padding: var(--paper-pad-y) var(--paper-pad-x);
   background: #ffffff;
   color: #1a1a1a;
-  font-family: var(--paper-font, "Inter"), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--paper-font, "Inter Sheet"), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--paper-font-size, 15px);
   line-height: 1.5;
   hyphens: manual;
@@ -54,21 +54,23 @@
 .paper-sheet .p-section {
   margin-top: calc(20px * var(--paper-gap));
 }
+/*
+ * The date follows the title on its line, 8 px after it. A right-aligned date column made
+ * pdftotext and ATS-style parsers read dates out of order (G1d), so the entry is one text run.
+ */
 .paper-sheet .p-entry {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 16px;
   margin-top: calc(10px * var(--paper-gap));
 }
-.paper-sheet .p-entry > :not(.p-entry-title, .p-entry-date) {
-  grid-column: 1 / -1;
+.paper-sheet .p-entry-title,
+.paper-sheet .p-entry-date {
+  display: inline;
 }
 .paper-sheet .p-entry-title {
   font-weight: 600;
 }
 .paper-sheet .p-entry-date {
+  margin-left: 8px;
   color: #59595b;
-  text-align: right;
 }
 .paper-sheet .p-para {
   margin-top: calc(4px * var(--paper-gap));
@@ -94,8 +96,10 @@
   flex: none;
   min-width: 10px;
 }
+/* A link never breaks across lines, so the PDF keeps it as one clickable run. */
 .paper-sheet .p-link {
   text-decoration: underline;
+  white-space: nowrap;
 }
 
 /* The Font menu's faces (W4.7), from web/ui/fonts/faces.css. */

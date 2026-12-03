@@ -62,8 +62,15 @@
   color: #a8aab0;
   pointer-events: none;
 }
+/* The entry title and date share one line, so their placeholders hold that line open. */
+.paper-editor .p-entry-title[data-placeholder]::before,
 .paper-editor .p-entry-date[data-placeholder]::before {
-  float: right;
+  float: none;
+  height: auto;
+}
+.paper-editor .p-entry-title > br.ProseMirror-trailingBreak,
+.paper-editor .p-entry-date > br.ProseMirror-trailingBreak {
+  display: none;
 }
 .paper-editor .p-name[data-placeholder]::before {
   color: #c4c6cb;
