@@ -12,9 +12,8 @@ import { z } from "zod"
 import type { UserId } from "../../domain/ids.ts"
 import type { PaperId } from "../../domain/paper/ids.ts"
 import type { PaperDocJson } from "../../domain/paper/json.ts"
-import { CHANGE_MARKS, parsePaperDoc, schemaFor } from "../../domain/paper/schema.ts"
+import { CHANGE_MARKS, isNfcDoc, parsePaperDoc, schemaFor } from "../../domain/paper/schema.ts"
 import { type Result, err, ok } from "../../domain/result.ts"
-import { isNfc } from "../../domain/text.ts"
 import type { Db } from "../db/client.ts"
 import { paperSteps, papers } from "../db/schema/paper.ts"
 import { saveRecoverySnapshot, snapshotIfDue } from "./snapshot.ts"
@@ -157,6 +156,16 @@ export async function appendSteps(
         return ok({ status: "refused", version: current, code: applied.error, index })
       doc = applied.value
     }
+    // A composed Vietnamese letter can arrive as a base letter in one step and its mark in the
+    // next, so NFC holds for the batch's result, not for each step.
+    if (!isNfcDoc(doc)) {
+      return ok({
+        status: "refused",
+        version: current,
+        code: "not_nfc",
+        index: batch.steps.length - 1,
+      })
+    }
 
     const version = current + batch.steps.length
     const docJson = doc.toJSON() as PaperDocJson
@@ -224,7 +233,6 @@ function applyStep(doc: Node, schema: Schema, json: unknown): Result<Node, StepR
     return err("refused")
   }
   if (addsChangeMark(step)) return err("refused")
-  if (!insertsOnlyNfc(step)) return err("not_nfc")
   try {
     const next = step.apply(doc).doc
     next?.check()
@@ -250,15 +258,4 @@ function addsChangeMark(step: Step): boolean {
     return found
   }
   return false
-}
-
-/** The server never rewrites a step, since a rewritten step would desync every open tab. */
-function insertsOnlyNfc(step: Step): boolean {
-  if (!(step instanceof ReplaceStep || step instanceof ReplaceAroundStep)) return true
-  let nfc = true
-  step.slice.content.descendants((node) => {
-    if (node.isText && !isNfc(node.text ?? "")) nfc = false
-    return nfc
-  })
-  return nfc
 }

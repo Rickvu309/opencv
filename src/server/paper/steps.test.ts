@@ -131,6 +131,24 @@ describe("the step log", () => {
     expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh")
   })
 
+  it("checks NFC on the batch's result, so a word composed over two steps is kept", async () => {
+    const id = await newCv()
+    const { doc } = await stored(id)
+    const nfd = "Tuấn".normalize("NFD")
+    const typed = new Transform(doc).insert(2, cvSchema.text(nfd))
+    typed.replaceWith(2, 2 + nfd.length, cvSchema.text("Tuấn"))
+    const res = await append(
+      id,
+      batch(
+        0,
+        "tab-a",
+        typed.steps.map((s) => s.toJSON()),
+      ),
+    )
+    expect(res.ok && res.value).toEqual({ status: "accepted", version: 2 })
+    expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Tuấn")
+  })
+
   it("refuses NFD text as not_nfc and a change mark as refused, and changes nothing", async () => {
     const id = await newCv()
     const { doc } = await stored(id)
