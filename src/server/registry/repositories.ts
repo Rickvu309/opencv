@@ -2,6 +2,7 @@ import type { SQLWrapper } from "drizzle-orm"
 import type { AggregateKind, AggregateRow, Slice } from "../../domain/change/index.ts"
 import type { Refusal } from "../../domain/result.ts"
 import { favoriteRepository } from "../account/favorites.ts"
+import { prefsRepository, waitlistRepository } from "../account/settings.ts"
 import { jobRepository } from "../apply/jobs.ts"
 import type { Tx } from "../db/user-tx.ts"
 import { paperRepository } from "../paper/papers.ts"
@@ -26,6 +27,8 @@ export type AnyRepository = Repository<AggregateRow>
 
 const REPOSITORIES = [
   favoriteRepository,
+  prefsRepository,
+  waitlistRepository,
   paperRepository,
   jobRepository,
 ] as unknown as readonly AnyRepository[]

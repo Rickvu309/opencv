@@ -12,6 +12,7 @@ import { openDatabase } from "./db/client.ts"
 import { parseEnv, servesDevRoutes } from "./env.ts"
 import { logMailer, resendMailer } from "./mail.ts"
 import { startCoachRecovery } from "./jobs/coach.ts"
+import { startPurge } from "./jobs/purge.ts"
 import { startPulseHub } from "./pulse.ts"
 import { devWeb, prodWeb } from "./web.ts"
 
@@ -74,6 +75,8 @@ const stopCoach = await startCoachRecovery(env.DATABASE_URL, {
   renders,
 })
 
+const stopPurge = await startPurge(env.DATABASE_URL, database.db)
+
 const dev = production ? null : await devWeb()
 const web = dev?.host ?? (await prodWeb(fileURLToPath(new URL("../../dist/web", import.meta.url))))
 const app = createApp({
@@ -83,6 +86,7 @@ const app = createApp({
   api: { db: database.db, pulses, identify: auth.identify },
   model,
   coach: { catalog, store, renders },
+  account: { better: auth.better, mailer, store },
   dev: !production,
   seedRoutes: env.DEPLOY_ENV === "local" || env.DEPLOY_ENV === "preview",
 })
@@ -99,6 +103,7 @@ async function stop() {
   await dev?.close()
   await stopSweep?.()
   await stopCoach()
+  await stopPurge()
   await pulses.close()
   await renders.close()
   await database.close()

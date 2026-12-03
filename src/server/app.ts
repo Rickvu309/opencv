@@ -3,6 +3,7 @@ import type { MiddlewareHandler } from "hono"
 import { HTTPException } from "hono/http-exception"
 import { APP_PREFIXES } from "../domain/routes.ts"
 import { favoritesRoutes } from "./account/favorites.ts"
+import { type AccountDeps, accountRoutes } from "./account/settings.ts"
 import { captureRoutes } from "./apply/capture/capture.ts"
 import { devJobRoutes } from "./apply/jobs.ts"
 import { boardRoutes } from "./apply/read.ts"
@@ -33,6 +34,8 @@ export type AppOptions = {
   model?: ModelClient
   /** The Coach's tools and file store. Mounted with `api` and `model`. */
   coach?: Omit<CoachDeps, "db" | "model">
+  /** Settings: the account, preferences, the Waitlist, export and delete. Mounted with `api`. */
+  account?: Omit<AccountDeps, keyof ApiDeps | "renders">
   /** Mounts the fixture routes `pnpm seed` writes through. Never in staging or production. */
   seedRoutes?: boolean
 }
@@ -47,6 +50,7 @@ export function createApp({
   renders,
   model,
   coach,
+  account,
   dev = false,
   seedRoutes = false,
 }: AppOptions): Hono {
@@ -60,6 +64,7 @@ export function createApp({
   if (api && seedRoutes) app.route("/api", devJobRoutes(api))
   if (api) app.route("/api", registryRoutes(api))
   if (api) app.route("/api", favoritesRoutes(api))
+  if (api && account) app.route("/api", accountRoutes({ ...api, ...account, renders }))
   if (api) app.route("/api", paperRoutes(api, renders))
   if (api) app.route("/api", coachOpRoutes(api))
   if (api && model) app.route("/api", captureRoutes({ ...api, model }))

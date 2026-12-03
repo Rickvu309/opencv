@@ -108,7 +108,12 @@ describe("every model call writes one ledger row and a replay calls nothing", ()
     }
     const value = { reply, events: [{ t: "text", delta: "Here is your plan." }] }
     let invoked = 0
-    const meta = { id: crypto.randomUUID(), userId, purpose: "coach" as const, now: systemClock().now }
+    const meta = {
+      id: crypto.randomUUID(),
+      userId,
+      purpose: "coach" as const,
+      now: systemClock().now,
+    }
     const invoke = async () => {
       invoked++
       return { model: reply.model, usage: reply.usage, value }
