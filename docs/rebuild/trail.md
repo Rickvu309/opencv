@@ -56,6 +56,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-02-design-kit` | `cbf0f8a0` | lanes clean at 8e559d88. **Perf fails at 10 connections**, fix owner running. Patch-id changed in the restack, so a single verifier runs at the fix head |
 | OC-04 [#2354](https://github.com/Rickvu309/opencv/pull/2354) | `oc-04-auth` | `oc-03-commands` | `91fcd4e5` | CI green, owner done. Rebase onto the OC-03 fix, then verification |
 | OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `dc3efb77` | CI green at 185fdafc, root fix dc3efb77 (Search hidden). Verification next |
+| OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a2758159` | CI green 8/8, owner done. Verification next |
 
 ## Decision log
 
@@ -155,3 +156,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | 2026-12-03T04:30:00Z | operator | OC-02 review approved ("oke bro, i agree") | operator message | chat | OC-02 merge-ready, the script fold still owed |
 | 2026-12-03T04:30:00Z | operator | the operator waived every device clause: G1a, G1e phone half, G1c and G1d device rows (Mac, Windows, iPhone, Word, Google Docs) and the G2b 2020 laptop. Proxies count. Open questions are settled by prototype, not by asking. OC-11, OC-12, OC-14 to OC-17 are unblocked | operator message "don't too strict on device; i just have this machine and mac; can skip" | chat | gates waived |
 | 2026-12-03T04:30:00Z | gate | G1d stays open on one question the root settles by prototype: can right-aligned dates keep reading order in pdftotext, pdf.js and the ATS parser? If not, OC-12 ships inline dates, which pass 30/30. LibreOffice stands in for Word and Google Docs | the operator said prototype open questions | spikes/g1cd.md | prototype queued |
+| 2026-12-03T05:00:00Z | pr | OC-10 open as #2356 at a27581593 on `oc-05-shell` dc3efb77b, CI 8/8. Papers favorites join `papers`. Two version columns (`version` for rows, `doc_version` for the document), no `paper_ops` until OC-14 | owner finished | ~/tmp/oc10-report.md | open |
+| 2026-12-03T05:00:00Z | design | keep W3.5's "This can't be undone." The row is soft-deleted for 30 days, but the person has no way to restore it | the copy is true from the person's side | oc10 report | decided |
+| 2026-12-03T05:00:00Z | lanes | live lanes log in with the cookie `pnpm seed` prints. `pnpm dev-login` right after a seed hits the resend cooldown and fails `other_browser`, a dev-tool quirk that no person meets | the boot recipe's two steps collide | oc10 report deviation 7 | recorded for verifiers |
+| 2026-12-03T05:00:00Z | spawn | started the OC-06 owner on `oc-06-board` from `oc-10-papers`, with the G2c floor rule and the jobs favorites join | next in the stack. G2c passed | delegate_task, ~/tmp/oc06-report.md | running |
