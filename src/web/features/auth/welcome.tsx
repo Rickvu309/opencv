@@ -4,7 +4,7 @@ import { cx } from "../../ui/cx.ts"
 import { postJson } from "../../lib/session.ts"
 import { AuthTitle, ErrorRow, Mark } from "./layout.tsx"
 
-const STEPS = ["Account created", "Workspace ready", "Getting your coach ready"] as const
+const STEPS = ["Account created", "Workspace ready", "Getting your Coach ready"] as const
 
 /** Long enough to read each line, short enough not to stall a first log-in. */
 const STEP_MS = 450
