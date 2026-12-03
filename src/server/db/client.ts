@@ -46,6 +46,19 @@ async function appliedCount(db: Db): Promise<number> {
   return count?.n ?? 0
 }
 
+/**
+ * A stuck statement or lock wait fails its request instead of holding a connection forever.
+ * Migrations clear these on their own session.
+ */
+export function poolConfig(url: string): pg.PoolConfig {
+  return {
+    connectionString: url,
+    statement_timeout: 30_000,
+    lock_timeout: 10_000,
+    idle_in_transaction_session_timeout: 60_000,
+  }
+}
+
 export function openDatabase({ url, pgliteDir }: OpenOptions = {}): Database {
   if (!url) {
     if (pgliteDir) mkdirSync(pgliteDir, { recursive: true })
@@ -64,7 +77,7 @@ export function openDatabase({ url, pgliteDir }: OpenOptions = {}): Database {
     }
   }
 
-  const pool = new pg.Pool({ connectionString: url })
+  const pool = new pg.Pool(poolConfig(url))
   const db = drizzlePg(pool)
   return {
     kind: "postgres",
@@ -73,6 +86,7 @@ export function openDatabase({ url, pgliteDir }: OpenOptions = {}): Database {
       const session = await pool.connect()
       try {
         const locked = drizzlePg(session)
+        await locked.execute(sql`set statement_timeout = 0; set lock_timeout = 0`)
         await locked.execute(sql`select pg_advisory_lock(${LOCK_KEY})`)
         try {
           const before = await appliedCount(locked)

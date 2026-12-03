@@ -32,6 +32,7 @@ import {
   type PriorReceipt,
   priorReceipt,
   userRead,
+  LineFull,
   withUserTx,
 } from "../db/user-tx.ts"
 import { pulseNotify } from "../pulse.ts"
@@ -202,11 +203,11 @@ async function inUserTx(
   try {
     return await attempt()
   } catch (error) {
+    if (error instanceof LineFull) return err({ code: "too_fast", retryAfterMs: 1000 })
     if (!isIdTaken(error)) throw error
   }
   // The clash came from a writer of the same command id that committed during the lock wait,
-  // and the retry replays its receipt. A clash that survives the retry is a created id derived
-  // from another person's command id.
+  // and the retry replays its receipt.
   try {
     return await attempt()
   } catch (error) {

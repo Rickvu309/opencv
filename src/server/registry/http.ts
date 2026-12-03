@@ -24,6 +24,7 @@ const STATUS: Record<Refusal["code"], 400 | 403 | 404 | 409 | 422 | 429> = {
   idempotency_mismatch: 422,
   duplicate: 409,
   limit_reached: 429,
+  too_fast: 429,
   composing_hold: 409,
   schema: 400,
   not_nfc: 400,
