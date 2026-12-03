@@ -3,7 +3,6 @@ import {
   ChevronDown,
   FileText,
   MessageCircle,
-  Search,
   Settings,
   SquareKanban,
   SquarePen,
@@ -86,7 +85,6 @@ export function Sidebar({ name, favorites }: { name: string; favorites: readonly
         <Mark />
         <span className="text-14 font-semibold text-action">opencv</span>
         <div className="ml-auto flex items-center gap-1">
-          <IconButton label="Search" icon={<Search size={16} strokeWidth={1.5} />} disabled />
           <IconButton
             label="New chat"
             icon={<SquarePen size={14} strokeWidth={1.5} />}
