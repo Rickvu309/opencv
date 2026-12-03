@@ -68,10 +68,10 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `ca8f64ac` | **clean** at ca8f64ac. Review gate posted |
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `a33ce773` | **clean** at a33ce773. Review gate posted |
-| OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `7e18e50d` | **blocked**: the `/coach` home composer has no W2.4 attach menu. Fix with the final restack running |
-| OC-15 [#2367](https://github.com/Rickvu309/opencv/pull/2367) | `oc-15-coach-board` | `oc-14-coach-papers` | `fdd61b77` | **blocked**: a Proposal approved after Undo changes joins the run, and the second Undo replays the first. Fix after the restack lands |
-| OC-17 [#2368](https://github.com/Rickvu309/opencv/pull/2368) | `oc-17-launch` | `oc-16-settings` | `1fbfaf57` | CI green, 16 of 18 follow-ups. Restack after OC-11 and OC-12, then full swarm |
-| OC-16 [#2366](https://github.com/Rickvu309/opencv/pull/2366) | `oc-16-settings` | `oc-15-coach-board` | `aa649f28` | on OC-15, CI green. Full swarm running (patch-id to carry over the restack) |
+| OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `1acff0c4` | attach menu fixed with one shared hook, on OC-12 a33ce773. Single verifier running |
+| OC-15 [#2367](https://github.com/Rickvu309/opencv/pull/2367) | `oc-15-coach-board` | `oc-14-coach-papers` | `70200e5e` | restacked; undo fix running |
+| OC-17 [#2368](https://github.com/Rickvu309/opencv/pull/2368) | `oc-17-launch` | `oc-16-settings` | `cc3f1ed3` | restacked on the fixed editor and export. Full swarm after OC-15's fix |
+| OC-16 [#2366](https://github.com/Rickvu309/opencv/pull/2366) | `oc-16-settings` | `oc-15-coach-board` | `1b9abed6` | restacked, patch-id unchanged. Full swarm running at aa649f28 |
 
 ## Decision log
 
@@ -332,3 +332,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T12:00:00Z | spawn | started the OC-16 full swarm at aa649f285 in a detached worktree | slot freed | delegate_task, ~/tmp/oc16-verify-report.md | running |
 | 2026-12-04T12:30:00Z | verdict | OC-12 clean at a33ce7732 (patch-id 9def5e18): CI 8/8 with `pdf.test.ts` 3 of 3 run in CI, 259 of 259 corpus bullets followed by ordinary spaces in pdfium, MuPDF and pdfminer, 19 of 19 menu fonts pass all three readers, fit verdicts match on 68 of 68 and pages equal the verdict on 30 of 30, 0 no-break spaces in copied text | single verifier | ~/tmp/oc12-verify3-report.md | clean |
 | 2026-12-04T12:30:00Z | followups | OC-12: a stale "no-break spaces" comment at `print.ts:21` and no test guarding against U+00A0 in the print path. Routed to OC-17's fix round, since changing OC-12 now restacks four PRs | | verify3 report | routed |
+| 2026-12-04T13:00:00Z | restack | final restack: OC-14 1acff0c4a (rebase alone kept patch-id 4fc58b3f, then the attach-menu fix moved the W2.4 menu, jobs query and context chips into one shared hook and component), OC-15 70200e5e6 (a `fake.ts` conflict), OC-16 1b9abed66 (patch-id unchanged), OC-17 cc3f1ed33 (merged with OC-11's toast fix). No new strings, `vi` catalog 0 missing. CI 8/8 on all four, e2e 44 pass on OC-14 and OC-17 | | ~/tmp/restack9-report.md | done |
+| 2026-12-04T13:00:00Z | spawn | OC-15 undo fix (Undo changes expires the run's pending Proposals; each undo gets its own id from the run and the receipts it reverts; copy counts only what was reverted), then OC-16 and OC-17 rebased on top; and the OC-14 single verifier at 1acff0c4a | | delegate_task, ~/tmp/oc15-fix-report.md, ~/tmp/oc14-verify2-report.md | running |
