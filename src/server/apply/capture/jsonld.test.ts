@@ -83,4 +83,15 @@ describe("htmlToText", () => {
   it("drops scripts and keeps line breaks", () => {
     expect(htmlToText("<h1>Role</h1><script>x()</script><p>A&nbsp;b</p>")).toBe("Role\nA b")
   })
+
+  it("skips deeply nested or oversized JSON-LD instead of failing", () => {
+    const posting = '{"@type":"JobPosting","title":"Designer"}'
+    const deep = `${"[".repeat(20_000)}${posting}${"]".repeat(20_000)}`
+    const big = `[${Array(60_000).fill(posting).join(",")}]`
+    for (const block of [deep, big]) {
+      const html = `<script type="application/ld+json">${block}</script>`
+      expect(() => readJobPosting(html)).not.toThrow()
+      expect(readJobPosting(html)).toBeNull()
+    }
+  })
 })

@@ -123,6 +123,30 @@ describe("guardExtraction", () => {
     }
   })
 
+  it("drops a role or company that its evidence does not contain", () => {
+    const fields = guardExtraction(
+      ModelOutput.parse({
+        role: { value: "Senior designer", evidence: "Brand intern" },
+        company: { value: "Lotus Bank", evidence: "Kite Studio" },
+        deadline: { value: null, evidence: null },
+      }),
+      "Brand intern at Kite Studio",
+    )
+    expect(fields).toEqual({ role: null, company: null, deadline: null })
+  })
+
+  it("keeps a value written with other accents or decomposed marks in the post", () => {
+    const fields = guardExtraction(
+      ModelOutput.parse({
+        role: { value: "Thực tập sinh", evidence: "Thực tập sinh thiết kế" },
+        company: { value: "Lumière", evidence: "Lumière" },
+        deadline: { value: null, evidence: null },
+      }),
+      "Tuyển Thực tập sinh thiết kế tại Lumière".normalize("NFD"),
+    )
+    expect(fields).toMatchObject({ role: "Thực tập sinh", company: "Lumière" })
+  })
+
   it("drops a role or company whose evidence is not in the text", () => {
     const fields = guardExtraction(
       ModelOutput.parse({

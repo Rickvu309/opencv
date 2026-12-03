@@ -21,15 +21,21 @@ const JobPosting = z.looseObject({
   description: z.string().optional().catch(undefined),
 })
 
+/** A JSON-LD block past this size, or nodes nested past this depth, are not a job post. */
+const MAX_BLOCK_CHARS = 512 * 1024
+const MAX_DEPTH = 6
+
 const SCRIPT =
   /<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi
 
 /** The first `JobPosting` on the page, from any JSON-LD block, inside arrays and `@graph`. */
 export function readJobPosting(html: string): JobPostingFields | null {
   for (const match of html.matchAll(SCRIPT)) {
+    const block = (match[1] ?? "").trim()
+    if (block.length > MAX_BLOCK_CHARS) continue
     let data: unknown
     try {
-      data = JSON.parse((match[1] ?? "").trim())
+      data = JSON.parse(block)
     } catch {
       continue
     }
@@ -52,11 +58,12 @@ export function readJobPosting(html: string): JobPostingFields | null {
   return null
 }
 
-function nodes(data: unknown): unknown[] {
-  if (Array.isArray(data)) return data.flatMap(nodes)
+function nodes(data: unknown, depth = 0): unknown[] {
+  if (depth > MAX_DEPTH) return []
+  if (Array.isArray(data)) return data.flatMap((item) => nodes(item, depth + 1))
   if (data && typeof data === "object") {
     const graph = (data as { "@graph"?: unknown })["@graph"]
-    return [data, ...(graph ? nodes(graph) : [])]
+    return [data, ...(graph ? nodes(graph, depth + 1) : [])]
   }
   return []
 }
