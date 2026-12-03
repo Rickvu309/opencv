@@ -1,8 +1,9 @@
 import { Plugin } from "@tiptap/pm/state"
 import type { EditorView } from "@tiptap/pm/view"
 import { useSyncExternalStore } from "react"
-import { type Fit, type FitVerdict, fitLabel, fitVerdict } from "../../../../domain/paper/fit.ts"
+import { type Fit, type FitVerdict, fitVerdict, sameFit } from "../../../../domain/paper/fit.ts"
 import { type Design, SIZES } from "../../../../domain/paper/templates.ts"
+import { fitLabel } from "../../../i18n/paper.ts"
 import { cx } from "../../../ui/cx.ts"
 import { type Command, designOf, setDesign } from "./commands.ts"
 import { whenIdle } from "./idle.ts"
@@ -62,8 +63,7 @@ export class FitStore {
     const fit = this.server ?? this.hint
     if (!fit) return
     const source = this.server ? "server" : "hint"
-    if (this.shown && this.shown.source === source && fitLabel(this.shown.fit) === fitLabel(fit))
-      return
+    if (this.shown && this.shown.source === source && sameFit(this.shown.fit, fit)) return
     this.shown = { fit, source }
     for (const listener of this.listeners) listener()
   }
