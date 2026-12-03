@@ -1,6 +1,7 @@
 import { Hono } from "hono"
 import type { MiddlewareHandler } from "hono"
 import { HTTPException } from "hono/http-exception"
+import { LineFull } from "./db/user-tx.ts"
 import { APP_PREFIXES } from "../domain/routes.ts"
 import { favoritesRoutes } from "./account/favorites.ts"
 import { type AccountDeps, accountRoutes } from "./account/settings.ts"
@@ -98,6 +99,8 @@ export function createApp({
   app.notFound((c) => c.html(NOT_FOUND_HTML, 404))
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse()
+    // A burst past one person's write line, from any route that writes through withUserTx.
+    if (error instanceof LineFull) return c.json({ code: "too_fast", retryAfterMs: 1000 }, 429)
     console.error(`${c.req.method} ${c.req.path} failed: ${errorLabel(error)}`)
     observability?.captureException(error, { method: c.req.method, route: c.req.routePath })
     return c.json({ error: "internal" }, 500)

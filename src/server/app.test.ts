@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
+import { Hono } from "hono"
 import { createApp } from "./app.ts"
+import { LineFull } from "./db/user-tx.ts"
 
 const SHELL = '<!doctype html><div id="root"></div>'
 
@@ -64,5 +66,17 @@ describe("app", () => {
     expect(log).toHaveBeenCalledWith("GET / failed: Error (23505)")
     expect(JSON.stringify(log.mock.calls)).not.toContain("private note")
     log.mockRestore()
+  })
+
+  it("answers too_fast, not 500, when a person's write line is full on any route", async () => {
+    const routes = new Hono().post("/burst", () => {
+      throw new LineFull()
+    })
+    const res = await createApp({
+      web: { shell: async () => "", assets: (_c, next) => next() },
+      auth: routes,
+    }).request("/api/burst", { method: "POST" })
+    expect(res.status).toBe(429)
+    expect(await res.json()).toEqual({ code: "too_fast", retryAfterMs: 1000 })
   })
 })
