@@ -35,6 +35,18 @@
     "linksMatch": "30/30",
     "fontsEmbedded": "30/30"
    },
+   "nobreak-date-enfill": {
+    "pdftotextExact": "24/30",
+    "pdftotextStrictOrder": "22/30",
+    "pdftotextCharsInOrder": "24/30",
+    "pdfjsExact": "30/30",
+    "pdfjsCharsInOrder": "30/30",
+    "pdfminerExact": "30/30",
+    "pdfminerCharsInOrder": "30/30",
+    "nfcAll": "30/30",
+    "linksMatch": "30/30",
+    "fontsEmbedded": "30/30"
+   },
    "nobreak-date-filler": {
     "pdftotextExact": "24/30",
     "pdftotextStrictOrder": "22/30",
@@ -91,6 +103,18 @@
     "pdfjsCharsInOrder": "30/30",
     "pdfminerExact": "25/30",
     "pdfminerCharsInOrder": "25/30",
+    "nfcAll": "30/30",
+    "linksMatch": "30/30",
+    "fontsEmbedded": "30/30"
+   },
+   "nobreak-date-tab": {
+    "pdftotextExact": "24/30",
+    "pdftotextStrictOrder": "24/30",
+    "pdftotextCharsInOrder": "24/30",
+    "pdfjsExact": "30/30",
+    "pdfjsCharsInOrder": "30/30",
+    "pdfminerExact": "23/30",
+    "pdfminerCharsInOrder": "23/30",
     "nfcAll": "30/30",
     "linksMatch": "30/30",
     "fontsEmbedded": "30/30"
@@ -5947,6 +5971,1822 @@
       "now"
      ],
      "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:martin.chloe@example.test",
+      "https://portfolio.example.com/chloe-martin"
+     ],
+     "pdfjs": [
+      "mailto:martin.chloe@example.test",
+      "https://portfolio.example.com/chloe-martin"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-26",
+    "words": 204,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 1,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 204,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 204,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 1,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 204,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:rivera.tomas@example.test",
+      "https://portfolio.example.com/tomas-rivera"
+     ],
+     "pdfjs": [
+      "mailto:rivera.tomas@example.test",
+      "https://portfolio.example.com/tomas-rivera"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-27",
+    "words": 281,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 281,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 281,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 281,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:nair.priya@example.test",
+      "https://portfolio.example.com/priya-nair"
+     ],
+     "pdfjs": [
+      "mailto:nair.priya@example.test",
+      "https://portfolio.example.com/priya-nair"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-28",
+    "words": 223,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 1,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 222,
+     "missing": [
+      "2022"
+     ],
+     "extra": [
+      "2022"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 223,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 1,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 223,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:hughes.oliver@example.test",
+      "https://portfolio.example.com/oliver-hughes"
+     ],
+     "pdfjs": [
+      "mailto:hughes.oliver@example.test",
+      "https://portfolio.example.com/oliver-hughes"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-29",
+    "words": 307,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 304,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 307,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 307,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:tanaka.yuki@example.test",
+      "https://portfolio.example.com/yuki-tanaka"
+     ],
+     "pdfjs": [
+      "mailto:tanaka.yuki@example.test",
+      "https://portfolio.example.com/yuki-tanaka"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-30",
+    "words": 282,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 282,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 282,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 282,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:haddad.fatima@example.test",
+      "https://portfolio.example.com/fatima-haddad"
+     ],
+     "pdfjs": [
+      "mailto:haddad.fatima@example.test",
+      "https://portfolio.example.com/fatima-haddad"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   }
+  ],
+  "nobreak-date-enfill": [
+   {
+    "id": "cv-01",
+    "words": 333,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 333,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 333,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 333,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:linh.nguyen@example.test",
+      "https://portfolio.example.com/nguyen-thuy-linh"
+     ],
+     "pdfjs": [
+      "mailto:linh.nguyen@example.test",
+      "https://portfolio.example.com/nguyen-thuy-linh"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-02",
+    "words": 479,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 479,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 479,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 479,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:anh.tran@example.test",
+      "https://portfolio.example.com/tran-minh-anh"
+     ],
+     "pdfjs": [
+      "mailto:anh.tran@example.test",
+      "https://portfolio.example.com/tran-minh-anh"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-03",
+    "words": 347,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 347,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 347,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 347,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:nam.le@example.test",
+      "https://portfolio.example.com/le-hoang-nam"
+     ],
+     "pdfjs": [
+      "mailto:nam.le@example.test",
+      "https://portfolio.example.com/le-hoang-nam"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-04",
+    "words": 470,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 470,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 470,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 470,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:chi.pham@example.test",
+      "https://portfolio.example.com/pham-quynh-chi"
+     ],
+     "pdfjs": [
+      "mailto:chi.pham@example.test",
+      "https://portfolio.example.com/pham-quynh-chi"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-05",
+    "words": 445,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 442,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 445,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 445,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:dat.dang@example.test",
+      "https://portfolio.example.com/dang-thanh-dat"
+     ],
+     "pdfjs": [
+      "mailto:dat.dang@example.test",
+      "https://portfolio.example.com/dang-thanh-dat"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-06",
+    "words": 322,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 322,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 322,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 322,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:han.vo@example.test",
+      "https://portfolio.example.com/vo-ngoc-han"
+     ],
+     "pdfjs": [
+      "mailto:han.vo@example.test",
+      "https://portfolio.example.com/vo-ngoc-han"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-07",
+    "words": 280,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 280,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 280,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 280,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:bao.bui@example.test",
+      "https://portfolio.example.com/bui-gia-bao"
+     ],
+     "pdfjs": [
+      "mailto:bao.bui@example.test",
+      "https://portfolio.example.com/bui-gia-bao"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-08",
+    "words": 252,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 252,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 252,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 252,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:duyen.hoang@example.test",
+      "https://portfolio.example.com/hoang-thi-my-duyen"
+     ],
+     "pdfjs": [
+      "mailto:duyen.hoang@example.test",
+      "https://portfolio.example.com/hoang-thi-my-duyen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-09",
+    "words": 255,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:khanh.phan@example.test",
+      "https://portfolio.example.com/phan-quoc-khanh"
+     ],
+     "pdfjs": [
+      "mailto:khanh.phan@example.test",
+      "https://portfolio.example.com/phan-quoc-khanh"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-10",
+    "words": 293,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 293,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 293,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 293,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:nguyen.do@example.test",
+      "https://portfolio.example.com/do-thao-nguyen"
+     ],
+     "pdfjs": [
+      "mailto:nguyen.do@example.test",
+      "https://portfolio.example.com/do-thao-nguyen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-11",
+    "words": 324,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 324,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 324,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 324,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:trung.ngo@example.test",
+      "https://portfolio.example.com/ngo-duc-trung"
+     ],
+     "pdfjs": [
+      "mailto:trung.ngo@example.test",
+      "https://portfolio.example.com/ngo-duc-trung"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-12",
+    "words": 340,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 340,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 340,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 340,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:my.duong@example.test",
+      "https://portfolio.example.com/duong-ha-my"
+     ],
+     "pdfjs": [
+      "mailto:my.duong@example.test",
+      "https://portfolio.example.com/duong-ha-my"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-13",
+    "words": 323,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 323,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 323,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 323,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:kiet.ly@example.test",
+      "https://portfolio.example.com/ly-tuan-kiet"
+     ],
+     "pdfjs": [
+      "mailto:kiet.ly@example.test",
+      "https://portfolio.example.com/ly-tuan-kiet"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-14",
+    "words": 354,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 1,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 354,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 354,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 1,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 354,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:thao.vu@example.test",
+      "https://portfolio.example.com/vu-phuong-thao"
+     ],
+     "pdfjs": [
+      "mailto:thao.vu@example.test",
+      "https://portfolio.example.com/vu-phuong-thao"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-15",
+    "words": 389,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 389,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 389,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 389,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:yen.trinh@example.test",
+      "https://portfolio.example.com/trinh-hai-yen"
+     ],
+     "pdfjs": [
+      "mailto:yen.trinh@example.test",
+      "https://portfolio.example.com/trinh-hai-yen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-16",
+    "words": 208,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 208,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 208,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 208,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:nguyen.linh@example.test",
+      "https://portfolio.example.com/linh-nguyen"
+     ],
+     "pdfjs": [
+      "mailto:nguyen.linh@example.test",
+      "https://portfolio.example.com/linh-nguyen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-17",
+    "words": 287,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 287,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 287,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 287,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:tran.mai@example.test",
+      "https://portfolio.example.com/mai-tran"
+     ],
+     "pdfjs": [
+      "mailto:tran.mai@example.test",
+      "https://portfolio.example.com/mai-tran"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-18",
+    "words": 279,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 279,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 279,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 279,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:pham.daniel@example.test",
+      "https://portfolio.example.com/daniel-pham"
+     ],
+     "pdfjs": [
+      "mailto:pham.daniel@example.test",
+      "https://portfolio.example.com/daniel-pham"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-19",
+    "words": 272,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 269,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 272,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 272,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:le.hana@example.test",
+      "https://portfolio.example.com/hana-le"
+     ],
+     "pdfjs": [
+      "mailto:le.hana@example.test",
+      "https://portfolio.example.com/hana-le"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-20",
+    "words": 297,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 297,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 297,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 297,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:vo.kevin@example.test",
+      "https://portfolio.example.com/kevin-vo"
+     ],
+     "pdfjs": [
+      "mailto:vo.kevin@example.test",
+      "https://portfolio.example.com/kevin-vo"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-21",
+    "words": 241,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 241,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 241,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 241,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:dang.sophie@example.test",
+      "https://portfolio.example.com/sophie-dang"
+     ],
+     "pdfjs": [
+      "mailto:dang.sophie@example.test",
+      "https://portfolio.example.com/sophie-dang"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-22",
+    "words": 255,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:weber.jonas@example.test",
+      "https://portfolio.example.com/jonas-weber"
+     ],
+     "pdfjs": [
+      "mailto:weber.jonas@example.test",
+      "https://portfolio.example.com/jonas-weber"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-23",
+    "words": 242,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 239,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 242,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 242,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:brooks.amelia@example.test",
+      "https://portfolio.example.com/amelia-brooks"
+     ],
+     "pdfjs": [
+      "mailto:brooks.amelia@example.test",
+      "https://portfolio.example.com/amelia-brooks"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-24",
+    "words": 128,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 128,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 128,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 128,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:menon.rahul@example.test",
+      "https://portfolio.example.com/rahul-menon"
+     ],
+     "pdfjs": [
+      "mailto:menon.rahul@example.test",
+      "https://portfolio.example.com/rahul-menon"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-25",
+    "words": 225,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 222,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 225,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 225,
+     "missing": [],
+     "extra": [],
+     "pass": true
     },
     "links": {
      "want": [
@@ -17080,6 +18920,1944 @@
       "2023"
      ],
      "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 282,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 282,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:haddad.fatima@example.test",
+      "https://portfolio.example.com/fatima-haddad"
+     ],
+     "pdfjs": [
+      "mailto:haddad.fatima@example.test",
+      "https://portfolio.example.com/fatima-haddad"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   }
+  ],
+  "nobreak-date-tab": [
+   {
+    "id": "cv-01",
+    "words": 333,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 333,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 333,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 333,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:linh.nguyen@example.test",
+      "https://portfolio.example.com/nguyen-thuy-linh"
+     ],
+     "pdfjs": [
+      "mailto:linh.nguyen@example.test",
+      "https://portfolio.example.com/nguyen-thuy-linh"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-02",
+    "words": 479,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 479,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 479,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 478,
+     "missing": [
+      "2024"
+     ],
+     "extra": [
+      "2024"
+     ],
+     "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:anh.tran@example.test",
+      "https://portfolio.example.com/tran-minh-anh"
+     ],
+     "pdfjs": [
+      "mailto:anh.tran@example.test",
+      "https://portfolio.example.com/tran-minh-anh"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-03",
+    "words": 347,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 347,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 347,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 336,
+     "missing": [
+      "08/2023",
+      "–",
+      "04/2024",
+      "2021",
+      "–",
+      "2023",
+      "2024",
+      "2022",
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "08/2023",
+      "–",
+      "04/2024",
+      "2021",
+      "–",
+      "2023",
+      "2024",
+      "2022",
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:nam.le@example.test",
+      "https://portfolio.example.com/le-hoang-nam"
+     ],
+     "pdfjs": [
+      "mailto:nam.le@example.test",
+      "https://portfolio.example.com/le-hoang-nam"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-04",
+    "words": 470,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 470,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 470,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 468,
+     "missing": [
+      "2023",
+      "2022"
+     ],
+     "extra": [
+      "2023",
+      "2022"
+     ],
+     "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:chi.pham@example.test",
+      "https://portfolio.example.com/pham-quynh-chi"
+     ],
+     "pdfjs": [
+      "mailto:chi.pham@example.test",
+      "https://portfolio.example.com/pham-quynh-chi"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-05",
+    "words": 445,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 442,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 445,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 433,
+     "missing": [
+      "06/2025",
+      "–",
+      "nay",
+      "09/2024",
+      "–",
+      "05/2025",
+      "06/2024",
+      "–",
+      "08/2024",
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "06/2025",
+      "–",
+      "nay",
+      "09/2024",
+      "–",
+      "05/2025",
+      "06/2024",
+      "–",
+      "08/2024",
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:dat.dang@example.test",
+      "https://portfolio.example.com/dang-thanh-dat"
+     ],
+     "pdfjs": [
+      "mailto:dat.dang@example.test",
+      "https://portfolio.example.com/dang-thanh-dat"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-06",
+    "words": 322,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 322,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 322,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 322,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:han.vo@example.test",
+      "https://portfolio.example.com/vo-ngoc-han"
+     ],
+     "pdfjs": [
+      "mailto:han.vo@example.test",
+      "https://portfolio.example.com/vo-ngoc-han"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-07",
+    "words": 280,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 280,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 280,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 280,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:bao.bui@example.test",
+      "https://portfolio.example.com/bui-gia-bao"
+     ],
+     "pdfjs": [
+      "mailto:bao.bui@example.test",
+      "https://portfolio.example.com/bui-gia-bao"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-08",
+    "words": 252,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 252,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 252,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 252,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:duyen.hoang@example.test",
+      "https://portfolio.example.com/hoang-thi-my-duyen"
+     ],
+     "pdfjs": [
+      "mailto:duyen.hoang@example.test",
+      "https://portfolio.example.com/hoang-thi-my-duyen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-09",
+    "words": 255,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:khanh.phan@example.test",
+      "https://portfolio.example.com/phan-quoc-khanh"
+     ],
+     "pdfjs": [
+      "mailto:khanh.phan@example.test",
+      "https://portfolio.example.com/phan-quoc-khanh"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-10",
+    "words": 293,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 293,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 293,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 293,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:nguyen.do@example.test",
+      "https://portfolio.example.com/do-thao-nguyen"
+     ],
+     "pdfjs": [
+      "mailto:nguyen.do@example.test",
+      "https://portfolio.example.com/do-thao-nguyen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-11",
+    "words": 324,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 324,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 324,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 324,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:trung.ngo@example.test",
+      "https://portfolio.example.com/ngo-duc-trung"
+     ],
+     "pdfjs": [
+      "mailto:trung.ngo@example.test",
+      "https://portfolio.example.com/ngo-duc-trung"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-12",
+    "words": 340,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 340,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 340,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 340,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:my.duong@example.test",
+      "https://portfolio.example.com/duong-ha-my"
+     ],
+     "pdfjs": [
+      "mailto:my.duong@example.test",
+      "https://portfolio.example.com/duong-ha-my"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-13",
+    "words": 323,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 323,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 323,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 323,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:kiet.ly@example.test",
+      "https://portfolio.example.com/ly-tuan-kiet"
+     ],
+     "pdfjs": [
+      "mailto:kiet.ly@example.test",
+      "https://portfolio.example.com/ly-tuan-kiet"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-14",
+    "words": 354,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 354,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 354,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 354,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:thao.vu@example.test",
+      "https://portfolio.example.com/vu-phuong-thao"
+     ],
+     "pdfjs": [
+      "mailto:thao.vu@example.test",
+      "https://portfolio.example.com/vu-phuong-thao"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-15",
+    "words": 389,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 389,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 389,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 389,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:yen.trinh@example.test",
+      "https://portfolio.example.com/trinh-hai-yen"
+     ],
+     "pdfjs": [
+      "mailto:yen.trinh@example.test",
+      "https://portfolio.example.com/trinh-hai-yen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 6,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-16",
+    "words": 208,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 208,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 208,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 208,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:nguyen.linh@example.test",
+      "https://portfolio.example.com/linh-nguyen"
+     ],
+     "pdfjs": [
+      "mailto:nguyen.linh@example.test",
+      "https://portfolio.example.com/linh-nguyen"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-17",
+    "words": 287,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 287,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 287,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 287,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:tran.mai@example.test",
+      "https://portfolio.example.com/mai-tran"
+     ],
+     "pdfjs": [
+      "mailto:tran.mai@example.test",
+      "https://portfolio.example.com/mai-tran"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-18",
+    "words": 279,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 279,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 279,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 279,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:pham.daniel@example.test",
+      "https://portfolio.example.com/daniel-pham"
+     ],
+     "pdfjs": [
+      "mailto:pham.daniel@example.test",
+      "https://portfolio.example.com/daniel-pham"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-19",
+    "words": 272,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 269,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 272,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 256,
+     "missing": [
+      "Product",
+      "Designer,",
+      "Lotus",
+      "Bank",
+      "Aug",
+      "2023",
+      "–",
+      "Apr",
+      "2024",
+      "2021",
+      "–",
+      "2023"
+     ],
+     "extra": [
+      "Product",
+      "Designer,",
+      "Lotus",
+      "Bank",
+      "Aug",
+      "2023",
+      "–",
+      "Apr",
+      "2024",
+      "2021",
+      "–",
+      "2023"
+     ],
+     "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:le.hana@example.test",
+      "https://portfolio.example.com/hana-le"
+     ],
+     "pdfjs": [
+      "mailto:le.hana@example.test",
+      "https://portfolio.example.com/hana-le"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-20",
+    "words": 297,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 297,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 297,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 297,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:vo.kevin@example.test",
+      "https://portfolio.example.com/kevin-vo"
+     ],
+     "pdfjs": [
+      "mailto:vo.kevin@example.test",
+      "https://portfolio.example.com/kevin-vo"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-21",
+    "words": 241,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 241,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 241,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 241,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:dang.sophie@example.test",
+      "https://portfolio.example.com/sophie-dang"
+     ],
+     "pdfjs": [
+      "mailto:dang.sophie@example.test",
+      "https://portfolio.example.com/sophie-dang"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-22",
+    "words": 255,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 255,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:weber.jonas@example.test",
+      "https://portfolio.example.com/jonas-weber"
+     ],
+     "pdfjs": [
+      "mailto:weber.jonas@example.test",
+      "https://portfolio.example.com/jonas-weber"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-23",
+    "words": 242,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 239,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 242,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 225,
+     "missing": [
+      "May",
+      "2024",
+      "–",
+      "now",
+      "Aug",
+      "2023",
+      "–",
+      "Apr",
+      "2024",
+      "2021",
+      "–",
+      "2023"
+     ],
+     "extra": [
+      "May",
+      "2024",
+      "–",
+      "now",
+      "Aug",
+      "2023",
+      "–",
+      "Apr",
+      "2024",
+      "2021",
+      "–",
+      "2023"
+     ],
+     "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:brooks.amelia@example.test",
+      "https://portfolio.example.com/amelia-brooks"
+     ],
+     "pdfjs": [
+      "mailto:brooks.amelia@example.test",
+      "https://portfolio.example.com/amelia-brooks"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-24",
+    "words": 128,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 128,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 128,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 128,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:menon.rahul@example.test",
+      "https://portfolio.example.com/rahul-menon"
+     ],
+     "pdfjs": [
+      "mailto:menon.rahul@example.test",
+      "https://portfolio.example.com/rahul-menon"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-25",
+    "words": 225,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 222,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 225,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 221,
+     "missing": [
+      "Jun",
+      "2025",
+      "–",
+      "now"
+     ],
+     "extra": [
+      "Jun",
+      "2025",
+      "–",
+      "now"
+     ],
+     "pass": false
+    },
+    "links": {
+     "want": [
+      "mailto:martin.chloe@example.test",
+      "https://portfolio.example.com/chloe-martin"
+     ],
+     "pdfjs": [
+      "mailto:martin.chloe@example.test",
+      "https://portfolio.example.com/chloe-martin"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-26",
+    "words": 204,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 204,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 204,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 204,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:rivera.tomas@example.test",
+      "https://portfolio.example.com/tomas-rivera"
+     ],
+     "pdfjs": [
+      "mailto:rivera.tomas@example.test",
+      "https://portfolio.example.com/tomas-rivera"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-27",
+    "words": 281,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 281,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 281,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 281,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:nair.priya@example.test",
+      "https://portfolio.example.com/priya-nair"
+     ],
+     "pdfjs": [
+      "mailto:nair.priya@example.test",
+      "https://portfolio.example.com/priya-nair"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-28",
+    "words": 223,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 222,
+     "missing": [
+      "2022"
+     ],
+     "extra": [
+      "2022"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 223,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 223,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:hughes.oliver@example.test",
+      "https://portfolio.example.com/oliver-hughes"
+     ],
+     "pdfjs": [
+      "mailto:hughes.oliver@example.test",
+      "https://portfolio.example.com/oliver-hughes"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "BeVietnamPro-Bold",
+      "BeVietnamPro-Regular",
+      "BeVietnamPro-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-29",
+    "words": 307,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": false,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": false,
+     "charsInOrder": false,
+     "lcs": 304,
+     "missing": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "extra": [
+      "2020",
+      "–",
+      "2024"
+     ],
+     "pass": false
+    },
+    "pdfjs": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 307,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "pdfminer": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 307,
+     "missing": [],
+     "extra": [],
+     "pass": true
+    },
+    "links": {
+     "want": [
+      "mailto:tanaka.yuki@example.test",
+      "https://portfolio.example.com/yuki-tanaka"
+     ],
+     "pdfjs": [
+      "mailto:tanaka.yuki@example.test",
+      "https://portfolio.example.com/yuki-tanaka"
+     ],
+     "pass": true
+    },
+    "fonts": {
+     "count": 3,
+     "notEmbedded": [],
+     "noToUnicode": [],
+     "names": [
+      "Inter-Bold",
+      "Inter-Regular",
+      "Inter-SemiBold"
+     ],
+     "pass": true
+    }
+   },
+   {
+    "id": "cv-30",
+    "words": 282,
+    "pdftotext": {
+     "nfc": true,
+     "strictOrder": true,
+     "datesAfterFirstTitleLine": 0,
+     "exactOrder": true,
+     "charsInOrder": true,
+     "lcs": 282,
+     "missing": [],
+     "extra": [],
+     "pass": true
     },
     "pdfjs": {
      "nfc": true,

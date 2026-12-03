@@ -1,0 +1,42 @@
+{
+ "nobreak-date-tab": {
+  "chromium": {
+   "version": "159.0.8154.6",
+   "agree": "30/30",
+   "heightChanged": [
+    "cv-28:-29"
+   ]
+  },
+  "firefox": {
+   "version": "159.0",
+   "agree": "30/30",
+   "heightChanged": [
+    "cv-28:-29"
+   ]
+  },
+  "webkit": {
+   "version": "27.2",
+   "agree": "30/30",
+   "heightChanged": [
+    "cv-28:-29"
+   ]
+  }
+ },
+ "nobreak-date-enfill": {
+  "chromium": {
+   "version": "159.0.8154.6",
+   "agree": "30/30",
+   "heightChanged": []
+  },
+  "firefox": {
+   "version": "159.0",
+   "agree": "30/30",
+   "heightChanged": []
+  },
+  "webkit": {
+   "version": "27.2",
+   "agree": "30/30",
+   "heightChanged": []
+  }
+ }
+}

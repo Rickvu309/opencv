@@ -31,6 +31,8 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 let NOBREAK = false;
 let FILLER = false;
 let DATE_FIRST = false;
+let DATE_TAB = false;
+let EN_FILL = false;
 
 const words = (s) => (NOBREAK ? esc(s).replace(/\S*-\S*/g, (w) => `<span class="nb">${w}</span>`) : esc(s));
 
@@ -49,9 +51,9 @@ function block(b) {
 
 function entry(e) {
   const date = `<span class="date">${esc(e.date)}</span>`;
-  const head = DATE_FIRST
-    ? `${date}<h3>${inline(e.title)}</h3>`
-    : `<h3>${inline(e.title)}</h3>${FILLER ? `<span class="fill">${"\u00a0".repeat(160)}</span>` : ""}${date}`;
+  if (DATE_TAB) return `<div class="entry"><div class="head"><h3>${inline(e.title)}\t${date}</h3></div>${e.blocks.map(block).join("")}</div>`;
+  const fill = FILLER ? `<span class="fill">${"\u00a0".repeat(160)}</span>` : EN_FILL ? `<span class="fill"></span>` : "";
+  const head = DATE_FIRST ? `${date}<h3>${inline(e.title)}</h3>` : `<h3>${inline(e.title)}</h3>${fill}${date}`;
   return `<div class="entry"><div class="head">${head}</div>${e.blocks.map(block).join("")}</div>`;
 }
 
@@ -72,6 +74,11 @@ export const VARIANT_CSS = {
   "head-lift": ".head{position:relative;top:min(0px,calc(var(--lh) - 1.5 * var(--fs) - 1px))}",
   "date-justify": ".head{display:block;text-align:justify;text-align-last:justify}.head h3{display:inline}.date{display:inline;margin-left:16px}",
   "date-float": ".head{display:block}.date{float:right}.head h3{display:block}",
+  // One text run: title, a tab, then the date. tab-size is set per entry after layout (fillDateGaps in measure.js) so the tab stop lands where the date ends at the content edge.
+  "date-tab": ".head{display:block}.head h3{white-space:pre-wrap}.head .date{font-weight:400;margin-left:0}",
+  // The design's flex row, with the gap before the date filled by en spaces (U+2002) after layout.
+  // Readers drop U+0020 glyphs but keep U+2002, so the title and date stay one run of nearby glyphs.
+  "date-enfill": ".head h3{flex:0 1 auto}.fill{flex:1 1 0;min-width:16px;overflow:hidden;white-space:pre}.date{margin-left:0}",
   "date-table": ".head{display:table;width:100%}.head h3{display:table-cell}.date{display:table-cell;width:1%;text-align:right;padding-left:16px;margin-left:0}",
 };
 
@@ -80,6 +87,8 @@ export function printDocument(doc, opts = {}) {
   NOBREAK = Boolean(opts.nobreak);
   FILLER = (opts.css ?? []).includes("date-filler");
   DATE_FIRST = (opts.css ?? []).includes("date-float");
+  DATE_TAB = (opts.css ?? []).includes("date-tab");
+  EN_FILL = (opts.css ?? []).includes("date-enfill");
   const extra = (opts.css ?? []).map((k) => VARIANT_CSS[k]).join("");
   const base = opts.baseHref ? `<base href="${esc(opts.baseHref)}">` : "";
   const vars =

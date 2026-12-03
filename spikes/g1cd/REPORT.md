@@ -74,6 +74,19 @@ All commands: `node scripts/run-all.mjs` (steps `build-docx`, `render-variants` 
 
 NFC, links and fonts stay 30 of 30 in every variant. Only the inline date passes all three readers. It contradicts `research/design-spec.md`, which draws the entry with "bold title left, date range right-aligned". The filler keeps that look and fixes pdfminer, but `pdftotext` still moves 6 education dates.
 
+### Right-aligned date, second round (OC-12, 2026-12-03)
+
+Decision rule, written before the run: if a right-aligned variant reaches 30/30 in all three readers and its fit verdicts still agree with the server in Chromium, Firefox and WebKit, OC-12 ships it. Otherwise OC-12 ships the inline date.
+
+| Variant | `pdftotext` | `pdf.js` | pdfminer | Dates at the right edge on the title line | Fit agrees (Chromium, Firefox, WebKit) |
+|---|---|---|---|---|---|
+| `nobreak-date-tab`: title, a tab and the date in one text run, DOM order title then date, `tab-size` set per entry so the date ends at the content edge | 24/30 | 30/30 | 23/30 | 134/136 | 30, 30, 30. cv-28 is 29 px shorter in all three |
+| `nobreak-date-enfill`: the design's flex row, with the gap filled by an exact count of en spaces (U+2002) | 24/30 | 30/30 | 30/30 | 136/136 | 30, 30, 30. No height changed |
+
+Rerun: `G1CD_VARIANTS=nobreak-date-tab,nobreak-date-enfill node scripts/render-variants.mjs`, then `node scripts/measure-variant-engines.mjs` and `node scripts/export-check.mjs`, inside the `g1cd-tools:1` image. Evidence: `out/variants/fit-effect.json`, `out/variants/engines.json`, `out/export-check.json` `summary.variants`.
+
+Neither passes. `pdftotext` fails the same 6 CVs in both (cv-05, cv-19, cv-23, cv-25, cv-29 move the education date after the paragraph below, cv-28 moves one year). DOM order does not matter to the geometric readers: the tab run places glyphs where the flex row does, so it scores like `nobreak`. The en spaces reach the PDF, and pdfminer reads them (`pdf2txt.py` prints U+2002), but poppler drops every Unicode space before layout analysis, so the gap is still a column break for `pdftotext`. Only a visible glyph in the gap (a leader) would bridge it, and that adds tokens to the text. **Decision: OC-12 ships the inline date.**
+
 ### DOCX
 
 `src/docx.js` builds the Word file from the document JSON with `docx` 9.16.2: A4 with the template's margins, the name as Heading 1, sections as Heading 2, entry titles as Heading 3 with a right tab stop at the content width for the date, real list bullets from a numbering definition, and `ExternalHyperlink` links. The first build named the heading styles "Heading 1" to "Heading 3", and LibreOffice read none of them as headings (0 of 30). Word's built-in names are lowercase "heading 1" to "heading 3". With those names and an explicit outline level, LibreOffice reads 30 of 30. The DOCX names Inter or Be Vietnam Pro but does not embed them. LibreOffice in the container substituted them, and 4 CVs that print on 2 pages (cv-04, cv-05, cv-19, cv-20) fit on 1 page in LibreOffice. The plan already labels the Word download as an editable copy whose layout may differ.
