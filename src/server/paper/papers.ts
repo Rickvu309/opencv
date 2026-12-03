@@ -1,6 +1,7 @@
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Context } from "hono"
+import { bodyLimit } from "hono/body-limit"
 import { PaperId } from "../../domain/paper/ids.ts"
 import { type Paper, paperAggregate } from "../../domain/paper/paper.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
@@ -148,7 +149,7 @@ export function paperRoutes(deps: ApiDeps): Hono {
     return c.json(res.value)
   })
 
-  api.post("/paper/:id/steps", async (c) => {
+  api.post("/paper/:id/steps", stepsLimit, async (c) => {
     const userId = await person(c)
     if (!userId) return unauthenticated(c)
     const id = paperId(c)
@@ -162,7 +163,10 @@ export function paperRoutes(deps: ApiDeps): Hono {
       )
     }
     const res = await appendSteps(deps.db, userId, id.data, batch.data, new Date())
-    if (!res.ok) return res.error === "not_found" ? notFound(c) : badVersion(c)
+    if (!res.ok) {
+      if (res.error === "seq_reused") return seqReused(c)
+      return res.error === "not_found" ? notFound(c) : badVersion(c)
+    }
     const status = { accepted: 200, behind: 409, gap: 409, refused: 422 } as const
     return c.json(res.value, status[res.value.status])
   })
@@ -170,7 +174,27 @@ export function paperRoutes(deps: ApiDeps): Hono {
   return api
 }
 
+/**
+ * A step batch holds at most 1,000 steps plus the tab's whole text for a `gap` answer. A
+ * two-page CV typed as 1,000 steps with its text stays under half of this (steps.test.ts),
+ * which leaves room for a pasted CV without letting one request fill the step log.
+ */
+export const MAX_STEP_BATCH_BYTES = 1024 * 1024
+const stepsLimit = bodyLimit({
+  maxSize: MAX_STEP_BATCH_BYTES,
+  onError: (c) => c.json({ code: "too_large" }, 413),
+})
+
 const unauthenticated = (c: Context) => c.json({ code: "unauthenticated" }, 401)
 const notFound = (c: Context) => c.json({ code: "not_found" }, 404)
+const seqReused = (c: Context) =>
+  c.json(
+    {
+      code: "seq_reused",
+      message:
+        "These seqs were already used for different steps. Read the steps since your version.",
+    },
+    409,
+  )
 const badVersion = (c: Context) =>
   c.json({ code: "schema", path: "version", message: "The version is past the Paper's." }, 400)

@@ -9,6 +9,8 @@ import { systemClock } from "../../domain/time.ts"
 import { type Database, openDatabase, queryRows } from "../db/client.ts"
 import { paperSnapshots, paperSteps, papers } from "../db/schema/paper.ts"
 import { dispatch } from "../registry/dispatch.ts"
+import type { PulseHub } from "../pulse.ts"
+import { MAX_STEP_BATCH_BYTES, paperRoutes } from "./papers.ts"
 import { KEEP_STEPS_MS } from "./snapshot.ts"
 import { type StepBatch, appendSteps, readSteps } from "./steps.ts"
 
@@ -94,16 +96,37 @@ describe("the step log", () => {
     expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh")
   })
 
-  it("ignores a replay of steps it already took, and hands them back as confirmed", async () => {
+  it("answers a retry of a batch it took with its first answer, and appends nothing", async () => {
     const id = await newCv()
     const { doc } = await stored(id)
     const sent = batch(0, "tab-a", typeName(doc, "Linh"), 7)
-    await append(id, sent)
-    const replay = await append(id, sent)
-    expect(replay.ok && replay.value.status).toBe("behind")
-    expect(replay.ok && replay.value.status === "behind" && replay.value.steps).toEqual([
-      { version: 1, clientId: "tab-a", seq: 7, step: sent.steps[0]?.step },
-    ])
+    const first = await append(id, sent)
+    expect(first).toEqual({ ok: true, value: { status: "accepted", version: 1 } })
+    expect(await append(id, sent)).toEqual(first)
+
+    const after = await stored(id)
+    await append(id, batch(1, "tab-b", typeName(after.doc, " Nguyen")))
+    expect(await append(id, sent)).toEqual(first)
+    expect(await stepCount(id)).toBe(2)
+    expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh Nguyen")
+  })
+
+  it("refuses used seqs sent with other steps as seq_reused, and appends nothing", async () => {
+    const id = await newCv()
+    const { doc } = await stored(id)
+    await append(id, batch(0, "tab-a", typeName(doc, "Linh")))
+    const after = await stored(id)
+
+    const changed = await append(id, batch(1, "tab-a", typeName(after.doc, "Nam")))
+    expect(changed).toEqual({ ok: false, error: "seq_reused" })
+    const longer = await append(
+      id,
+      batch(0, "tab-a", [...typeName(doc, "Linh"), ...typeName(doc, "!")]),
+    )
+    expect(longer).toEqual({ ok: false, error: "seq_reused" })
+    const moved = await append(id, batch(1, "tab-a", typeName(doc, "Linh")))
+    expect(moved).toEqual({ ok: false, error: "seq_reused" })
+
     expect(await stepCount(id)).toBe(1)
     expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh")
   })
@@ -193,5 +216,83 @@ describe("the step log", () => {
       .orderBy(paperSteps.version)
       .limit(1)
     expect(steps50[0]?.version).toBe(51)
+  })
+})
+
+describe("POST /api/paper/:id/steps", () => {
+  const routes = () =>
+    paperRoutes({ db: database.db, pulses: {} as PulseHub, identify: () => linh })
+  const post = (id: PaperId, body: unknown) =>
+    routes().request(`/paper/${id}/steps`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    })
+
+  it("answers a retry with the first answer and other steps under used seqs with 409", async () => {
+    const id = await newCv()
+    const { doc } = await stored(id)
+    const sent = batch(0, "tab-a", typeName(doc, "Linh"))
+    const first = await post(id, sent)
+    expect(first.status).toBe(200)
+    const again = await post(id, sent)
+    expect(again.status).toBe(200)
+    expect(await again.json()).toEqual(await first.json())
+
+    const after = await stored(id)
+    const reused = await post(id, batch(1, "tab-a", typeName(after.doc, "Nam")))
+    expect(reused.status).toBe(409)
+    expect(await reused.json()).toMatchObject({ code: "seq_reused" })
+    expect(await stepCount(id)).toBe(1)
+  })
+
+  it("refuses a seq or version past int4 and a seq used twice in one batch with 400", async () => {
+    const id = await newCv()
+    const { doc } = await stored(id)
+    const [step] = typeName(doc, "Linh")
+    for (const body of [
+      { version: 0, clientId: "tab-a", steps: [{ seq: 3_000_000_000, step }] },
+      { version: 3_000_000_000, clientId: "tab-a", steps: [{ seq: 0, step }] },
+      {
+        version: 0,
+        clientId: "tab-a",
+        steps: [
+          { seq: 1, step },
+          { seq: 1, step },
+        ],
+      },
+    ]) {
+      const res = await post(id, body)
+      expect(res.status).toBe(400)
+      expect(await res.json()).toMatchObject({ code: "schema" })
+    }
+    expect(await stepCount(id)).toBe(0)
+  })
+
+  it("takes a two-page CV typed as 1,000 steps with its whole text, and refuses past 1 MiB", async () => {
+    const id = await newCv()
+    let { doc } = await stored(id)
+    const steps: unknown[] = []
+    for (let i = 0; i < 1000; i++) {
+      const tr = new Transform(doc).insert(
+        2 + doc.child(0).child(0).content.size,
+        cvSchema.text("Linh Nguyen "),
+      )
+      steps.push(tr.steps[0]!.toJSON())
+      doc = tr.doc
+    }
+    const typed = { ...batch(0, "tab-a", steps), doc: doc.toJSON() }
+    const bytes = JSON.stringify(typed).length
+    expect(bytes).toBeLessThan(MAX_STEP_BATCH_BYTES / 2)
+    expect((await post(id, typed)).status).toBe(200)
+
+    const huge = JSON.stringify({
+      ...batch(1000, "tab-a", [], 1000),
+      doc: "x".repeat(MAX_STEP_BATCH_BYTES),
+    })
+    const res = await post(id, huge)
+    expect(res.status).toBe(413)
+    expect(await res.json()).toEqual({ code: "too_large" })
+    expect(await stepCount(id)).toBe(1000)
   })
 })

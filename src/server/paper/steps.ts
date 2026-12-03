@@ -1,4 +1,5 @@
-import { and, asc, eq, gt, isNull } from "drizzle-orm"
+import { isDeepStrictEqual } from "node:util"
+import { and, asc, eq, gt, inArray, isNull } from "drizzle-orm"
 import type { Node, Schema } from "prosemirror-model"
 import {
   AddMarkStep,
@@ -18,14 +19,21 @@ import type { Db } from "../db/client.ts"
 import { paperSteps, papers } from "../db/schema/paper.ts"
 import { saveRecoverySnapshot, snapshotIfDue } from "./snapshot.ts"
 
+/** `version` and `seq` are int4 columns. */
+const INT4_MAX = 2_147_483_647
+const Int4 = z.number().int().nonnegative().max(INT4_MAX)
+
 /** What a tab posts every 300 to 500 ms: its confirmed version and the steps it made since. */
 export const StepBatch = z.strictObject({
-  version: z.number().int().nonnegative(),
+  version: Int4,
   clientId: z.string().min(1).max(64),
   steps: z
-    .array(z.strictObject({ seq: z.number().int().nonnegative(), step: z.unknown() }))
+    .array(z.strictObject({ seq: Int4, step: z.unknown() }))
     .min(1)
-    .max(1000),
+    .max(1000)
+    .refine((steps) => new Set(steps.map((s) => s.seq)).size === steps.length, {
+      message: "Each step needs its own seq.",
+    }),
   /** The tab's whole text, kept as a recovery snapshot if the answer is `gap`. */
   doc: z.unknown().optional(),
 })
@@ -107,7 +115,7 @@ export async function appendSteps(
   paperId: PaperId,
   batch: StepBatch,
   now: Date,
-): Promise<Result<AppendAnswer, "not_found" | "ahead">> {
+): Promise<Result<AppendAnswer, "not_found" | "ahead" | "seq_reused">> {
   return db.transaction(async (tx) => {
     const [paper] = await tx
       .select({
@@ -122,6 +130,11 @@ export async function appendSteps(
       .for("update")
     if (!paper) return err("not_found")
     const current = paper.docVersion
+
+    const retry = await matchRetry(tx, paperId, batch)
+    if (retry === "differs") return err("seq_reused")
+    if (retry === "same")
+      return ok({ status: "accepted", version: batch.version + batch.steps.length })
 
     if (batch.version !== current) {
       const missing = await stepsAfter(tx, paperId, batch.version, current)
@@ -168,6 +181,39 @@ export async function appendSteps(
     )
     return ok({ status: "accepted", version })
   })
+}
+
+/**
+ * A batch whose `(clientId, seq)` pairs are already stored is a retry. It matches when every
+ * step was stored at the version the batch put it at, with the same JSON, so the first answer
+ * can be given again. Any other reuse is a different batch under used seqs.
+ */
+async function matchRetry(
+  db: Db,
+  paperId: string,
+  batch: StepBatch,
+): Promise<"new" | "same" | "differs"> {
+  const rows = await db
+    .select({ version: paperSteps.version, seq: paperSteps.seq, step: paperSteps.step })
+    .from(paperSteps)
+    .where(
+      and(
+        eq(paperSteps.paperId, paperId),
+        eq(paperSteps.clientId, batch.clientId),
+        inArray(
+          paperSteps.seq,
+          batch.steps.map((s) => s.seq),
+        ),
+      ),
+    )
+  if (rows.length === 0) return "new"
+  if (rows.length !== batch.steps.length) return "differs"
+  const bySeq = new Map(rows.map((r) => [r.seq, r]))
+  const same = batch.steps.every((s, i) => {
+    const row = bySeq.get(s.seq)
+    return row?.version === batch.version + i + 1 && isDeepStrictEqual(row.step, s.step)
+  })
+  return same ? "same" : "differs"
 }
 
 function applyStep(doc: Node, schema: Schema, json: unknown): Result<Node, StepRefusal> {
