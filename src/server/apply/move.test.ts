@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { Actor } from "../../domain/change/index.ts"
 import { type CommandId, UserId } from "../../domain/ids.ts"
@@ -24,9 +24,9 @@ beforeAll(async () => {
 })
 afterAll(() => database.close())
 
-async function send(name: string, input: unknown) {
+async function send(name: string, input: unknown, actor: Actor = person) {
   const body = { commandId: crypto.randomUUID() as CommandId, input }
-  const res = await dispatch(database.db, name, body, person, systemClock())
+  const res = await dispatch(database.db, name, body, actor, systemClock())
   if (!res.ok) return res
   return { ok: true as const, ...res.value.response }
 }
@@ -88,6 +88,35 @@ describe("job.move through the dispatcher", () => {
       .from(paperSnapshots)
       .where(eq(paperSnapshots.paperId, paperId))
     expect(again).toHaveLength(1)
+  })
+
+  it("refuses a sent CV that is not a live Paper of this person's, and writes nothing", async () => {
+    const other: Actor = { kind: "person", userId: UserId.parse(crypto.randomUUID()) }
+    const foreign = await send("paper.create", { kind: "cv", title: "Someone else's CV" }, other)
+    const deleted = await send("paper.create", { kind: "cv", title: "Old CV" })
+    if (!foreign.ok || !deleted.ok) throw new Error("paper.create refused")
+    const deletedId = (deleted.result as { paperId: string }).paperId
+    await send("paper.delete", { paperId: deletedId })
+    const jobId = await newJob()
+
+    for (const sentPaperId of [
+      (foreign.result as { paperId: string }).paperId,
+      deletedId,
+      crypto.randomUUID(),
+    ]) {
+      const refused = await send("job.move", {
+        jobId,
+        entry: { to: "applied", application: { appliedOn: today, sentPaperId } },
+      })
+      expect(refused).toEqual({ ok: false, error: { code: "not_found" } })
+      const [job] = await database.db.select().from(jobs).where(eq(jobs.id, jobId))
+      expect(job).toMatchObject({ stage: "maybe", sentPaperId: null, sentSnapshotId: null })
+      const frozen = await database.db
+        .select({ id: paperSnapshots.id })
+        .from(paperSnapshots)
+        .where(and(eq(paperSnapshots.paperId, sentPaperId), eq(paperSnapshots.kind, "sent")))
+      expect(frozen).toEqual([])
+    }
   })
 
   it("undoes a close, and refuses once a second move followed", async () => {

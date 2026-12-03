@@ -1,8 +1,9 @@
 import { type SQLWrapper, and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import { z } from "zod"
+import { jobMove } from "../../domain/apply/commands/job-move.ts"
 import { type Job, jobAggregate } from "../../domain/apply/job.ts"
-import { CloseReason, NOT_NOW_WHY, StageId } from "../../domain/apply/stages.ts"
+import { CloseReason, NOT_NOW_WHY, STAGE, StageId } from "../../domain/apply/stages.ts"
 import type { CommandId } from "../../domain/ids.ts"
 import { Instant, LocalDate, dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { jobInterviews, jobSteps, jobs } from "../db/schema/apply.ts"
@@ -116,6 +117,21 @@ export const jobRepository: Repository<Job> = {
         ),
       ]),
     )
+  },
+  /** A move to Applied freezes its sent CV, so that CV must be a live Paper of this person's. */
+  async refuse(tx, command, input) {
+    if (command !== jobMove.name) return null
+    const { entry } = jobMove.input.parse(input)
+    if (entry.to !== STAGE.applied || entry.application === "keep") return null
+    const { sentPaperId } = entry.application
+    if (!sentPaperId) return null
+    const [paper] = await tx.db
+      .select({ id: papers.id })
+      .from(papers)
+      .where(
+        and(eq(papers.id, sentPaperId), eq(papers.userId, tx.userId), isNull(papers.deletedAt)),
+      )
+    return paper ? null : { code: "not_found" }
   },
   writes(tx, before, next) {
     return [...next.values()].flatMap((row) => {
