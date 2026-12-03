@@ -49,12 +49,37 @@ async function store(mode: IDBTransactionMode): Promise<IDBObjectStore> {
   return (await database()).transaction(STORE, mode).objectStore(STORE)
 }
 
+/**
+ * The base document is stored as a JSON string, serialized once per base: cloning a string
+ * into IndexedDB is a copy, while cloning the document's objects walks the whole tree on
+ * every save.
+ */
+const docText = new WeakMap<object, string>()
+function serialized(doc: PaperDocJson): string {
+  let text = docText.get(doc)
+  if (text === undefined) {
+    text = JSON.stringify(doc)
+    docText.set(doc, text)
+  }
+  return text
+}
+
+type StoredRecord = Omit<PendingRecord, "doc"> & { readonly doc: PaperDocJson | string }
+
 export const indexedDbStore: PendingStore = {
   async list(paperId) {
-    return request((await store("readonly")).index("paperId").getAll(paperId))
+    const stored: StoredRecord[] = await request(
+      (await store("readonly")).index("paperId").getAll(paperId),
+    )
+    return stored.map((r) =>
+      typeof r.doc === "string"
+        ? { ...r, doc: JSON.parse(r.doc) as PaperDocJson }
+        : (r as PendingRecord),
+    )
   },
   async save(record) {
-    await request((await store("readwrite")).put(record))
+    const stored: StoredRecord = { ...record, doc: serialized(record.doc) }
+    await request((await store("readwrite")).put(stored))
   },
   async remove(paperId, clientId) {
     await request((await store("readwrite")).delete([paperId, clientId]))

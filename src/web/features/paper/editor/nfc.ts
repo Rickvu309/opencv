@@ -24,12 +24,16 @@ export function cleanPastedSlice(slice: Slice, schema: Schema): Slice {
   return new Slice(walk(slice.content), slice.openStart, slice.openEnd)
 }
 
+/** Nodes already known to be NFC. Nodes are immutable, so a typed letter checks one path. */
+const nfcNodes = new WeakSet<Node>()
+
 export function docIsNfc(doc: Node): boolean {
-  let nfc = true
-  doc.descendants((node) => {
-    if (node.isText && !isNfc(node.text!)) nfc = false
-    return nfc
+  if (nfcNodes.has(doc)) return true
+  let nfc = doc.isText ? isNfc(doc.text!) : true
+  doc.forEach((child) => {
+    if (nfc && !docIsNfc(child)) nfc = false
   })
+  if (nfc) nfcNodes.add(doc)
   return nfc
 }
 
