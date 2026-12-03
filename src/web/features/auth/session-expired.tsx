@@ -70,6 +70,7 @@ export function SessionExpired() {
   const location = useRouterState({ select: (s) => s.location })
   const onAppScreen = !isAuthPath(location.pathname) && location.pathname !== "/"
   const expired = useSessionExpired()
+  // Google is offered only to a person whose account has a Google link (OC-04 F4).
   const [google, setGoogle] = useState<GoogleProvider>(null)
   const [busy, setBusy] = useState(false)
   useSessionWatch(onAppScreen && !expired)
@@ -115,7 +116,7 @@ export function SessionExpired() {
           <BaseDialog.Description className="mt-1.5 text-14 text-ink-secondary">
             Log in again. Your work is saved.
           </BaseDialog.Description>
-          {last && google && (
+          {last?.google && google && (
             <Button
               variant="outline"
               size="lg"
