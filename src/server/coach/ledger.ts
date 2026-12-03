@@ -101,8 +101,10 @@ type Hold =
 
 /**
  * Reserves a call's worst-case cost, capped at the per-run ceiling, under the person's
- * `user_clock` lock. A call starts only while this week's spend plus every live hold is under
- * the limit, so parallel calls can pass the limit by at most one hold.
+ * `user_clock` lock. A call starts while this week's spend is under the limit and spend plus
+ * every live hold plus its own stays within the limit plus one per-run ceiling. Each call costs
+ * at most its hold, so spend never passes the limit by more than one ceiling, and calls in flight
+ * never refuse a person far below the limit.
  */
 async function hold(
   db: Db,
@@ -118,16 +120,16 @@ async function hold(
       .where(eq(userClock.userId, userId))
     const holds = liveHolds(clock, now)
     const held = Object.values(holds).reduce((sum, h) => sum + h.micros, 0)
-    const planId = await planFor(tx.db, userId)
+    const plan = PLANS[await planFor(tx.db, userId)]
     const spent = await spentSince(tx.db, userId, week.start)
-    if (weeklyUsage(planId, spent + held, week).reached) {
+    const micros = Math.min(plan.perRunCeilingMicros, worstCase ?? Number.POSITIVE_INFINITY)
+    if (
+      spent >= plan.weeklyLimitMicros ||
+      spent + held + micros > plan.weeklyLimitMicros + plan.perRunCeilingMicros
+    ) {
       return { kind: "limit_reached", resetsAt: week.end }
     }
     const id = crypto.randomUUID()
-    const micros = Math.min(
-      PLANS[planId].perRunCeilingMicros,
-      worstCase ?? Number.POSITIVE_INFINITY,
-    )
     const until = new Date(dateFromInstant(now).getTime() + HOLD_LEASE_MS).toISOString()
     await tx.db
       .update(userClock)
