@@ -6,16 +6,16 @@ Every step has a **Command** and a **Check**. Do not start a step until the prev
 
 ## What the scripts do
 
-| Script                               | Reads                                                       | Writes                                                                                                                        |
-| ------------------------------------ | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/cutover/count.mjs`          | the old database, in read-only transactions                 | the counts, as JSON and into the block below                                                                                  |
-| `scripts/cutover/export-v1.mjs`      | the old database, in one read-only repeatable-read snapshot | NDJSON files and a hashed `manifest.json`. With `--freeze` it first makes the old database refuse writes (see step 3)         |
-| `scripts/cutover/convert-papers.mjs` | an export                                                   | nothing; `--check` reports what conversion drops and any Paper whose text would change                                        |
-| `scripts/cutover/import-v1.mjs`      | an export                                                   | the new database: one account per email, Papers, jobs, checklist steps, interview rounds, Favorites. A second run adds no row |
+| Script                               | Reads                                                       | Writes                                                                                                                                                                                                 |
+| ------------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/cutover/count.mjs`          | the old database, in read-only transactions                 | the counts, as JSON and into the block below                                                                                                                                                           |
+| `scripts/cutover/export-v1.mjs`      | the old database, in one read-only repeatable-read snapshot | NDJSON files and a hashed `manifest.json`. With `--freeze` it first makes the old database refuse writes (see step 3)                                                                                  |
+| `scripts/cutover/convert-papers.mjs` | an export                                                   | nothing; `--check` reports what conversion drops and any Paper whose text would change                                                                                                                 |
+| `scripts/cutover/import-v1.mjs`      | an export                                                   | the new database: one account per email, Papers, jobs, checklist steps, interview rounds, Favorites. A second run adds no row. Papers it cannot replay go to `replay-failed.json` in the export folder |
 
 Mapping, so nobody is surprised afterwards:
 
-- **Accounts** by email, lowercased. Accounts whose emails differ only in case merge into one. Name, time zone (an invalid one becomes `Asia/Ho_Chi_Minh`), start page (`inbox` becomes Apply), notification choices and Google avatar carry over; plan is `free`. Google log-in links to the account by its verified email, so no OAuth tokens are copied. Sessions are not copied, so everyone logs in once.
+- **Accounts** by email, in NFC, trimmed and lowercased, the way the new log-in reads an address (`scripts/cutover/common.mjs`, which `count.mjs` uses too). Accounts whose emails differ only in case, surrounding whitespace or Unicode form merge into one. The new log-in refuses addresses that are not ASCII, so such a person logs in with Google. Name, time zone (an invalid one becomes `Asia/Ho_Chi_Minh`), start page (`inbox` becomes Apply), notification choices and Google avatar carry over; plan is `free`. Google log-in links to the account by its verified email, so no OAuth tokens are copied. Sessions are not copied, so everyone logs in once.
 - **Jobs**: `saved` lands in **Maybe?**; `applied`, `interview`, `offer` and `closed` keep their stage. Applied jobs get `applied on` = their last update and a follow-up 7 days later; closed jobs get `closed on` = their last update. Role, company, deadline, link, CV, checklist (as steps), interview time (as round 1) and the star (as a Favorite) carry over. Location and recruiter go into the note. The posting text and the letter link are not carried. Each job's last activity is the import, so the quiet sweep does not move old jobs to Not now on the first visit.
 - **Papers** are the old app's head: the stored snapshot with the change log replayed. The converter keeps every character in order, as NFC: a leading title becomes the CV's name, the next block the contact line, each heading a section, each subheading an entry ("Company⇥2022 - 2024" becomes title and date), lists stay lists. Tables become one paragraph per row, cells separated by a tab. Images, dividers, page breaks and color, font and size marks have no place in the new schema and are dropped; `convert-papers --check` counts them. A Paper the structured mapping cannot express becomes plain paragraphs. The old app keeps the originals at `old.opencv.me` for 30 days.
 
@@ -38,12 +38,14 @@ Not counted yet. Run step 1.
   ```sh
   git clone https://github.com/Rickvu309/opencv && cd opencv && git checkout <release tag>
   corepack pnpm install --frozen-lockfile
-  export V1_DATABASE_URL='<live project opencv, Postgres, Variables, DATABASE_PUBLIC_URL>'
-  export DATABASE_URL='<new production Postgres, Variables, DATABASE_PUBLIC_URL>'
+  export V1_DATABASE_URL='<live project opencv, Postgres, Variables, DATABASE_PUBLIC_URL>?sslmode=require'
+  export DATABASE_URL='<new production Postgres, Variables, DATABASE_PUBLIC_URL>?sslmode=require'
   mkdir -p ~/opencv-cutover && chmod 700 ~/opencv-cutover
   ```
 
-- Check: `node --version` prints `v26.13.1`, and `psql "$V1_DATABASE_URL" -Atc 'select 1'` and `psql "$DATABASE_URL" -Atc 'select 1'` both print `1`.
+  **TLS is required.** These URLs carry the database password and every person's data across the internet. The scripts refuse any host other than `localhost`, `127.0.0.1`, `::1` or a Docker service name unless the URL has `sslmode=require`, `verify-ca` or `verify-full`, and say so before they connect. `require` encrypts without checking the certificate, which is what Railway's self-signed Postgres certificate allows; if you have the CA, use `sslmode=verify-full&sslrootcert=<file>`. The modes mean what they mean in `psql`, so the same URL works in both. If a URL already has a `?`, append with `&`.
+
+- Check: `node --version` prints `v26.13.1`; `psql "$V1_DATABASE_URL" -Atc 'select ssl from pg_stat_ssl where pid = pg_backend_pid()'` and the same for `"$DATABASE_URL"` both print `t`; and `node scripts/cutover/count.mjs --db "${V1_DATABASE_URL%%\?*}"` (the URL without `sslmode`) stops with "refusing to connect ... without TLS".
 
 The export holds real people's data. Keep it in `~/opencv-cutover` only, never in the repo, a chat or a log, and delete it when the 30 days end (step 10).
 
@@ -52,20 +54,32 @@ The export holds real people's data. Keep it in `~/opencv-cutover` only, never i
 - Command: `node scripts/cutover/count.mjs --db "$V1_DATABASE_URL" --runbook docs/runbook-cutover.md`
 - Check: the [Counts](#counts) block shows the numbers and the JSON line's `ms` is printed. "Papers and jobs with no account" should be 0 and 0; any others are not imported. Do not commit the filled block: it holds production numbers.
 
-**2. Rehearse and time it.** This applies the perf rule to the real counts. The write freeze lasts from step 3 to the end of step 7, so it must stay under 30 minutes.
+**2. Rehearse and time it.** This applies the perf rule to the real counts. The write freeze lasts from step 3 until DNS serves the new app in step 8, and it covers two import runs (step 5), so it must stay under 30 minutes.
+
+The rehearsal runs in its own **empty** Railway environment in `opencv-v2`, with its own test keys. Never duplicate production (or any environment with real keys) for it: duplicating copies every variable, so the throwaway app would hold the live Resend, Anthropic, Google and R2 keys and could mail or bill real people.
 
 - Command:
 
   ```sh
+  # An empty environment: no --duplicate, so no variable is copied.
+  railway environment new cutover-rehearsal
+  railway environment cutover-rehearsal
+  railway add --database postgres
+  railway add --service rehearsal-web --repo Rickvu309/opencv --branch production \
+    --variables "DEPLOY_ENV=staging" --variables 'DATABASE_URL=${{Postgres.DATABASE_URL}}' \
+    --variables "AUTH_SECRET=$(openssl rand -base64 32)" --variables "COACH_RUNTIME=fake" \
+    --variables "MAIL_TRANSPORT=log" --variables "ALLOW_LOG_MAIL=true" --variables "TRUST_PROXY=railway"
+  railway domain --service rehearsal-web    # the rehearsal domain for the health check
+  # Wait for the deployment to turn Active, so the migrations ran, then:
+  export REHEARSAL_DATABASE_URL='<cutover-rehearsal Postgres, Variables, DATABASE_PUBLIC_URL>?sslmode=require'
+
   node scripts/cutover/export-v1.mjs --db "$V1_DATABASE_URL" --out ~/opencv-cutover/rehearsal
   node scripts/cutover/convert-papers.mjs --check ~/opencv-cutover/rehearsal
-  # A throwaway database: a new Railway environment duplicated from production (as in
-  # runbook.md "Restore into a new environment"), with the app deployed once so its
-  # migrations ran. Never the production database.
-  time node scripts/cutover/import-v1.mjs --in ~/opencv-cutover/rehearsal --db "$REHEARSAL_DATABASE_URL"
+  node scripts/cutover/import-v1.mjs --in ~/opencv-cutover/rehearsal --db "$REHEARSAL_DATABASE_URL"
   ```
 
-- Check: export without `--freeze` is read-only and prints `"frozen":false`. `--check` prints `"replayFailed":0,"textLost":0` and exits 0. The import prints `replayFailed: []`, exits 0, and its `people`, `papers` and `jobs` equal the counts (less any orphans). Projected freeze = export `ms` + import `ms` + 15 minutes for steps 5 to 7. **Stop if it is over 30 minutes**: rerun the import with `--concurrency 8`, or from a machine closer to Singapore, and time it again. Each person costs about 14 round trips, so import time is about `people × 14 × RTT / concurrency` plus `rows / 2,300` per second. Then delete the throwaway environment and `~/opencv-cutover/rehearsal`.
+- Check, before the import: `railway variables --kv --environment cutover-rehearsal --service rehearsal-web | cut -d= -f1 | sort` lists exactly `ALLOW_LOG_MAIL AUTH_SECRET COACH_RUNTIME DATABASE_URL DEPLOY_ENV MAIL_TRANSPORT TRUST_PROXY` (plus Railway's own `RAILWAY_*`), with `COACH_RUNTIME=fake` and `MAIL_TRANSPORT=log`, and **none** of `ANTHROPIC_API_KEY`, `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `R2_*`, `SENTRY_DSN`, `POSTHOG_*`, `LANGFUSE_*`. Its `AUTH_SECRET` is not production's or staging's. `curl -fsS https://<rehearsal railway domain>/health` prints `ok`. If any production secret shows up, delete the environment and start again.
+- Check, after: export without `--freeze` is read-only and prints `"frozen":false`. `--check` prints `"replayFailed":0,"textLost":0` and exits 0. The import prints `replayFailed: []`, exits 0, and its `people`, `papers` and `jobs` equal the counts (less any orphans). Its `freeze` field is the projected write freeze: export `ms` (from `manifest.json`) + **2 ×** the import `ms` (step 5 runs it twice) + 20 minutes for steps 4 and 6 to 8, DNS propagation included. **Stop if `freeze.overLimit` is `true`** (over 30 minutes): rerun the import with `--concurrency 8`, or from a machine closer to Singapore, and time it again. Each person costs about 14 round trips, so one import run is about `people × 14 × RTT / concurrency` plus `rows / 2,300` per second. Then delete the environment (`railway environment delete cutover-rehearsal`) and `~/opencv-cutover/rehearsal`.
 
 **3a. The production service.** Production runs in Railway project `opencv-v2`, environment `production`, service `web`, deploying the `production` branch that `.github/workflows/release.yml` moves on a `v*` tag. Service settings as in [runbook.md](runbook.md#services). Variables:
 
@@ -112,6 +126,8 @@ Do **not** run it with `--branch main` now: `main` is the new app, and it would 
 
 - Command: `node scripts/cutover/convert-papers.mjs --check ~/opencv-cutover/export`
 - Check: `"replayFailed":0,"textLost":0`, exit 0, and `manifest.json`'s `users`, `papers` and `jobs` equal the [Counts](#counts).
+- If `textLost` is above 0: stop. The import refuses a Paper whose text would change and stops there. Lift the freeze (Rollback, step 3) and fix the converter before another window.
+- If `replayFailed` is above 0 and `textLost` is 0: go on. The import brings in everyone and everything else, and lists those Papers in `~/opencv-cutover/export/replay-failed.json`. Their owners still read them at `old.opencv.me`. Bring them in after the window with [step 5b](#5b-papers-the-import-could-not-replay).
 
 **5. Import into production.** The production app has booted once on its database (step 3a), so the schema exists.
 
@@ -122,13 +138,27 @@ Do **not** run it with `--branch main` now: `main` is the new app, and it would 
   node scripts/cutover/import-v1.mjs --in ~/opencv-cutover/export --db "$DATABASE_URL"
   ```
 
-- Check: the first run exits 0 with `replayFailed: []`, and its `people`, `papers` and `jobs` equal the counts (less orphans). The second prints `"changedRows":0`. Then compare both sides:
+- Check: the first run exits 0 with `replayFailed: []`, and its `people`, `papers` and `jobs` equal the counts (less orphans). The second prints `"changedRows":0`. If step 4 allowed `replayFailed` above 0, both runs exit 1, list the same Paper ids in `~/opencv-cutover/export/replay-failed.json`, and `papers` is short by that many; everything else must match. Then compare both sides:
 
   ```sh
   psql "$DATABASE_URL" -Atc "select count(*) from \"user\"; select count(*) from papers; select stage, count(*) from jobs group by 1 order by 1"
   ```
 
   Users equal "People", papers equal "Papers", `maybe` equals the old `saved`, and each other stage equals its old count.
+
+**5b. Papers the import could not replay.** Only when `replay-failed.json` is not `[]`. Do it after the window; the freeze does not wait for it.
+
+- Command, once a converter fix has merged and you have checked out its release tag:
+
+  ```sh
+  cat ~/opencv-cutover/export/replay-failed.json          # the Paper ids, old owners and errors
+  node scripts/cutover/convert-papers.mjs --check ~/opencv-cutover/export
+  node scripts/cutover/import-v1.mjs --in ~/opencv-cutover/export --db "$DATABASE_URL" \
+    --only ~/opencv-cutover/export/replay-failed.json
+  ```
+
+  `--only` imports just the listed Papers, from the same export, into their owners' existing accounts, makes them the CV of the jobs that pointed at them (where the job has no CV yet) and adds their Favorites. It creates no account and touches no job, step or other Paper, so nothing people did on the new app since the cutover changes.
+- Check: `--check` prints `"replayFailed":0`; the import exits 0, prints `replayFailed: []` and `inserted.papers` equal to the number of listed Papers, and rewrites `replay-failed.json` to `[]`. Running the same command again prints `"changedRows":0`. `psql "$DATABASE_URL" -Atc "select count(*) from papers where id = any('{<ids>}')"` equals the number of listed Papers.
 
 **6. Smoke-test on the production Railway domain.** The app's log-in is bound to `APP_URL`, so the full log-in test comes after DNS (step 8). Here, check the service and one known account.
 
@@ -207,7 +237,7 @@ node scripts/cutover/seed-v1.mjs --db postgres://v1:v1@127.0.0.1:22192/opencv_v1
 node scripts/cutover/count.mjs --db "$OLD"
 node scripts/cutover/export-v1.mjs --db "$OLD" --out ~/tmp/oc19-export --freeze
 node scripts/cutover/convert-papers.mjs --check ~/tmp/oc19-export
-node scripts/cutover/import-v1.mjs --in ~/tmp/oc19-export --db "$NEW"   # twice
+node scripts/cutover/import-v1.mjs --in ~/tmp/oc19-export --db "$NEW"   # twice; local URLs need no sslmode
 pnpm dev-login person-00000@example.test --url http://localhost:$PORT
 ```
 
@@ -215,9 +245,9 @@ The seed makes fake people at `@example.test` (one pair differing only in case, 
 
 Measured on 2026-12-04 (local Postgres 17 containers on an 8-core arm64 machine, no network latency), 1,999 people, 3,022 Papers, 7,907 jobs, 7,870 checklist items:
 
-| Run | `count.mjs` | Freeze and export | Import (rows written) | Second import | Freeze window |
-| --- | ----------- | ----------------- | --------------------- | ------------- | ------------- |
-| A   | 59 ms       | 0.66 s            | 11.2 s (26,170)       | 7.5 s, 0 rows | 11.9 s        |
-| B   | 64 ms       | 0.66 s            | 10.9 s (26,170)       | 7.6 s, 0 rows | 11.6 s        |
+| Run | `count.mjs` | Freeze and export | Import (rows written) | Second import | Freeze window, both imports | Import's `freeze` projection |
+| --- | ----------- | ----------------- | --------------------- | ------------- | --------------------------- | ---------------------------- |
+| A   | 73 ms       | 0.64 s            | 11.1 s (26,170)       | 7.5 s, 0 rows | 19.3 s                      | 20.4 min, not over the limit |
+| B   | 68 ms       | 0.66 s            | 11.6 s (26,170)       | 7.7 s, 0 rows | 20.0 s                      | 20.4 min, not over the limit |
 
-About 2,350 rows a second. At that rate a 30-minute freeze holds about 3 million source rows; over a real network the round trips dominate, which step 2 measures.
+About 2,300 rows a second per import, and about 1,050 source rows a second across the whole window with both imports. The projection reserves 20 minutes for the steps done by hand, which leaves 10 minutes of machine time: about 600,000 source rows at this rate. Over a real network the round trips dominate, which step 2 measures.
