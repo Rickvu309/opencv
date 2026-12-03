@@ -1,5 +1,5 @@
 // Logs an email in through the real code path and prints the session cookie.
-// It reads the code from /api/dev/outbox, which exists only with MAIL_TRANSPORT=log.
+// It reads the code from /api/dev/outbox, which exists only locally and on previews with MAIL_TRANSPORT=log.
 const args = process.argv.slice(2)
 const email = args
   .find((arg) => !arg.startsWith("--"))
@@ -42,7 +42,7 @@ if (!sent.ok && sent.status !== 429) {
 }
 const outbox = await call(`/api/dev/outbox?to=${encodeURIComponent(email)}`)
 if (!outbox.ok) {
-  console.error("no outbox: the server must run with MAIL_TRANSPORT=log outside production")
+  console.error("no outbox: the server must run locally or on a preview with MAIL_TRANSPORT=log")
   process.exit(1)
 }
 const [mail] = await outbox.json()

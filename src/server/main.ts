@@ -3,7 +3,7 @@ import { serve } from "@hono/node-server"
 import { createApp } from "./app.ts"
 import { createAuth } from "./auth.ts"
 import { openDatabase } from "./db/client.ts"
-import { parseEnv } from "./env.ts"
+import { parseEnv, servesDevRoutes } from "./env.ts"
 import { logMailer, resendMailer } from "./mail.ts"
 import { startPulseHub } from "./pulse.ts"
 import { devWeb, prodWeb } from "./web.ts"
@@ -37,6 +37,7 @@ const auth = createAuth({
       ? { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET }
       : undefined,
   mockOidc: env.MOCK_OIDC,
+  devRoutes: servesDevRoutes(env),
 })
 
 const dev = production ? null : await devWeb()

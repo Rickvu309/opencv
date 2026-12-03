@@ -51,6 +51,8 @@ export type AuthConfig = {
   secret?: string
   google?: { clientId: string; clientSecret: string }
   mockOidc?: boolean
+  /** Mount /api/dev/*. Only local and preview servers do. */
+  devRoutes?: boolean
   now?: () => Date
 }
 
@@ -397,7 +399,7 @@ export function createAuth(config: AuthConfig) {
     return c.json({ startPath: startPath(u.startPage) })
   })
 
-  const outbox = config.mailer.outbox
+  const outbox = config.devRoutes ? config.mailer.outbox : null
   if (outbox) {
     routes.get("/dev/outbox", (c) => {
       const to = c.req.query("to")?.toLowerCase()
@@ -405,7 +407,7 @@ export function createAuth(config: AuthConfig) {
       return c.json(mail.map((m) => ({ ...m, code: /\b(\d{6})\b/.exec(m.subject)?.[1] ?? null })))
     })
   }
-  if (config.mockOidc) routes.route("/dev/oidc", mockOidcRoutes({ secret, appUrl: config.appUrl }))
+  if (config.devRoutes && config.mockOidc) routes.route("/dev/oidc", mockOidcRoutes({ secret, appUrl: config.appUrl }))
 
   return { better, routes, identify, googleProvider }
 }

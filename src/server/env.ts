@@ -26,8 +26,10 @@ const schema = z.object({
   GOOGLE_CLIENT_SECRET: optional,
   /** Serve a mock OIDC provider behind "Continue with Google", for previews and lanes. */
   MOCK_OIDC: flag,
-  /** `log` prints mail and keeps it readable at /api/dev/outbox. */
+  /** `log` prints mail and, locally and on previews, keeps it readable at /api/dev/outbox. */
   MAIL_TRANSPORT: z.enum(["log", "resend"]).default("log"),
+  /** Accept `log` mail on staging, which has no Resend key yet. Codes then appear in the logs. */
+  ALLOW_LOG_MAIL: flag,
   RESEND_API_KEY: optional,
   MAIL_FROM: z.string().default("opencv <login@mail.opencv.me>"),
 })
@@ -48,6 +50,10 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
       "DATABASE_URL is missing, PGlite is for development and tests only",
     deployed && env.MOCK_OIDC && "MOCK_OIDC is on",
     deployed && !env.AUTH_SECRET && "AUTH_SECRET is missing",
+    env.DEPLOY_ENV === "staging" &&
+      env.MAIL_TRANSPORT === "log" &&
+      !env.ALLOW_LOG_MAIL &&
+      "MAIL_TRANSPORT is log and ALLOW_LOG_MAIL is not true",
     env.DEPLOY_ENV === "production" &&
       env.MAIL_TRANSPORT !== "resend" &&
       "MAIL_TRANSPORT is not resend",
@@ -60,4 +66,9 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
     throw new Error(`refusing to start in ${env.DEPLOY_ENV}: ${problems.join(", ")}`)
   }
   return env
+}
+
+/** The outbox and the mock provider let anyone log in as anyone, so deployed servers never mount them. */
+export function servesDevRoutes(env: Env): boolean {
+  return env.DEPLOY_ENV === "local" || env.DEPLOY_ENV === "preview"
 }

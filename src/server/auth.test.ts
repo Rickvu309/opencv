@@ -23,6 +23,7 @@ beforeAll(async () => {
     mailer,
     appUrl: APP_URL,
     mockOidc: true,
+    devRoutes: true,
     now: () => at(offset),
   })
   app = createApp({
@@ -288,5 +289,26 @@ describe("the routes of Better Auth", () => {
     await person.post("/api/login/verify", { email, code: lastCode(email) })
     expect((await person.post("/api/auth/sign-out", {})).status).toBe(200)
     expect((await person.request("/api/me")).status).toBe(401)
+  })
+})
+
+describe("the dev routes", () => {
+  it("are not served outside local and preview, even with log mail and the mock provider", async () => {
+    const closed = createAuth({
+      db: database.db,
+      mailer: logMailer(() => undefined),
+      appUrl: APP_URL,
+      mockOidc: true,
+      devRoutes: false,
+    })
+    const closedApp = createApp({
+      web: { shell: async () => "", assets: (_c, next) => next() },
+      auth: closed.routes,
+    })
+    for (const path of ["/api/dev/outbox", "/api/dev/oidc/authorize"]) {
+      expect((await closedApp.request(new URL(path, APP_URL).toString())).status).toBe(404)
+    }
+    const open = await app.request(new URL("/api/dev/outbox", APP_URL).toString())
+    expect(open.status).toBe(200)
   })
 })

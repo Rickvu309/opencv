@@ -28,7 +28,7 @@ With no `.env`, `pnpm dev` runs on PGlite in `.data/pglite` and serves on port 8
 
 ## Logging in locally
 
-With `MAIL_TRANSPORT=log` (the default outside production) the server prints each email it would send and keeps it at `/api/dev/outbox`. `pnpm dev-login linh@example.test` reads the code from there. `MOCK_OIDC=true` puts a mock OIDC provider behind "Continue with Google", because Google allows no wildcard redirect URIs on previews. `DEPLOY_ENV=production` refuses to start with either switch on.
+With `MAIL_TRANSPORT=log` (the default) the server prints each email it would send. Locally and on previews (`DEPLOY_ENV=local` or `preview`) it also keeps them at `/api/dev/outbox`; staging and production never mount `/api/dev/*`, and staging accepts `log` mail only with `ALLOW_LOG_MAIL=true`. `pnpm dev-login linh@example.test` reads the code from there. `MOCK_OIDC=true` puts a mock OIDC provider behind "Continue with Google", because Google allows no wildcard redirect URIs on previews. `DEPLOY_ENV=production` refuses to start with either switch on.
 
 ## End to end
 

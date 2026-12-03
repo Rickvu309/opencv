@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { parseEnv } from "./env.ts"
+import { parseEnv, servesDevRoutes } from "./env.ts"
 
 const production = {
   NODE_ENV: "production",
@@ -41,5 +41,28 @@ describe("parseEnv", () => {
     })
     expect(env.MAIL_TRANSPORT).toBe("log")
     expect(env.MOCK_OIDC).toBe(true)
+  })
+
+  it("refuses log mail on staging unless ALLOW_LOG_MAIL says it is meant", () => {
+    const staging = { ...production, DEPLOY_ENV: "staging", MAIL_TRANSPORT: "log" }
+    expect(() => parseEnv(staging)).toThrow(/MAIL_TRANSPORT is log/)
+    expect(() => parseEnv({ ...staging, MAIL_TRANSPORT: undefined })).toThrow(/MAIL_TRANSPORT/)
+    expect(parseEnv({ ...staging, ALLOW_LOG_MAIL: "true" }).MAIL_TRANSPORT).toBe("log")
+    expect(() =>
+      parseEnv({ ...production, MAIL_TRANSPORT: "log", ALLOW_LOG_MAIL: "true" }),
+    ).toThrow(/MAIL_TRANSPORT is not resend/)
+  })
+
+  it("serves the dev routes only locally and on previews", () => {
+    expect(servesDevRoutes(parseEnv({}))).toBe(true)
+    expect(servesDevRoutes(parseEnv({ ...production, DEPLOY_ENV: "preview" }))).toBe(true)
+    const staging = parseEnv({
+      ...production,
+      DEPLOY_ENV: "staging",
+      MAIL_TRANSPORT: "log",
+      ALLOW_LOG_MAIL: "true",
+    })
+    expect(servesDevRoutes(staging)).toBe(false)
+    expect(servesDevRoutes(parseEnv(production))).toBe(false)
   })
 })
