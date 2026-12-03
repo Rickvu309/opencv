@@ -12,7 +12,7 @@ type SpikeEntry = {
   readonly date: string
   readonly blocks: readonly SpikeBlock[]
 }
-type SpikeCv = {
+export type SpikeCv = {
   readonly id: string
   readonly class: "fit" | "near" | "over"
   readonly doc: {
@@ -75,7 +75,7 @@ function block(b: SpikeBlock): PaperDocJson {
   }
 }
 
-function convert(cv: SpikeCv): CorpusCv {
+export function corpusCv(cv: SpikeCv): CorpusCv {
   const { design, header, sections } = cv.doc
   const words: string[] = [header.name, plain(header.contact)]
   const links = [...hrefs(header.contact)]
@@ -151,4 +151,4 @@ function convert(cv: SpikeCv): CorpusCv {
   }
 }
 
-export const G1C_CORPUS: readonly CorpusCv[] = spike.map(convert)
+export const G1C_CORPUS: readonly CorpusCv[] = spike.map(corpusCv)

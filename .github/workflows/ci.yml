@@ -29,10 +29,12 @@ jobs:
           - check: domain
             run: pnpm typecheck:domain
           - check: vitest
-            # The PDF tests render in Playwright's Chromium and read the files back with poppler.
+            # The PDF tests render in Playwright's Chromium and read the files back with poppler,
+            # pdf.js and pdfminer.six, the ATS-style parser.
             run: >-
               pnpm exec playwright install --with-deps --only-shell chromium &&
               sudo apt-get install -y --no-install-recommends poppler-utils &&
+              pipx install pdfminer.six==20250506 &&
               pnpm test
           - check: build
             run: pnpm build
