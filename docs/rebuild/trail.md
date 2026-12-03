@@ -58,12 +58,12 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `a82e9d86` | **clean** at a82e9d86. Review gate posted in chat |
 | OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a411770b` | **clean** at a411770b |
 | OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `7440e67f` | CI green on OC-10 a411770b, patch-id unchanged since e52fff7c. Full swarm queued |
-| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `5487e5e0` | fix round done (board keyed by person, `person-query.ts` and its lint rule). Single verifier queued |
+| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `5487e5e0` | fix round done (board keyed by person, `person-query.ts` and its lint rule). Single verifier running |
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `5950e164` | **blocked**: over 1,000 unsaved steps never save. Probes disagree by 9 ms. Fix round running |
-| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `27837d99` | **blocked** at 27837d99: the board cache map outlives a person change and refetches about 50 times a second. Fix after OC-06's helper lands |
-| OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `0d646293` | CI green after the restack. Full swarm queued |
-| OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `40d30c7c` | CI green. Full swarm queued |
-| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `2bbc5b12` | CI green, 416 tests. Full swarm queued |
+| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | restacked and fixed (cache map and `lastReceipts` per person). Single verifier running |
+| OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | restacked on OC-07 817b4621, CI green. Full swarm queued |
+| OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | restacked, migrated to the helper, CI green. Full swarm queued |
+| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `d5978884` | restacked, migrated to the helper, CI green. Full swarm queued |
 | OC-12 | `oc-12-export` | `oc-11-editor` | building | owner running, date prototype first |
 
 ## Decision log
@@ -241,3 +241,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T19:40:00Z | verdict | OC-11 blocked at 5950e164d (patch-id 16a24b78): with more than 1,000 unsaved steps in a tab every POST gets 400, the server stays at v0, a reload does not help and nothing tells the person; 900 save | a person loses text | ~/tmp/oc11-verify-report.md | blocked |
 | 2026-12-03T19:40:00Z | perf | the root does not countersign the proposed keystroke reading yet. Interleaved: editor minus bare 4.75 ms median (3.7 to 6.9), editor minus spike 1.45 ms median (-4.6 to 3.7), 3 of 6 rounds within 2 ms. The repo's probe: editor 28.9 ms vs bare 15.0 ms. Two probes disagree by 9 ms on the same question, so one measures something else. The fix round reconciles them first | Explain the Number | verify report | open |
 | 2026-12-03T19:40:00Z | spawn | OC-11 fix owner: batch pending steps within one shared server limit and tell the person on an unrecoverable refusal (B1), then reconcile the two probes and fix any real editor cost | | delegate_task, ~/tmp/oc11-fix-report.md | running |
+| 2026-12-03T20:10:00Z | restack | OC-07 817b46215, OC-08 3bc91ddfc, OC-09 787211516, OC-13 d59788849 on OC-06 5487e5e05, all moved to `person-query.ts`, CI 8/8, all patch-ids changed. OC-07's B1 fix: unit 3 fail before and pass after, e2e fails before. OC-09 and OC-13 extend the helper (enabled, staleTime, prefetch, refetchInterval) | | ~/tmp/restack4-report.md | done |
+| 2026-12-03T20:10:00Z | spawn | one single verifier for OC-06 at 5487e5e05, then OC-07 at 817b46215 | | delegate_task, ~/tmp/fixv2-oc06-oc07-report.md | running |
