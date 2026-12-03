@@ -72,7 +72,6 @@ export function registryRoutes(deps: ApiDeps): Hono {
         await stream.writeSSE({ event: "tick", data: "" })
         await stream.sleep(TICK_MS)
       }
-      unsubscribe()
     })
   })
 

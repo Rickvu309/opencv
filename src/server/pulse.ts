@@ -36,7 +36,7 @@ export async function startPulseHub(database: Pick<Database, "listen">): Promise
       listeners.set(userId, set)
       return () => {
         set.delete(listener)
-        if (set.size === 0) listeners.delete(userId)
+        if (set.size === 0 && listeners.get(userId) === set) listeners.delete(userId)
       }
     },
     close: stop,
