@@ -412,7 +412,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
         </>
       )}
       <div className="flex min-h-0 flex-1">
-        <div className="flex min-w-0 flex-1 flex-col">
+        <main className="flex min-w-0 flex-1 flex-col">
           {editor && (
             <Toolbar
               editor={editor}
@@ -423,16 +423,16 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
               onPrint={() => printPaper(paper.id)}
             />
           )}
-          <main data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
+          <div data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
             <div className="mx-auto w-fit">
               <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
                 {editor && <FitMeter store={fit} />}
               </Sheet>
             </div>
-          </main>
-        </div>
+          </div>
+        </main>
         {editor && coachOpen && (
-          <div className="shrink-0 pr-4 pb-4">
+          <aside aria-label={t`Coach`} className="shrink-0 pr-4 pb-4">
             <EditorCoachPanel
               editor={editor}
               paper={{ id: paper.id, title: paper.title, kind: paper.kind }}
@@ -440,7 +440,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
               onSelectionUsed={() => setSelection(null)}
               inputRef={coachInput}
             />
-          </div>
+          </aside>
         )}
       </div>
       {editor && <ChangePopover editor={editor} paperId={paper.id} />}

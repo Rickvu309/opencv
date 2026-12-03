@@ -905,6 +905,7 @@ msgid "Line {n}"
 msgstr "Dòng {n}"
 
 #: src/web/features/paper/editor/coach-panel.tsx
+#: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/i18n/coach.ts
 #: src/web/i18n/settings.ts
