@@ -1,4 +1,4 @@
-import { ArrowUpRight, CircleAlert, Clipboard, X } from "lucide-react"
+import { ArrowUpRight, CircleAlert, Clipboard, FileText, X } from "lucide-react"
 import {
   type FormEvent,
   type KeyboardEvent,
@@ -54,7 +54,13 @@ type Reading = "idle" | "reading" | "read" | "needs_text"
 
 const EMPTY: Fields = { role: "", company: "", deadline: "" }
 
-const looksLikeLink = (text: string) => !/\s/.test(text.trim()) && /\.[a-z]{2,}/i.test(text)
+/** One token with a scheme or a dotted host, such as `lumiere.vn/careers/x`. Anything else is the job text. */
+const looksLikeLink = (text: string) => {
+  const t = text.trim()
+  return (
+    Boolean(t) && !/\s/.test(t) && (/^https?:\/\//i.test(t) || /^[^/.]+(\.[^/.]+)+(\/|$)/.test(t))
+  )
+}
 
 async function requestCapture(body: { link?: string; text?: string }): Promise<Capture | null> {
   try {
@@ -342,8 +348,9 @@ function AddJobForm({
             setText("")
             requestAnimationFrame(() => textRef.current?.focus())
           }}
-          className="mt-2 rounded-4 text-13 text-ink-secondary underline-offset-2 hover:text-ink hover:underline"
+          className="mt-2 inline-flex items-center gap-1.5 rounded-4 text-13 text-ink-secondary underline-offset-2 hover:text-ink hover:underline"
         >
+          <FileText aria-hidden className="size-3.5" />
           {ADD_JOB.pasteText}
         </button>
       ) : (
@@ -383,7 +390,7 @@ function AddJobForm({
 
       <div
         className={cx(
-          "transition-opacity duration-150 ease-micro",
+          "mt-3 transition-opacity duration-150 ease-micro",
           reading === "reading" && "opacity-60",
         )}
       >

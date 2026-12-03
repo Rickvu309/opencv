@@ -130,4 +130,13 @@ describe("AddJob", () => {
     expect(onClose).toHaveBeenCalledTimes(2)
     expect(added).toEqual([])
   })
+
+  test("sends an address link to the server, which refuses it, and opens the paste box", async () => {
+    reply = { status: "needs_text", link: "http://169.254.169.254/", reason: "fetch_failed" }
+    setup()
+    fireEvent.change(field("Job link"), { target: { value: "http://169.254.169.254/" } })
+    fireEvent.blur(field("Job link"))
+    expect(await screen.findByLabelText("Paste the job text")).toBeTruthy()
+    expect(captures).toEqual([expect.objectContaining({ link: "http://169.254.169.254/" })])
+  })
 })
