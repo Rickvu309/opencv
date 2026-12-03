@@ -1,5 +1,6 @@
 import type { SQLWrapper } from "drizzle-orm"
 import type { AggregateKind, AggregateRow, Slice } from "../../domain/change/index.ts"
+import { favoriteRepository } from "../account/favorites.ts"
 import type { Tx } from "../db/user-tx.ts"
 import { noteRepository } from "../demo/note.ts"
 
@@ -17,7 +18,7 @@ export interface Repository<A extends AggregateRow> {
 
 export type AnyRepository = Repository<AggregateRow>
 
-const REPOSITORIES: readonly AnyRepository[] = [noteRepository as unknown as AnyRepository]
+const REPOSITORIES = [noteRepository, favoriteRepository] as unknown as readonly AnyRepository[]
 
 export function repositoryFor(aggregate: string): AnyRepository {
   const repo = REPOSITORIES.find((r) => r.kind.name === aggregate)

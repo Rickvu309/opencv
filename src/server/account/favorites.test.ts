@@ -1,0 +1,90 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { type CommandId, UserId } from "../../domain/ids.ts"
+import { systemClock } from "../../domain/time.ts"
+import { type Database, openDatabase } from "../db/client.ts"
+import { userRead } from "../db/user-tx.ts"
+import { dispatch } from "../registry/dispatch.ts"
+import { listFavorites } from "./favorites.ts"
+
+let database: Database
+const linh = UserId.parse("3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f")
+const other = UserId.parse("4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a")
+const cv = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
+const job = "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c"
+
+beforeAll(async () => {
+  database = openDatabase()
+  await database.migrate()
+})
+afterAll(() => database.close())
+
+const toggle = (input: object, userId = linh) =>
+  dispatch(
+    database.db,
+    "favorite.toggle",
+    { commandId: crypto.randomUUID() as CommandId, input },
+    { kind: "person", userId },
+    systemClock(),
+  )
+const list = (userId = linh) => listFavorites(userRead(database.db, userId))
+
+describe("favorite.toggle", () => {
+  it("adds papers and jobs, oldest first, for this person only", async () => {
+    await toggle({ kind: "paper", targetId: cv, title: "Junior Marketing CV", on: true })
+    await toggle({ kind: "job", targetId: job, title: "Lumière application", on: true })
+    expect(await list()).toEqual([
+      { targetId: cv, kind: "paper", title: "Junior Marketing CV" },
+      { targetId: job, kind: "job", title: "Lumière application" },
+    ])
+    expect(await list(other)).toEqual([])
+  })
+
+  it("changes nothing when the favorite is already in the asked state", async () => {
+    const again = await toggle({
+      kind: "paper",
+      targetId: cv,
+      title: "Junior Marketing CV",
+      on: true,
+    })
+    expect(again.ok && again.value.response.board.version).toBe(
+      again.ok && again.value.response.board.prev,
+    )
+  })
+
+  it("turns off, back on and undoes through the receipt", async () => {
+    await toggle({ kind: "job", targetId: job, title: "Lumière application", on: false })
+    expect((await list()).map((f) => f.targetId)).toEqual([cv])
+
+    const back = await toggle({
+      kind: "job",
+      targetId: job,
+      title: "Lumière application",
+      on: true,
+    })
+    expect((await list()).map((f) => f.targetId)).toEqual([cv, job])
+    if (!back.ok) throw new Error("toggle refused")
+
+    const undone = await dispatch(
+      database.db,
+      "receipt.undo",
+      {
+        commandId: crypto.randomUUID() as CommandId,
+        input: { receiptId: back.value.response.receiptId },
+      },
+      { kind: "person", userId: linh },
+      systemClock(),
+    )
+    expect(undone.ok).toBe(true)
+    expect((await list()).map((f) => f.targetId)).toEqual([cv])
+  })
+
+  it("refuses a kind outside papers and jobs", async () => {
+    const refused = await toggle({
+      kind: "proof",
+      targetId: job,
+      title: "Checkout UX study",
+      on: true,
+    })
+    expect(refused.ok).toBe(false)
+  })
+})
