@@ -119,8 +119,9 @@ function wallParts(ms: number, zone: Zone) {
     })
     formatters.set(zone, format)
   }
+  const parts = format.formatToParts(ms)
   const part = (type: Intl.DateTimeFormatPartTypes) =>
-    Number(format.formatToParts(ms).find((p) => p.type === type)?.value ?? 0)
+    Number(parts.find((p) => p.type === type)?.value ?? 0)
   return {
     year: part("year"),
     month: part("month"),

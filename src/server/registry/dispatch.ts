@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { and, eq } from "drizzle-orm"
+import { type SQLWrapper, eq, sql } from "drizzle-orm"
 import type { z } from "zod"
 import {
   type Actor,
@@ -27,8 +27,14 @@ import { type Refusal, type Result, err, ok } from "../../domain/result.ts"
 import type { Clock } from "../../domain/time.ts"
 import type { Db } from "../db/client.ts"
 import { receipts, userClock } from "../db/schema/core.ts"
-import { type LockedTx, userRead, withUserTx } from "../db/user-tx.ts"
-import { publish } from "../pulse.ts"
+import {
+  type LockedTx,
+  type PriorReceipt,
+  priorReceipt,
+  userRead,
+  withUserTx,
+} from "../db/user-tx.ts"
+import { pulseNotify } from "../pulse.ts"
 import { type AnyRepository, repositoryFor } from "./repositories.ts"
 import { planReceiptUndo } from "./undo.ts"
 
@@ -125,26 +131,37 @@ async function inUserTx(
   plan: (tx: LockedTx) => Promise<Result<Plan, Refusal>>,
 ): Promise<Result<Dispatched, Refusal>> {
   const inputHash = createHash("sha256").update(stableStringify(meta.input)).digest("hex")
-  return withUserTx(db, actor.userId, async (tx) => {
-    const [prior] = await tx.db
-      .select({
-        command: receipts.command,
-        inputHash: receipts.inputHash,
-        response: receipts.response,
-      })
-      .from(receipts)
-      .where(and(eq(receipts.userId, tx.userId), eq(receipts.commandId, meta.commandId)))
-      .limit(1)
-    if (prior) {
-      if (prior.command !== meta.name || prior.inputHash !== inputHash)
-        return err({ code: "idempotency_mismatch" })
-      return ok({ response: prior.response as CommandResponse, replayed: true })
-    }
-    const planned = await plan(tx)
-    if (!planned.ok) return planned
-    const response = await commit(tx, { ...meta, inputHash, actor, clock }, planned.value)
-    return ok({ response, replayed: false })
-  })
+  const replay = (prior: PriorReceipt): Result<Dispatched, Refusal> =>
+    prior.command === meta.name && prior.inputHash === inputHash
+      ? ok({ response: prior.response as CommandResponse, replayed: true })
+      : err({ code: "idempotency_mismatch" })
+  const attempt = () =>
+    withUserTx(db, actor.userId, meta.commandId, async (tx, prior) => {
+      if (prior) return replay(prior)
+      const planned = await plan(tx)
+      if (!planned.ok) {
+        // A refusal can come from the state a same-id writer left during the lock wait.
+        const late = await priorReceipt(tx, meta.commandId)
+        return late ? replay(late) : planned
+      }
+      const response = await commit(tx, { ...meta, inputHash, actor, clock }, planned.value)
+      return ok({ response, replayed: false })
+    })
+
+  try {
+    return await attempt()
+  } catch (error) {
+    if (!isIdTaken(error)) throw error
+  }
+  // The clash came from a writer of the same command id that committed during the lock wait,
+  // and the retry replays its receipt. A clash that survives the retry is a created id derived
+  // from another person's command id.
+  try {
+    return await attempt()
+  } catch (error) {
+    if (isIdTaken(error)) return err({ code: "idempotency_mismatch" })
+    throw error
+  }
 }
 
 async function commit(
@@ -153,6 +170,7 @@ async function commit(
   plan: Plan,
 ): Promise<CommandResponse> {
   const touched: Touched[] = []
+  const writes: SQLWrapper[] = []
   for (const change of plan.changes) {
     const changed = new Map<string, AggregateRow>()
     for (const [id, row] of change.next) {
@@ -161,21 +179,15 @@ async function commit(
       touched.push(diff)
       changed.set(id, row)
     }
-    if (changed.size > 0) await change.repo.save(tx, change.before, changed)
+    writes.push(...change.repo.writes(tx, change.before, changed))
   }
 
   const prev = tx.boardVersion
   const version = touched.length > 0 ? prev + 1 : prev
-  if (version !== prev) {
-    await tx.db
-      .update(userClock)
-      .set({ boardVersion: version })
-      .where(eq(userClock.userId, tx.userId))
-  }
 
   const receiptId = uuidV5(`receipt:${tx.userId}:${meta.commandId}`) as ReceiptId
   const response: CommandResponse = { receiptId, result: plan.result, board: { version, prev } }
-  await tx.db.insert(receipts).values({
+  const insertReceipt = tx.db.insert(receipts).values({
     id: receiptId,
     userId: tx.userId,
     commandId: meta.commandId,
@@ -188,8 +200,34 @@ async function commit(
     response,
     boardVersion: version,
   })
-  if (version !== prev) await publish(tx, { kind: "clock", version })
+  if (version === prev) {
+    await insertReceipt
+  } else {
+    // Each round trip here is spent holding the person's lock, so the row writes, the receipt,
+    // the clock bump and the pulse go to Postgres as one statement.
+    const bumpClock = tx.db
+      .update(userClock)
+      .set({ boardVersion: version })
+      .where(eq(userClock.userId, tx.userId))
+    const steps = [...writes, insertReceipt, bumpClock].map(
+      (step, i) => sql`${sql.raw(`w${i}`)} as ${step}`,
+    )
+    await tx.db.execute(
+      sql`with ${sql.join(steps, sql`, `)} ${pulseNotify(tx.userId, { kind: "clock", version })}`,
+    )
+  }
   return response
+}
+
+/** A clash on the receipt's command id or on a created row's id, both derived from the command id. */
+function isIdTaken(error: unknown): boolean {
+  const cause = (error instanceof Error && error.cause) || error
+  const { code, constraint } = cause as { code?: unknown; constraint?: unknown }
+  return (
+    code === "23505" &&
+    typeof constraint === "string" &&
+    (constraint === "receipts_user_command" || constraint.endsWith("_pkey"))
+  )
 }
 
 function live<A extends AggregateRow>(rows: Map<string, A>): Map<string, A> {

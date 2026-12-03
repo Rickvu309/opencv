@@ -1,17 +1,19 @@
-import { sql } from "drizzle-orm"
+import { type SQL, sql } from "drizzle-orm"
 import { UserId } from "../domain/ids.ts"
 import type { Database } from "./db/client.ts"
-import type { Tx } from "./db/user-tx.ts"
 
 export const PULSE_CHANNEL = "opencv_pulse"
 
 /** A pointer, never data: a subscriber re-reads Postgres when it hears one. */
 export type Pulse = { readonly kind: "clock"; readonly version: number }
 
-/** Delivered to every replica when the writer's transaction commits, and never if it rolls back. */
-export async function publish(tx: Tx, pulse: Pulse): Promise<void> {
-  const payload = JSON.stringify({ userId: tx.userId, ...pulse })
-  await tx.db.execute(sql`select pg_notify(${PULSE_CHANNEL}, ${payload})`)
+/**
+ * The statement that sends a pulse. Run inside the writer's transaction, it reaches every
+ * replica when that transaction commits, and never if it rolls back.
+ */
+export function pulseNotify(userId: UserId, pulse: Pulse): SQL {
+  const payload = JSON.stringify({ userId, ...pulse })
+  return sql`select pg_notify(${PULSE_CHANNEL}, ${payload})`
 }
 
 export type PulseListener = (pulse: Pulse) => void

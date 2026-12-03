@@ -27,8 +27,8 @@ export const noteRepository: Repository<Note> = {
       ]),
     )
   },
-  async save(tx, before, next) {
-    for (const row of next.values()) {
+  writes(tx, before, next) {
+    return [...next.values()].map((row) => {
       const values = {
         title: row.title,
         text: row.text,
@@ -37,15 +37,14 @@ export const noteRepository: Repository<Note> = {
       }
       const prior = before.get(row.id)
       if (!prior) {
-        await tx.db
+        return tx.db
           .insert(demoNotes)
           .values({ id: row.id, userId: tx.userId, version: 1, ...values })
-      } else {
-        await tx.db
-          .update(demoNotes)
-          .set({ ...values, version: prior.version + 1 })
-          .where(and(eq(demoNotes.id, row.id), eq(demoNotes.userId, tx.userId)))
       }
-    }
+      return tx.db
+        .update(demoNotes)
+        .set({ ...values, version: prior.version + 1 })
+        .where(and(eq(demoNotes.id, row.id), eq(demoNotes.userId, tx.userId)))
+    })
   },
 }
