@@ -711,6 +711,10 @@ msgstr "Đã lưu {0}"
 msgid "Cancel"
 msgstr "Hủy"
 
+#: src/web/i18n/coach.ts
+msgid "Approved, then undone. The job moved back."
+msgstr "Đã đồng ý, rồi hoàn tác. Việc làm đã được chuyển về chỗ cũ."
+
 #: src/web/features/apply/card-menu.tsx
 msgid "Couldn't copy the link."
 msgstr "Không sao chép được liên kết."

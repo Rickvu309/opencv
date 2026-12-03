@@ -178,7 +178,7 @@ export function RunReply({
           key={p.proposalId}
           proposal={p}
           status={decisions[p.proposalId] ?? "open"}
-          closed={undoneHere}
+          closed={undoneHere || undone}
           onDecided={(status) => status === "approved" && setApproved(true)}
         />
       ))}

@@ -33,6 +33,7 @@ export const COACH = {
   deny: t`Deny`,
   proposalWaiting: t`Waiting for you. Nothing changes until you approve.`,
   proposalApproved: t`Approved. The job moved.`,
+  proposalUndone: t`Approved, then undone. The job moved back.`,
   proposalDenied: t`Denied. Nothing changed.`,
   proposalStale: t`This job changed since. Ask Coach again.`,
   proposalExpired: t`Closed because you undid this run's changes.`,

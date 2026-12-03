@@ -711,6 +711,10 @@ msgstr "Saved {0}"
 msgid "Cancel"
 msgstr "Cancel"
 
+#: src/web/i18n/coach.ts
+msgid "Approved, then undone. The job moved back."
+msgstr "Approved, then undone. The job moved back."
+
 #: src/web/features/apply/card-menu.tsx
 msgid "Couldn't copy the link."
 msgstr "Couldn't copy the link."
