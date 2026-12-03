@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm"
-import { limitWeek } from "../../domain/coach/limit.ts"
+import { type LimitAnchor, limitWeek } from "../../domain/coach/limit.ts"
 import type { UserId } from "../../domain/ids.ts"
 import {
   DEFAULT_ZONE,
@@ -14,14 +14,19 @@ import { user } from "../db/schema/account.ts"
 import { userClock } from "../db/schema/core.ts"
 import type { LockedTx } from "../db/user-tx.ts"
 
-/** The Weekly limit's week stored on `user_clock`, or null before the first one. */
-export async function storedLimitWeek(db: Db, userId: UserId): Promise<Week | null> {
+/** The Weekly limit's week stored on `user_clock` with its zone, or null before the first one. */
+export async function storedLimitWeek(db: Db, userId: UserId): Promise<LimitAnchor | null> {
   const [clock] = await db
-    .select({ start: userClock.limitWeekStart, end: userClock.limitWeekEnd })
+    .select({
+      start: userClock.limitWeekStart,
+      end: userClock.limitWeekEnd,
+      zone: userClock.limitZone,
+    })
     .from(userClock)
     .where(eq(userClock.userId, userId))
-  if (!clock?.start || !clock.end) return null
-  return { start: instantFromDate(clock.start), end: instantFromDate(clock.end) }
+  const zone = Zone.safeParse(clock?.zone)
+  if (!clock?.start || !clock.end || !zone.success) return null
+  return { start: instantFromDate(clock.start), end: instantFromDate(clock.end), zone: zone.data }
 }
 
 /**
@@ -34,14 +39,15 @@ export async function anchorLimitWeek(tx: LockedTx, now: Instant): Promise<Week>
     .select({ timeZone: user.timeZone })
     .from(user)
     .where(eq(user.id, tx.userId))
-  const zone = Zone.safeParse(person?.timeZone)
+  const parsed = Zone.safeParse(person?.timeZone)
+  const zone = parsed.success ? parsed.data : DEFAULT_ZONE
   const anchor = await storedLimitWeek(tx.db, tx.userId)
-  const week = limitWeek(now, zone.success ? zone.data : DEFAULT_ZONE, anchor)
+  const week = limitWeek(now, zone, anchor)
   if (anchor?.start === week.start && anchor.end === week.end) return week
   await tx.db
     .update(userClock)
     .set({
-      limitZone: zone.success ? zone.data : DEFAULT_ZONE,
+      limitZone: zone,
       limitWeekStart: dateFromInstant(week.start),
       limitWeekEnd: dateFromInstant(week.end),
     })

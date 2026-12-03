@@ -477,12 +477,13 @@ describe("a time-zone change takes effect at the next week boundary", () => {
     expect(late).toMatchObject({ usedMicros: LIMIT, reached: true, resetsAt: mondayHcm })
     expect(await call(userId, sundayNight)).toEqual({ kind: "limit_reached", resetsAt: mondayHcm })
 
-    // At the old boundary the new zone takes over, up to Monday 07:00 in Kiritimati next week.
+    // At the old boundary the new zone takes over, up to the first Monday 07:00 in Kiritimati at
+    // least seven days later.
     const fresh = await usageFor(database.db, userId, mondayHcm)
     expect(fresh).toMatchObject({
       usedMicros: 0,
       reached: false,
-      resetsAt: "2026-12-13T17:00:00.000Z",
+      resetsAt: "2026-12-20T17:00:00.000Z",
     })
     expect((await call(userId, mondayHcm)).kind).toBe("called")
     const [next] = await database.db.select().from(userClock).where(eq(userClock.userId, userId))
@@ -494,5 +495,27 @@ describe("a time-zone change takes effect at the next week boundary", () => {
     await spend(userId, LIMIT, new Date(wednesday))
     expect((await moveTo(userId, kiritimati, sundayNight)).ok).toBe(true)
     expect(await call(userId, sundayNight)).toEqual({ kind: "limit_reached", resetsAt: mondayHcm })
+  })
+
+  it("gives no second fresh limit fifteen hours later when a person moves west", async () => {
+    const la = Zone.parse("America/Los_Angeles")
+    const userId = await person()
+    await spend(userId, LIMIT, new Date(wednesday))
+    expect((await moveTo(userId, la, sundayNight)).ok).toBe(true)
+
+    const fresh = await usageFor(database.db, userId, mondayHcm)
+    expect(fresh).toMatchObject({ usedMicros: 0, resetsAt: "2026-12-14T15:00:00.000Z" })
+    await spend(userId, LIMIT, new Date("2026-12-07T00:10:00.000Z"))
+    // LA's Monday 07:00 is 15:00 UTC the same day. It must not start another week.
+    const laMonday = at("2026-12-07T15:01:00.000Z")
+    expect(await usageFor(database.db, userId, laMonday)).toMatchObject({
+      usedMicros: LIMIT,
+      reached: true,
+      resetsAt: "2026-12-14T15:00:00.000Z",
+    })
+    expect(await call(userId, laMonday)).toEqual({
+      kind: "limit_reached",
+      resetsAt: "2026-12-14T15:00:00.000Z",
+    })
   })
 })

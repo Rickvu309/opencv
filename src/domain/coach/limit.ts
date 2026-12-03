@@ -10,25 +10,34 @@ export type WeeklyUsage = {
   readonly resetsAt: Instant
 }
 
+/** A stored limit week and the zone it ends in. */
+export type LimitAnchor = Week & { readonly zone: Zone }
+
+const WEEK_MS = 7 * 86_400_000
+
 /**
- * The week the limit counts. `anchor` is the week stored when it began, in the zone the person
- * had then, so a zone change takes effect at the next week boundary and never starts a week
- * early. Once the anchor ends, the week runs from that boundary to Monday 07:00 in the current
- * zone, so no spend is counted in two weeks.
+ * The week the limit counts. `anchor` is the week stored when it began, so a zone change takes
+ * effect only at that week's end. The week after a zone change starts at that end and runs to
+ * the first Monday 07:00 in the new zone at least seven days later, so no week is shorter than
+ * seven days and no spend counts in two weeks.
  */
-export function limitWeek(now: Instant, zone: Zone, anchor: Week | null): Week {
+export function limitWeek(now: Instant, zone: Zone, anchor: LimitAnchor | null): Week {
   if (anchor && compareInstants(now, anchor.start) >= 0 && compareInstants(now, anchor.end) < 0) {
-    return anchor
+    return { start: anchor.start, end: anchor.end }
   }
   const week = weekOf(now, zone)
-  if (
-    anchor &&
-    compareInstants(anchor.end, now) <= 0 &&
-    compareInstants(anchor.end, week.start) > 0
-  ) {
-    return { start: anchor.end, end: week.end }
+  if (!anchor || anchor.zone === zone || compareInstants(now, anchor.end) < 0) return week
+  const first = firstWeekIn(zone, anchor.end)
+  return compareInstants(now, first.end) < 0 ? first : week
+}
+
+function firstWeekIn(zone: Zone, start: Instant): Week {
+  const sevenDaysOn = new Date(Date.parse(start) + WEEK_MS).toISOString() as Instant
+  const containing = weekOf(sevenDaysOn, zone)
+  return {
+    start,
+    end: compareInstants(containing.start, sevenDaysOn) === 0 ? containing.start : containing.end,
   }
-  return week
 }
 
 export function weeklyUsage(plan: PlanId, usedMicros: number, week: Week): WeeklyUsage {
