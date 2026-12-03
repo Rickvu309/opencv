@@ -119,9 +119,9 @@ export function stampCopy(stamp: Stamp): StampCopy {
     case "reply_in":
       return { tone: "urgent", label: "Reply in", value: stamp.days, unit: days(stamp.days) }
     case "offer_badge":
-      return { tone: "solid", label: "Offer" }
+      return { tone: "filled", label: "Offer" }
     case "closed_badge":
-      return { tone: "struck", label: "Closed" }
+      return { tone: "outlined", label: "Closed" }
   }
 }
 

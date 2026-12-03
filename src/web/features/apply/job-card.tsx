@@ -17,6 +17,14 @@ const EVENT_ICONS = {
 
 const EVENT_TONES = { urgent: "text-urgent", quiet: "text-ink-muted", plain: "text-ink" } as const
 
+// Where each stamp sits on the card's top edge, as drawn on W5.3, W5.13 and W5.16.
+const STAMP_SPOTS = {
+  urgent: "-top-3.5 right-0",
+  quiet: "-top-3.5 right-0",
+  outlined: "-top-3 right-0",
+  filled: "-top-3 right-5",
+} as const
+
 /** One job on the board (W5.3). Screen readers hear the stage, company, role and stamp as text. */
 export function JobCard({ card, clock }: { card: BoardCard; clock: Clock }) {
   const tone = TONES[stageSpec(card.stage).tone]
@@ -79,7 +87,7 @@ export function JobCard({ card, clock }: { card: BoardCard; clock: Clock }) {
             label={stampText.label}
             value={stampText.value}
             unit={stampText.unit}
-            className="absolute -top-3.5 right-0"
+            className={cx("absolute", STAMP_SPOTS[stampText.tone])}
           />
         )}
       </article>

@@ -249,8 +249,9 @@ function Kit() {
         <Section title="Stamps">
           <Stamp tone="urgent" label="Closes in" value={3} unit="days" />
           <Stamp tone="quiet" label="Quiet for" value={9} unit="days" />
-          <Stamp tone="struck" label="Closed" />
-          <Stamp tone="solid" label="Reply in" value={7} unit="days" />
+          <Stamp tone="urgent" label="Reply in" value={7} unit="days" />
+          <Stamp tone="outlined" label="Closed" />
+          <Stamp tone="filled" label="Offer" />
         </Section>
 
         <Section title="Chips">
