@@ -58,9 +58,9 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `a82e9d86` | **clean** at a82e9d86. Review gate posted in chat |
 | OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `48873812` | clean at 48873812. Fix round running (two-tab leak, steps route 500s, body cap, favorites), then a single verifier |
 | OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `e52fff7c` | CI green on OC-10 48873812. Full swarm queued |
-| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `309d27d1` | stamps fixed, rebased onto OC-10 48873812 by the root (lint, typecheck, format, 234 tests pass). Full swarm queued |
+| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `309d27d1` | clean at 309d27d1. Small fix (job favorites, `/api/board/seen` ids) after the restack, then a single verifier |
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `e344778a` | perf fix: editor within 0.9 ms of the G1e spike sheet on cam (median, 4 of 5 rounds within 2 ms), gap to bare 8.4 to 4.6 ms. Full swarm queued |
-| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `5f6acc6a` | CI green, G2c replay 0 of 1,000. Full swarm queued |
+| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `5f6acc6a` | CI green, G2c replay 0 of 1,000. Full swarm running |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `2e163aa8` | CI green. Full swarm queued |
 | OC-09 | `oc-09-detail` | `oc-08-capture` | building | owner running |
 
@@ -210,3 +210,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T14:10:00Z | pr | OC-08 open as #2361 at 2e163aa8c on `oc-07-move` 5f6acc6a7, CI 8/8 | owner finished | ~/tmp/oc08-report.md | open |
 | 2026-12-03T14:10:00Z | followups | production needs `ANTHROPIC_API_KEY`: without it the model runtime falls back to the fake one, which production refuses. Staging keeps `COACH_RUNTIME=fake`. Added to the OC-19 cutover list with the Resend key and Google client | production only | oc08 report | recorded for OC-19 |
 | 2026-12-03T14:10:00Z | spawn | started the OC-09 owner on `oc-09-detail` from `oc-08-capture` | next in the Apply chain | delegate_task, ~/tmp/oc09-report.md | running |
+| 2026-12-03T14:40:00Z | verdict | OC-06 clean at 309d27d1c: CI 8/8, 234 tests, lanes 10/10, parity diffs 0.9 to 2.9%, board.read p95 29.5 ms, first paint at most 278 ms. The free-model audit's S1 to S3 refuted | full swarm | ~/tmp/oc06-verify-report.md | clean |
+| 2026-12-03T14:40:00Z | followups | F1: two people sending one command id lets the second overwrite the first's step rows, because created ids derive from the command id alone. A person cannot reach it (needs another's random UUIDv4). Root cause is OC-03's id source, which should derive from the person and the command id. Assigned to OC-17 with that cause, since fixing OC-03 now restacks nine PRs. F2 (favoriting another person's job returns 200) and S5 (loose id check on `/api/board/seen`) go to a small OC-06 fix after the restack, since the jobs table lives in OC-06 | blocking rule | verify report | recorded |
+| 2026-12-03T14:40:00Z | spawn | started the OC-07 full swarm at 5f6acc6a7, recording its patch-id to carry across the coming restack | slot freed | delegate_task, ~/tmp/oc07-verify-report.md | running |
