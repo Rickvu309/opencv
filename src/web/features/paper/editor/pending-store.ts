@@ -13,6 +13,8 @@ export type PendingRecord = {
   readonly steps: readonly unknown[]
   /** How many of this client's steps the server has confirmed, so seq never repeats. */
   readonly confirmed: number
+  /** The server's refusal code. A refused record stays in this browser until discarded. */
+  readonly refused?: string
 }
 
 export type PendingStore = {

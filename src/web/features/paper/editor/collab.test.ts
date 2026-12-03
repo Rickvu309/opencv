@@ -148,7 +148,13 @@ function openTab(
   auth: Authority,
   clientId: string,
   store = memoryStore(),
-  recovered?: { version: number; doc: unknown; steps: readonly unknown[]; confirmed: number },
+  recovered?: {
+    version: number
+    doc: unknown
+    steps: readonly unknown[]
+    confirmed: number
+    refused?: string
+  },
 ) {
   const version = recovered?.version ?? auth.log.length
   const doc = schema.nodeFromJSON(recovered?.doc ?? auth.doc.toJSON())
@@ -183,6 +189,7 @@ function openTab(
     gate: tab.gate,
     doc,
     confirmed: recovered?.confirmed ?? 0,
+    ...(recovered?.refused !== undefined && { refused: recovered.refused }),
     lastInput: () => 0,
     now: () => (clock += 5000),
     onGap: () => {
@@ -426,6 +433,69 @@ describe("the Paper collab client", () => {
     expect(codes).toEqual(["too_large"])
     expect(posts).toBe(1)
     expect((await store.list("p1"))[0]?.steps).toHaveLength(1)
+  })
+
+  it("keeps every change typed after a refusal in the store, sends none of it, and discards on request", async () => {
+    let n = 0
+    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `r${n++}`)))
+    const { tab, store } = openTab(auth, "tab-a")
+    const sync = tab.sync as unknown as {
+      o: { transport: { post: Transport["post"] }; onRefused: (code: string) => void }
+    }
+    const codes: string[] = []
+    let posts = 0
+    sync.o.onRefused = (code) => codes.push(code)
+    sync.o.transport.post = async () => {
+      posts++
+      return { status: "refused", version: 0, code: "refused" }
+    }
+    const type = (text: string) => {
+      const end = 2 + tab.state.doc.child(0).child(0).content.size
+      tab.state = tab.state.apply(tab.state.tr.insertText(text, end))
+      tab.sync.changed()
+    }
+    const restored = async () => {
+      const [record] = await store.list("p1")
+      const doc = schema.nodeFromJSON(record!.doc)
+      return record!.steps.reduce<Node>((d, json) => Step.fromJSON(schema, json).apply(d).doc!, doc)
+    }
+
+    type("Linh")
+    await tab.sync.tick()
+    expect(codes).toEqual(["refused"])
+    expect(tab.sync.local).toBe(true)
+    type(" Nguyễn")
+    // Saved on the change itself, before any tick.
+    await Promise.resolve()
+    await new Promise((r) => setTimeout(r, 0))
+    expect((await restored()).child(0).textContent).toBe("Linh Nguyễn")
+    type(" Thị")
+    await tab.sync.tick()
+    await tab.sync.tick()
+    expect(posts).toBe(1)
+    const [record] = await store.list("p1")
+    expect(record?.refused).toBe("refused")
+    expect((await restored()).child(0).textContent).toBe("Linh Nguyễn Thị".normalize("NFC"))
+
+    // A tab reopened on the refused record stays local-only and sends nothing.
+    const reopened = openTab(auth, "tab-a", store, record).tab
+    const again = reopened.sync as unknown as typeof sync
+    again.o.transport.post = async () => {
+      posts++
+      return { status: "accepted", version: 1 }
+    }
+    expect(reopened.sync.local).toBe(true)
+    expect(reopened.state.doc.child(0).textContent).toBe("Linh Nguyễn Thị")
+    reopened.state = reopened.state.apply(reopened.state.tr.insertText("!", 2))
+    await reopened.sync.tick()
+    expect(posts).toBe(1)
+    expect(auth.log).toEqual([])
+    expect((await restored()).child(0).textContent).toBe("!Linh Nguyễn Thị")
+
+    await reopened.sync.discard()
+    reopened.sync.changed()
+    await reopened.sync.tick()
+    expect(await store.list("p1")).toEqual([])
   })
 
   it("cuts a batch at the byte limit and never between a letter and its tone mark", () => {

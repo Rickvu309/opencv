@@ -64,8 +64,14 @@ export type SyncOptions = {
   readonly now?: () => number
   /** The server no longer holds the steps this tab needs. The tab must reload. */
   readonly onGap: () => void
-  /** The server will not take these steps. Sending stops and the pending store keeps them. */
+  /**
+   * The server will not take these steps. From then on the Paper is local-only: nothing is
+   * sent or pulled, and every change is saved to the pending store, marked refused, until the
+   * person discards it.
+   */
   readonly onRefused: (code: string) => void
+  /** The recovered record was refused before, so this tab starts local-only. */
+  readonly refused?: string
 }
 
 export type BatchLimits = { readonly steps: number; readonly bytes: number }
@@ -135,6 +141,8 @@ export class PaperSync {
   private busy = false
   private lastPull = 0
   private stopped = false
+  private refused: string | null
+  private saving: Promise<void> = Promise.resolve()
   private base: { version: number; doc: Node; json: PaperDocJson | null; confirmed: number }
   private ownSinceBase: unknown[] = []
   private savedKey = ""
@@ -152,10 +160,28 @@ export class PaperSync {
       confirmed: this.confirmed,
     }
     this.now = o.now ?? (() => performance.now())
+    this.refused = o.refused ?? null
   }
 
   stop(): void {
     this.stopped = true
+  }
+
+  /** Whether the server refused this tab's steps, so they live only in this browser. */
+  get local(): boolean {
+    return this.refused !== null
+  }
+
+  /** Call on every document change. While refused, the change is saved at once. */
+  changed(): void {
+    if (this.refused !== null) void this.saveLocal()
+  }
+
+  /** Stops saving, waits for the last write, and drops this tab's steps from the store. */
+  async discard(): Promise<void> {
+    this.stopped = true
+    await this.saving
+    await this.o.store.remove(this.o.paperId, this.o.clientId)
   }
 
   /** Whether every step this tab made is on the server. */
@@ -168,6 +194,10 @@ export class PaperSync {
     this.busy = true
     try {
       await this.fold()
+      if (this.refused !== null) {
+        await this.saveLocal()
+        return
+      }
       const sendable = sendableSteps(this.o.host.state())
       if (!sendable) {
         if (this.now() - this.lastPull >= PULL_EVERY_MS) await this.pull()
@@ -214,21 +244,32 @@ export class PaperSync {
         return
       case "refused":
       case "rejected":
-        this.stop()
-        this.o.onRefused(answer.code)
+        await this.refuse(answer.code)
         return
       case "seq_reused": {
         // A resend that grew after a lost answer holds steps the server already has. Reading
         // the log confirms those, and the rest go next tick under new seqs.
         const confirmed = this.confirmed
         await this.pull()
-        if (this.confirmed === confirmed) {
-          this.stop()
-          this.o.onRefused(answer.status)
-        }
+        if (this.confirmed === confirmed) await this.refuse(answer.status)
         return
       }
     }
+  }
+
+  private async refuse(code: string): Promise<void> {
+    this.refused = code
+    await this.saveLocal()
+    this.o.onRefused(code)
+  }
+
+  /** Saves every unconfirmed step, NFC or not, so nothing typed while refused is lost. */
+  private saveLocal(): Promise<void> {
+    const sendable = sendableSteps(this.o.host.state())
+    if (!sendable || this.stopped) return this.saving
+    const steps = sendable.steps.map((s) => s.toJSON())
+    this.saving = this.saving.then(() => this.save(steps)).catch(() => undefined)
+    return this.saving
   }
 
   private async pull(): Promise<void> {
@@ -307,7 +348,7 @@ export class PaperSync {
    */
   private save(unconfirmed: readonly unknown[]): Promise<void> {
     const steps = [...this.ownSinceBase, ...unconfirmed]
-    const key = `${this.base.version}:${steps.length}`
+    const key = `${this.base.version}:${steps.length}:${this.refused ?? ""}`
     if (key === this.savedKey) return Promise.resolve()
     this.savedKey = key
     this.base.json ??= this.base.doc.toJSON() as PaperDocJson
@@ -318,6 +359,7 @@ export class PaperSync {
       doc: this.base.json,
       steps,
       confirmed: this.base.confirmed,
+      ...(this.refused !== null && { refused: this.refused }),
     })
   }
 }

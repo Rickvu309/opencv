@@ -3,6 +3,7 @@ import { Node } from "prosemirror-model"
 import { type ListShape, listMarkers } from "../../src/domain/paper/lists.ts"
 import { cvSchema } from "../../src/domain/paper/schema.ts"
 import { caretIn, longCv, openNewCv, storedPaper, storedText, writeDoc } from "./paper-editor.ts"
+import { expectToastActionReads } from "./toast.ts"
 
 test("a new CV shows its placeholders until typed into", async ({ page, baseURL }) => {
   await openNewCv(page, baseURL!)
@@ -181,27 +182,62 @@ test("typing in a bullet below the fold scrolls the sheet to the caret", async (
   await expect(last).toContainText("Canva")
 })
 
-test("a batch the server refuses keeps the text and offers Discard", async ({ page, baseURL }) => {
-  await openNewCv(page, baseURL!)
-  await page.route("**/api/paper/*/steps", (route) =>
-    route.request().method() === "POST"
-      ? route.fulfill({
-          status: 422,
-          contentType: "application/json",
-          body: JSON.stringify({ status: "refused", version: 0, code: "refused", index: 0 }),
-        })
-      : route.continue(),
-  )
-  await caretIn(page, ".p-name", 0)
-  await page.keyboard.type("Linh Nguyen")
+const REFUSALS = {
+  413: { code: "too_large" },
+  422: { status: "refused", version: 0, code: "refused", index: 0 },
+}
 
-  const message = page.getByText("Couldn't save your changes. They're kept in this browser.")
-  await expect(message).toBeVisible({ timeout: 8000 })
-  await expect(page.locator(".p-name")).toHaveText("Linh Nguyen")
-  await page.getByRole("button", { name: "Discard" }).click()
-  await expect(message).toBeHidden({ timeout: 8000 })
-  await expect(page.locator(".p-name")).toHaveText("", { timeout: 8000 })
-})
+for (const [status, body] of Object.entries(REFUSALS)) {
+  test(`after a ${status}, text typed later stays in this browser across a reload until Discard`, async ({
+    page,
+    baseURL,
+  }) => {
+    const id = await openNewCv(page, baseURL!)
+    let posts = 0
+    await page.route("**/api/paper/*/steps", (route) => {
+      if (route.request().method() !== "POST") return route.continue()
+      posts++
+      return route.fulfill({
+        status: Number(status),
+        contentType: "application/json",
+        body: JSON.stringify(body),
+      })
+    })
+    const name = page.locator(".p-name")
+    const message = page.getByText("Couldn't save your changes. They're kept in this browser.")
+
+    await caretIn(page, ".p-name", 0)
+    await page.keyboard.type("Linh")
+    await expect(message).toBeVisible({ timeout: 8000 })
+    await page.keyboard.type(" Nguyễn Thị")
+    await expect(name).toHaveText("Linh Nguyễn Thị")
+    await page.waitForTimeout(500)
+
+    await page.reload()
+    await expect(message).toBeVisible({ timeout: 8000 })
+    await expect(name).toHaveText("Linh Nguyễn Thị")
+    const text = await name.textContent()
+    expect(text).toBe(text!.normalize("NFC"))
+    // Local-only until Discard: the reloaded tab sends nothing.
+    const sent = posts
+    await page.waitForTimeout(1500)
+    expect(posts).toBe(sent)
+
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expectToastActionReads(page, "Discard")
+    }
+    await expectToastActionReads(page, "Discard", "Bỏ")
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.reload()
+    await expect(message).toBeVisible({ timeout: 8000 })
+
+    await page.getByRole("button", { name: "Discard" }).click()
+    await expect(message).toBeHidden({ timeout: 8000 })
+    await expect(name).toHaveText("", { timeout: 8000 })
+    expect(await storedText(page.request, id)).not.toContain("Nguyễn Thị")
+  })
+}
 
 for (const keys of [1100, 5000]) {
   test(`${keys} keys typed offline save when the connection returns`, async ({ page, baseURL }) => {

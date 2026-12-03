@@ -165,21 +165,22 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
         gate,
         doc: created.schema.nodeFromJSON(record?.doc ?? paper.doc),
         confirmed: record?.confirmed ?? 0,
+        ...(record?.refused !== undefined && { refused: record.refused }),
         lastInput: () => lastInput,
         onGap: () => reloadSoon("This Paper changed in another tab. Reloading it."),
-        onRefused: () => {
-          toast("Couldn't save your changes. They're kept in this browser.", {
-            id: `paper-unsaved-${paper.id}`,
-            duration: Number.POSITIVE_INFINITY,
-            action: {
-              label: "Discard",
-              onClick: () => {
-                void store.remove(paper.id, clientId).finally(() => window.location.reload())
-              },
-            },
-          })
-        },
+        onRefused: () => showRefused(),
       })
+      const showRefused = () =>
+        toast("Couldn't save your changes. They're kept in this browser.", {
+          id: `paper-unsaved-${paper.id}`,
+          duration: Number.POSITIVE_INFINITY,
+          action: {
+            label: "Discard",
+            onClick: () => void sync.discard().finally(() => window.location.reload()),
+          },
+        })
+      if (sync.local) showRefused()
+      created.on("update", () => sync.changed())
       const timer = setInterval(() => void sync.tick(), TICK_MS)
       const onHide = () => {
         if (document.visibilityState === "hidden") void sync.tick()
