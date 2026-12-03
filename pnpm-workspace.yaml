@@ -4,3 +4,9 @@ minimumReleaseAgeExclude:
   - lucide-react@1.84.0
 allowBuilds:
   esbuild: false
+# One copy of each ProseMirror package, so steps and nodes from the domain and from Tiptap mix.
+overrides:
+  prosemirror-model: 1.25.13
+  prosemirror-state: 1.4.4
+  prosemirror-transform: 1.12.7
+  prosemirror-view: 1.44.0
