@@ -63,7 +63,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `27837d99` | **blocked** at 27837d99: the board cache map outlives a person change and refetches about 50 times a second. Fix after OC-06's helper lands |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `0d646293` | CI green after the restack. Full swarm queued |
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `40d30c7c` | CI green. Full swarm queued |
-| OC-13 | `oc-13-coach` | `oc-09-detail` | building | owner running |
+| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `2bbc5b12` | CI green, 416 tests. Full swarm queued |
+| OC-12 | `oc-12-export` | `oc-11-editor` | building | owner running, date prototype first |
 
 ## Decision log
 
@@ -231,3 +232,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T18:10:00Z | verdict | OC-07 blocked at 27837d997: after a person change under an open Apply tab, the tab keeps the first person's jobs and calls `board.read` about 50 times a second (255 requests in 5 s), because the cache map at `board.tsx:52` (OC-07 commit 5b16574f5) outlives `queryClient.clear()`. The sent CV ownership check, `Z`, lanes 1-10 and the range-diff all pass | same family as OC-06's B1, plus a request storm | ~/tmp/oc07-verify2-report.md | blocked |
 | 2026-12-03T18:10:00Z | sequence | OC-07's fix waits for OC-06's fix round (the per-person query helper and lint rule), then one agent rebases OC-07 onto it and moves its cache map under the same per-person scope | one design for per-person state, not two | | queued |
 | 2026-12-03T18:10:00Z | spawn | started the OC-11 full swarm at 5950e164d with the interleaved keystroke probe | slot freed; OC-12 and OC-14 wait on OC-11 | delegate_task, ~/tmp/oc11-verify-report.md | running |
+| 2026-12-03T18:40:00Z | pr | OC-13 open as #2363 at 2bbc5b123 on `oc-09-detail` 40d30c7cd, CI 8/8, 416 unit tests. Fake runtime shows Run steps, "Worked for 38s", the artifact card and Follow-ups. Deviations: no `check_fit` tool, an added `offer_follow_ups` tool | owner finished | ~/tmp/oc13-report.md | open |
+| 2026-12-03T18:40:00Z | design | W2.6 drops any Pro "unlimited" line: Pro has a Weekly limit, so "unlimited" would be false copy | the glossary and plans.ts | oc13 report | decided, goes to OC-13's verify or OC-16 |
+| 2026-12-03T18:40:00Z | followups | R2 credentials for staging and previews: until set, attached files sit on the container disk and vanish on redeploy. Acceptable for previews. Added to the OC-19 cutover list with the Anthropic key, Resend key and Google client | non-blocking | oc13 report | recorded for OC-19 |
+| 2026-12-03T18:40:00Z | spawn | started the OC-12 owner on `oc-12-export` from `oc-11-editor`. Step 1 is the G1d date prototype (right-aligned variants that keep title-then-date text order, decision rule written first, results on `spike/g1cd`), step 2 the PR on the chosen layout | the operator said to settle open questions by prototype | delegate_task, ~/tmp/oc12-report.md | running |
