@@ -71,7 +71,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `a33ce773` | **clean** at a33ce773. Review gate posted |
 | OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `1acff0c4` | **clean** at 1acff0c4. Review gate posted |
 | OC-15 [#2367](https://github.com/Rickvu309/opencv/pull/2367) | `oc-15-coach-board` | `oc-14-coach-papers` | `ae442068` | **clean** at ae442068. Review gate posted |
-| OC-17 [#2368](https://github.com/Rickvu309/opencv/pull/2368) | `oc-17-launch` | `oc-16-settings` | `d1ce7598` | fix round done (17 of 17 items). Full swarm running; rebase onto OC-16's fix 3 after |
+| OC-17 [#2368](https://github.com/Rickvu309/opencv/pull/2368) | `oc-17-launch` | `oc-16-settings` | `9cd8555a` | fix round done, rebased onto OC-16 3c76f8a4 (patch-id changed by a test-helper conflict). Full swarm running at d1ce7598, single verifier at the new head after |
 | OC-16 [#2366](https://github.com/Rickvu309/opencv/pull/2366) | `oc-16-settings` | `oc-15-coach-board` | `3c76f8a4` | B5c fixed (hold only the room left). Single verifier running |
 
 ## Decision log
@@ -359,3 +359,4 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T17:30:00Z | spawn | full swarm for OC-17 at d1ce75980, since the fix round is a large diff. The coming rebase onto OC-16's fix 3 gets a single verifier if the patch-id changes | | delegate_task, ~/tmp/oc17-verify2-report.md | running |
 | 2026-12-04T18:00:00Z | fix | OC-16 at 3c76f8a4a: the hold-the-room rule, per-purpose minimum holds (capture 2,176, import 80,960, Coach 51,200 Sonnet and 102,400 Opus µ$); at 71% with one Coach reply streaming, capture, import and Coach all start; race worst 575,000 µ$ against 650,000; 12 new tests fail before and pass after; 599 unit, e2e 49 pass, CI 8/8 | | ~/tmp/oc16fix3-report.md | single verifier spawned |
 | 2026-12-04T18:00:00Z | spawn | the OC-16 single verifier at 3c76f8a4a and a rebase of OC-17 onto it (keeping OC-16's admission exactly, translating any new string, rerunning OC-17's perf probe) | | delegate_task, ~/tmp/oc16-verify4-report.md, ~/tmp/restack10-report.md | running |
+| 2026-12-04T18:30:00Z | restack | OC-17 9cd8555af on OC-16 3c76f8a4a: one conflict in the `ledger.test.ts` race helper, both sides kept, OC-16's admission and per-run cap unchanged; patch-id 6b925237 to 9f9eda14; 650 tests, e2e 49 pass; migrations 0012 and 0013 in order; perf `/apply` +12.93 KB and `/paper/:id` +12.83 KB; 0 new strings; CI 8/8 | | ~/tmp/restack10-report.md | done |
