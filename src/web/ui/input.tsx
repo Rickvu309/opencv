@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react"
+import type { ComponentProps } from "react"
 import { cx } from "./cx.ts"
 
 export type InputSize = "lg" | "md" | "sm" | "xs"
@@ -11,7 +11,7 @@ const sizes: Record<InputSize, string> = {
   xs: "h-6 px-1.5 text-13",
 }
 
-export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
+export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   size?: InputSize
 }
 

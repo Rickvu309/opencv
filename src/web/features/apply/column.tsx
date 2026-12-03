@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react"
-import { useState } from "react"
+import { type ReactNode, useState } from "react"
 import type { BoardCard } from "../../../domain/apply/job.ts"
 import {
   COLUMN_PAGE,
@@ -24,12 +24,15 @@ export function Column({
   clock,
   landing,
   onCollapse,
+  top,
 }: {
   stage: StageId
   cards: readonly BoardCard[]
   clock: Clock
   landing: Landing | null
   onCollapse: () => void
+  /** Maybe? holds the Add a job box above its cards. */
+  top?: ReactNode
 }) {
   const target = useStageTarget<HTMLElement>(stage)
   const tone = TONES[stageSpec(stage).tone]
@@ -70,8 +73,14 @@ export function Column({
         </button>
       </h2>
       {note && <p className="mt-1 text-center text-12 text-ink-muted">{note}</p>}
+      {top && <div className="mt-3.5">{top}</div>}
       {cards.length === 0 && stage === DEFAULT_STAGE ? (
-        <p className="mt-3.5 rounded-14 border border-line bg-card px-6 py-5 text-center text-13 text-ink-muted">
+        <p
+          className={cx(
+            "text-center text-13 text-ink-muted",
+            top ? "mt-3" : "mt-3.5 rounded-14 border border-line bg-card px-6 py-5",
+          )}
+        >
           {EMPTY_HINT}
         </p>
       ) : (

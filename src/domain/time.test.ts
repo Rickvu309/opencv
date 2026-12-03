@@ -5,8 +5,10 @@ import {
   LocalDate,
   addDays,
   daysBetween,
+  formatDayMonthYear,
   instantAt,
   localDateOf,
+  parseDayMonthYear,
   weekOf,
 } from "./time.ts"
 
@@ -70,5 +72,23 @@ describe("weekOf", () => {
 describe("instantAt", () => {
   it("turns a local wall time into an instant", () => {
     expect(instantAt(day("2026-12-05"), "09:30", DEFAULT_ZONE)).toBe("2026-12-05T02:30:00.000Z")
+  })
+})
+
+describe("parseDayMonthYear", () => {
+  it("reads DD/MM/YYYY as written in Vietnamese posts", () => {
+    expect(parseDayMonthYear("05/12/2026")).toBe("2026-12-05")
+    expect(parseDayMonthYear(" 5/1/2027 ")).toBe("2027-01-05")
+    expect(parseDayMonthYear("29.02.2028")).toBe("2028-02-29")
+  })
+
+  it("refuses dates that do not exist and other orders", () => {
+    for (const text of ["12/31/2026", "31/02/2026", "2026-12-05", "05/12/26", "", "soon"]) {
+      expect(parseDayMonthYear(text), text).toBeNull()
+    }
+  })
+
+  it("writes a date back the same way", () => {
+    expect(formatDayMonthYear(day("2026-12-05"))).toBe("05/12/2026")
   })
 })

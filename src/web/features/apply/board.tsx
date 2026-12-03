@@ -12,6 +12,7 @@ import {
   StageId as StageIdSchema,
 } from "../../../domain/apply/stages.ts"
 import { type Actor, type CommandResponse, UNDO_COMMAND } from "../../../domain/change/index.ts"
+import type { JobAddInput } from "../../../domain/apply/commands/job-add.ts"
 import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
 import { STAGE_LABELS } from "../../i18n/apply.ts"
@@ -20,6 +21,7 @@ import { onPersonChange, postJson } from "../../lib/session.ts"
 import { COMMAND_SCOPE, CommandRefused, postCommand } from "../../lib/use-command.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { toast } from "../../ui/toast.tsx"
+import { AddJob, type AddOutcome, type DuplicateJob } from "./add-job.tsx"
 import { QuietMovesBanner } from "./banner.tsx"
 import {
   type AppliedDraft,
@@ -96,6 +98,8 @@ const commandOf = (op: BoardOp) => {
   switch (op.kind) {
     case "move":
       return { name: "job.move", input: { jobId: op.jobId, entry: op.entry } }
+    case "add":
+      return { name: "job.add", input: op.input }
     case "delete":
       return { name: "job.delete", input: { jobId: op.jobId } }
     case "undo":
@@ -225,6 +229,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   const [draft, setDraft] = useState<AppliedDraft | null>(null)
   const [deleting, setDeleting] = useState<BoardCard | null>(null)
   const [landing, setLanding] = useState<Landing | null>(null)
+  const [adding, setAdding] = useState(false)
 
   const cards = useMemo(
     () => (board.data ? withDraft(board.data, draft).cards : NO_CARDS),
@@ -322,6 +327,59 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     },
   }
 
+  const openAdd = () => {
+    if (!expanded.has(STAGE.maybe)) setExpanded(STAGE.maybe, true)
+    setAdding(true)
+  }
+
+  const closeAdd = () => {
+    setAdding(false)
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLElement>("[data-add-job] button")?.focus(),
+    )
+  }
+
+  const addJob = async (input: JobAddInput): Promise<AddOutcome> => {
+    const res = await send({ kind: "add", commandId: newCommandId(), input })
+    if (res.ok) {
+      const { jobId } = res.response.result as { jobId: string }
+      announce(`${input.role} added to ${STAGE_LABELS[STAGE.maybe]}.`)
+      land(jobId)
+      return { kind: "added" }
+    }
+    if (res.error instanceof CommandRefused && res.error.refusal.code === "duplicate") {
+      return { kind: "duplicate", jobId: res.error.refusal.existing.id }
+    }
+    return { kind: "failed" }
+  }
+
+  /** W5.10's card opens the job already on the board: its stage opens and the card flashes. */
+  const openJob = (jobId: string, stage: StageId) => {
+    setAdding(false)
+    if (!expanded.has(stage)) setExpanded(stage, true)
+    land(jobId)
+    refocus(jobId, stage)
+  }
+
+  const findJob = (jobId: string): DuplicateJob | null => {
+    const card = cards.find((c) => c.id === jobId)
+    return card
+      ? {
+          id: card.id,
+          number: card.number,
+          role: card.role,
+          company: card.company,
+          stage: card.stage,
+        }
+      : null
+  }
+
+  // `N` opens the add form with focus in Job link.
+  useHotkeys("n", (event) => {
+    event.preventDefault()
+    openAdd()
+  })
+
   const confirmApplied = (draftCard: BoardCard, application: Application) => {
     // The dialog shows the draft, already in Applied. The move runs from the stage it left.
     const card = board.data?.cards.find((c) => c.id === draftCard.id) ?? draftCard
@@ -392,6 +450,20 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
                   clock={clock}
                   landing={landing}
                   onCollapse={() => setExpanded(id, false)}
+                  top={
+                    id === STAGE.maybe ? (
+                      <div data-add-job>
+                        <AddJob
+                          open={adding}
+                          onOpen={openAdd}
+                          onClose={closeAdd}
+                          onAdd={addJob}
+                          onOpenJob={openJob}
+                          findJob={findJob}
+                        />
+                      </div>
+                    ) : undefined
+                  }
                 />
               ) : (
                 <CollapsedColumn
