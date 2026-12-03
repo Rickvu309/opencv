@@ -56,14 +56,25 @@ export const postJson = (path: string, body: unknown, init?: RequestInit) =>
     body: JSON.stringify(body),
   })
 
+let known: Me | null = null
+
 /** The person behind the session cookie, or null. Never reports a 401. */
 export async function fetchMe(): Promise<Me | null> {
   const res = await fetch("/api/me")
-  if (res.status === 401) return null
+  if (res.status === 401) {
+    known = null
+    return null
+  }
   if (!res.ok) throw new Error(`/api/me ${res.status}`)
   const me = (await res.json()) as Me
+  known = me
   rememberLogin(me.email, me.google)
   return me
+}
+
+/** The app shell's person, fetched once. Every fetchMe refreshes it and logging out clears it. */
+export async function knownMe(): Promise<Me | null> {
+  return known ?? fetchMe()
 }
 
 let provider: Promise<GoogleProvider> | null = null
@@ -110,6 +121,7 @@ export function lastLogin(): LastLogin | null {
 }
 
 export function forgetLogin() {
+  known = null
   try {
     localStorage.removeItem(LAST_LOGIN)
   } catch {}

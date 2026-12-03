@@ -1,9 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, redirect } from "@tanstack/react-router"
+import { knownMe } from "../lib/session.ts"
 
 export const Route = createFileRoute("/")({
-  component: () => (
-    <main>
-      <h1>opencv</h1>
-    </main>
-  ),
+  beforeLoad: async () => {
+    const me = await knownMe().catch(() => null)
+    throw redirect({ href: me ? me.startPath : "/login", replace: true })
+  },
 })

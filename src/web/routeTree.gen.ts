@@ -10,20 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as AppApplyRouteImport } from './routes/_app/apply'
+import { Route as AppCoachRouteImport } from './routes/_app/coach'
+import { Route as AppPaperRouteImport } from './routes/_app/paper'
 import { Route as DevKitRouteImport } from './routes/dev.kit'
 import { Route as LoginCodeRouteImport } from './routes/login.code'
+import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings.index'
+import { Route as AppSettingsSectionRouteImport } from './routes/_app/settings.$section'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApplyRoute = ApplyRouteImport.update({
-  id: '/apply',
-  path: '/apply',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -36,6 +40,21 @@ const WelcomeRoute = WelcomeRouteImport.update({
   path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppApplyRoute = AppApplyRouteImport.update({
+  id: '/apply',
+  path: '/apply',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCoachRoute = AppCoachRouteImport.update({
+  id: '/coach',
+  path: '/coach',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPaperRoute = AppPaperRouteImport.update({
+  id: '/paper',
+  path: '/paper',
+  getParentRoute: () => AppRoute,
+} as any)
 const DevKitRoute = DevKitRouteImport.update({
   id: '/dev/kit',
   path: '/dev/kit',
@@ -46,50 +65,98 @@ const LoginCodeRoute = LoginCodeRouteImport.update({
   path: '/code',
   getParentRoute: () => LoginRoute,
 } as any)
+const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsSectionRoute = AppSettingsSectionRouteImport.update({
+  id: '/settings/$section',
+  path: '/settings/$section',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/apply': typeof ApplyRoute
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
+  '/apply': typeof AppApplyRoute
+  '/coach': typeof AppCoachRoute
+  '/paper': typeof AppPaperRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/settings/$section': typeof AppSettingsSectionRoute
+  '/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/apply': typeof ApplyRoute
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
+  '/apply': typeof AppApplyRoute
+  '/coach': typeof AppCoachRoute
+  '/paper': typeof AppPaperRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/settings/$section': typeof AppSettingsSectionRoute
+  '/settings': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/apply': typeof ApplyRoute
+  '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
+  '/_app/apply': typeof AppApplyRoute
+  '/_app/coach': typeof AppCoachRoute
+  '/_app/paper': typeof AppPaperRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/_app/settings/$section': typeof AppSettingsSectionRoute
+  '/_app/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/apply' | '/login' | '/welcome' | '/dev/kit' | '/login/code'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/welcome'
+    | '/apply'
+    | '/coach'
+    | '/paper'
+    | '/dev/kit'
+    | '/login/code'
+    | '/settings/$section'
+    | '/settings/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/login' | '/welcome' | '/dev/kit' | '/login/code'
+  to:
+    | '/'
+    | '/login'
+    | '/welcome'
+    | '/apply'
+    | '/coach'
+    | '/paper'
+    | '/dev/kit'
+    | '/login/code'
+    | '/settings/$section'
+    | '/settings'
   id:
     | '__root__'
     | '/'
-    | '/apply'
+    | '/_app'
     | '/login'
     | '/welcome'
+    | '/_app/apply'
+    | '/_app/coach'
+    | '/_app/paper'
     | '/dev/kit'
     | '/login/code'
+    | '/_app/settings/$section'
+    | '/_app/settings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ApplyRoute: typeof ApplyRoute
+  AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRouteWithChildren
   WelcomeRoute: typeof WelcomeRoute
   DevKitRoute: typeof DevKitRoute
@@ -104,11 +171,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/apply': {
-      id: '/apply'
-      path: '/apply'
-      fullPath: '/apply'
-      preLoaderRoute: typeof ApplyRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -125,6 +192,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/apply': {
+      id: '/_app/apply'
+      path: '/apply'
+      fullPath: '/apply'
+      preLoaderRoute: typeof AppApplyRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/coach': {
+      id: '/_app/coach'
+      path: '/coach'
+      fullPath: '/coach'
+      preLoaderRoute: typeof AppCoachRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/paper': {
+      id: '/_app/paper'
+      path: '/paper'
+      fullPath: '/paper'
+      preLoaderRoute: typeof AppPaperRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/dev/kit': {
       id: '/dev/kit'
       path: '/dev/kit'
@@ -139,8 +227,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginCodeRouteImport
       parentRoute: typeof LoginRoute
     }
+    '/_app/settings/': {
+      id: '/_app/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AppSettingsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/$section': {
+      id: '/_app/settings/$section'
+      path: '/settings/$section'
+      fullPath: '/settings/$section'
+      preLoaderRoute: typeof AppSettingsSectionRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
+
+interface AppRouteChildren {
+  AppApplyRoute: typeof AppApplyRoute
+  AppCoachRoute: typeof AppCoachRoute
+  AppPaperRoute: typeof AppPaperRoute
+  AppSettingsSectionRoute: typeof AppSettingsSectionRoute
+  AppSettingsIndexRoute: typeof AppSettingsIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppApplyRoute: AppApplyRoute,
+  AppCoachRoute: AppCoachRoute,
+  AppPaperRoute: AppPaperRoute,
+  AppSettingsSectionRoute: AppSettingsSectionRoute,
+  AppSettingsIndexRoute: AppSettingsIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 interface LoginRouteChildren {
   LoginCodeRoute: typeof LoginCodeRoute
@@ -154,7 +274,7 @@ const LoginRouteWithChildren = LoginRoute._addFileChildren(LoginRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ApplyRoute: ApplyRoute,
+  AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRouteWithChildren,
   WelcomeRoute: WelcomeRoute,
   DevKitRoute: DevKitRoute,
