@@ -1,6 +1,6 @@
 import { OTPInput, REGEXP_ONLY_DIGITS, type SlotProps } from "input-otp"
 import { CircleAlert, LoaderCircle, Mail } from "lucide-react"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Button } from "../../ui/button.tsx"
 import { cx } from "../../ui/cx.ts"
 import { postJson, rememberLogin, sendCode } from "../../lib/session.ts"
@@ -32,19 +32,20 @@ function inboxUrl(email: string): string {
 /** Counts down from the server's wait, so the browser's clock never decides when Resend opens. */
 function useCountdown() {
   const [left, setLeft] = useState(0)
-  const deadline = useRef(0)
+  const [deadline, setDeadline] = useState<number | null>(null)
   const start = useCallback((waitMs: number) => {
-    deadline.current = performance.now() + waitMs
+    setDeadline(performance.now() + waitMs)
     setLeft(Math.ceil(waitMs / 1000))
   }, [])
   useEffect(() => {
-    if (left <= 0) return
-    const timer = setTimeout(
-      () => setLeft(Math.max(0, Math.ceil((deadline.current - performance.now()) / 1000))),
-      250,
-    )
-    return () => clearTimeout(timer)
-  }, [left])
+    if (deadline === null) return
+    const timer = setInterval(() => {
+      const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000))
+      setLeft(seconds)
+      if (seconds === 0) clearInterval(timer)
+    }, 250)
+    return () => clearInterval(timer)
+  }, [deadline])
   return { left, start }
 }
 
