@@ -18,8 +18,10 @@ if (!email?.includes("@")) {
 }
 
 const jar = new Map()
+const clientIp = `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250) + 1).join(".")}`
 async function call(path, body) {
-  const headers = { origin: base }
+  // The e2e stack trusts this header, so each run gets its own per-address code budget.
+  const headers = { origin: base, "cf-connecting-ip": clientIp }
   if (jar.size > 0) headers.cookie = [...jar].map(([k, v]) => `${k}=${v}`).join("; ")
   if (body) headers["content-type"] = "application/json"
   const res = await fetch(new URL(path, base), {

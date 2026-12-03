@@ -6,7 +6,9 @@ export type Mailer = {
   outbox: Mail[] | null
 }
 
-const OUTBOX_SIZE = 50
+/** Per address, so a busy stack never pushes out the code a log-in is about to read. */
+const OUTBOX_PER_ADDRESS = 5
+const OUTBOX_ADDRESSES = 2_000
 
 export function logMailer(print: (line: string) => void = console.log): Mailer {
   const outbox: Mail[] = []
@@ -14,7 +16,9 @@ export function logMailer(print: (line: string) => void = console.log): Mailer {
     outbox,
     async send(mail) {
       outbox.push(mail)
-      if (outbox.length > OUTBOX_SIZE) outbox.shift()
+      const mine = outbox.filter((m) => m.to === mail.to)
+      if (mine.length > OUTBOX_PER_ADDRESS) outbox.splice(outbox.indexOf(mine[0]!), 1)
+      if (outbox.length > OUTBOX_PER_ADDRESS * OUTBOX_ADDRESSES) outbox.shift()
       print(`mail to=${mail.to} subject=${JSON.stringify(mail.subject)}`)
     },
   }
