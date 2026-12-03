@@ -1,6 +1,6 @@
-import { and, asc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm"
+import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm"
 import { Hono } from "hono"
-import { type Favorite, favoriteAggregate } from "../../domain/account/favorites.ts"
+import { type Favorite, favoriteAggregate, favoriteToggle } from "../../domain/account/favorites.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { favorites } from "../db/schema/account.ts"
 import { papers } from "../db/schema/paper.ts"
@@ -31,6 +31,21 @@ export const favoriteRepository: Repository<Favorite> = {
       .where(and(eq(favorites.userId, tx.userId), inArray(favorites.targetId, [...ids])))
     return new Map(rows.map((r) => [r.targetId, toRow(r)]))
   },
+  /**
+   * Turning on a paper favorite needs a live Paper of this person's, so no row points at
+   * another person's or a deleted Paper. Jobs get the same check once the jobs table exists.
+   */
+  async refuse(tx, _command, input) {
+    const target = favoriteToggle.input.parse(input)
+    if (!target.on || target.kind !== "paper") return null
+    const [paper] = await tx.db
+      .select({ id: papers.id })
+      .from(papers)
+      .where(
+        and(eq(papers.userId, tx.userId), eq(papers.id, target.targetId), isNull(papers.deletedAt)),
+      )
+    return paper ? null : { code: "not_found" }
+  },
   writes(tx, _before, next) {
     return [...next.values()].map((row) => {
       const values = {
@@ -58,8 +73,15 @@ export type FavoriteView = Pick<Favorite, "kind"> & {
 }
 
 /**
- * The person's live favorites, oldest first, as the sidebar lists them. A paper favorite
- * takes its title from `papers` and drops out while the paper is deleted or missing.
+ * How many favorites the sidebar lists. Board W3.2 at 900 px high has room for about 21
+ * rows of 29 px between the Favorites label and the footer, so it shows 20.
+ */
+export const FAVORITES_SHOWN = 20
+
+/**
+ * The person's newest live favorites, at most `FAVORITES_SHOWN`, listed oldest first as the
+ * sidebar shows them. A paper favorite takes its title from `papers` and drops out while the
+ * paper is deleted or missing.
  */
 export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
   const rows = await tx.db
@@ -85,8 +107,9 @@ export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
         or(eq(favorites.kind, "job"), isNotNull(papers.id)),
       ),
     )
-    .orderBy(asc(favorites.favoritedAt), asc(favorites.targetId))
-  return rows
+    .orderBy(desc(favorites.favoritedAt), desc(favorites.targetId))
+    .limit(FAVORITES_SHOWN)
+  return rows.reverse()
 }
 
 export function favoritesRoutes(deps: ApiDeps): Hono {
