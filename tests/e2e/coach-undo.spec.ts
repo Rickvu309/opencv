@@ -5,6 +5,7 @@ import { logIn } from "./login.ts"
 const LUMIERE = "Move Lumière · Marketing intern to Applied"
 const NAMI = "Move Nami Labs · Brand intern to Applied"
 const CLOSED = "Closed because you undid this run's changes."
+const UNDONE = "Approved, then undone. The job moved back."
 
 async function seed(api: APIRequestContext, headers: Record<string, string>, who: string) {
   await logIn(api, `${who}-${randomUUID()}@example.test`)
@@ -101,7 +102,7 @@ test("one Proposal approved before Undo changes reverts, the other closes after"
   await page.getByRole("button", { name: "Undo changes" }).click()
   await expect(page.getByText("Undid 1 change.", { exact: true })).toBeVisible()
   await expect(card(page, NAMI).getByText(CLOSED)).toBeVisible()
-  await expect(card(page, LUMIERE).getByText("Approved. The job moved.")).toBeVisible()
+  await expect(card(page, LUMIERE).getByText(UNDONE)).toBeVisible()
   expect(await stages(api, headers)).toEqual({ 12: "maybe", 14: "maybe" })
 
   const ids = await proposalIds(api, chatId)
@@ -113,6 +114,7 @@ test("one Proposal approved before Undo changes reverts, the other closes after"
 
   await page.reload()
   await expect(card(page, NAMI).getByText(CLOSED)).toBeVisible()
+  await expect(card(page, LUMIERE).getByText(UNDONE)).toBeVisible()
   await expect(page.getByRole("button", { name: "Changes undone" })).toBeDisabled()
 })
 
