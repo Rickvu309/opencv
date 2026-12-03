@@ -59,12 +59,13 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a411770b` | **clean** at a411770b |
 | OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `7440e67f` | **blocked**: invented stories ship in a JS bundle on every page. Fix round running |
 | OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `5487e5e0` | **clean** at 5487e5e0. Review gate posted |
-| OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `ad79e85e` | fix round done (offline batches save, probes reconciled). Moving onto OC-13, then a single verifier with the keystroke reading |
+| OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-13-coach` | `e20b056b` | on OC-13, CI green. Rebase onto OC-13's fix, then a single verifier with the keystroke reading |
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | **clean** at 817b4621. Review gate posted |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | **clean** at 3bc91ddf. Review gate posted |
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `d5978884` | **blocked**: crafted PDF stalls a replica, uploads buffer before the size check, perf probe measures the fake's 300 ms sleep. Fix round running |
-| OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `70283de2` | CI green, inline dates. Moves onto OC-13 with OC-11, then full swarm |
+| OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `6ccacc95` | CI green, inline dates. Rebase onto OC-13's fix, then full swarm |
+| OC-14 | `oc-14-coach-papers` | `oc-12-export` | building | owner running |
 
 ## Decision log
 
@@ -264,3 +265,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T23:10:00Z | spawn | OC-13 fix owner (B1 with the pinned `unpdf` or a proven linear scan plus a size cap and bounded parse time, B2 streaming body limit with 413, B3 fixture delay) in parallel with the restack of OC-11 and OC-12; they get one more rebase onto the fixed OC-13 | | delegate_task, ~/tmp/oc13-fix-report.md | running |
 | 2026-12-03T23:40:00Z | verdict | OC-18 blocked at 7440e67f5 (patch-id 62b50a1f): the 7 withheld, invented Stories ship publicly in `/_site/landing-nav-*.js`, which every page loads, because `landing-nav.tsx` imports `STORIES_COPY` and the bundle takes the whole array; the claims gate checked only HTML. Gates, CI and lanes 1-10 pass. Perf: 463 KB served uncompressed against 334 KB (about 229 KB gzipped), the base has the same gap. The security audit fell back to Haiku, every free model was over its limit | invented people shipped as real customers mislead readers | ~/tmp/oc18-verify-report.md | blocked |
 | 2026-12-03T23:40:00Z | scope | OC-18 fix: delete the invented story content from the repo (keep only the data shape and an empty list), make the claims and withheld-content check scan every built asset, and serve compressed responses | Subtract Before You Add; Encode Lessons in Structure; compression is one middleware, cheaper than carrying the gap to OC-19 | | fix owner spawned |
+| 2026-12-04T00:10:00Z | restack | the stack is one line: OC-10, 06, 07, 08, 09, 13, 11, 12. OC-11 e20b056b4 on `oc-13-coach` (moved to person-query; patch-id 07b930d7 to ce294a9a), OC-12 6ccacc95f (duplicate `_app` Toaster dropped, OC-12 mounts one in the root; 934d05c7 to d1b94d6d). CI 8/8 on both; OC-11 e2e (scripts A to D, 1,100 and 5,000 keys) pass | | ~/tmp/restack5-report.md | done |
+| 2026-12-04T00:10:00Z | spawn | started the OC-14 owner on `oc-14-coach-papers` from `oc-12-export`, with the G1b rules and the G3 tool rules | OC-11, OC-12 and OC-13 now sit under one base | delegate_task, ~/tmp/oc14-report.md | running |
