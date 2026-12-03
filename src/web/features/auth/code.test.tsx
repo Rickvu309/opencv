@@ -19,8 +19,7 @@ beforeEach(() => {
   })
   vi.stubGlobal(
     "fetch",
-    vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
-      const url = String(input)
+    vi.fn((url: string, init?: RequestInit) => {
       if (url.startsWith("/api/login/code") && !init?.method) return respond({ waitMs: 15_000 })
       if (url === "/api/login/verify") return respond({ code: "wrong_code" }, 400)
       if (url === "/api/login/code") return respond({ email: EMAIL, waitMs: 15_000 })

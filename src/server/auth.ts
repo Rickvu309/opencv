@@ -407,7 +407,8 @@ export function createAuth(config: AuthConfig) {
       return c.json(mail.map((m) => ({ ...m, code: /\b(\d{6})\b/.exec(m.subject)?.[1] ?? null })))
     })
   }
-  if (config.devRoutes && config.mockOidc) routes.route("/dev/oidc", mockOidcRoutes({ secret, appUrl: config.appUrl }))
+  if (config.devRoutes && config.mockOidc)
+    routes.route("/dev/oidc", mockOidcRoutes({ secret, appUrl: config.appUrl }))
 
   return { better, routes, identify, googleProvider }
 }
