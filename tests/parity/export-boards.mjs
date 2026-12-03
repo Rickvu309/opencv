@@ -79,11 +79,12 @@ async function exportWithMcp() {
     })
     mcp.notify("notifications/initialized")
     const init = await mcp.tool("init", { project, vision: false, agentName: "opencv parity" })
-    const sessionId = init.match(/session\s*id\W+([\w-]+)/i)?.[1]
+    const sessionId = init.match(/session\s*id\W+([\w:-]+)/i)?.[1]
     if (!sessionId)
       throw new Error(`no session id in Brilliant's init answer:\n${init.slice(0, 800)}`)
 
     const canvasPath = canvas.replace(/\.bl$/, "")
+    const canvasId = init.match(/sessionCanvasId\W+([\w/.-]+)/)?.[1] ?? canvasPath
     for (const board of boards) {
       const found = await mcp.tool("read", {
         sessionId,
@@ -97,26 +98,35 @@ async function exportWithMcp() {
         console.log(`not found ${board.id}: ${found.slice(0, 300)}`)
         continue
       }
-      const answer = await mcp.tool("export", {
-        sessionId,
-        project,
-        ids: [id],
-        format: "png",
-        scale: 1,
-        outputPath: join(outDir, `${board.id}.png`),
-      })
-      console.log(`exported ${board.id} ${answer.split("\n")[0]}`)
+      try {
+        const answer = await mcp.tool("export", {
+          sessionId,
+          project,
+          canvasId,
+          ids: [id],
+          format: "png",
+          scale: 1,
+          outputPath: join(outDir, `${board.id}.png`),
+        })
+        console.log(`exported ${board.id} ${answer.split("\n")[0]}`)
+      } catch (error) {
+        console.log(`failed   ${board.id}: ${error.message}`)
+      }
     }
   } finally {
     mcp.close()
   }
 }
 
-// The summary lists one element per line; the board is the line whose name starts with its id.
+// The summary is a JSON line of elements; the board is the element whose name starts with its id.
 function boardElementId(summary, boardId) {
-  const name = new RegExp(`["'\\s(]${boardId.replace(".", "\\.")}(?=[\\s"')])`)
-  const line = summary.split("\n").find((row) => name.test(` ${row} `))
-  return line?.match(/(?:^|\s|id[:=]\s*"?)(#?[A-Za-z0-9_-]{4,})/)?.[1]
+  const name = new RegExp(`^${boardId.replace(".", "\\.")}(\\s|$)`)
+  const elements = summary
+    .split("\n")
+    .filter((row) => row.startsWith("{"))
+    .flatMap((row) => JSON.parse(row).elements ?? [])
+    .filter((element) => name.test(element.name))
+  return (elements.find((element) => !element.parentId) ?? elements[0])?.id
 }
 
 function connect([bin, ...rest]) {
@@ -143,7 +153,14 @@ function connect([bin, ...rest]) {
   const request = (method, params) =>
     new Promise((resolve, reject) => {
       const id = nextId++
-      pending.set(id, { resolve, reject })
+      const timer = setTimeout(() => {
+        pending.delete(id)
+        reject(new Error(`${method}: no answer in 60 s`))
+      }, 60_000)
+      pending.set(id, {
+        resolve: (value) => (clearTimeout(timer), resolve(value)),
+        reject: (error) => (clearTimeout(timer), reject(error)),
+      })
       send({ id, method, params })
     })
   return {
