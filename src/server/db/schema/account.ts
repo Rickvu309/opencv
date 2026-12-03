@@ -108,7 +108,6 @@ export const favorites = pgTable(
     userId: uuid("user_id").notNull(),
     targetId: uuid("target_id").notNull(),
     kind: text("kind", { enum: FAVORITE_KINDS }).notNull(),
-    title: text("title"),
     favoritedAt: timestamp("favorited_at", { withTimezone: true }).notNull(),
     version: integer("version").notNull(),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),

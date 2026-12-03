@@ -19,10 +19,10 @@ beforeAll(async () => {
 afterAll(() => database.close())
 
 const newId = () => crypto.randomUUID() as CommandId
-const run = (body: unknown, userId = linh, name = "note.set") =>
+const run = (body: unknown, userId = linh, name = "paper.create") =>
   dispatch(database.db, name, body, person(userId), systemClock())
 
-async function count(table: "receipts" | "demo_notes") {
+async function count(table: "receipts" | "papers") {
   const [row] = await queryRows<{ n: number }>(
     database.db,
     sql`select count(*)::int as n from ${sql.identifier(table)}`,
@@ -32,7 +32,7 @@ async function count(table: "receipts" | "demo_notes") {
 
 describe("dispatch", () => {
   it("replays a command id with the stored response and one receipt", async () => {
-    const body = { commandId: newId(), input: { title: "Replay" } }
+    const body = { commandId: newId(), input: { kind: "cv", title: "Replay" } }
     const before = await count("receipts")
     const first = await run(body)
     const second = await run(body)
@@ -45,50 +45,58 @@ describe("dispatch", () => {
 
   it("refuses a reused command id with different input and changes nothing", async () => {
     const commandId = newId()
-    await run({ commandId, input: { title: "One" } })
-    const notes = await count("demo_notes")
-    expect(await run({ commandId, input: { title: "Two" } })).toEqual({
+    await run({ commandId, input: { kind: "cv", title: "One" } })
+    const papers = await count("papers")
+    expect(await run({ commandId, input: { kind: "cv", title: "Two" } })).toEqual({
       ok: false,
       error: { code: "idempotency_mismatch" },
     })
-    expect(await count("demo_notes")).toBe(notes)
+    expect(await count("papers")).toBe(papers)
   })
 
   it("answers not_found for another person's row", async () => {
-    const mine = await run({ commandId: newId(), input: { title: "Mine" } })
+    const mine = await run({ commandId: newId(), input: { kind: "cv", title: "Mine" } })
     if (!mine.ok) throw new Error("create failed")
-    const noteId = (mine.value.response.result as { noteId: string }).noteId
-    const forged = await run({ commandId: newId(), input: { noteId, title: "Theirs" } }, other)
+    const paperId = (mine.value.response.result as { paperId: string }).paperId
+    const forged = await run(
+      { commandId: newId(), input: { paperId, title: "Theirs" } },
+      other,
+      "paper.rename",
+    )
     expect(forged).toEqual({ ok: false, error: { code: "not_found" } })
   })
 
   it("refuses bad input with a field path", async () => {
-    expect(await run({ commandId: newId(), input: { title: 42 } })).toMatchObject({
+    expect(await run({ commandId: newId(), input: { kind: "cv", title: 42 } })).toMatchObject({
       ok: false,
       error: { code: "schema", path: "input.title" },
     })
     expect(await run({ commandId: "nope", input: {} })).toMatchObject({
       error: { code: "schema", path: "commandId" },
     })
-    expect(await run({ commandId: newId(), input: {} }, linh, "note.nope")).toEqual({
+    expect(await run({ commandId: newId(), input: {} }, linh, "paper.nope")).toEqual({
       ok: false,
       error: { code: "not_found" },
     })
   })
 
   it("refuses a stale expected version", async () => {
-    const created = await run({ commandId: newId(), input: { title: "Versioned" } })
+    const created = await run({ commandId: newId(), input: { kind: "cv", title: "Versioned" } })
     if (!created.ok) throw new Error("create failed")
-    const noteId = (created.value.response.result as { noteId: string }).noteId
+    const paperId = (created.value.response.result as { paperId: string }).paperId
     expect(
-      await run({
-        commandId: newId(),
-        input: { noteId, text: "x" },
-        expect: [{ id: noteId, version: 7 }],
-      }),
+      await run(
+        {
+          commandId: newId(),
+          input: { paperId, title: "x" },
+          expect: [{ id: paperId, version: 7 }],
+        },
+        linh,
+        "paper.rename",
+      ),
     ).toEqual({
       ok: false,
-      error: { code: "out_of_date", id: noteId, expected: 7, actual: 1 },
+      error: { code: "out_of_date", id: paperId, expected: 7, actual: 1 },
     })
   })
 
@@ -96,7 +104,7 @@ describe("dispatch", () => {
     const hub = await startPulseHub(database)
     const heard: Pulse[] = []
     const stop = hub.subscribe(linh, (p) => heard.push(p))
-    const res = await run({ commandId: newId(), input: { title: "Pulse" } })
+    const res = await run({ commandId: newId(), input: { kind: "cv", title: "Pulse" } })
     if (!res.ok) throw new Error("command failed")
     await expect
       .poll(() => heard.at(-1))
@@ -115,8 +123,8 @@ describe("dispatch", () => {
     }
     const res = await dispatch(
       database.db,
-      "note.set",
-      { commandId: newId(), input: {} },
+      "paper.create",
+      { commandId: newId(), input: { kind: "cv" } },
       coach,
       systemClock(),
     )

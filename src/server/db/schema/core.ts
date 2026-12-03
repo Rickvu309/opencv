@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm"
 import {
+  date,
   index,
   integer,
   jsonb,
@@ -14,6 +15,8 @@ import {
 export const userClock = pgTable("user_clock", {
   userId: uuid("user_id").primaryKey(),
   boardVersion: integer("board_version").notNull().default(0),
+  /** The person's local day the quiet sweep last ran, so it runs at most once a day. */
+  lastSweptOn: date("last_swept_on", { mode: "string" }),
 })
 
 /** What each command changed, written in the same transaction as the change. */
@@ -31,6 +34,8 @@ export const receipts = pgTable(
     undoes: uuid("undoes"),
     response: jsonb("response").notNull(),
     boardVersion: integer("board_version").notNull(),
+    /** When the person saw a quiet-sweep move on the board banner. */
+    seenAt: timestamp("seen_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
   },
   (t) => [

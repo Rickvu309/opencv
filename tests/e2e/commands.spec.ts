@@ -12,14 +12,14 @@ const command = (name: string, input: unknown, commandId = randomUUID()) => ({
   data: { commandId, input },
 })
 
-test("note.set replays one command id, refuses a changed input and undoes on Postgres", async ({
+test("paper.rename replays one command id, refuses a changed input and undoes on Postgres", async ({
   request,
 }) => {
-  const create = command("note.set", { text: "previous" })
+  const create = command("paper.create", { kind: "cv", title: "previous" })
   const created = await (await request.post(create.path, { headers, data: create.data })).json()
-  const noteId = created.result.noteId
+  const paperId = created.result.paperId
 
-  const change = command("note.set", { noteId, text: "next" })
+  const change = command("paper.rename", { paperId, title: "next" })
   const first = await request.post(change.path, { headers, data: change.data })
   const second = await request.post(change.path, { headers, data: change.data })
   expect(second.headers()["x-replayed"]).toBe("true")
@@ -28,14 +28,14 @@ test("note.set replays one command id, refuses a changed input and undoes on Pos
 
   const mismatch = await request.post(change.path, {
     headers,
-    data: { ...change.data, input: { noteId, text: "x" } },
+    data: { ...change.data, input: { paperId, title: "x" } },
   })
   expect(mismatch.status()).toBe(422)
 
   const undo = command("receipt.undo", { receiptId })
   expect((await request.post(undo.path, { headers, data: undo.data })).status()).toBe(200)
-  const note = await request.post("/api/reads/note.get", { headers, data: { input: { noteId } } })
-  expect(await note.json()).toMatchObject({ text: "previous" })
+  const paper = await request.get(`/api/paper/${paperId}`, { headers })
+  expect(await paper.json()).toMatchObject({ title: "previous" })
 })
 
 test("a command sends a pulse through LISTEN", async ({ baseURL, request }) => {
@@ -44,7 +44,7 @@ test("a command sends a pulse through LISTEN", async ({ baseURL, request }) => {
   const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader()
   await reader.read()
 
-  const sent = command("note.set", { title: "Pulse" })
+  const sent = command("paper.create", { kind: "cv", title: "Pulse" })
   const { board } = await (await request.post(sent.path, { headers, data: sent.data })).json()
 
   let text = ""

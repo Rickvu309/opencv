@@ -3,6 +3,7 @@ import { Hono } from "hono"
 import { type Favorite, favoriteAggregate, favoriteToggle } from "../../domain/account/favorites.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { favorites } from "../db/schema/account.ts"
+import { jobs } from "../db/schema/apply.ts"
 import { papers } from "../db/schema/paper.ts"
 import { type Tx, userRead } from "../db/user-tx.ts"
 import type { ApiDeps } from "../registry/http.ts"
@@ -16,7 +17,6 @@ function toRow(r: FavoriteRecord): Favorite {
     version: r.version,
     deletedAt: r.deletedAt ? instantFromDate(r.deletedAt) : null,
     kind: r.kind,
-    title: r.title,
     favoritedAt: instantFromDate(r.favoritedAt),
   }
 }
@@ -50,7 +50,6 @@ export const favoriteRepository: Repository<Favorite> = {
     return [...next.values()].map((row) => {
       const values = {
         kind: row.kind,
-        title: row.title,
         favoritedAt: dateFromInstant(row.favoritedAt),
         deletedAt: row.deletedAt ? dateFromInstant(row.deletedAt) : null,
         updatedAt: sql`now()`,
@@ -80,15 +79,15 @@ export const FAVORITES_SHOWN = 20
 
 /**
  * The person's newest live favorites, at most `FAVORITES_SHOWN`, listed oldest first as the
- * sidebar shows them. A paper favorite takes its title from `papers` and drops out while the
- * paper is deleted or missing.
+ * sidebar shows them. A favorite takes its title from its paper or job and drops out while
+ * that row is deleted or missing.
  */
 export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
   const rows = await tx.db
     .select({
       targetId: favorites.targetId,
       kind: favorites.kind,
-      title: sql<string>`coalesce(${papers.title}, ${favorites.title})`,
+      title: sql<string>`coalesce(${papers.title}, ${jobs.role})`,
     })
     .from(favorites)
     .leftJoin(
@@ -100,11 +99,20 @@ export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
         isNull(papers.deletedAt),
       ),
     )
+    .leftJoin(
+      jobs,
+      and(
+        eq(favorites.kind, "job"),
+        eq(jobs.id, favorites.targetId),
+        eq(jobs.userId, favorites.userId),
+        isNull(jobs.deletedAt),
+      ),
+    )
     .where(
       and(
         eq(favorites.userId, tx.userId),
         isNull(favorites.deletedAt),
-        or(eq(favorites.kind, "job"), isNotNull(papers.id)),
+        or(isNotNull(papers.id), isNotNull(jobs.id)),
       ),
     )
     .orderBy(desc(favorites.favoritedAt), desc(favorites.targetId))
