@@ -1,12 +1,12 @@
 import { cx } from "./cx.ts"
 
-export type StampTone = "urgent" | "quiet" | "closed" | "offer"
+export type StampTone = "urgent" | "quiet" | "struck" | "solid"
 
 const tones: Record<StampTone, string> = {
   urgent: "border-[1.5px] border-urgent-line bg-card text-urgent",
   quiet: "border border-line-strong bg-card text-ink-muted",
-  closed: "-rotate-12 border-[1.5px] border-stage-neutral bg-card text-stage-neutral",
-  offer: "bg-stage-offer text-ink-on-dark",
+  struck: "-rotate-12 border-[1.5px] border-stage-neutral bg-card text-stage-neutral",
+  solid: "bg-stage-offer text-ink-on-dark",
 }
 
 export type StampProps = {

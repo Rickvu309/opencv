@@ -88,6 +88,7 @@
   /* Stages: text, dot, tint. */
   --color-stage-maybe: #6e4bd8;
   --color-stage-maybe-dot: #8b6cf0;
+  --color-stage-maybe-tint: #ece6fc;
   /* Drawn #2E6BD1. */
   --color-stage-applied: #2d68cc;
   --color-stage-applied-dot: #4c8bf0;
