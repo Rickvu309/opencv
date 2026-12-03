@@ -13,9 +13,20 @@ import {
   DialogTitle,
 } from "../../ui/dialog.tsx"
 import { Input } from "../../ui/input.tsx"
+import { clearPending } from "../paper/editor/pending-store.ts"
 import { toast } from "../../ui/toast.tsx"
 
 const COPY = SETTINGS.deleteDialog
+
+/** What this device keeps for the person: unsent Paper steps and `opencv.*` settings. */
+async function forgetThisDevice() {
+  await clearPending().catch(() => undefined)
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("opencv.")) localStorage.removeItem(key)
+    }
+  } catch {}
+}
 
 /** W6.5. Delete account opens only once the person has typed DELETE. */
 export function DeleteAccountDialog({
@@ -40,6 +51,7 @@ export function DeleteAccountDialog({
     // Leave the shell first: clearing its queries while it is mounted refetches them as nobody.
     await router.navigate({ to: "/login" })
     forgetLogin()
+    await forgetThisDevice()
   }
 
   return (

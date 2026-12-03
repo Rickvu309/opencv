@@ -93,7 +93,7 @@ export function Row({
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="text-13 font-medium text-ink">{title}</p>
-        {hint && <p className="truncate text-12 text-ink-muted">{hint}</p>}
+        {hint && <p className="text-12 text-pretty break-words text-ink-muted">{hint}</p>}
       </div>
       {children}
     </div>
