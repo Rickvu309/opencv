@@ -1,4 +1,5 @@
 import { favoriteToggle } from "./account/favorites.ts"
+import { jobDelete } from "./apply/commands/job-delete.ts"
 import { jobMove } from "./apply/commands/job-move.ts"
 import type { AnyCommand, AnyRead } from "./change/index.ts"
 import { paperCreate } from "./paper/commands/paper-create.ts"
@@ -14,6 +15,7 @@ export const ALL_COMMANDS = [
   paperDuplicate,
   paperDelete,
   jobMove,
+  jobDelete,
 ] as const
 export const ALL_READS = [] as const
 

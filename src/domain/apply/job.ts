@@ -36,6 +36,8 @@ export type Job = AggregateRow & {
   readonly cvPaperId: string | null
   readonly appliedOn: LocalDate | null
   readonly sentPaperId: string | null
+  /** The frozen copy of the sent CV, taken when the job was marked as applied. */
+  readonly sentSnapshotId: string | null
   readonly followUpOn: LocalDate | null
   readonly replyBy: LocalDate | null
   readonly closedOn: LocalDate | null
@@ -70,6 +72,7 @@ export type BoardCard = Pick<
   | "role"
   | "company"
   | "deadline"
+  | "cvPaperId"
   | "appliedOn"
   | "followUpOn"
   | "replyBy"

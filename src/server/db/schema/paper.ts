@@ -60,9 +60,12 @@ export const paperSteps = pgTable(
   ],
 )
 
-export const SNAPSHOT_KINDS = ["periodic", "recovery"] as const
+export const SNAPSHOT_KINDS = ["periodic", "recovery", "sent"] as const
 
-/** Version history. A periodic one lets the log drop steps; a recovery one keeps a tab's text after a gap. */
+/**
+ * Version history. A periodic one lets the log drop steps; a recovery one keeps a tab's text
+ * after a gap; a sent one freezes the CV a job was applied with.
+ */
 export const paperSnapshots = pgTable(
   "paper_snapshots",
   {

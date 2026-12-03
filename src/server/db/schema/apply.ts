@@ -44,6 +44,7 @@ export const jobs = pgTable(
     cvPaperId: uuid("cv_paper_id"),
     appliedOn: localDate("applied_on"),
     sentPaperId: uuid("sent_paper_id"),
+    sentSnapshotId: uuid("sent_snapshot_id"),
     followUpOn: localDate("follow_up_on"),
     replyBy: localDate("reply_by"),
     closedOn: localDate("closed_on"),

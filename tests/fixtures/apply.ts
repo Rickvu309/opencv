@@ -105,6 +105,7 @@ export function fixtureCards(fixture: ApplyFixture, clock: Clock = BOARD_DAY): B
     version: 1,
     stage: job.stage as StageId,
     closeReason: closeReason as CloseReason | null,
+    cvPaperId: cv ? uuidV5(`paper:${cv}`) : null,
     cv: cv ? { title: cv } : null,
   }))
 }

@@ -2,7 +2,7 @@ import { z } from "zod"
 import type { CommandContext } from "../change/index.ts"
 import { type Refusal, type Result, err, ok } from "../result.ts"
 import { LocalDate, addDays } from "../time.ts"
-import type { Job, Step } from "./job.ts"
+import type { BoardCard, Job, Step } from "./job.ts"
 import { CloseReason, FOLLOW_UP_DAYS, STAGE, type StageId, stageSpec } from "./stages.ts"
 
 /**
@@ -25,9 +25,15 @@ export const StageEntry = z.discriminatedUnion("to", [
 ])
 export type StageEntry = z.infer<typeof StageEntry>
 
-/** Moves a job and applies the entered stage's effects. Moving to the current stage changes nothing. */
+/**
+ * Moves a job and applies the entered stage's effects. Moving to the current stage changes
+ * nothing, except that a closed job takes a newly given close reason.
+ */
 export function reduceMove(job: Job, entry: StageEntry, ctx: CommandContext): Result<Job, Refusal> {
-  if (job.stage === entry.to) return ok(job)
+  if (job.stage === entry.to) {
+    const reason = entry.to === STAGE.closed ? entry.reason : null
+    return ok(reason && reason !== job.closeReason ? { ...job, closeReason: reason } : job)
+  }
   const { now, today } = ctx.clock
   const person = ctx.actor.kind !== "system"
   let next: Job = {
@@ -45,11 +51,13 @@ export function reduceMove(job: Job, entry: StageEntry, ctx: CommandContext): Re
       if (entry.application === "keep") {
         if (!job.appliedOn) return err({ code: "forbidden", reason: "no_application" })
       } else {
+        const { appliedOn, sentPaperId } = entry.application
         next = {
           ...next,
-          appliedOn: entry.application.appliedOn,
-          sentPaperId: entry.application.sentPaperId,
-          followUpOn: addDays(entry.application.appliedOn, FOLLOW_UP_DAYS),
+          appliedOn,
+          sentPaperId,
+          sentSnapshotId: sentPaperId ? ctx.ids.next<string>() : null,
+          followUpOn: addDays(appliedOn, FOLLOW_UP_DAYS),
           steps: next.steps.map((s) =>
             s.template === "send_application" ? { ...s, done: true } : s,
           ),
@@ -81,4 +89,42 @@ function seedSteps(steps: readonly Step[], stage: StageId, ctx: CommandContext):
       seededFor: stage,
     })),
   ]
+}
+
+/**
+ * The same move on a board card, for the browser's optimistic update. A card carries only
+ * the facts the board draws, so the job it stands for has no steps or notes.
+ */
+export function moveCard(
+  card: BoardCard,
+  entry: StageEntry,
+  ctx: CommandContext,
+): Result<BoardCard, Refusal> {
+  const job: Job = {
+    ...card,
+    deletedAt: null,
+    url: null,
+    sentPaperId: null,
+    sentSnapshotId: null,
+    notNowWhy: null,
+    note: "",
+    steps: [],
+    interviews: [],
+  }
+  const moved = reduceMove(job, entry, ctx)
+  if (!moved.ok) return moved
+  if (moved.value === job) return ok(card)
+  const { stage, appliedOn, followUpOn, closedOn, closeReason, notNowSince } = moved.value
+  const { stageEnteredAt, lastActivityAt } = moved.value
+  return ok({
+    ...card,
+    stage,
+    appliedOn,
+    followUpOn,
+    closedOn,
+    closeReason,
+    notNowSince,
+    stageEnteredAt,
+    lastActivityAt,
+  })
 }

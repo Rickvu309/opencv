@@ -84,7 +84,7 @@ export async function readBoard(db: Db, userId: UserId): Promise<Board> {
         .orderBy(asc(receipts.createdAt))
       const live = new Set(rows.filter((r) => r.stage === STAGE.not_now).map((r) => r.id))
 
-      const cards: BoardCard[] = rows.map(({ cvPaperId, cvTitle, ...r }) => ({
+      const cards: BoardCard[] = rows.map(({ cvTitle, ...r }) => ({
         ...r,
         deadline: r.deadline as LocalDate | null,
         appliedOn: r.appliedOn as LocalDate | null,
@@ -101,7 +101,7 @@ export async function readBoard(db: Db, userId: UserId): Promise<Board> {
             round: round.round,
             startsAt: round.startsAt ? (instantFromDate(round.startsAt) as Instant) : null,
           })),
-        cv: cvPaperId === null ? null : cvTitle === null ? { deleted: true } : { title: cvTitle },
+        cv: r.cvPaperId === null ? null : cvTitle === null ? { deleted: true } : { title: cvTitle },
       }))
       return {
         version: clock?.version ?? 0,
