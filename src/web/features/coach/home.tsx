@@ -1,0 +1,157 @@
+import { useNavigate } from "@tanstack/react-router"
+import {
+  Briefcase,
+  Building2,
+  Calendar,
+  CircleUser,
+  FileText,
+  Handshake,
+  type LucideIcon,
+  Mail,
+  MessagesSquare,
+  RefreshCw,
+  Scale,
+  Send,
+  Target,
+} from "lucide-react"
+import { useRef, useState } from "react"
+import { COACH, IDEAS, type IdeaIcon, MORE_IDEAS, backLine, browserZone } from "../../i18n/coach.ts"
+import { MainPanel } from "../../shell/main-panel.tsx"
+import { cx } from "../../ui/cx.ts"
+import { toast } from "../../ui/toast.tsx"
+import { useSendMessage, useUsage } from "./api.ts"
+import { CapNotice } from "./cap-notice.tsx"
+import { Composer, type ComposerSubmit } from "./composer.tsx"
+import { ChatSwitcher } from "./history-popover.tsx"
+
+const ICONS: Record<IdeaIcon, LucideIcon> = {
+  "file-text": FileText,
+  briefcase: Briefcase,
+  "messages-square": MessagesSquare,
+  mail: Mail,
+  calendar: Calendar,
+  handshake: Handshake,
+  send: Send,
+  scale: Scale,
+  "circle-user": CircleUser,
+  "building-2": Building2,
+  target: Target,
+}
+
+const chip =
+  "inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-14 font-medium whitespace-nowrap " +
+  "transition-[background-color,color,transform] duration-150 ease-micro active:scale-[0.97] motion-reduce:active:scale-100"
+
+/** W2.1 and W2.3: a new chat. */
+export function CoachHome() {
+  const navigate = useNavigate()
+  const send = useSendMessage()
+  const usage = useUsage()
+  const [text, setText] = useState("")
+  const [more, setMore] = useState(false)
+  const input = useRef<HTMLTextAreaElement>(null)
+  const row = useRef<HTMLDivElement>(null)
+  // Kept until the server takes the message, so a retried send can't start a second chat.
+  const ids = useRef<{ chatId: string; messageId: string } | null>(null)
+  const limit = usage.data?.reached ? usage.data : null
+
+  const submit = async ({ text: body, fileIds }: ComposerSubmit) => {
+    ids.current ??= { chatId: crypto.randomUUID(), messageId: crypto.randomUUID() }
+    const { chatId, messageId } = ids.current
+    try {
+      const result = await send(chatId, { messageId, text: body, fileIds })
+      if (result.kind === "limit_reached") return false
+      ids.current = null
+      setText("")
+      void navigate({ to: "/coach/$chatId", params: { chatId } })
+      return true
+    } catch {
+      toast(COACH.sendFailed)
+      return false
+    }
+  }
+
+  const fill = (label: string) => {
+    setText(label)
+    requestAnimationFrame(() => {
+      const el = input.current
+      el?.focus()
+      el?.setSelectionRange(label.length, label.length)
+    })
+  }
+
+  const toggleMore = () => {
+    setMore(!more)
+    row.current?.scrollTo({ left: 0 })
+  }
+
+  const ideas = more ? [...MORE_IDEAS, ...IDEAS] : IDEAS
+
+  return (
+    <MainPanel title={<ChatSwitcher title={COACH.newChat} />}>
+      <div className="flex min-h-full flex-col items-center justify-center px-6 pt-10 pb-24">
+        <div className="flex w-[680px] max-w-full flex-col items-center gap-6">
+          <h2 className="text-26 font-semibold tracking-[-0.01em] text-ink">{COACH.greeting}</h2>
+          <Composer
+            text={text}
+            onText={setText}
+            onSubmit={submit}
+            inputRef={input}
+            autoFocus
+            mode={limit ? "limit" : "idle"}
+            backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
+            notice={
+              limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+            }
+          />
+          <div
+            ref={row}
+            className="-mt-1 w-full overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none]"
+          >
+            <ul className="flex w-max gap-2 pr-16" aria-label="Ideas">
+              <li>
+                <button
+                  type="button"
+                  aria-pressed={more}
+                  onClick={toggleMore}
+                  className={cx(
+                    chip,
+                    "px-3 text-ink-muted hover:bg-chip hover:text-ink-secondary",
+                    more && "bg-pressed text-ink-secondary",
+                  )}
+                >
+                  <RefreshCw aria-hidden size={15} strokeWidth={1.5} />
+                  {COACH.moreIdeas}
+                </button>
+              </li>
+              {ideas.map((idea) => {
+                const Icon = ICONS[idea.icon]
+                return (
+                  <li key={idea.label}>
+                    <button
+                      type="button"
+                      disabled={Boolean(limit)}
+                      onClick={() => fill(idea.label)}
+                      className={cx(
+                        chip,
+                        "border border-line bg-card text-ink hover:bg-chip disabled:pointer-events-none disabled:text-ink-muted",
+                      )}
+                    >
+                      <Icon
+                        aria-hidden
+                        size={15}
+                        strokeWidth={1.5}
+                        className="text-ink-secondary"
+                      />
+                      {idea.label}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </MainPanel>
+  )
+}

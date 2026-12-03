@@ -1,13 +1,12 @@
 import { Link } from "@tanstack/react-router"
 import { History, MessageCircle } from "lucide-react"
 import { jobPath, usePinnedJobs } from "../features/apply/card-menu.tsx"
+import { HistoryPopover } from "../features/coach/history-popover.tsx"
 import { IconButton } from "../ui/button.tsx"
-import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover.tsx"
 
 /**
  * Section 0's bottom bar. Jobs pinned from the card menu sit where the recent-chat buttons
- * will. Recent chats and the floating Coach panel arrive with the Coach screens; until then
- * Coach opens the Coach section.
+ * will. Coach opens the Coach section; Chats opens the W2.2 history.
  */
 export function BottomBar() {
   const pinned = usePinnedJobs()
@@ -31,14 +30,11 @@ export function BottomBar() {
         <MessageCircle size={16} strokeWidth={1.5} aria-hidden />
         Coach
       </Link>
-      <Popover>
-        <PopoverTrigger
-          render={<IconButton label="Chats" icon={<History size={16} strokeWidth={1.5} />} />}
-        />
-        <PopoverPopup side="top" align="end" className="w-56 text-13 text-ink-muted">
-          No chats yet.
-        </PopoverPopup>
-      </Popover>
+      <HistoryPopover
+        side="top"
+        align="end"
+        trigger={<IconButton label="Chats" icon={<History size={16} strokeWidth={1.5} />} />}
+      />
     </footer>
   )
 }
