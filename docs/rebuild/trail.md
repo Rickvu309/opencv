@@ -6,51 +6,31 @@ The goal, as the root restated it on 2026-11-29: run the rebuild plan top to bot
 
 ## Operator gates
 
+The run stopped here on 2026-12-04. Every PR from OC-01 to OC-19 is open, ready, green on CI and at merge-ready with a clean verdict at the head in the Stack table. What is left needs the operator.
+
 | Gate | What it needs from the operator | What blocks on it | What is already done |
 |---|---|---|---|
-| Disk space on the local Mac | Cleared. The run moved to cam on 2026-11-30, and the Mac reported 19 GB free on 2026-12-03 | nothing | The Mac runs only the jobs in [briefs/mac.md](briefs/mac.md) |
-| Docker on the cloud box | Cleared on 2026-11-30. Docker 29.1.3 on cam through `~/tmp/bin/docker` (`sudo -n -g docker`, no password needed) | nothing | The wrapper's old password line was removed on 2026-12-03 |
-| Brilliant board exports | Cleared on 2026-12-03: the operator opened Brilliant and Mac job 1 exported 71 of 71 boards | OC-02 lane 8, and the design parity diffs in OC-02 lanes 2 and 6 and in later PRs. Lanes still run without the diff | Mac linked through T3 and reachable. Job 1 ran on 2026-12-03 and stopped at its precheck: `main.bl` exists, the Brilliant app was not running, and the job does not start it. Nothing was exported or pushed |
-| G1a. Vietnamese input | Waived by the operator on 2026-12-03: only cam and the Mac exist, so device rows are skipped and proxies count | nothing | Sheet built and hosted. Synthetic proxy passed 24 of 24 (does not count). G1b passed. See [spikes/g1.md](spikes/g1.md) |
-| G1e, phone half | Waived by the operator on 2026-12-03: only cam and the Mac exist, so device rows are skipped and proxies count | nothing | Chrome half passed on Chromium 159 at 4x throttle |
-| Mac browser automation (Mac jobs 2-4) | Waived by the operator on 2026-12-03: only cam and the Mac exist, so device rows are skipped and proxies count | nothing | Job ran on 2026-12-03 and measured nothing: both browsers refuse JavaScript from Apple Events. Nothing pushed. Report on the Mac at ~/OpenCV-mac/jobs234-report.md |
-| G1c and G1d, device half | Waived by the operator on 2026-12-03: only cam and the Mac exist, so device rows are skipped and proxies count | nothing | Server clause pass 30/30. Linux Chromium, Firefox and WebKit proxies agree 30/30. LibreOffice DOCX passes 30/30. See [spikes/g1cd.md](spikes/g1cd.md) |
-| G2b, real laptop | Waived by the operator on 2026-12-03: only cam and the Mac exist, so device rows are skipped and proxies count | nothing | Proxy picks Pragmatic. Pills pass. G2c passes |
-| Anthropic API key | Cleared on 2026-11-30: the operator created a key and gave it through the secret card | nothing. G3 and G1f are running | The key is checked against `/v1/models` (200) and lives only in a private userdata file, never in the repo |
-| Railway previews and staging | Cleared on 2026-11-30. Project `opencv-v2` is set up on Railway Postgres 17 (no Neon) | nothing. If an automatic PR environment's Postgres lacks a volume, add one at `/var/lib/postgresql/data` | Staging tracks `main`; preview for PR 2351 serves `/health` at https://web-pr-2351.up.railway.app |
-| Terms and Privacy text | Cleared on 2026-12-03: the operator said to write them as normal. The OC-18 owner drafts both pages. A lawyer's read before launch is recommended, not a gate | nothing | operator message 2026-12-03 |
-| The 7 stories | Only real stories with consent. The operator offered fake ones. The root declined to show invented people as real, per the glossary's Story definition. OC-18 shows a story only when marked `keep`, and none are, so the stories page and blocks stay hidden. Clearly labeled "Example" stories are the fallback if the operator wants the page live | nothing blocks: OC-18 ships with no story shown | operator message 2026-12-03 |
-| OC-17 native Vietnamese review | Read the `vi` catalog's first 20 strings the OC-17 owner lists, and say OK or give corrections | OC-17's "native reviewer" Build box only | The owner writes the full catalog |
-| OC-17 Google client | In Google Cloud, an OAuth web client with redirect URI `https://<staging-origin>/api/auth/callback/google`; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on `opencv-v2` staging `web`, with `MOCK_OIDC` unset | OC-17's "real Google log-in works on staging" box | The mock provider covers every lane |
-| OC-17 observability keys | `SENTRY_DSN` (EU org), `POSTHOG_KEY` (EU project), `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` on staging, then the root reruns lane 6 against real Sentry | turning observability on (lane 6 is proven against a local receiver) | `observability.ts` is optional by env, with PII scrubbing |
-| Phone layout (product call) | Decide whether opencv needs a phone layout before launch. No board draws one; at 390 px the sidebar stays open and the editor menus wrap (`~/tmp/swarm-oc17/review/oc17-review-board-390.png`) | nothing in OC-01 to OC-18; it would be new scope | Recorded by the OC-17 verifier |
-| Review gate | Look at each review-gated PR's screenshots and video in chat and say OK or what to change | that PR's merge only, never the work above it | OC-02 approved on 2026-12-03 |
+| Review gate | Look at each review-gated PR's screenshots and video and say OK or what to change: OC-04 to OC-19 (OC-02 approved 2026-12-03). Files: `~/tmp/swarm-<pr-id>/review/` (OC-17 in `review2/`) | that PR's merge only | Screens verified against the Brilliant boards; videos are .webm (cam has no mp4 encoder) |
+| Land the stack | Land bottom-up: OC-01, 02, 03, 04, 05, 10, then 06, 07, 08, 09, 13, 11, 12, 14, 15, 16, 17, 19 in order, and OC-18 any time after OC-10. Squash OC-18 so invented names in its branch history stay out of `main` | everything after it | Each PR rebased on its parent's current head; patch-ids recorded in each verify report |
+| Native Vietnamese review | Read the `vi` strings the reports list (`~/tmp/oc17-report.md` first 20; new strings in `~/tmp/oc17-fix2-report.md` (38), `~/tmp/oc15-fix-report.md` (3) and `~/tmp/oc17-fix3-report.md` (4)) and give corrections | OC-17's native-review box | Every message translated; 0 English in a crawl of every route |
+| Google log-in on staging | In Google Cloud, an OAuth web client with redirect URI `https://<staging-origin>/api/auth/callback/google`; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on `opencv-v2` staging `web`, `MOCK_OIDC` unset | OC-17's real-Google box, OC-19 lane 8 | The mock provider covers every lane |
+| Observability keys | `SENTRY_DSN` (EU), `POSTHOG_KEY` (EU), `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` on staging, then rerun OC-17 lane 6 against real Sentry | OC-17's observability box | Server-side observability with PII scrubbing, proven against a local Sentry receiver |
+| The cutover (OC-19) | Run `docs/runbook-cutover.md` from the OC-19 branch yourself: create the `production` environment in `opencv-v2`; set `ANTHROPIC_API_KEY`, `MAIL_TRANSPORT=resend` with `RESEND_API_KEY`, the production Google client, R2, `TRUST_PROXY`, an https `APP_URL`, `ALLOW_LOG_MAIL` unset; rehearse, freeze, export, import, smoke-test, move DNS. OC-19 lanes 6 to 10 are yours | going live | Scripts proven on synthetic data: counts equal, idempotent, Vietnamese NFC, TLS required, freeze about 12 s per 20k rows |
+| Phone layout (product call) | Decide whether opencv needs a phone layout before launch. No board draws one; at 390 px the sidebar stays open and the editor menus wrap | nothing built; it would be new scope | Recorded by the OC-17 verifier |
+| `hi@opencv.me` | Confirm the mailbox receives mail (the contact on Terms and Privacy) | nothing | Same address as `archive/v1` |
+| Owed before launch | A small real-world CV set (two-column, scanned) for import accuracy (G1f); non-ASCII emails cannot log in (OC-04 follow-up) | launch quality, not any PR | G1f passed on synthetic CVs |
+| Waived device gates | G1a, the G1e phone half, the G1c and G1d device rows, the G2b 2020 laptop and OC-17 IME rows 3 and 6, waived by the operator on 2026-12-03. Checklists stay in `spikes/` | nothing | Proxies passed and are labelled as proxies in the plan |
+| `/loop` audit tick | Not armed, by the operator's AGENTS.md rule against loops; completion notices drove every audit | nothing | Recorded in the plan |
 
-## Where the run stands (2026-12-03, resumed on cam)
+## Where the run stands (2026-12-04, stopped at operator gates)
 
-The operator's "stop all" of 2026-11-30 ended the last root thread. This thread resumes on cam, the only root. The Mac is a linked T3 environment used only for the jobs in [briefs/mac.md](briefs/mac.md).
+All 19 PRs are built, verified and at merge-ready; nothing is merged and nothing was deployed to production. The live Railway project `opencv` stayed disconnected from GitHub and untouched. Staging (`opencv-v2`) has `DEPLOY_ENV=staging`, a generated `AUTH_SECRET`, `APP_URL` from its own domain, `ALLOW_LOG_MAIL=true` and `TRUST_PROXY=railway`, all set with deploys skipped.
 
-**Done.** The plan, architecture and this trail are in docs PR #2350. Gates G1b, G1f, G2a, G3 and G4 pass. OC-01 (#2351) has a clean verdict at `cc021698e`. OC-02 (#2353, `e627dba2`) and OC-03 (#2352, `cbf0f8a0`) are open with CI green on their build checks.
-
-**Saved from cam's disk on 2026-12-03.**
-- `oc-04-auth` pushed at `aaeff95c3`: six commits (Better Auth deps, auth tables and the code send log, codes bound to the browser plus Google and a mock OIDC provider, the log-in, code, name and welcome screens, the logged-out dialog on a 401, e2e log-in and `pnpm dev-login`). No PR yet.
-- `spike/g2` pushed at `97438b37b`: the G2b board on both libraries, the frame meter and the G2c harness tests. The 628 MB of raw Chrome traces stay on cam at `~/tmp/g2-traces`, out of git.
-- `spike/g1cd` pushed at `1e87c84db`: the regenerated DOCX corpus Mac job 3 needs, plus the LibreOffice and date-variant outputs.
-
-**What the stop left half done.**
-- OC-02 verification was cancelled before any lane ran.
-- OC-03 is blocked on perf: +38 ms p95 over the floor at 10 connections, limit 15 ms. Its fix owner was cancelled. The fix also takes C1 (pulse stops after a reconnect), C2 (cross-user id reuse returns 500 and logs params), S2 (body limit) and OC-01 F1 (production refuses to boot without `DATABASE_URL`).
-- OC-04 was mid-build on top of OC-03 when it stopped. It has its screens and tests but no verify run, no PR and no rebase onto the OC-03 fix.
-- G2 measured more than the old trail said. G2b's 4x-throttle proxy: Pragmatic work p95 is 8.7 to 10.7 ms at 1x and 35 to 49 ms at 4x, dnd-kit 12 to 16 ms at 1x and 25 to 30 ms at 4x, and drops landed 4 of 4 everywhere. G2c ran 3 of its cases: the literal snapshot rule shows 103 of 1,000 sequences regressing on the idle profile, and the "advance `lastAcked`" rule is clean on the busy profile. Left: the remaining G2c cases, the reports, and the 2020-laptop clause (operator).
-- The G1d right-aligned dates retry was cancelled. Inline dates pass 30/30.
-
-**What is left, in stack order.** OC-02 verify. OC-03 fix and one verifier. OC-04 finish, PR and verify. Then OC-05, OC-18, OC-10, OC-06 (needs G2c), OC-07 (needs G2b), OC-08, OC-09, OC-13. OC-11, OC-12, OC-14, OC-15, OC-16 and OC-17 wait on G1a, which is the operator's. OC-19 is never run by the root. The plan's per-PR boxes are all unchecked, including OC-01's, so each PR's boxes get checked with evidence as its verdict lands.
-
-**Parallel limit.** At most 3 heavy agents on cam at once.
+Follow-ups that block no PR are in the decision log: browser Sentry loaded after first paint; a gentler eastward zone-change week; the `attachments.test.ts` load race; a log-in code sent before a rollback answers `wrong_code` on the other image (a runbook line); the Coach lane 8 e2e flake seen once in CI; CV imports above about 27.6 KB of text refused.
 
 ## Stack
 
-The operator lands bottom-up. Nothing here is merged by the root or an owner. OC-06 and OC-18 are siblings on OC-10, and OC-11 is a third child of OC-10.
+The operator lands bottom-up. Nothing here is merged by the root or an owner. The line is OC-01, 02, 03, 04, 05, 10, 06, 07, 08, 09, 13, 11, 12, 14, 15, 16, 17, 19; OC-18 is a sibling on OC-10. Every head below matched `git ls-remote` on 2026-12-04.
 
 | PR | Branch | Base | Head | Verdict |
 |---|---|---|---|---|
