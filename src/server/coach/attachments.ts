@@ -142,6 +142,8 @@ function countInWorker(bytes: Uint8Array, timeoutMs: number): Promise<number | n
     const finish = (pages: number | null) => {
       clearTimeout(timer)
       worker.removeAllListeners()
+      // A worker that dies after we stop listening (out of heap mid-terminate) must not crash the replica.
+      worker.on("error", () => {})
       void worker.terminate()
       resolve(pages)
     }
