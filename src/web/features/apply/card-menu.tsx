@@ -2,7 +2,7 @@ import { useRouter } from "@tanstack/react-router"
 import { ArrowRight, ArrowUpRight, Clock3, Link2, MoreHorizontal, Pin, Trash2 } from "lucide-react"
 import { type KeyboardEvent, createContext, useContext, useSyncExternalStore } from "react"
 import type { BoardCard, CvChoice } from "../../../domain/apply/job.ts"
-import type { CommandId } from "../../../domain/ids.ts"
+import type { CommandId, UserId } from "../../../domain/ids.ts"
 import type { CommandName } from "../../../domain/registry.ts"
 import { type CloseReason, STAGE, STAGES, type StageId } from "../../../domain/apply/stages.ts"
 import { STAGE_LABELS } from "../../i18n/apply.ts"
@@ -28,6 +28,8 @@ export type JobEdit = {
 
 /** What a card can ask the board to do. Every move path ends in the board's one `move`. */
 export type BoardActions = {
+  /** The person whose board this is. Every read the board's parts make is theirs. */
+  readonly personId: UserId
   move(card: BoardCard, to: StageId): void
   setReason(card: BoardCard, reason: CloseReason): void
   remove(card: BoardCard): void

@@ -1,16 +1,16 @@
-import { useQuery } from "@tanstack/react-query"
 import { FileText, MessageCircle } from "lucide-react"
 import { type ReactElement, useState } from "react"
 import type { CvChoice } from "../../../domain/apply/job.ts"
 import { systemClock } from "../../../domain/time.ts"
 import { JOB_PAGE, editedAgo } from "../../i18n/apply.ts"
-import { apiFetch } from "../../lib/session.ts"
+import { type DataKey, type PersonRequest, usePersonQuery } from "../../lib/person-query.ts"
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../../ui/menu.tsx"
+import { useBoardActions } from "./card-menu.tsx"
 
-export const CVS_KEY = ["cvs"] as const
+const CVS: DataKey = ["cvs"]
 
-async function fetchCvs(): Promise<CvChoice[]> {
-  const res = await apiFetch("/api/reads/cv.list", { method: "POST", body: "{}" })
+async function readCvs(request: PersonRequest): Promise<CvChoice[]> {
+  const res = await request("/api/reads/cv.list", { method: "POST", body: "{}" })
   if (!res.ok) throw new Error(`cv.list ${res.status}`)
   return ((await res.json()) as { cvs: CvChoice[] }).cvs
 }
@@ -33,7 +33,8 @@ export function CvMenu({
   onPick: (cv: CvChoice) => void
 }) {
   const [open, setOpen] = useState(false)
-  const cvs = useQuery({ queryKey: CVS_KEY, queryFn: fetchCvs, enabled: open, staleTime: 30_000 })
+  const { personId } = useBoardActions()
+  const cvs = usePersonQuery(personId, CVS, readCvs, { enabled: open, staleTime: 30_000 })
   const clock = systemClock()
 
   return (

@@ -19,14 +19,24 @@ const keyOf = (personId: string, key: DataKey) => ["person", personId, ...key] a
 /** `fetch` for one person's read. An answer that arrives after the tab's person changed is dropped. */
 export type PersonRequest = (path: string, init?: RequestInit) => Promise<Response>
 
+/** A read waits while `enabled` is false, and its answer counts as fresh for `staleTime` ms. */
+export type PersonQueryOptions = { readonly enabled?: boolean; readonly staleTime?: number }
+
+const requestFor =
+  (personId: string): PersonRequest =>
+  (path, init) =>
+    personFetch(personId, path, init)
+
 export function usePersonQuery<T>(
   personId: string,
   key: DataKey,
   read: (request: PersonRequest) => Promise<T>,
+  options: PersonQueryOptions = {},
 ) {
   return useQuery({
+    ...options,
     queryKey: keyOf(personId, key),
-    queryFn: () => read((path, init) => personFetch(personId, path, init)),
+    queryFn: () => read(requestFor(personId)),
   })
 }
 
@@ -40,6 +50,16 @@ export function usePersonCache(personId: string) {
         client.setQueryData<T>(keyOf(personId, key), update),
       cancel: (key: DataKey) => client.cancelQueries({ queryKey: keyOf(personId, key) }),
       invalidate: (key: DataKey) => client.invalidateQueries({ queryKey: keyOf(personId, key) }),
+      prefetch: <T>(
+        key: DataKey,
+        read: (request: PersonRequest) => Promise<T>,
+        options: Pick<PersonQueryOptions, "staleTime"> = {},
+      ) =>
+        client.prefetchQuery({
+          ...options,
+          queryKey: keyOf(personId, key),
+          queryFn: () => read(requestFor(personId)),
+        }),
       isMutating: (filters: MutationFilters) => client.isMutating(filters),
     }),
     [client, personId],

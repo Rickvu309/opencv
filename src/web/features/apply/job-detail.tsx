@@ -1,4 +1,3 @@
-import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link, getRouteApi } from "@tanstack/react-router"
 import { ChevronRight, FileText, Link2, X } from "lucide-react"
 import { type RefObject, createContext, useContext, useEffect, useRef } from "react"
@@ -10,7 +9,12 @@ import { type CommandId, type UserId, idSourceFor } from "../../../domain/ids.ts
 import { type CommandName, type InputOf, commandByName } from "../../../domain/registry.ts"
 import type { Clock } from "../../../domain/time.ts"
 import { JOB_PAGE, detailFacts, linkLabel, monthDay, stampCopy } from "../../i18n/apply.ts"
-import { apiFetch } from "../../lib/session.ts"
+import {
+  type DataKey,
+  type PersonRequest,
+  usePersonCache,
+  usePersonQuery,
+} from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { Button, IconButton } from "../../ui/button.tsx"
 import { cx } from "../../ui/cx.ts"
@@ -25,22 +29,21 @@ import { OfferBlock } from "./offer-block.tsx"
 import { Steps } from "./steps.tsx"
 import { TONES } from "./tones.ts"
 
-export const JOB_KEY = ["job"] as const
+export const JOB: DataKey = ["job"]
+export const jobKey = (number: number): DataKey => ["job", String(number)]
+export const JOB_STALE_MS = 15_000
 
-export const jobQuery = (number: number) =>
-  queryOptions({
-    queryKey: [...JOB_KEY, number],
-    queryFn: async (): Promise<JobDetail | null> => {
-      const res = await apiFetch("/api/reads/job.read", {
-        method: "POST",
-        body: JSON.stringify({ input: { number } }),
-      })
-      if (res.status === 404) return null
-      if (!res.ok) throw new Error(`job.read ${res.status}`)
-      return (await res.json()) as JobDetail
-    },
-    staleTime: 15_000,
-  })
+export const readJob =
+  (number: number) =>
+  async (request: PersonRequest): Promise<JobDetail | null> => {
+    const res = await request("/api/reads/job.read", {
+      method: "POST",
+      body: JSON.stringify({ input: { number } }),
+    })
+    if (res.status === 404) return null
+    if (!res.ok) throw new Error(`job.read ${res.status}`)
+    return (await res.json()) as JobDetail
+  }
 
 /** What the board shows, for the page that lies over it: the same cards and the same clock. */
 export type BoardView = {
@@ -74,15 +77,15 @@ const cardFields = (job: Job): Partial<BoardCard> => ({
 })
 
 function useSendJob(number: number, clock: Clock): SendJob {
-  const client = useQueryClient()
   const actions = useBoardActions()
   const { me } = appRoute.useRouteContext()
-  const key = jobQuery(number).queryKey
+  const cache = usePersonCache(me.id)
+  const key = jobKey(number)
 
   return async (name, fields) => {
     const commandId = crypto.randomUUID() as CommandId
-    await client.cancelQueries({ queryKey: key })
-    const current = client.getQueryData(key)
+    await cache.cancel(key)
+    const current = cache.get<JobDetail | null>(key)
     if (!current) return false
     const input = { ...fields, jobId: current.job.id as JobId }
     const ran = commandByName(name)?.run(new Map([[current.job.id, current.job]]), input, {
@@ -91,10 +94,10 @@ function useSendJob(number: number, clock: Clock): SendJob {
       actor: { kind: "person", userId: me.id as UserId },
     })
     const job = ran?.ok ? (ran.value.next.get(current.job.id) as Job | undefined) : undefined
-    if (job) client.setQueryData(key, (d) => (d ? { ...d, job } : d))
+    if (job) cache.set<JobDetail | null>(key, (d) => (d ? { ...d, job } : d))
     const card = job ? cardFields(job) : {}
     const ok = await actions.edit({ commandId, name, input, card })
-    if (!ok) void client.invalidateQueries({ queryKey: key })
+    if (!ok) void cache.invalidate(key)
     return ok
   }
 }
@@ -110,7 +113,11 @@ export function JobDetailPage() {
   const number = /^[1-9]\d{0,8}$/.test(jobNumber) ? Number(jobNumber) : null
   const view = useContext(BoardViewContext)
   const card = (number && view?.cards.find((c) => c.number === number)) || null
-  const detail = useQuery({ ...jobQuery(number ?? 0), enabled: number !== null })
+  const { me } = appRoute.useRouteContext()
+  const detail = usePersonQuery(me.id, jobKey(number ?? 0), readJob(number ?? 0), {
+    enabled: number !== null,
+    staleTime: JOB_STALE_MS,
+  })
   const heading = useRef<HTMLHeadingElement>(null)
 
   const close = () => {
@@ -276,11 +283,12 @@ function JobSheet({
 
 /** The CV the person applied with, or the linked one, or the way to add one (W5.15). */
 function CvRow({ card, detail, clock }: { card: BoardCard; detail: JobDetail; clock: Clock }) {
-  const client = useQueryClient()
+  const { me } = appRoute.useRouteContext()
+  const cache = usePersonCache(me.id)
   const actions = useBoardActions()
   const { job, sent, cv } = detail
   const link = (picked: CvChoice) => {
-    client.setQueryData(jobQuery(card.number).queryKey, (d) =>
+    cache.set<JobDetail | null>(jobKey(card.number), (d) =>
       d ? { ...d, cv: picked, job: { ...d.job, cvPaperId: picked.id } } : d,
     )
     actions.linkCv(card, picked)

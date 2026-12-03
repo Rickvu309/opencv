@@ -331,6 +331,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   }
 
   const actions: BoardActions = {
+    personId: actor.userId,
     move(card, to) {
       if (card.stage === to) return
       const keyboard = Boolean(document.activeElement?.closest("[data-job-id], [role=menu]"))

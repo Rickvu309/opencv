@@ -1,5 +1,4 @@
 import { Calendar, CircleAlert, Clock3, FileText, Mail, Plus, RefreshCw } from "lucide-react"
-import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import {
   type KeyboardEvent,
@@ -22,13 +21,14 @@ import {
   stageFact,
   stampCopy,
 } from "../../i18n/apply.ts"
+import { usePersonCache } from "../../lib/person-query.ts"
 import { cx } from "../../ui/cx.ts"
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../../ui/menu.tsx"
 import { Stamp } from "../../ui/stamp.tsx"
 import { CardMenu, useBoardActions } from "./card-menu.tsx"
 import { CvMenu } from "./cv-menu.tsx"
 import { useDraggableJob } from "./drag.tsx"
-import { jobQuery } from "./job-detail.tsx"
+import { JOB_STALE_MS, jobKey, readJob } from "./job-detail.tsx"
 import { TONES } from "./tones.ts"
 
 /** The board sends this to a focused card when `S` is pressed. */
@@ -69,7 +69,8 @@ export const JobCard = memo(function JobCard({
   const flash = useRef<HTMLSpanElement>(null)
   const [menu, setMenu] = useState<"all" | "move" | null>(null)
   const navigate = useNavigate()
-  const client = useQueryClient()
+  const { personId } = useBoardActions()
+  const cache = usePersonCache(personId)
   useDraggableJob(ref, card.id)
 
   const open = () =>
@@ -86,7 +87,8 @@ export const JobCard = memo(function JobCard({
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Enter" && event.target === ref.current) open()
   }
-  const prefetch = () => void client.prefetchQuery(jobQuery(card.number))
+  const prefetch = () =>
+    void cache.prefetch(jobKey(card.number), readJob(card.number), { staleTime: JOB_STALE_MS })
 
   useEffect(() => {
     const element = ref.current
