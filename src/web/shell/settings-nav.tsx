@@ -7,6 +7,7 @@ import {
   type LucideIcon,
   SlidersHorizontal,
 } from "lucide-react"
+import { lastAppPath } from "../lib/session.ts"
 import { HrefLink, navItemClass } from "./nav-item.tsx"
 
 export const SETTINGS_SECTIONS = [
@@ -20,23 +21,6 @@ export type SettingsSection = (typeof SETTINGS_SECTIONS)[number]
 
 export function settingsSection(id: string): SettingsSection | undefined {
   return SETTINGS_SECTIONS.find((s) => s.id === id)
-}
-
-const LAST_APP_PATH = "opencv.lastAppPath"
-
-/** Where "Back to app" returns: the last route outside Settings in this tab. */
-export function rememberAppPath(href: string) {
-  try {
-    sessionStorage.setItem(LAST_APP_PATH, href)
-  } catch {}
-}
-
-function lastAppPath(): string | null {
-  try {
-    return sessionStorage.getItem(LAST_APP_PATH)
-  } catch {
-    return null
-  }
 }
 
 /** W6's nav, which replaces the sidebar while Settings is open. */

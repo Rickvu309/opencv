@@ -1,9 +1,9 @@
 import { Outlet, createFileRoute, redirect, useRouterState } from "@tanstack/react-router"
 import { useEffect } from "react"
-import { fetchMe, knownMe } from "../lib/session.ts"
+import { fetchMe, knownMe, rememberAppPath } from "../lib/session.ts"
 import { BottomBar } from "../shell/bottom-bar.tsx"
 import { useFavorites } from "../shell/favorites.tsx"
-import { SettingsNav, rememberAppPath } from "../shell/settings-nav.tsx"
+import { SettingsNav } from "../shell/settings-nav.tsx"
 import { Sidebar } from "../shell/sidebar.tsx"
 
 export const Route = createFileRoute("/_app")({

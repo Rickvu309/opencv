@@ -33,8 +33,9 @@ function LogOutRow() {
   const router = useRouter()
   async function logOut() {
     await postJson("/api/auth/sign-out", {})
-    forgetLogin()
+    // Leave the shell first: clearing its queries while it is mounted refetches them as nobody.
     await router.navigate({ to: "/login" })
+    forgetLogin()
   }
   return (
     <div className="flex items-center gap-4 rounded-10 border-[0.5px] border-line-soft bg-card px-4 py-3">

@@ -3,7 +3,7 @@ import { CircleAlert, LoaderCircle, Mail } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { Button } from "../../ui/button.tsx"
 import { cx } from "../../ui/cx.ts"
-import { postJson, rememberLogin, sendCode } from "../../lib/session.ts"
+import { postJson, rememberLogin, sendCode, startSession } from "../../lib/session.ts"
 import { AuthTitle, ErrorRow } from "./layout.tsx"
 
 type Phase = "typing" | "verifying" | "wrong" | "other_browser"
@@ -98,6 +98,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
     const res = await postJson("/api/login/verify", { email, code, next }).catch(() => null)
     if (res?.ok) {
       const body = (await res.json()) as { next: string }
+      startSession()
       rememberLogin(email, false)
       onLoggedIn(body.next)
       return

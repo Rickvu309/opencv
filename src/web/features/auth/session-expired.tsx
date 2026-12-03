@@ -70,9 +70,9 @@ export function SessionExpired() {
 
   async function logOut() {
     await postJson("/api/auth/sign-out", {}).catch(() => null)
+    await router.navigate({ to: "/login" })
     forgetLogin()
     clearExpired()
-    await router.navigate({ to: "/login" })
   }
 
   return (
