@@ -1,20 +1,20 @@
-import { useQueryClient } from "@tanstack/react-query"
 import { Fragment, useLayoutEffect, useRef, useState } from "react"
 import { type RunView, isFinished } from "../../../domain/coach/events.ts"
 import { systemClock } from "../../../domain/time.ts"
 import { COACH, backLine, browserZone, chatStamp } from "../../i18n/coach.ts"
+import { usePersonCache } from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { toast } from "../../ui/toast.tsx"
 import {
   type ChatItem,
   answerQuestion,
+  CHATS,
+  USAGE,
   chatKey,
-  chatsKey,
   stopRun,
   useChat,
   useMe,
   useSendMessage,
-  usageKey,
   useUsage,
 } from "./api.ts"
 import { CapNotice } from "./cap-notice.tsx"
@@ -32,7 +32,7 @@ const unfinished = (item: ChatItem) => item.run !== null && !isFinished(item.run
 /** W2.5, W2.6, W2.8 and W2.9: one chat, full page. */
 export function CoachChat({ chatId }: { chatId: string }) {
   const me = useMe()
-  const client = useQueryClient()
+  const cache = usePersonCache(me.id)
   const chat = useChat(chatId)
   const usage = useUsage()
   const send = useSendMessage()
@@ -47,9 +47,9 @@ export function CoachChat({ chatId }: { chatId: string }) {
   const liveItem = items.findLast(unfinished) ?? null
   const liveRunId = liveItem?.run?.id ?? null
   const live = useLiveRun(liveRunId, () => {
-    void client.invalidateQueries({ queryKey: chatKey(me.id, chatId) })
-    void client.invalidateQueries({ queryKey: usageKey(me.id) })
-    void client.invalidateQueries({ queryKey: chatsKey(me.id) })
+    void cache.invalidate(chatKey(chatId))
+    void cache.invalidate(USAGE)
+    void cache.invalidate(CHATS)
   })
   const viewOf = (item: ChatItem): RunView | null =>
     item.run ? (item.run.id === liveRunId && live ? live : item.run.view) : null
@@ -79,7 +79,7 @@ export function CoachChat({ chatId }: { chatId: string }) {
         drop()
         return false
       }
-      await client.invalidateQueries({ queryKey: chatKey(me.id, chatId) })
+      await cache.invalidate(chatKey(chatId))
       return true
     } catch {
       drop()

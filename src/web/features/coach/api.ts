@@ -1,10 +1,10 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { getRouteApi } from "@tanstack/react-router"
 import { type RunStatus, type RunView, isFinished } from "../../../domain/coach/events.ts"
 import type { WeeklyUsage } from "../../../domain/coach/limit.ts"
 import type { PlanId } from "../../../domain/coach/plans.ts"
 import type { Instant } from "../../../domain/time.ts"
-import { personFetch, personKey, postJson } from "../../lib/session.ts"
+import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
+import { postJson } from "../../lib/session.ts"
 
 export type FileChip = {
   readonly id: string
@@ -49,9 +49,9 @@ export function useMe() {
   return appRoute.useRouteContext().me
 }
 
-export const chatsKey = (me: string) => personKey(me, "coach", "chats")
-export const chatKey = (me: string, chatId: string) => personKey(me, "coach", "chat", chatId)
-export const usageKey = (me: string) => personKey(me, "coach", "usage")
+export const CHATS: DataKey = ["coach", "chats"]
+export const chatKey = (chatId: string): DataKey => ["coach", "chat", chatId]
+export const USAGE: DataKey = ["coach", "usage"]
 
 async function json<T>(res: Response, path: string): Promise<T> {
   if (!res.ok) throw new Error(`${path} ${res.status}`)
@@ -60,53 +60,57 @@ async function json<T>(res: Response, path: string): Promise<T> {
 
 export function useChats(enabled = true) {
   const me = useMe()
-  return useQuery({
-    queryKey: chatsKey(me.id),
-    queryFn: async () => {
+  return usePersonQuery(
+    me.id,
+    CHATS,
+    async (request) => {
       const path = "/api/coach/chats"
-      return (await json<{ chats: ChatSummary[] }>(await personFetch(me.id, path), path)).chats
+      return (await json<{ chats: ChatSummary[] }>(await request(path), path)).chats
     },
-    enabled,
-    staleTime: 10_000,
-  })
+    { enabled, staleTime: 10_000 },
+  )
 }
 
 export function useChat(chatId: string) {
   const me = useMe()
-  return useQuery({
-    queryKey: chatKey(me.id, chatId),
-    queryFn: async (): Promise<ChatDetail | null> => {
+  return usePersonQuery(
+    me.id,
+    chatKey(chatId),
+    async (request): Promise<ChatDetail | null> => {
       const path = `/api/coach/chats/${encodeURIComponent(chatId)}`
-      const res = await personFetch(me.id, path)
+      const res = await request(path)
       if (res.status === 404) return null
       return json<ChatDetail>(res, path)
     },
     // A queued message gets its run when the working one ends; look again until it has one.
-    refetchInterval: (query) => {
-      const items = query.state.data?.items ?? []
-      const waiting = items.some((i) => i.run === null)
-      const live = items.some((i) => i.run !== null && !isFinished(i.run.status))
-      return waiting && !live ? 1500 : false
+    {
+      refetchInterval: (data) => {
+        const items = data?.items ?? []
+        const waiting = items.some((i) => i.run === null)
+        const live = items.some((i) => i.run !== null && !isFinished(i.run.status))
+        return waiting && !live ? 1500 : false
+      },
     },
-  })
+  )
 }
 
 export function useUsage() {
   const me = useMe()
-  return useQuery({
-    queryKey: usageKey(me.id),
-    queryFn: async () => {
+  return usePersonQuery(
+    me.id,
+    USAGE,
+    async (request) => {
       const path = "/api/coach/usage"
-      return json<CoachUsage>(await personFetch(me.id, path), path)
+      return json<CoachUsage>(await request(path), path)
     },
-    staleTime: 30_000,
-  })
+    { staleTime: 30_000 },
+  )
 }
 
 /** Sends a message. A 429 marks the Weekly limit reached in the cached usage. */
 export function useSendMessage() {
   const me = useMe()
-  const client = useQueryClient()
+  const cache = usePersonCache(me.id)
   return async (
     chatId: string,
     body: { messageId: string; text: string; fileIds?: string[] },
@@ -117,11 +121,11 @@ export function useSendMessage() {
     if (res.status !== 200 && res.status !== 429) throw new Error(`send ${res.status}`)
     const result = (await res.json()) as SendResult
     if (result.kind === "limit_reached") {
-      client.setQueryData<CoachUsage>(usageKey(me.id), (u) =>
+      cache.set<CoachUsage>(USAGE, (u) =>
         u ? { ...u, reached: true, percent: 100, resetsAt: result.resetsAt } : u,
       )
     }
-    void client.invalidateQueries({ queryKey: chatsKey(me.id) })
+    void cache.invalidate(CHATS)
     return result
   }
 }
