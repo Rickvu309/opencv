@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import { useRouterState, useRouter } from "@tanstack/react-router"
@@ -25,7 +26,6 @@ import { toast } from "../../ui/toast.tsx"
 import { GoogleG } from "./layout.tsx"
 
 const CHECK_MS = 30_000
-const ACCOUNT_DELETED_COPY = "Your account is deleted. Log in to start a new one."
 const isAuthPath = (path: string) => path.startsWith("/login") || path.startsWith("/welcome")
 
 /**
@@ -88,7 +88,7 @@ export function SessionExpired() {
     if (end !== "deleted" || !onAppScreen) return
     void router.navigate({ to: "/login", replace: true }).then(() => {
       forgetLogin()
-      toast(ACCOUNT_DELETED_COPY)
+      toast(t`Your account is deleted. Log in to start a new one.`)
     })
   }, [end, onAppScreen, router])
 

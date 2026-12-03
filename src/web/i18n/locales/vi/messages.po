@@ -1777,6 +1777,10 @@ msgstr "Lưu"
 msgid "Read the offer letter"
 msgstr "Đọc thư mời nhận việc"
 
+#: src/web/features/auth/session-expired.tsx
+msgid "Your account is deleted. Log in to start a new one."
+msgstr "Tài khoản của bạn đã bị xóa. Hãy đăng nhập để bắt đầu một tài khoản mới."
+
 #: src/web/i18n/coach.ts
 msgid "Coach copies each line into your new Paper. Nothing is added."
 msgstr "Coach chép từng dòng vào Paper mới của bạn. Không thêm gì cả."

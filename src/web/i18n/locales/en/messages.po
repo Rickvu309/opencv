@@ -1777,6 +1777,10 @@ msgstr "Save"
 msgid "Read the offer letter"
 msgstr "Read the offer letter"
 
+#: src/web/features/auth/session-expired.tsx
+msgid "Your account is deleted. Log in to start a new one."
+msgstr "Your account is deleted. Log in to start a new one."
+
 #: src/web/i18n/coach.ts
 msgid "Coach copies each line into your new Paper. Nothing is added."
 msgstr "Coach copies each line into your new Paper. Nothing is added."
