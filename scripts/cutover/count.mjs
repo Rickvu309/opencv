@@ -7,22 +7,23 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 import pg from "pg"
+import { connectionConfig, emailKey } from "./common.mjs"
 
 export const V1_SCHEMA = "opencv_app"
 
 /** A client whose every transaction is read-only, so nothing here can write to the old database. */
 export async function readOnlyClient(url, name) {
   const client = new pg.Client({
-    connectionString: url,
-    application_name: name,
+    ...connectionConfig(url, name),
     options: "-c default_transaction_read_only=on",
   })
   await client.connect()
   return client
 }
 
-export async function countV1(url) {
-  const client = await readOnlyClient(url, "opencv-cutover-count")
+/** @param {{ client?: { query: Function } }} [options] a client to use instead of `url`. */
+export async function countV1(url, { client: given } = {}) {
+  const client = given ?? (await readOnlyClient(url, "opencv-cutover-count"))
   try {
     await client.query("begin isolation level repeatable read read only")
     const s = `"${V1_SCHEMA}"`
@@ -31,7 +32,6 @@ export async function countV1(url) {
     } = await client.query(`
       select
         (select count(*) from ${s}."user")::int as users,
-        (select count(distinct lower(btrim(email))) from ${s}."user")::int as people,
         (select count(*) from ${s}.paper_docs)::int as papers,
         (select count(*) from ${s}.paper_docs where user_id not in (select id from ${s}."user"))::int as orphan_papers,
         (select count(*) from ${s}.paper_changes c join ${s}.paper_docs d on d.id = c.doc_id
@@ -39,17 +39,21 @@ export async function countV1(url) {
         (select count(*) from ${s}.jobs)::int as jobs,
         (select count(*) from ${s}.jobs where user_id not in (select id from ${s}."user"))::int as orphan_jobs,
         (select count(*) from ${s}.job_checklist)::int as checklist_items`)
+    const { rows: emails } = await client.query(`select email from ${s}."user"`)
     const { rows: stages } = await client.query(
       `select stage, count(*)::int as n from ${s}.jobs group by stage order by stage`,
     )
     await client.query("rollback")
+    const { users, ...rest } = totals
     return {
-      ...totals,
+      users,
+      people: new Set(emails.map((r) => emailKey(r.email))).size,
+      ...rest,
       jobsByStage: Object.fromEntries(stages.map((r) => [r.stage, r.n])),
       rows: totals.users + totals.papers + totals.jobs + totals.checklist_items,
     }
   } finally {
-    await client.end()
+    if (!given) await client.end()
   }
 }
 

@@ -2,10 +2,15 @@
 // converted by convert-papers.mjs, and its jobs with `saved` moved to Maybe?.
 //
 //   node scripts/cutover/import-v1.mjs --in <export-dir> --db "$DATABASE_URL" [--concurrency 4]
+//   node scripts/cutover/import-v1.mjs --in <export-dir> --db "$DATABASE_URL" \
+//     --only <export-dir>/replay-failed.json
 //
-// Boot the new app on the database first, so its migrations have run. Each person imports in
-// one transaction and every insert skips rows that exist, so a second run changes no row.
-// Exits 1 when any Paper's step log does not replay; those Papers are listed and skipped.
+// Boot the new app on the database first, so its migrations have run. Each
+// person imports in one transaction and every insert skips rows that exist, so a second run
+// changes no row. A Paper whose step log does not replay is skipped and listed in
+// <export-dir>/replay-failed.json, and the run exits 1. After a converter fix, --only with that
+// list imports just those Papers and links them to their jobs, touching nothing else.
+import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
 import pg from "pg"
@@ -13,6 +18,7 @@ import { FOLLOW_UP_DAYS, STAGE_IDS } from "../../src/domain/apply/stages.ts"
 import { uuidV5 } from "../../src/domain/ids.ts"
 import { START_PAGES } from "../../src/domain/routes.ts"
 import { canonicalKeyOf } from "../../src/server/apply/capture/canonical.ts"
+import { connectionConfig, emailKey } from "./common.mjs"
 import { arg } from "./count.mjs"
 import {
   convertPaper,
@@ -38,8 +44,6 @@ export const STAGE_MAP = {
   sent: "applied",
   live: "interview",
 }
-
-const emailKey = (email) => email.trim().toLowerCase()
 
 function zoneOr(zone) {
   try {
@@ -117,15 +121,15 @@ function jobRow(job, userId, zone, papers, keys, importedAt) {
   }
 }
 
-async function insertRows(client, table, columns, rows) {
-  if (rows.length === 0) return 0
+async function insertRows(client, table, columns, rows, returning = "") {
+  if (rows.length === 0) return returning ? [] : 0
   const defs = columns.map(([name, type]) => `${name} ${type}`).join(", ")
   const names = columns.map(([name]) => name).join(", ")
-  const { rowCount } = await client.query(
-    `insert into ${table} (${names}) select ${names} from jsonb_to_recordset($1::jsonb) as r(${defs}) on conflict do nothing`,
+  const result = await client.query(
+    `insert into ${table} (${names}) select ${names} from jsonb_to_recordset($1::jsonb) as r(${defs}) on conflict do nothing${returning && ` returning ${returning}`}`,
     [JSON.stringify(rows)],
   )
-  return rowCount
+  return returning ? result.rows : result.rowCount
 }
 
 /** Adds after the await, so concurrent people never overwrite each other's counts. */
@@ -133,7 +137,7 @@ function add(totals, table, n) {
   totals.inserted[table] += n
 }
 
-async function importPerson(client, person, data, importedAt, totals) {
+async function importPerson(client, person, data, importedAt, totals, { only, headDoc }) {
   const u = person.main
   const oldIds = new Set(person.accounts.map((a) => a.id))
   await client.query("begin")
@@ -169,13 +173,14 @@ async function importPerson(client, person, data, importedAt, totals) {
     await client.query("select 1 from user_clock where user_id = $1 for update", [userId])
 
     const papers = []
-    for (const id of person.accounts.flatMap((a) => data.papersByUser.get(a.id) ?? [])) {
+    const ownIds = person.accounts.flatMap((a) => data.papersByUser.get(a.id) ?? [])
+    for (const id of only ? ownIds.filter((id) => only.has(id)) : ownIds) {
       const paper = data.papers.get(id)
       let head
       try {
-        head = headDocV1(paper.snapshot, paper.changes)
+        head = headDoc(paper.snapshot, paper.changes)
       } catch (e) {
-        totals.replayFailed.push({ paperId: paper.id, error: e.message })
+        totals.replayFailed.push({ paperId: paper.id, oldUserId: paper.user_id, error: e.message })
         continue
       }
       const kind = kindOf(paper.kind)
@@ -196,9 +201,7 @@ async function importPerson(client, person, data, importedAt, totals) {
         updated_at: paper.updated_at,
       })
     }
-    add(
-      totals,
-      "papers",
+    const insertedPapers = (
       await insertRows(
         client,
         "papers",
@@ -213,8 +216,10 @@ async function importPerson(client, person, data, importedAt, totals) {
           ["updated_at", "timestamptz"],
         ],
         papers,
-      ),
-    )
+        "id",
+      )
+    ).map((r) => r.id)
+    add(totals, "papers", insertedPapers.length)
     const paperIds = new Set(papers.map((p) => p.id))
 
     const oldJobs = person.accounts
@@ -244,7 +249,7 @@ async function importPerson(client, person, data, importedAt, totals) {
       "select coalesce(max(number), 0)::int as top from jobs where user_id = $1",
       [userId],
     )
-    const fresh = oldJobs.filter((j) => !present.has(j.id))
+    const fresh = only ? [] : oldJobs.filter((j) => !present.has(j.id))
     for (const j of fresh) totals.unknownStage += STAGE_MAP[j.stage] ? 0 : 1
     const jobs = fresh.map((j, i) => ({
       ...jobRow(j, userId, zoneOr(u.time_zone), paperIds, keys, importedAt),
@@ -335,8 +340,25 @@ async function importPerson(client, person, data, importedAt, totals) {
       ),
     )
 
+    // A Paper imported after its jobs (a rerun after a converter fix) becomes their CV again.
+    const relink = oldJobs.filter((j) => present.has(j.id) && insertedPapers.includes(j.cv_doc_id))
+    let relinked = 0
+    for (const j of relink)
+      relinked += (
+        await client.query(
+          "update jobs set cv_paper_id = $1, version = version + 1 where id = $2 and user_id = $3 and cv_paper_id is null",
+          [j.cv_doc_id, j.id, userId],
+        )
+      ).rowCount
+    if (relinked > 0)
+      await client.query(
+        "update user_clock set board_version = board_version + 1 where user_id = $1",
+        [userId],
+      )
+    totals.relinked += relinked
+
     const favorites = [
-      ...oldJobs
+      ...(only ? [] : oldJobs)
         .filter((j) => j.starred)
         .map((j) => ({ target_id: j.id, kind: "job", at: j.updated_at })),
       ...[...paperIds]
@@ -368,7 +390,7 @@ async function importPerson(client, person, data, importedAt, totals) {
     await client.query("commit")
     totals.people++
     totals.papers += papers.length
-    totals.jobs += oldJobs.length
+    totals.jobs += only ? 0 : oldJobs.length
     for (const id of oldIds) totals.accounts.add(id)
   } catch (e) {
     await client.query("rollback")
@@ -392,7 +414,39 @@ async function readAll(path) {
   return rows
 }
 
-export async function importV1(dir, url, { concurrency = 4 } = {}) {
+/** Minutes of steps 4 and 6 to 8 the operator does by hand, DNS propagation included. */
+export const MANUAL_FREEZE_MINUTES = 20
+export const FREEZE_LIMIT_MINUTES = 30
+
+/**
+ * The write freeze runs from step 3 (freeze and export) through step 5, which runs the import
+ * twice, to DNS in step 8. A rerun skips every row but still reads each person, so it counts
+ * as a full run.
+ */
+export function projectFreeze({ exportMs, importMs }) {
+  const ms = exportMs + 2 * importMs + MANUAL_FREEZE_MINUTES * 60_000
+  const minutes = Math.round(ms / 6_000) / 10
+  return {
+    exportMs,
+    importMs,
+    importRuns: 2,
+    manualMinutes: MANUAL_FREEZE_MINUTES,
+    minutes,
+    overLimit: minutes > FREEZE_LIMIT_MINUTES,
+  }
+}
+
+/**
+ * @param {object} [options]
+ * @param {Set<string>} [options.only] Paper ids: import just these Papers and relink their jobs.
+ * @param {typeof headDocV1} [options.headDoc] replays an old Paper; tests swap it.
+ * @param {import("pg").Pool} [options.pool] a pool to use instead of opening one on `url`.
+ */
+export async function importV1(
+  dir,
+  url,
+  { concurrency = 4, only, headDoc = headDocV1, pool: given } = {},
+) {
   const manifest = readManifest(dir)
   const users = await readAll(join(dir, "users.ndjson"))
   const jobs = await readAll(join(dir, "jobs.ndjson"))
@@ -407,24 +461,24 @@ export async function importV1(dir, url, { concurrency = 4 } = {}) {
     checklistByJob: groupBy(checklist, "job_id"),
   }
 
-  const pool = new pg.Pool({
-    connectionString: url,
-    max: concurrency,
-    application_name: "opencv-cutover-import",
-  })
+  const pool =
+    given ?? new pg.Pool({ ...connectionConfig(url, "opencv-cutover-import"), max: concurrency })
+  const endPool = () => (given ? undefined : pool.end())
   const tables = await pool.query(
     "select count(*)::int as n from information_schema.tables where table_schema = 'public' and table_name = any($1)",
     [["user", "user_clock", "papers", "jobs", "job_steps", "job_interviews", "favorites"]],
   )
   if (tables.rows[0].n !== 7) {
-    await pool.end()
+    await endPool()
     throw new Error(
       "the new schema is missing: deploy the app on this database once so its migrations run",
     )
   }
   const stage = await pool.query("select enum_range(null::job_stage)::text[] as stages")
-  if (stage.rows[0].stages.join() !== STAGE_IDS.join())
+  if (stage.rows[0].stages.join() !== STAGE_IDS.join()) {
+    await endPool()
     throw new Error("job_stage differs from this checkout")
+  }
 
   const importedAt = new Date().toISOString()
   const totals = {
@@ -443,10 +497,15 @@ export async function importV1(dir, url, { concurrency = 4 } = {}) {
     },
     fellBack: 0,
     unknownStage: 0,
+    relinked: 0,
     dropped: {},
     replayFailed: [],
   }
-  const queue = [...groupPeople(users).values()]
+  const queue = [...groupPeople(users).values()].filter(
+    (p) =>
+      !only ||
+      p.accounts.some((a) => (data.papersByUser.get(a.id) ?? []).some((id) => only.has(id))),
+  )
   const started = performance.now()
   try {
     await Promise.all(
@@ -454,33 +513,38 @@ export async function importV1(dir, url, { concurrency = 4 } = {}) {
         const client = await pool.connect()
         try {
           for (let person = queue.shift(); person; person = queue.shift())
-            await importPerson(client, person, data, importedAt, totals)
+            await importPerson(client, person, data, importedAt, totals, { only, headDoc })
         } finally {
           client.release()
         }
       }),
     )
   } finally {
-    await pool.end()
+    await endPool()
   }
   const ms = performance.now() - started
-  const rows = Object.values(totals.inserted).reduce((a, b) => a + b, 0)
+  const rows = Object.values(totals.inserted).reduce((a, b) => a + b, 0) + totals.relinked
+  const failedList = join(dir, "replay-failed.json")
+  writeFileSync(failedList, `${JSON.stringify(totals.replayFailed, null, 2)}\n`, { mode: 0o600 })
   return {
     exportedAt: manifest.exportedAt,
     people: totals.people,
     accounts: totals.accounts.size,
     papers: totals.papers,
     jobs: totals.jobs,
-    orphanPapers: paperRows.length - totals.papers - totals.replayFailed.length,
-    orphanJobs: jobs.length - totals.jobs,
+    orphanPapers: only ? 0 : paperRows.length - totals.papers - totals.replayFailed.length,
+    orphanJobs: only ? 0 : jobs.length - totals.jobs,
     inserted: totals.inserted,
     changedRows: rows,
     fellBack: totals.fellBack,
     unknownStage: totals.unknownStage,
+    relinked: totals.relinked,
     dropped: totals.dropped,
     replayFailed: totals.replayFailed,
+    replayFailedList: failedList,
     ms: Math.round(ms),
     rowsPerSecond: rows > 0 ? Math.round(rows / (ms / 1000)) : 0,
+    freeze: projectFreeze({ exportMs: manifest.ms ?? 0, importMs: Math.round(ms) }),
   }
 }
 
@@ -489,11 +553,18 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const db = arg("db") ?? process.env.DATABASE_URL
   if (!dir || !db) {
     console.error(
-      "usage: node scripts/cutover/import-v1.mjs --in <export-dir> --db <new database url>",
+      "usage: node scripts/cutover/import-v1.mjs --in <export-dir> --db <new database url> [--only <replay-failed.json>]",
     )
     process.exit(2)
   }
-  const result = await importV1(dir, db, { concurrency: Number(arg("concurrency") ?? 4) })
+  const onlyPath = arg("only")
+  const only = onlyPath
+    ? new Set(JSON.parse(readFileSync(onlyPath, "utf8")).map((f) => f.paperId))
+    : undefined
+  const result = await importV1(dir, db, {
+    concurrency: Number(arg("concurrency") ?? 4),
+    only,
+  })
   console.log(JSON.stringify(result))
   process.exit(result.replayFailed.length > 0 ? 1 : 0)
 }

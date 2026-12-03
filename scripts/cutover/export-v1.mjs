@@ -13,6 +13,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
 import pg from "pg"
+import { connectionConfig } from "./common.mjs"
 import { V1_SCHEMA, arg, readOnlyClient } from "./count.mjs"
 
 /** Tables archive/v1 writes on log-in. Everything else is frozen. */
@@ -45,7 +46,7 @@ $do$;`
 const UNFREEZE = `drop function if exists "${V1_SCHEMA}".cutover_refuse_write() cascade;`
 
 async function run(url, sql) {
-  const client = new pg.Client({ connectionString: url, application_name: "opencv-cutover-freeze" })
+  const client = new pg.Client(connectionConfig(url, "opencv-cutover-freeze"))
   await client.connect()
   try {
     await client.query(sql)
@@ -77,6 +78,7 @@ const QUERIES = {
 }
 
 export async function exportV1(url, out, { frozen = false } = {}) {
+  const started = performance.now()
   const client = await readOnlyClient(url, "opencv-cutover-export")
   const data = {}
   try {
@@ -111,6 +113,8 @@ export async function exportV1(url, out, { frozen = false } = {}) {
     manifest.sha256[name] = createHash("sha256").update(body).digest("hex")
   }
   manifest.counts.paperChanges = data.changes.length
+  // import-v1.mjs projects the write freeze from this.
+  manifest.ms = Math.round(performance.now() - started)
   writeFileSync(join(out, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`)
   return manifest
 }

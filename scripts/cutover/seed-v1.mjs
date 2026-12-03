@@ -12,6 +12,7 @@ import { pathToFileURL } from "node:url"
 import pg from "pg"
 import { Node } from "prosemirror-model"
 import { Transform } from "prosemirror-transform"
+import { effectiveHost } from "./common.mjs"
 import { arg } from "./count.mjs"
 import { v1Schema } from "./convert-papers.mjs"
 
@@ -148,8 +149,9 @@ function uuid(rand) {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
 }
 
-function isLocal(url) {
-  const host = new URL(url).hostname
+/** The host pg will use, `?host=` included, is this machine. */
+export function isLocal(url) {
+  const host = effectiveHost(url)
   return host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]"
 }
 
