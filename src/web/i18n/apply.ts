@@ -182,6 +182,7 @@ export const ADD_JOB = {
   clearLink: t`Clear the link`,
   pasteText: t`Paste the job text`,
   textPlaceholder: t`Paste the whole job post here`,
+  tooFast: t`You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes.`,
   reading: t`Reading the job post…`,
   needsText: t`This link can't be read here. Paste the job text and the fields fill in.`,
   role: t`Role`,

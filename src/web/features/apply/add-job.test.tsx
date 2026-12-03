@@ -160,4 +160,13 @@ describe("AddJob", () => {
     expect(await screen.findByLabelText("Paste the job text")).toBeTruthy()
     expect(captures).toEqual([expect.objectContaining({ link: "http://169.254.169.254/" })])
   })
+
+  test("after too many reads in a row, asks to wait a few minutes", async () => {
+    reply = { code: "rate_limited", retryAt: "2026-12-07T00:10:00.000Z" }
+    replyStatus = 429
+    setup()
+    fireEvent.change(field("Job link"), { target: { value: "https://lumiere.vn/careers/2" } })
+    fireEvent.blur(field("Job link"))
+    expect((await screen.findAllByText(/try again in a few minutes/)).length).toBeGreaterThan(0)
+  })
 })

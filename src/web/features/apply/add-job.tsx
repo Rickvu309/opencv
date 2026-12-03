@@ -45,12 +45,15 @@ const Capture = z.discriminatedUnion("status", [
 ])
 type Capture = z.infer<typeof Capture>
 
-/** A capture the Weekly limit stopped: 429 `limit_reached`. */
-const CaptureLimit = z.object({
-  code: z.literal("limit_reached"),
-  resetsAt: Instant,
-  reached: z.boolean().default(false),
-})
+/** A 429 from capture: the Weekly limit stopped it, or too many reads in a row. */
+const CaptureLimit = z.discriminatedUnion("code", [
+  z.object({
+    code: z.literal("limit_reached"),
+    resetsAt: Instant,
+    reached: z.boolean().default(false),
+  }),
+  z.object({ code: z.literal("rate_limited") }),
+])
 type CaptureLimit = z.infer<typeof CaptureLimit>
 
 /** How the board answers Add job. */
@@ -192,7 +195,11 @@ function AddJobForm({
     if (run !== latest.current) return
     if (res && "code" in res) {
       // The fields stay as they are, so the person can still type the job in.
-      setLimitLine(limitStopLine(res.resetsAt, browserZone(), res.reached))
+      setLimitLine(
+        res.code === "limit_reached"
+          ? limitStopLine(res.resetsAt, browserZone(), res.reached)
+          : ADD_JOB.tooFast,
+      )
       setReading("read")
       return
     }

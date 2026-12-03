@@ -952,6 +952,10 @@ msgstr "If a form asks for .docx"
 msgid "Chats on this letter"
 msgstr "Chats on this letter"
 
+#: src/web/i18n/apply.ts
+msgid "You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
+msgstr "You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
+
 #: src/web/i18n/settings.ts
 msgid "Export"
 msgstr "Export"

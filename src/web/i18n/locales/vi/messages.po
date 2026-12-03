@@ -952,6 +952,10 @@ msgstr "Khi biểu mẫu yêu cầu .docx"
 msgid "Chats on this letter"
 msgstr "Đoạn chat về thư này"
 
+#: src/web/i18n/apply.ts
+msgid "You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
+msgstr "Bạn vừa đọc nhiều tin tuyển dụng. Hãy tự điền các ô, hoặc thử lại sau vài phút."
+
 #: src/web/i18n/settings.ts
 msgid "Export"
 msgstr "Xuất"
