@@ -61,7 +61,7 @@ export function FontMenu({ editor, current }: { editor: Editor; current: FontId 
       <MenuTrigger
         aria-label={t`Font`}
         onMouseDown={(e) => e.preventDefault()}
-        className="inline-flex h-8 w-[104px] shrink-0 items-center justify-between gap-1 rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
+        className="inline-flex h-8 w-[80px] shrink-0 items-center justify-between gap-1 rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
       >
         <span className="truncate">{FONT_FACES[current].label}</span>
         <ChevronDown size={14} aria-hidden className="shrink-0 text-ink-secondary" />
