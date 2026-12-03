@@ -1,7 +1,7 @@
 import { plural, t } from "@lingui/core/macro"
 import type { StepCopy } from "../../domain/coach/events.ts"
 import { type Instant, type Zone, dateParts, daysBetween, localDateOf } from "../../domain/time.ts"
-import { STAGE_LABELS } from "./apply.ts"
+import { STAGE_LABELS } from "./stages.ts"
 import { shortDate, weekdayName } from "./format.ts"
 
 // English copy for the Coach screens. OC-17 moves these into Lingui catalogs.

@@ -21,19 +21,13 @@ import {
   wallTimeOf,
 } from "../../domain/time.ts"
 import type { StampTone } from "../ui/stamp.tsx"
+import { STAGE_LABELS } from "./stages.ts"
 import { monthName, shortDate, weekdayName } from "./format.ts"
 
 // English copy for the Apply board. The Record types make the compiler ask for a label
 // whenever a stage or a reason is added; OC-17 moves these into Lingui catalogs.
 
-export const STAGE_LABELS: Record<StageId, string> = {
-  not_now: t`Not now`,
-  maybe: t`Maybe?`,
-  applied: t`Applied`,
-  interview: t`Interview`,
-  offer: t`Offer`,
-  closed: t`Closed`,
-}
+export { STAGE_LABELS }
 
 export const CLOSE_REASON_LABELS: Record<CloseReason, string> = {
   missed_deadline: t`Missed the deadline`,

@@ -256,7 +256,7 @@ msgstr "Need more?"
 msgid "Sorry, we're full"
 msgstr "Sorry, we're full"
 
-#: src/web/i18n/apply.ts
+#: src/web/i18n/stages.ts
 msgid "Maybe?"
 msgstr "Maybe?"
 
@@ -405,6 +405,7 @@ msgid "Deadline soon"
 msgstr "Deadline soon"
 
 #: src/web/i18n/apply.ts
+#: src/web/i18n/stages.ts
 msgid "Offer"
 msgstr "Offer"
 
@@ -721,6 +722,7 @@ msgid "Justified"
 msgstr "Justified"
 
 #: src/web/i18n/apply.ts
+#: src/web/i18n/stages.ts
 msgid "Closed"
 msgstr "Closed"
 
@@ -1663,8 +1665,8 @@ msgid "Add to favorites"
 msgstr "Add to favorites"
 
 #: src/web/features/apply/card-menu.tsx
-#: src/web/i18n/apply.ts
 #: src/web/i18n/settings.ts
+#: src/web/i18n/stages.ts
 msgid "Not now"
 msgstr "Not now"
 
@@ -2027,6 +2029,7 @@ msgid "Left"
 msgstr "Left"
 
 #: src/web/i18n/apply.ts
+#: src/web/i18n/stages.ts
 msgid "Interview"
 msgstr "Interview"
 
@@ -2167,7 +2170,7 @@ msgstr "{name} has no text Coach can read."
 msgid "Closed because you undid this run's changes."
 msgstr "Closed because you undid this run's changes."
 
-#: src/web/i18n/apply.ts
+#: src/web/i18n/stages.ts
 msgid "Applied"
 msgstr "Applied"
 
