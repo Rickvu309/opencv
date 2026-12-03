@@ -5,6 +5,7 @@ import { BottomBar } from "../shell/bottom-bar.tsx"
 import { useFavorites } from "../shell/favorites.tsx"
 import { SettingsNav } from "../shell/settings-nav.tsx"
 import { Sidebar } from "../shell/sidebar.tsx"
+import { Toaster } from "../ui/toast.tsx"
 
 export const Route = createFileRoute("/_app")({
   beforeLoad: async ({ location }) => {
@@ -31,16 +32,19 @@ function AppShell() {
   }, [inSettings, location.href])
 
   return (
-    <div className="grid h-dvh grid-cols-[244px_minmax(0,1fr)] overflow-hidden bg-surface">
-      {inSettings ? (
-        <SettingsNav startPath={me.startPath} />
-      ) : (
-        <Sidebar name={me.name} favorites={favorites} />
-      )}
-      <div className="flex min-h-0 min-w-0 flex-col pt-2 pr-2">
-        <Outlet />
-        <BottomBar />
+    <>
+      <div className="grid h-dvh grid-cols-[244px_minmax(0,1fr)] overflow-hidden bg-surface">
+        {inSettings ? (
+          <SettingsNav startPath={me.startPath} />
+        ) : (
+          <Sidebar name={me.name} favorites={favorites} />
+        )}
+        <div className="flex min-h-0 min-w-0 flex-col pt-2 pr-2">
+          <Outlet />
+          <BottomBar />
+        </div>
       </div>
-    </div>
+      <Toaster />
+    </>
   )
 }
