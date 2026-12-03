@@ -44,6 +44,7 @@ beforeAll(async () => {
   await db.insert(loginSends).values({
     email: "linh.nguyen@gmail.com",
     ip: "127.0.0.1",
+    codeHash: "h",
     browserId: "b1",
     sentAt: new Date(),
   })

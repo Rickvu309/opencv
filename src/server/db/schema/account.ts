@@ -98,6 +98,9 @@ export const loginSends = pgTable(
     ip: text("ip").notNull(),
     browserId: text("browser_id").notNull(),
     sentAt: timestamp("sent_at", { withTimezone: true }).notNull(),
+    /** HMAC of the code, bound to the address and the browser that asked for it. */
+    codeHash: text("code_hash").notNull(),
+    attempts: integer("attempts").notNull().default(0),
   },
   (t) => [
     index("login_sends_email").on(t.email, t.sentAt),

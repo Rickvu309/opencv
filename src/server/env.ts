@@ -24,6 +24,8 @@ const schema = z.object({
   AUTH_SECRET: optional,
   GOOGLE_CLIENT_ID: optional,
   GOOGLE_CLIENT_SECRET: optional,
+  /** The proxy in front of the app, whose header carries the client address. Unset trusts none. */
+  TRUST_PROXY: z.enum(["cloudflare", "railway"]).optional(),
   /** Serve a mock OIDC provider behind "Continue with Google", for previews and lanes. */
   MOCK_OIDC: flag,
   /** `log` prints mail and, locally and on previews, keeps it readable at /api/dev/outbox. */

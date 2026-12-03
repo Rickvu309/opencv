@@ -47,6 +47,7 @@ const auth = createAuth({
       : undefined,
   mockOidc: env.MOCK_OIDC,
   devRoutes: servesDevRoutes(env),
+  trustProxy: env.TRUST_PROXY,
 })
 
 const model =
