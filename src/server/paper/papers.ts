@@ -23,11 +23,11 @@ export const paperRepository: Repository<Paper> = {
       .where(and(eq(papers.userId, tx.userId), inArray(papers.id, [...ids])))
     return new Map(rows.map((r) => [r.id, toRow(r)]))
   },
-  async save(tx, before, next) {
-    for (const row of next.values()) {
+  writes(tx, before, next) {
+    return [...next.values()].map((row) => {
       const deletedAt = row.deletedAt ? dateFromInstant(row.deletedAt) : null
       if (!before.has(row.id)) {
-        await tx.db.insert(papers).values({
+        return tx.db.insert(papers).values({
           id: row.id,
           userId: tx.userId,
           kind: row.kind,
@@ -36,10 +36,9 @@ export const paperRepository: Repository<Paper> = {
           version: 1,
           deletedAt,
         })
-        continue
       }
       // The step log owns `doc`, so an update writes only the row's own columns.
-      await tx.db
+      return tx.db
         .update(papers)
         .set({
           title: row.title,
@@ -48,7 +47,7 @@ export const paperRepository: Repository<Paper> = {
           updatedAt: sql`now()`,
         })
         .where(and(eq(papers.userId, tx.userId), eq(papers.id, row.id)))
-    }
+    })
   },
 }
 
