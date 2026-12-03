@@ -19,7 +19,7 @@ import type {
   StructuredCall,
   StructuredReply,
 } from "./anthropic.ts"
-import { meteredCall, usageFor } from "./ledger.ts"
+import { MIN_OUTPUT_TOKENS, meteredCall, minHoldMicros, usageFor } from "./ledger.ts"
 
 let database: Database
 beforeAll(async () => {
@@ -28,6 +28,8 @@ beforeAll(async () => {
 })
 afterAll(() => database.close())
 
+/** A Coach turn as `run.ts` sizes it: the Free model, no counted input, 16,000 output tokens. */
+const COACH_COST = { model: "claude-sonnet-5-5", input: "", maxTokens: 16_000 }
 const USAGE = { inputTokens: 1000, outputTokens: 200, cacheReadTokens: 0, cacheWriteTokens: 0 }
 const POST =
   "Lumière is hiring a Junior Product Designer in Ho Chi Minh City. Apply by 2026-12-20. ".repeat(8)
@@ -124,6 +126,7 @@ describe("every model call writes one ledger row and a replay calls nothing", ()
       userId,
       purpose: "coach" as const,
       now: systemClock().now,
+      cost: COACH_COST,
     }
     const invoke = async () => {
       invoked++
@@ -161,7 +164,13 @@ describe("the Weekly limit is checked on the server before any model call", () =
     const imported = await importCv({ db, model }, userId, oldCv())
     const turn = await meteredCall(
       db,
-      { id: crypto.randomUUID(), userId, purpose: "coach", now: systemClock().now },
+      {
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "coach",
+        now: systemClock().now,
+        cost: COACH_COST,
+      },
       async () => {
         calls.push("coach")
         return { model: "claude-sonnet-5-5", usage: USAGE, value: null }
@@ -205,13 +214,26 @@ async function holdsOf(userId: UserId) {
   return clock?.holds ?? {}
 }
 
-/** A model that takes a moment to answer, so parallel calls overlap, and costs `usage` each time. */
+/** Spends `usage`, writing no more output tokens than the call allows. */
+const within = (usage: ModelUsage, maxTokens: number): ModelUsage => ({
+  ...usage,
+  outputTokens: Math.min(usage.outputTokens, maxTokens),
+})
+
+/**
+ * A model that takes a moment to answer, so parallel calls overlap, and costs `usage` each time,
+ * or stops at the call's `maxTokens` when `usage` writes more.
+ */
 function slowModel(name: string, usage: ModelUsage) {
-  const counted = countingModel((call) =>
-    call.purpose === "import"
-      ? { ...unparseable(), model: name, usage }
-      : { ...fields(), model: name, usage },
-  )
+  const counted = countingModel((call) => {
+    const spent = within(usage, call.maxTokens)
+    if (spent.outputTokens < usage.outputTokens) {
+      return { ok: false, model: name, reason: "max_tokens", usage: spent }
+    }
+    return call.purpose === "import"
+      ? { ...unparseable(), model: name, usage: spent }
+      : { ...fields(), model: name, usage: spent }
+  })
   const model: ModelClient = {
     ...counted.model,
     async structured(call) {
@@ -242,33 +264,66 @@ describe("the Weekly limit holds when many calls start at once", () => {
     cacheWriteTokens: 0,
   }
 
-  async function race(n: number, start: (userId: UserId) => Promise<unknown>, calls: () => number) {
+  async function race(
+    n: number,
+    start: (userId: UserId) => Promise<unknown>,
+    calls: () => number,
+    killed?: "live" | "lapsed",
+  ) {
     const userId = newPerson()
     await spend(userId, LIMIT * 0.99)
+    if (killed) {
+      // A call killed mid-flight leaves its hold until its lease ends: a live capture's, or a
+      // Coach turn's whose lease has lapsed.
+      const hold =
+        killed === "live"
+          ? { micros: 3_135, until: "2999-01-01T00:00:00.000Z" }
+          : { micros: CEILING, until: "2000-01-01T00:00:00.000Z" }
+      await database.db.insert(userClock).values({ userId, limitHolds: { killed: hold } })
+    }
     await Promise.all(Array.from({ length: n }, () => start(userId)))
     const total = await spent(userId)
     expect(total).toBeLessThanOrEqual(LIMIT + CEILING)
     expect(calls()).toBeGreaterThan(0)
-    expect(await holdsOf(userId)).toEqual({})
+    expect(await holdsOf(userId)).toEqual(
+      killed === "live" ? { killed: { micros: 3_135, until: "2999-01-01T00:00:00.000Z" } } : {},
+    )
     return { total, calls: calls() }
   }
 
-  describe.each([30, 100])("%i parallel calls at 99%", (n) => {
+  describe.each([
+    [30, undefined],
+    [100, undefined],
+    [30, "live"],
+    [100, "lapsed"],
+  ] as const)("%i parallel calls at 99%, killed call: %s", (n, killed) => {
     it("coach: turns stay within the limit plus one per-run ceiling", async () => {
       let calls = 0
       const turn = (userId: UserId) =>
         meteredCall(
           database.db,
-          { id: crypto.randomUUID(), userId, purpose: "coach", now: systemClock().now },
-          async () => {
+          {
+            id: crypto.randomUUID(),
+            userId,
+            purpose: "coach",
+            now: systemClock().now,
+            cost: COACH_COST,
+          },
+          async (grant) => {
             calls++
             await sleep(5)
-            return { model: "claude-sonnet-5-5", usage: coachUsage, value: null }
+            const usage = within(coachUsage, grant.maxTokens)
+            return {
+              model: "claude-sonnet-5-5",
+              usage,
+              value: null,
+              stoppedAtMaxTokens: usage.outputTokens < coachUsage.outputTokens,
+            }
           },
           () => null,
         )
-      // Each turn holds the whole ceiling, so only one fits under the bound.
-      expect((await race(n, turn, () => calls)).calls).toBe(1)
+      // The first turn holds the whole ceiling; the 5,000 µ$ left can't pay for another.
+      expect((await race(n, turn, () => calls, killed)).calls).toBe(1)
     }, 60_000)
 
     it("capture: captures stay within the limit plus one per-run ceiling", async () => {
@@ -281,6 +336,7 @@ describe("the Weekly limit holds when many calls start at once", () => {
             text: POST,
           }),
         () => calls.length,
+        killed,
       )
     }, 60_000)
 
@@ -290,6 +346,7 @@ describe("the Weekly limit holds when many calls start at once", () => {
         n,
         (userId) => importCv({ db: database.db, model }, userId, oldCv()),
         () => calls.length,
+        killed,
       )
       expect(result.calls).toBe(1)
     }, 60_000)
@@ -303,6 +360,7 @@ describe("the Weekly limit holds when many calls start at once", () => {
       userId,
       purpose: "coach" as const,
       now: systemClock().now,
+      cost: COACH_COST,
     })
     await expect(
       meteredCall(
@@ -336,7 +394,13 @@ describe("calls in flight never refuse a person far below the limit", () => {
   const coachTurn = (userId: UserId, answer: () => Promise<void>) =>
     meteredCall(
       database.db,
-      { id: crypto.randomUUID(), userId, purpose: "coach", now: systemClock().now },
+      {
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "coach",
+        now: systemClock().now,
+        cost: COACH_COST,
+      },
       async () => {
         await answer()
         return { model: "claude-sonnet-5-5", usage: coachUsage, value: null }
@@ -368,48 +432,51 @@ describe("calls in flight never refuse a person far below the limit", () => {
       captureId: crypto.randomUUID(),
       text: POST,
     })
+  const importing = (userId: UserId) =>
+    importCv({ db: database.db, model: countingModel(unparseable).model }, userId, oldCv())
 
-  it("at 71% with one Coach reply streaming, a capture starts", async () => {
+  /** Each purpose's call, reduced to whether it reached the model. */
+  const starts = {
+    capture: async (userId: UserId) => (await capture(userId)).status !== "limit_reached",
+    import: async (userId: UserId) => (await importing(userId)).kind !== "limit_reached",
+    coach: async (userId: UserId) => (await coachTurn(userId, async () => {})).kind === "called",
+  }
+
+  describe.each(["capture", "import", "coach"] as const)("%s", (purpose) => {
+    it("starts at 71% with one Coach reply streaming", async () => {
+      const userId = newPerson()
+      await spend(userId, LIMIT * 0.71)
+      const end = await streaming(userId, 1)
+      // 355,000 spent + 150,000 held leaves 145,000 of room, more than any smallest call.
+      expect(await starts[purpose](userId)).toBe(true)
+      await end()
+      expect(await holdsOf(userId)).toEqual({})
+    })
+
+    it("starts at 10% with three Coach replies streaming", async () => {
+      const userId = newPerson()
+      await spend(userId, LIMIT * 0.1)
+      const end = await streaming(userId, 3)
+      expect(await starts[purpose](userId)).toBe(true)
+      await end()
+      expect(await holdsOf(userId)).toEqual({})
+    })
+  })
+
+  it("refuses a call once the room can't pay for its smallest useful call", async () => {
     const userId = newPerson()
-    await spend(userId, LIMIT * 0.71)
+    await spend(userId, LIMIT * 0.9)
     const end = await streaming(userId, 1)
-    expect((await capture(userId)).status).not.toBe("limit_reached")
-    await end()
-    expect(await holdsOf(userId)).toEqual({})
-  })
-
-  it("at 10% with three Coach replies streaming, a capture starts", async () => {
-    const userId = newPerson()
-    await spend(userId, LIMIT * 0.1)
-    const end = await streaming(userId, 3)
-    expect((await capture(userId)).status).not.toBe("limit_reached")
-    await end()
-    expect(await holdsOf(userId)).toEqual({})
-  })
-
-  it("at 10% with three Coach replies streaming, a fourth turn starts", async () => {
-    const userId = newPerson()
-    await spend(userId, LIMIT * 0.1)
-    const end = await streaming(userId, 3)
-    // 50,000 spent + 450,000 held + 150,000 for this turn is exactly 650,000.
-    expect((await coachTurn(userId, async () => {})).kind).toBe("called")
-    await end()
-    expect(await holdsOf(userId)).toEqual({})
-  })
-
-  it("still refuses a call that could take spend past the limit plus one ceiling", async () => {
-    const userId = newPerson()
-    await spend(userId, LIMIT * 0.75)
-    const end = await streaming(userId, 1)
-    // 375,000 spent + 150,000 held + 150,000 for this turn is past 650,000.
+    // 450,000 spent + 150,000 held leaves 50,000, under a Coach turn's 51,200.
     expect((await coachTurn(userId, async () => {})).kind).toBe("limit_reached")
+    expect((await capture(userId)).status).not.toBe("limit_reached")
     await end()
     expect((await coachTurn(userId, async () => {})).kind).toBe("called")
   })
 
-  it("a hold left by a killed call lets a capture through at 80% and ends with its lease", async () => {
+  it("a hold left by a killed call refuses a Coach turn at 90% until its lease ends", async () => {
     const userId = newPerson()
-    await spend(userId, LIMIT * 0.8)
+    await spend(userId, LIMIT * 0.9)
     await database.db.insert(userClock).values({
       userId,
       limitHolds: { killed: { micros: CEILING, until: "2999-01-01T00:00:00.000Z" } },
@@ -422,6 +489,105 @@ describe("calls in flight never refuse a person far below the limit", () => {
       .where(eq(userClock.userId, userId))
     expect((await coachTurn(userId, async () => {})).kind).toBe("called")
     expect(await holdsOf(userId)).toEqual({})
+  })
+})
+
+describe("a call started with a small hold stops at that hold", () => {
+  it("sizes the smallest useful call per purpose from the model prices", () => {
+    expect(MIN_OUTPUT_TOKENS).toEqual({ capture: 256, import: 4_000, coach: 1_024 })
+    expect(minHoldMicros("capture", "claude-haiku-5-5")).toBe(2_176)
+    expect(minHoldMicros("import", "claude-sonnet-5-5")).toBe(80_960)
+    expect(minHoldMicros("coach", "claude-sonnet-5-5")).toBe(51_200)
+    expect(minHoldMicros("coach", "claude-opus-5-5")).toBe(102_400)
+  })
+
+  /** At 99%, the room is 155,000 less the hold left by a killed call. */
+  async function nearlyFull(roomMicros: number) {
+    const userId = newPerson()
+    await spend(userId, LIMIT * 0.99)
+    await database.db.insert(userClock).values({
+      userId,
+      limitHolds: {
+        killed: {
+          micros: LIMIT + CEILING - LIMIT * 0.99 - roomMicros,
+          until: "2999-01-01T00:00:00.000Z",
+        },
+      },
+    })
+    return userId
+  }
+
+  it("a Coach turn holds only the room, writes what it pays for, and stops with the Weekly limit", async () => {
+    const userId = await nearlyFull(60_000)
+    const id = crypto.randomUUID()
+    const asked: number[] = []
+    const turn = () =>
+      meteredCall(
+        database.db,
+        { id, userId, purpose: "coach", now: systemClock().now, cost: COACH_COST },
+        async (grant) => {
+          asked.push(grant.maxTokens)
+          const usage = { ...USAGE, outputTokens: grant.maxTokens }
+          return { model: "claude-sonnet-5-5", usage, value: "partial", stoppedAtMaxTokens: true }
+        },
+        (stored) => (typeof stored === "string" ? stored : null),
+      )
+    const first = await turn()
+    // 60,000 µ$ less 40,960 for the prompt pays for 1,904 tokens at 10 µ$ each.
+    expect(asked).toEqual([1_904])
+    expect(first).toMatchObject({ kind: "limit_reached" })
+    const row = (await ledgerRows(userId)).find((r) => r.id === id)
+    expect(row?.costMicros).toBe(2_000 + 19_040)
+    expect(row?.costMicros).toBeLessThanOrEqual(60_000)
+    expect(Object.keys(await holdsOf(userId))).toEqual(["killed"])
+    // A replay reports the limit again and calls nothing.
+    expect(await turn()).toEqual(first)
+    expect(asked).toHaveLength(1)
+  })
+
+  it("an import that stops at a small hold reports the Weekly limit, not a failed import", async () => {
+    const userId = await nearlyFull(100_000)
+    const { model, calls } = slowModel("claude-sonnet-5-5", {
+      inputTokens: 8_000,
+      outputTokens: 12_000,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+    })
+    expect((await importCv({ db: database.db, model }, userId, oldCv())).kind).toBe("limit_reached")
+    expect(calls).toEqual(["import"])
+    expect(await spent(userId)).toBeLessThanOrEqual(LIMIT * 0.99 + 100_000)
+  })
+
+  it("a capture that fits its hold still fills its fields", async () => {
+    const userId = await nearlyFull(2_500)
+    const { model } = slowModel("claude-haiku-5-5", {
+      inputTokens: 1_000,
+      outputTokens: 200,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+    })
+    const captured = await captureJob({ db: database.db, model }, userId, {
+      captureId: crypto.randomUUID(),
+      text: POST,
+    })
+    expect(captured.status).toBe("filled")
+  })
+
+  it("refuses when the room is below the smallest useful call", async () => {
+    const userId = await nearlyFull(51_199)
+    const turn = await meteredCall(
+      database.db,
+      {
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "coach",
+        now: systemClock().now,
+        cost: COACH_COST,
+      },
+      async () => ({ model: "claude-sonnet-5-5", usage: USAGE, value: null }),
+      () => null,
+    )
+    expect(turn.kind).toBe("limit_reached")
   })
 })
 
@@ -459,7 +625,13 @@ describe("a time-zone change takes effect at the next week boundary", () => {
   const call = (userId: UserId, now: Instant) =>
     meteredCall(
       database.db,
-      { id: crypto.randomUUID(), userId, purpose: "capture", now },
+      {
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "capture",
+        now,
+        cost: { model: "claude-haiku-5-5", input: "", maxTokens: 2_000 },
+      },
       async () => ({ model: "claude-haiku-5-5", usage: null, value: null }),
       () => null,
     )

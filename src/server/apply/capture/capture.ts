@@ -5,7 +5,7 @@ import type { StageId } from "../../../domain/apply/stages.ts"
 import { type UserId, uuidV5 } from "../../../domain/ids.ts"
 import { type Instant, LocalDate, systemClock } from "../../../domain/time.ts"
 import type { ModelClient } from "../../coach/anthropic.ts"
-import { meteredCall, worstCaseMicros } from "../../coach/ledger.ts"
+import { meteredCall } from "../../coach/ledger.ts"
 import type { Db } from "../../db/client.ts"
 import { userRead } from "../../db/user-tx.ts"
 import type { ApiDeps } from "../../registry/http.ts"
@@ -130,11 +130,16 @@ async function fromText(
       userId,
       purpose: "capture",
       now: systemClock().now,
-      worstCaseMicros: worstCaseMicros(CAPTURE_MODEL, text, CAPTURE_MAX_TOKENS),
+      cost: { model: CAPTURE_MODEL, input: text, maxTokens: CAPTURE_MAX_TOKENS },
     },
-    async () => {
-      const { fields, reply } = await extractJobFields(deps.model, text)
-      return { model: reply.model, usage: reply.usage, value: reply.ok ? fields : NONE }
+    async (grant) => {
+      const { fields, reply } = await extractJobFields(deps.model, text, grant.maxTokens)
+      return {
+        model: reply.model,
+        usage: reply.usage,
+        value: reply.ok ? fields : NONE,
+        stoppedAtMaxTokens: !reply.ok && reply.reason === "max_tokens",
+      }
     },
     (stored) => StoredFields.safeParse(stored).data ?? null,
   )

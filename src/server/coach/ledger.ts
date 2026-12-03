@@ -1,4 +1,5 @@
 import { and, eq, gte, sql } from "drizzle-orm"
+import { z } from "zod"
 import { type WeeklyUsage, limitWeek, weeklyUsage } from "../../domain/coach/limit.ts"
 import { PLANS, type PlanId, planOf } from "../../domain/coach/plans.ts"
 import { CommandId, type UserId } from "../../domain/ids.ts"
@@ -31,8 +32,7 @@ export const PRICES: Readonly<Record<string, Price>> = {
 }
 
 export function costMicros(model: string, usage: ModelUsage): number {
-  const price = PRICES[model] ?? PRICES[model.replace(/-\d{8}$/, "")]
-  if (!price) throw new Error(`no price for model ${model}`)
+  const price = priceOf(model)
   return Math.ceil(
     usage.inputTokens * price.input +
       usage.outputTokens * price.output +
@@ -49,6 +49,32 @@ const HOLD_LEASE_MS = 15 * 60_000
 const PROMPT_ALLOWANCE_BYTES = 16 * 1024
 
 /**
+ * The fewest output tokens that still make a useful answer: the three job fields, a short CV,
+ * one short Coach reply or tool call.
+ */
+export const MIN_OUTPUT_TOKENS: Readonly<Record<UsagePurpose, number>> = {
+  capture: 256,
+  import: 4_000,
+  coach: 1_024,
+}
+
+/** What a call sends and may write, so its hold can be sized before it starts. */
+export type CallCost = {
+  readonly model: string
+  /** The text sent besides the prompt. Coach turns send "": their files and transcript are not counted. */
+  readonly input: string
+  readonly maxTokens: number
+  /** The most this call may hold, such as what is left of a Coach run's ceiling. */
+  readonly capMicros?: number
+}
+
+function priceOf(model: string): Price {
+  const price = PRICES[model] ?? PRICES[model.replace(/-\d{8}$/, "")]
+  if (!price) throw new Error(`no price for model ${model}`)
+  return price
+}
+
+/**
  * The most one call can cost: every input byte as a token at the cache-write price (never below
  * the input price), plus every output token it may write.
  */
@@ -59,6 +85,11 @@ export function worstCaseMicros(model: string, input: string, maxTokens: number)
     cacheReadTokens: 0,
     cacheWriteTokens: new TextEncoder().encode(input).length + PROMPT_ALLOWANCE_BYTES,
   })
+}
+
+/** The worst-case cost of the smallest useful call: the prompt plus `MIN_OUTPUT_TOKENS`. */
+export function minHoldMicros(purpose: UsagePurpose, model: string, input = ""): number {
+  return worstCaseMicros(model, input, MIN_OUTPUT_TOKENS[purpose])
 }
 
 const clockColumns = { limitHolds: userClock.limitHolds }
@@ -95,24 +126,31 @@ export async function usageFor(db: Db, userId: UserId, now: Instant): Promise<Us
   return { ...weeklyUsage(plan, await spentSince(db, userId, week.start), week), plan, zone }
 }
 
+/**
+ * What a started call may spend. `cut` means the room left under the bound or the call's
+ * `capMicros` made the hold smaller than usual, so `maxTokens` was lowered to fit it.
+ */
+export type Grant = {
+  readonly micros: number
+  readonly maxTokens: number
+  readonly cut: boolean
+  readonly resetsAt: Instant
+}
+
 type Hold =
-  | { readonly kind: "held"; readonly id: string }
+  | ({ readonly kind: "held"; readonly id: string } & Grant)
   | { readonly kind: "limit_reached"; readonly resetsAt: Instant }
 
 /**
- * Reserves a call's worst-case cost, capped at the per-run ceiling, under the person's
- * `user_clock` lock. A call starts while this week's spend is under the limit and spend plus
- * every live hold plus its own stays within the limit plus one per-run ceiling. Each call costs
- * at most its hold, so spend never passes the limit by more than one ceiling, and calls in flight
- * never refuse a person far below the limit.
+ * Reserves a call's spend under the person's `user_clock` lock, with
+ * `room = limit + per-run ceiling - spent - live holds`. A call holds its worst case capped at the
+ * per-run ceiling, or less when the room or its own `capMicros` is smaller. A smaller hold is cut:
+ * the call writes only the output tokens it pays for, and starts only while spend is under the
+ * limit and the hold still pays for its smallest useful call (`minHoldMicros`). Holds never pass
+ * the room, so spend stays within the limit plus one ceiling.
  */
-async function hold(
-  db: Db,
-  userId: UserId,
-  now: Instant,
-  worstCase: number | undefined,
-): Promise<Hold> {
-  return withUserTx(db, userId, CommandId.parse(crypto.randomUUID()), async (tx) => {
+async function hold(db: Db, userId: UserId, purpose: UsagePurpose, now: Instant, cost: CallCost) {
+  return withUserTx(db, userId, CommandId.parse(crypto.randomUUID()), async (tx): Promise<Hold> => {
     const week = await anchorLimitWeek(tx, now)
     const [clock] = await tx.db
       .select(clockColumns)
@@ -122,11 +160,19 @@ async function hold(
     const held = Object.values(holds).reduce((sum, h) => sum + h.micros, 0)
     const plan = PLANS[await planFor(tx.db, userId)]
     const spent = await spentSince(tx.db, userId, week.start)
-    const micros = Math.min(plan.perRunCeilingMicros, worstCase ?? Number.POSITIVE_INFINITY)
-    if (
-      spent >= plan.weeklyLimitMicros ||
-      spent + held + micros > plan.weeklyLimitMicros + plan.perRunCeilingMicros
-    ) {
+    const room = plan.weeklyLimitMicros + plan.perRunCeilingMicros - spent - held
+    const own = Math.min(
+      plan.perRunCeilingMicros,
+      worstCaseMicros(cost.model, cost.input, cost.maxTokens),
+    )
+    const micros = Math.min(own, cost.capMicros ?? Number.POSITIVE_INFINITY, room)
+    const cut = micros < own
+    const outputRoom = micros - worstCaseMicros(cost.model, cost.input, 0)
+    const maxTokens = cut
+      ? Math.min(cost.maxTokens, Math.floor(outputRoom / priceOf(cost.model).output))
+      : cost.maxTokens
+    // A cut hold must still pay for the smallest useful call: micros >= minHoldMicros(...).
+    if (spent >= plan.weeklyLimitMicros || (cut && maxTokens < MIN_OUTPUT_TOKENS[purpose])) {
       return { kind: "limit_reached", resetsAt: week.end }
     }
     const id = crypto.randomUUID()
@@ -135,7 +181,7 @@ async function hold(
       .update(userClock)
       .set({ limitHolds: { ...holds, [id]: { micros, until } } })
       .where(eq(userClock.userId, userId))
-    return { kind: "held", id }
+    return { kind: "held", id, micros, maxTokens, cut, resetsAt: week.end }
   })
 }
 
@@ -161,19 +207,31 @@ export type ModelAnswer<T> = {
   readonly model: string
   readonly usage: ModelUsage | null
   readonly value: T
+  /** The model stopped at `maxTokens`. After a cut hold that is the Weekly limit, not a failure. */
+  readonly stoppedAtMaxTokens?: boolean
 }
 
 export type Metered<T> =
   | { readonly kind: "replayed"; readonly value: T }
-  | { readonly kind: "called"; readonly value: T; readonly costMicros: number }
+  | {
+      readonly kind: "called"
+      readonly value: T
+      readonly costMicros: number
+      readonly grant: Grant
+    }
   | { readonly kind: "limit_reached"; readonly resetsAt: Instant }
+
+/** The stored result of a call that a cut hold stopped. A replay reports the limit again. */
+const StoppedAtLimit = z.object({ limitReached: z.object({ resetsAt: z.string() }) })
 
 /**
  * The only way to call a model. The ledger id comes from what caused the call, so:
- * a known id returns the stored value and calls nothing; otherwise the call's worst-case cost is
- * held against the Weekly limit first, then the model is called once, and one row records its
- * real spend and its value as the hold ends. A call that throws or spent nothing (the model was
- * unreachable) ends its hold and records nothing, so a retry calls again.
+ * a known id returns the stored value and calls nothing; otherwise the call's spend is held
+ * against the Weekly limit first, then the model is called once with the hold's `maxTokens`, and
+ * one row records its real spend and its value as the hold ends. A call that throws or spent
+ * nothing (the model was unreachable) ends its hold and records nothing, so a retry calls again.
+ * A call whose hold was cut and that stopped at its `maxTokens` records its spend and returns
+ * `limit_reached`, the same as a call refused at the start.
  */
 export async function meteredCall<T>(
   db: Db,
@@ -182,42 +240,54 @@ export async function meteredCall<T>(
     readonly userId: UserId
     readonly purpose: UsagePurpose
     readonly now: Instant
-    /** From `worstCaseMicros`. Without it the call holds the plan's per-run ceiling. */
-    readonly worstCaseMicros?: number
+    readonly cost: CallCost
   },
-  invoke: () => Promise<ModelAnswer<T>>,
+  invoke: (grant: Grant) => Promise<ModelAnswer<T>>,
   parse: (stored: unknown) => T | null,
 ): Promise<Metered<T>> {
   const [prior] = await db
     .select({ result: usageLedger.result })
     .from(usageLedger)
     .where(and(eq(usageLedger.id, call.id), eq(usageLedger.userId, call.userId)))
+  const stopped = prior ? StoppedAtLimit.safeParse(prior.result) : null
+  if (stopped?.success) {
+    return { kind: "limit_reached", resetsAt: stopped.data.limitReached.resetsAt as Instant }
+  }
   const stored = prior ? parse(prior.result) : null
   if (stored !== null) return { kind: "replayed", value: stored }
 
-  const held = await hold(db, call.userId, call.now, call.worstCaseMicros)
+  const held = await hold(db, call.userId, call.purpose, call.now, call.cost)
   if (held.kind === "limit_reached") return held
+  const holdId = held.id
+  const grant: Grant = {
+    micros: held.micros,
+    maxTokens: held.maxTokens,
+    cut: held.cut,
+    resetsAt: held.resetsAt,
+  }
 
   let answer: ModelAnswer<T>
   try {
-    answer = await invoke()
+    answer = await invoke(grant)
   } catch (error) {
-    await settle(db, call.userId, held.id, null)
+    await settle(db, call.userId, holdId, null)
     throw error
   }
   if (!answer.usage) {
-    await settle(db, call.userId, held.id, null)
-    return { kind: "called", value: answer.value, costMicros: 0 }
+    await settle(db, call.userId, holdId, null)
+    return { kind: "called", value: answer.value, costMicros: 0, grant }
   }
   const cost = costMicros(answer.model, answer.usage)
-  await settle(db, call.userId, held.id, {
+  const stoppedAtLimit = grant.cut && answer.stoppedAtMaxTokens === true
+  await settle(db, call.userId, holdId, {
     id: call.id,
     userId: call.userId,
     purpose: call.purpose,
     model: answer.model,
     ...answer.usage,
     costMicros: cost,
-    result: answer.value,
+    result: stoppedAtLimit ? { limitReached: { resetsAt: grant.resetsAt } } : answer.value,
   })
-  return { kind: "called", value: answer.value, costMicros: cost }
+  if (stoppedAtLimit) return { kind: "limit_reached", resetsAt: grant.resetsAt }
+  return { kind: "called", value: answer.value, costMicros: cost, grant }
 }

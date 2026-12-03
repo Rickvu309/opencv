@@ -513,14 +513,20 @@ async function modelPhase(
         userId: run.userId as UserId,
         purpose: "coach",
         now: nowOf(deps),
+        cost: {
+          model: run.model,
+          input: "",
+          maxTokens: MAX_TOKENS,
+          capMicros: run.ceilingMicros - run.costMicros,
+        },
       },
-      async () => {
+      async (grant) => {
         const reply = await deps.model.coachTurn({
           model: run.model,
           system: SYSTEM_PROMPT,
           tools: toolDefinitions(deps.catalog),
           messages,
-          maxTokens: MAX_TOKENS,
+          maxTokens: grant.maxTokens,
           signal: controller.signal,
           onText: (delta) => {
             buffer += delta
@@ -532,7 +538,12 @@ async function modelPhase(
         })
         flush()
         await writes
-        return { model: reply.model, usage: reply.usage, value: { reply, events: emitted } }
+        return {
+          model: reply.model,
+          usage: reply.usage,
+          value: { reply, events: emitted },
+          stoppedAtMaxTokens: !reply.ok && reply.reason === "max_tokens",
+        }
       },
       (stored) => StoredTurn.safeParse(stored).data ?? null,
     )
@@ -540,21 +551,20 @@ async function modelPhase(
     clearInterval(flusher)
     clearInterval(ticker)
   }
-  if (call.kind === "limit_reached") return { kind: "limit" }
+  if (call.kind === "limit_reached") {
+    // A turn its cut hold stopped keeps its streamed text and records what it spent.
+    await recordCost(deps.db, run, turn)
+    return { kind: "limit" }
+  }
   // A turn replayed after a crash plays its stored events again; `turn_reset` dropped the first ones.
   if (call.kind === "replayed") await append(deps.db, run, turn, call.value.events)
+  // A cut hold becomes the run's ceiling, so the run stops with the Weekly limit there.
+  if (call.kind === "called" && call.grant.cut) {
+    run = await save(deps.db, run, { ceilingMicros: run.costMicros + call.grant.micros })
+  }
   const reply = call.value.reply
 
-  if (reply.usage) {
-    const [spent] = await deps.db
-      .select({ total: sql<number>`coalesce(sum(${usageLedger.costMicros}), 0)::int` })
-      .from(usageLedger)
-      .where(inArray(usageLedger.id, callIdsThrough(run, turn)))
-    const total = spent?.total ?? 0
-    const cost = total - run.costMicros
-    if (cost > 0) await append(deps.db, run, turn, [{ t: "usage", costMicros: cost }])
-    run = await save(deps.db, run, { costMicros: total })
-  }
+  if (reply.usage) run = await recordCost(deps.db, run, turn)
   if (!reply.ok) {
     if (reply.reason === "aborted") return { kind: "stopped" }
     return { kind: "failed" }
@@ -565,6 +575,19 @@ async function modelPhase(
     leaseUntil: leaseFrom(nowOf(deps)),
   })
   return { kind: "replied", run: next, toolCount: reply.toolUses.length }
+}
+
+/** Brings the run's cost up to what the ledger holds for its turns so far. */
+async function recordCost(db: Db, run: RunRow, turn: number): Promise<RunRow> {
+  const [spent] = await db
+    .select({ total: sql<number>`coalesce(sum(${usageLedger.costMicros}), 0)::int` })
+    .from(usageLedger)
+    .where(inArray(usageLedger.id, callIdsThrough(run, turn)))
+  const total = spent?.total ?? 0
+  const cost = total - run.costMicros
+  if (cost <= 0) return run
+  await append(db, run, turn, [{ t: "usage", costMicros: cost }])
+  return save(db, run, { costMicros: total })
 }
 
 type ToolPhase =

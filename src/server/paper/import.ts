@@ -8,7 +8,7 @@ import { DEFAULT_DESIGN } from "../../domain/paper/templates.ts"
 import { systemClock } from "../../domain/time.ts"
 import { MAX_FILE_BYTES, parseInWorker } from "../coach/attachments.ts"
 import type { ModelClient } from "../coach/anthropic.ts"
-import { meteredCall, worstCaseMicros } from "../coach/ledger.ts"
+import { meteredCall } from "../coach/ledger.ts"
 import type { Db } from "../db/client.ts"
 import { priorReceipt, userRead } from "../db/user-tx.ts"
 import { dispatch } from "../registry/dispatch.ts"
@@ -311,9 +311,9 @@ export async function importCv(
       userId,
       purpose: "import",
       now: clock.now,
-      worstCaseMicros: worstCaseMicros(IMPORT_MODEL, numberedText(lines), IMPORT_MAX_TOKENS),
+      cost: { model: IMPORT_MODEL, input: numberedText(lines), maxTokens: IMPORT_MAX_TOKENS },
     },
-    async () => {
+    async (grant) => {
       const reply = await deps.model.structured({
         purpose: "import",
         model: IMPORT_MODEL,
@@ -321,13 +321,14 @@ export async function importCv(
         document: numberedText(lines),
         instruction: INSTRUCTION,
         schema: IMPORT_SCHEMA,
-        maxTokens: IMPORT_MAX_TOKENS,
+        maxTokens: grant.maxTokens,
         timeoutMs: 90_000,
       })
       return {
         model: reply.model,
         usage: reply.usage,
         value: { output: reply.ok ? reply.output : null },
+        stoppedAtMaxTokens: !reply.ok && reply.reason === "max_tokens",
       }
     },
     (stored) => StoredOutput.safeParse(stored).data ?? null,
