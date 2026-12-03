@@ -45,12 +45,30 @@ function rawStrings(n: unknown): Node[] {
   if (n.type === "ConditionalExpression")
     return [...rawStrings(n.consequent), ...rawStrings(n.alternate)]
   if (n.type === "LogicalExpression") return rawStrings(n.right)
+  if (n.type === "TSAsExpression" || n.type === "TSSatisfiesExpression")
+    return rawStrings(n.expression)
   return []
 }
 
 const textOf = (n: Node) =>
-  n.type === "TemplateElement" ? (n.value as { cooked: string }).cooked : (n.value as string)
-const isCopy = (text: string) => /\p{L}/u.test(text) && !SAME_IN_EVERY_LANGUAGE.has(text.trim())
+  n.type === "TemplateElement"
+    ? (n.value as { cooked: string }).cooked
+    : n.type === "JSXText"
+      ? (n.value as string).replace(/\s+/g, " ")
+      : (n.value as string)
+const isCopy = (text: string) => {
+  let rest = text
+  for (const name of SAME_IN_EVERY_LANGUAGE) rest = rest.replaceAll(name, "")
+  return /\p{L}/u.test(rest)
+}
+/** Lingui's JSX macros, whose text is the message, and `kbd`, whose text is a key. */
+const MACROS = new Set(["Trans", "Plural", "Select", "SelectOrdinal", "kbd"])
+/**
+ * A string a domain function returns is copy when it reads as words: a capital first letter or a
+ * space between letters. Ids, kinds and CSS classes such as `over` or `almost_full` are not.
+ */
+const isProse = (text: string) =>
+  isCopy(text) && (/^\s*\p{Lu}/u.test(text) || /\p{L}\s+\p{L}/u.test(text))
 
 export function rawCopy(file: string, src = readFileSync(file, "utf8")): string[] {
   const found: string[] = []
@@ -68,9 +86,24 @@ export function rawCopy(file: string, src = readFileSync(file, "utf8")): string[
     if (n.type === "Property" && COPY_KEYS.has(nameOf(n.key) ?? "")) flag(rawStrings(n.value))
     for (const [key, value] of Object.entries(n)) if (key !== "parent") visitToastOptions(value)
   }
+  const domain = file.startsWith("src/domain/")
   const visit = (n: unknown): void => {
     if (Array.isArray(n)) return n.forEach(visit)
     if (!isNode(n)) return
+    if (domain) {
+      // Words a domain function hands back end up on screen; domain/ returns data instead.
+      const returned =
+        n.type === "ReturnStatement"
+          ? n.argument
+          : n.type === "ArrowFunctionExpression" && n.expression
+            ? n.body
+            : undefined
+      flag(rawStrings(returned).filter((r) => isProse(textOf(r))))
+      for (const [key, value] of Object.entries(n)) if (key !== "parent") visit(value)
+      return
+    }
+    if (n.type === "JSXElement" && MACROS.has(nameOf((n.openingElement as Node).name) ?? "")) return
+    if (n.type === "JSXText") flag([n])
     if (n.type === "JSXAttribute" && COPY_KEYS.has(nameOf(n.name) ?? "")) flag(rawStrings(n.value))
     if (n.type === "CallExpression" && TOAST.test(nameOf(n.callee) ?? "")) {
       const [message, ...options] = n.arguments as unknown[]
@@ -94,12 +127,39 @@ describe("copy outside Lingui", () => {
     ])
   })
 
-  // Every label, aria-label, title, placeholder and toast in the app goes through Lingui, so the
-  // Vietnamese UI shows no English. Product names in SAME_IN_EVERY_LANGUAGE are allowed.
-  it("has no raw copy in labels, titles, placeholders or toasts", () => {
+  it("finds JSX text, and words a domain function returns", () => {
+    const jsx = `const a = <p className="flex gap-2">Interview with Mi <b>{name}</b> · Coach</p>`
+    expect(rawCopy("src/web/probe.tsx", jsx).map((f) => f.split(" ").slice(1).join(" "))).toEqual([
+      '"Interview with Mi "',
+    ])
+    const domain = `export function label(fit) {
+      if (fit.kind === "fits") return "Fits"
+      if (fit.kind === "almost") return { kind: "almost_full" }
+      return fit.lines === 1 ? "1 line over" : \`\${fit.lines} lines over\`
+    }
+    const kind = (x) => (x ? "over" : "fits")`
+    expect(
+      rawCopy("src/domain/probe.ts", domain).map((f) => f.split(" ").slice(1).join(" ")),
+    ).toEqual(['"Fits"', '"1 line over"', '" lines over"'])
+  })
+
+  // Every label, aria-label, title, placeholder, toast and JSX text in the app goes through
+  // Lingui, and domain/ returns data rather than words, so the Vietnamese UI shows no English.
+  // Product names in SAME_IN_EVERY_LANGUAGE are allowed. Untracked files count too.
+  it("has no raw copy in the app or in what domain functions return", () => {
     const files = execFileSync(
       "git",
-      ["ls-files", "src/web/**/*.tsx", "src/web/**/*.ts", "src/web/*.tsx"],
+      [
+        "ls-files",
+        "--cached",
+        "--others",
+        "--exclude-standard",
+        "src/web/**/*.tsx",
+        "src/web/**/*.ts",
+        "src/web/*.tsx",
+        "src/domain/**/*.ts",
+        "src/domain/*.ts",
+      ],
       { encoding: "utf8" },
     )
       .split("\n")
