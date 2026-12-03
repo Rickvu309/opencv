@@ -1,5 +1,6 @@
 import { Hono } from "hono"
 import type { Context } from "hono"
+import { bodyLimit } from "hono/body-limit"
 import { streamSSE } from "hono/streaming"
 import { type UserId, stableStringify } from "../../domain/ids.ts"
 import type { Refusal } from "../../domain/result.ts"
@@ -29,11 +30,16 @@ const STATUS: Record<Refusal["code"], 400 | 403 | 404 | 409 | 422 | 429> = {
 }
 
 const TICK_MS = 15_000
+const MAX_BODY_BYTES = 256 * 1024
 
 export function registryRoutes(deps: ApiDeps): Hono {
   const api = new Hono()
+  const limit = bodyLimit({
+    maxSize: MAX_BODY_BYTES,
+    onError: (c) => c.json({ code: "too_large" }, 413),
+  })
 
-  api.post("/commands/:name", async (c) => {
+  api.post("/commands/:name", limit, async (c) => {
     const userId = deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
     const body = await readJson(c)
@@ -51,7 +57,7 @@ export function registryRoutes(deps: ApiDeps): Hono {
     return c.body(stableStringify(res.value.response), 200, { "content-type": "application/json" })
   })
 
-  api.post("/reads/:name", async (c) => {
+  api.post("/reads/:name", limit, async (c) => {
     const userId = deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
     const body = await readJson(c)

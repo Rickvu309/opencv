@@ -114,4 +114,12 @@ describe("POST /api/commands/:name", () => {
     expect(await read.json()).toMatchObject({ text: "mine", version: 1 })
   })
 
+  it("answers 413 for a body over the limit", async () => {
+    const res = await post("/api/commands/note.set", {
+      commandId: crypto.randomUUID(),
+      input: { text: "x".repeat(300 * 1024) },
+    })
+    expect(res.status).toBe(413)
+    expect(await res.json()).toEqual({ code: "too_large" })
+  })
 })
