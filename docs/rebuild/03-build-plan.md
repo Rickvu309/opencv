@@ -1224,61 +1224,61 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `scripts/cutover/{count,export-v1,convert-papers,import-v1}.mjs`.
-- [ ] Create `docs/runbook-cutover.md`.
+- [x] Create `scripts/cutover/{count,export-v1,convert-papers,import-v1}.mjs`. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Create `docs/runbook-cutover.md`. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
 
 **Build.**
 
-- [ ] `count.mjs` reads the `archive/v1` database read-only and writes the counts of users, Papers and jobs to the runbook. The operator decides from these counts whether to migrate. The default is to migrate.
-- [ ] `export-v1.mjs` dumps the old data. `import-v1.mjs` creates accounts by email, maps jobs (`saved` to `maybe`, other stages unchanged), and converts Papers from the old flat ProseMirror schema with `convert-papers.mjs`. A block the converter cannot place becomes a plain paragraph. Every script is safe to run twice.
-- [ ] The runbook covers the order of steps. Freeze writes on `archive/v1`, export, import into production, smoke-test, add the Google redirect URI on `opencv.me`, move DNS, then keep `archive/v1` read-only at `old.opencv.me` for 30 days.
-- [ ] Rollback means pointing DNS back at the old Caddy service, which stays up for the 30 days.
+- [x] `count.mjs` reads the `archive/v1` database read-only and writes the counts of users, Papers and jobs to the runbook. The operator decides from these counts whether to migrate. The default is to migrate. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] `export-v1.mjs` dumps the old data. `import-v1.mjs` creates accounts by email, maps jobs (`saved` to `maybe`, other stages unchanged), and converts Papers from the old flat ProseMirror schema with `convert-papers.mjs`. A block the converter cannot place becomes a plain paragraph. Every script is safe to run twice. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] The runbook covers the order of steps. Freeze writes on `archive/v1`, export, import into production, smoke-test, add the Google redirect URI on `opencv.me`, move DNS, then keep `archive/v1` read-only at `old.opencv.me` for 30 days. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Rollback means pointing DNS back at the old Caddy service, which stays up for the 30 days. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
 
 **You see.**
 
-- [ ] After a dry run into staging, a migrated account signs in on staging and sees its old jobs on the board and its old CVs in the library.
+- [x] After a dry run into staging, a migrated account signs in on staging and sees its old jobs on the board and its old CVs in the library. **Evidence (adapted):** the dry run ran from a synthetic `archive/v1` database into a fresh local stack of the head, since the operator said never to run the cutover; a migrated person logs in and sees old jobs and CVs (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md). The staging dry run on real counts is the operator's.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `scripts/cutover/convert-papers.test.mjs` converts every Paper fixture in `archive/v1` `packages/paper-corpus` and asserts no text is lost. Run `pnpm vitest run scripts/cutover`.
+- [x] `scripts/cutover/convert-papers.test.mjs` converts every Paper fixture in `archive/v1` `packages/paper-corpus` and asserts no text is lost. Run `pnpm vitest run scripts/cutover`. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk has no cutover scripts, so record that. Gate a dry-run import into staging. Save `oc19-dry-run.png`. Pass when the imported counts equal `count.mjs`.
-- [ ] Lane 2. Run the import twice. Save `oc19-twice.png`. Pass when the second run changes no row.
-- [ ] Lane 3. Log in on staging as a migrated user. Save `oc19-signin.png`. Pass when the user lands on the start page with their data.
-- [ ] Lane 4. Open a converted Paper with Vietnamese text. Save `oc19-paper.png`. Pass when its text equals the old text in NFC.
-- [ ] Lane 5. Open the board of a user with old `saved` jobs. Save `oc19-board.png`. Pass when those jobs sit in Maybe?.
-- [ ] Lane 6. Request `old.opencv.me` on staging DNS. Save `oc19-old.png`. Pass when the old app loads and refuses writes.
-- [ ] Lane 7. Request `app.opencv.me/apply` on staging DNS. Save `oc19-app-host.png`. Pass when the answer is a 301 to `opencv.me/apply`.
-- [ ] Lane 8. Log in with Google on staging. Save `oc19-google.png`. Pass when the new redirect URI works and links to the migrated account.
-- [ ] Lane 9. Operator lane. Run the rollback step on staging DNS. Save `oc19-rollback.png`. Pass when the old site serves within the DNS TTL.
-- [ ] Lane 10. Operator lane. Read the runbook end to end and dry-run it on staging. Save `oc19-runbook.png`. Pass when every step has a command and a check.
+- [x] Lane 1. Regression lane against trunk. Trunk has no cutover scripts, so record that. Gate a dry-run import into staging. Save `oc19-dry-run.png`. Pass when the imported counts equal `count.mjs`. **Evidence (adapted):** pass at ee391ed07 on the local synthetic dry run, 22 of 22 checks on each of two runs (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Lane 2. Run the import twice. Save `oc19-twice.png`. Pass when the second run changes no row. **Evidence (adapted):** pass at ee391ed07 on the local synthetic dry run, 22 of 22 checks on each of two runs (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Lane 3. Log in on staging as a migrated user. Save `oc19-signin.png`. Pass when the user lands on the start page with their data. **Evidence (adapted):** pass at ee391ed07 on the local synthetic dry run, 22 of 22 checks on each of two runs (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Lane 4. Open a converted Paper with Vietnamese text. Save `oc19-paper.png`. Pass when its text equals the old text in NFC. **Evidence (adapted):** pass at ee391ed07 on the local synthetic dry run, 22 of 22 checks on each of two runs (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Lane 5. Open the board of a user with old `saved` jobs. Save `oc19-board.png`. Pass when those jobs sit in Maybe?. **Evidence (adapted):** pass at ee391ed07 on the local synthetic dry run, 22 of 22 checks on each of two runs (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [ ] Lane 6. Request `old.opencv.me` on staging DNS. Save `oc19-old.png`. Pass when the old app loads and refuses writes. **Operator:** needs staging, DNS, real Google or the operator's hands; the operator alone runs the cutover (trail gates).
+- [ ] Lane 7. Request `app.opencv.me/apply` on staging DNS. Save `oc19-app-host.png`. Pass when the answer is a 301 to `opencv.me/apply`. **Operator:** needs staging, DNS, real Google or the operator's hands; the operator alone runs the cutover (trail gates).
+- [ ] Lane 8. Log in with Google on staging. Save `oc19-google.png`. Pass when the new redirect URI works and links to the migrated account. **Operator:** needs staging, DNS, real Google or the operator's hands; the operator alone runs the cutover (trail gates).
+- [ ] Lane 9. Operator lane. Run the rollback step on staging DNS. Save `oc19-rollback.png`. Pass when the old site serves within the DNS TTL. **Operator:** needs staging, DNS, real Google or the operator's hands; the operator alone runs the cutover (trail gates).
+- [ ] Lane 10. Operator lane. Read the runbook end to end and dry-run it on staging. Save `oc19-runbook.png`. Pass when every step has a command and a check. **Operator:** needs staging, DNS, real Google or the operator's hands; the operator alone runs the cutover (trail gates).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Wall time of the import and the write-freeze window.
-- [ ] Probe. Two dry runs into staging, interleaved with two runs of `count.mjs` as the floor.
-- [ ] Baseline. Record `count.mjs` time first.
-- [ ] Rule. Fail if the write freeze would last more than 30 minutes at the measured import rate.
+- [x] Metric. Wall time of the import and the write-freeze window. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Probe. Two dry runs into staging, interleaved with two runs of `count.mjs` as the floor. **Evidence (adapted):** two local synthetic dry runs interleaved with `count.mjs` (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Baseline. Record `count.mjs` time first. **Evidence:** met at ee391ed07 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Rule. Fail if the write freeze would last more than 30 minutes at the measured import rate. **Evidence:** pass, the estimate counting both imports is 20.4 minutes against 30 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 1, 3, 4 and 5 screenshots into `.review/oc19/oc19-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of a migrated user signing in on staging. Save it as `.review/oc19/oc19-review.mp4`.
+- [ ] Copy lane 1, 3, 4 and 5 screenshots into `.review/oc19/oc19-review-<slug>.png`. **Operator:** needs staging, DNS, real Google or the operator's hands; the operator alone runs the cutover (trail gates).
+- [ ] Record a 30 to 60 second video of a migrated user signing in on staging. Save it as `.review/oc19/oc19-review.mp4`. **Operator:** needs staging, DNS, real Google or the operator's hands; the operator alone runs the cutover (trail gates).
 - [ ] Post the screenshots, the video and the counts in chat. Stop at merge-ready. The operator alone runs the production cutover.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at ee391ed07, patch-id 001672e3 (~/tmp/oc19-verify-report.md, ~/tmp/oc19-verify2-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2369 (2026-12-04).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-17-launch` 6ff96b416, its current head.
 - [ ] The root appends OC-19 to the base-branch stack. The operator lands it and runs the cutover from the runbook.
 
 ## Close the program
 
-- [ ] Every box above is checked with its evidence.
-- [ ] Reply to the operator with the report the execution playbook names.
+- [ ] Every box above is checked with its evidence. **Progress 2026-12-04:** every box is checked except the operator's (review gate, native review, Google, observability keys, OC-19 lanes 6 to 10 and its review material, landing) and the `/loop` deviation; see trail.md Operator gates.
+- [x] Reply to the operator with the report the execution playbook names. **Evidence:** final report in chat on 2026-12-04, with every PR, its verdict and the operator gates.
 
 ## Appendix A. Prototype evidence
 
