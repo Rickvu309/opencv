@@ -1,8 +1,8 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
-import { useQueryClient } from "@tanstack/react-query"
 import { useRouterState, useRouter } from "@tanstack/react-router"
 import { Clock3 } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useRefetchAll } from "../../lib/person-query.ts"
 import { Button } from "../../ui/button.tsx"
 import {
   type GoogleProvider,
@@ -31,7 +31,7 @@ const isAuthPath = (path: string) => path.startsWith("/login") || path.startsWit
  */
 function useSessionWatch(active: boolean) {
   const router = useRouter()
-  const client = useQueryClient()
+  const refetchAll = useRefetchAll()
   useEffect(() => {
     if (!active) return
     const check = async (refetch: boolean) => {
@@ -41,7 +41,7 @@ function useSessionWatch(active: boolean) {
         if (me) await router.navigate({ href: me.startPath, replace: true })
         await router.invalidate()
       } else if (person === "same" && refetch) {
-        await client.invalidateQueries()
+        await refetchAll()
       }
     }
     const onFocus = () => void check(true)
@@ -61,7 +61,7 @@ function useSessionWatch(active: boolean) {
       document.removeEventListener("visibilitychange", onVisible)
       window.removeEventListener("storage", onStorage)
     }
-  }, [active, client, router])
+  }, [active, refetchAll, router])
 }
 
 /** W6.6, over whatever screen got the 401. */

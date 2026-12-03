@@ -1,7 +1,6 @@
-import { useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { PaperSheet } from "../../features/paper/paper-card.tsx"
-import { personFetch, personKey } from "../../lib/session.ts"
+import { usePersonQuery } from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 
 type PaperPage = { readonly id: string; readonly title: string; readonly page: string }
@@ -14,14 +13,11 @@ export const Route = createFileRoute("/_app/paper/$id")({
 function PaperRoute() {
   const { id } = Route.useParams()
   const { me } = Route.useRouteContext()
-  const paper = useQuery({
-    queryKey: personKey(me.id, "paper", id),
-    queryFn: async (): Promise<PaperPage | null> => {
-      const res = await personFetch(me.id, `/api/paper/${encodeURIComponent(id)}`)
-      if (res.status === 404) return null
-      if (!res.ok) throw new Error(`/api/paper ${res.status}`)
-      return (await res.json()) as PaperPage
-    },
+  const paper = usePersonQuery(me.id, ["paper", id], async (request): Promise<PaperPage | null> => {
+    const res = await request(`/api/paper/${encodeURIComponent(id)}`)
+    if (res.status === 404) return null
+    if (!res.ok) throw new Error(`/api/paper ${res.status}`)
+    return (await res.json()) as PaperPage
   })
   if (paper.isPending) return <MainPanel title="Paper">{null}</MainPanel>
   if (!paper.data) {

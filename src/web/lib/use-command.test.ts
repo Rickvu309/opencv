@@ -12,12 +12,12 @@ const merge = (data: Paper[], next: ReadonlyMap<string, Paper>) => [
   ...next.values(),
 ]
 const created: Optimistic<"paper.create", Paper[]> = {
-  queryKey: ["papers"],
+  key: ["papers"],
   slice: (data) => slice(data),
   merge,
 }
 const renamed: Optimistic<"paper.rename", Paper[]> = {
-  queryKey: ["papers"],
+  key: ["papers"],
   slice: (data, input) => slice(data, input.paperId),
   merge,
 }
