@@ -46,12 +46,12 @@ export function GoogleG() {
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh bg-card lg:grid-cols-2">
-      <section className="flex min-w-0 flex-col px-4 py-6 sm:px-10 sm:py-8">
-        <div className="flex items-center gap-2 text-15 font-semibold text-action">
+      <div className="flex min-w-0 flex-col px-4 py-6 sm:px-10 sm:py-8">
+        <header className="flex items-center gap-2 text-15 font-semibold text-action">
           <Mark />
           <Trans>opencv</Trans>
-        </div>
-        <div className="flex flex-1 items-center justify-center py-10">
+        </header>
+        <main className="flex flex-1 items-center justify-center py-10">
           <div className="w-[360px] max-w-full">
             {children}
             <p className="mt-8 text-12 text-ink-muted">
@@ -66,8 +66,8 @@ export function AuthLayout({ children }: { children: ReactNode }) {
               .
             </p>
           </div>
-        </div>
-      </section>
+        </main>
+      </div>
       <aside className="hidden p-3 lg:block">
         <div className="relative h-full overflow-hidden rounded-[20px] bg-action">
           <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
