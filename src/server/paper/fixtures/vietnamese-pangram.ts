@@ -5,10 +5,13 @@ import { type CorpusCv, corpusCv } from "./g1c-corpus.ts"
 const VOWELS = ["a", "ă", "â", "e", "ê", "i", "o", "ô", "ơ", "u", "ư", "y"]
 const TONES = ["", "̀", "́", "̉", "̃", "̣"]
 
-/** One bullet per vowel: its six tones in lower and upper case. A bullet opens with a word, as a CV's does. */
+/**
+ * One bullet per vowel: its six tones in lower and upper case. Each opens with a narrow "t", the
+ * hardest case for pdfminer to keep a bullet on its line.
+ */
 const toneRows = VOWELS.map((v) => {
   const lower = TONES.map((t) => `t${v}${t}`.normalize("NFC"))
-  return [`Vần ${v}:`, ...lower, ...lower.map((s) => s.toLocaleUpperCase("vi"))].join(" ")
+  return [...lower, ...lower.map((s) => s.toLocaleUpperCase("vi"))].join(" ")
 })
 
 /** A CV that uses every precomposed Vietnamese letter, đ, bullets and links, in one Font menu face. */
