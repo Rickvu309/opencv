@@ -36,6 +36,7 @@ export function CollapsedColumn({
     <button
       ref={target}
       type="button"
+      data-stage={stage}
       aria-expanded={false}
       aria-label={`${STAGE_LABELS[stage]}, ${count} ${count === 1 ? "job" : "jobs"}`}
       onClick={onExpand}

@@ -244,7 +244,6 @@ export function ApplyBoard() {
     const closing = entry.to === STAGE.closed && card.stage !== STAGE.closed
     const done = send({ kind: "move", commandId: newCommandId(), jobId: card.id, entry })
     if (card.stage !== entry.to) {
-      if (!expanded.has(entry.to)) setExpanded(entry.to, true)
       announce(`${card.role} moved to ${STAGE_LABELS[entry.to]}.`)
       land(card.id)
     }
@@ -269,6 +268,7 @@ export function ApplyBoard() {
   const actions: BoardActions = {
     move(card, to) {
       if (card.stage === to) return
+      const keyboard = Boolean(document.activeElement?.closest("[data-job-id], [role=menu]"))
       if (to === STAGE.applied && !card.appliedOn) {
         if (!expanded.has(to)) setExpanded(to, true)
         setDraft({ jobId: card.id, appliedOn: clock.today })
@@ -281,7 +281,7 @@ export function ApplyBoard() {
             ? { to, reason: null }
             : { to }
       void run(card, entry)
-      refocus(card.id)
+      if (keyboard) refocus(card.id, to)
     },
     setReason(card, reason: CloseReason) {
       void run(card, { to: STAGE.closed, reason })
@@ -294,7 +294,7 @@ export function ApplyBoard() {
   const confirmApplied = (card: BoardCard, application: Application) => {
     setDraft(null)
     void run(card, { to: STAGE.applied, application })
-    refocus(card.id)
+    refocus(card.id, STAGE.applied)
   }
 
   const confirmDelete = async (card: BoardCard) => {
@@ -303,9 +303,12 @@ export function ApplyBoard() {
     else toast(`Couldn't delete ${card.role}.`)
   }
 
+  // A card dropped on a folded stage opens it, so the person sees where it landed.
   useJobDrop((jobId, stage) => {
     const card = cards.find((c) => c.id === jobId)
-    if (card) actions.move(card, stage)
+    if (!card) return
+    if (!expanded.has(stage)) setExpanded(stage, true)
+    actions.move(card, stage)
   })
 
   // `S` on a focused card opens its Move to menu.
@@ -362,7 +365,8 @@ export function ApplyBoard() {
             today={clock.today}
             onConfirm={confirmApplied}
             onCancel={() => {
-              if (draft) refocus(draft.jobId)
+              const left = draft && board.data?.cards.find((c) => c.id === draft.jobId)
+              if (left) refocus(left.id, left.stage)
               setDraft(null)
             }}
           />
@@ -377,12 +381,17 @@ export function ApplyBoard() {
   )
 }
 
-/** After a keyboard move the card remounts in its new column; focus follows it there. */
-function refocus(jobId: string) {
+/**
+ * After a keyboard move the card remounts in its new column, and focus follows it there.
+ * A folded stage has no cards to focus, so its pill takes focus instead.
+ */
+function refocus(jobId: string, stage: StageId) {
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
-      const card = document.querySelector<HTMLElement>(`[data-job-id="${jobId}"]`)
-      if (card && document.activeElement?.closest("[data-job-id], [role=menu]")) card.focus()
+      const target =
+        document.querySelector<HTMLElement>(`[data-job-id="${jobId}"]`) ??
+        document.querySelector<HTMLElement>(`button[data-stage="${stage}"]`)
+      target?.focus()
     }),
   )
 }

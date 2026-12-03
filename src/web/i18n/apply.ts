@@ -68,20 +68,21 @@ export function relativeDay(date: LocalDate, today: LocalDate): string {
 
 const dayOf = (instant: Instant, clock: Clock) => localDateOf(instant, clock.zone)
 
+/** "today" or "yesterday", then the date, as the boards write a stage's day. */
+const recentDay = (date: LocalDate, today: LocalDate) =>
+  daysBetween(date, today) < 2 ? relativeDay(date, today) : monthDay(date, today)
+
 /** The left half of a card's meta line: when the job reached the fact its stage is about. */
 export function stageFact(card: BoardCard, clock: Clock): string {
   switch (card.stage) {
     case STAGE.applied:
     case STAGE.interview:
-      if (card.appliedOn) return `Applied ${monthDay(card.appliedOn, clock.today)}`
+      if (card.appliedOn) return `Applied ${recentDay(card.appliedOn, clock.today)}`
       break
     case STAGE.offer:
       return `Offer ${monthDay(dayOf(card.stageEnteredAt, clock), clock.today)}`
     case STAGE.closed:
-      if (card.closedOn) {
-        const days = daysBetween(card.closedOn, clock.today)
-        return `Closed ${days < 2 ? relativeDay(card.closedOn, clock.today) : monthDay(card.closedOn, clock.today)}`
-      }
+      if (card.closedOn) return `Closed ${recentDay(card.closedOn, clock.today)}`
       break
     default:
       break
