@@ -58,6 +58,8 @@ function TopMenu({ label, children }: { label: string; children: React.ReactNode
 export type PaperHeaderProps = {
   readonly editor: Editor
   readonly title: string
+  readonly coachOpen: boolean
+  readonly onCoach: () => void
   readonly favorite: boolean
   readonly zoom: number
   readonly spellcheck: boolean
@@ -269,7 +271,7 @@ export function PaperHeader(props: PaperHeaderProps) {
             </MenuItem>
           </TopMenu>
           <TopMenu label="Coach">
-            <MenuItem disabled>Ask Coach</MenuItem>
+            <MenuItem onClick={props.onCoach}>Ask Coach</MenuItem>
           </TopMenu>
         </nav>
       </div>
@@ -277,8 +279,9 @@ export function PaperHeader(props: PaperHeaderProps) {
         <button
           type="button"
           aria-label="Coach"
-          aria-disabled="true"
-          className="ml-auto inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink shadow-card"
+          aria-pressed={props.coachOpen}
+          onClick={props.onCoach}
+          className="ml-auto inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink shadow-card transition-[background-color,color,transform] duration-150 ease-micro active:scale-[0.96] aria-pressed:border-action aria-pressed:bg-action aria-pressed:text-ink-on-dark motion-reduce:active:scale-100"
         >
           <MessageCircle size={18} strokeWidth={1.75} aria-hidden />
         </button>

@@ -170,3 +170,29 @@
 .paper-editor .p-entry-title[data-placeholder]::before {
   font-weight: 400;
 }
+
+/* Coach changes (W4.1): pending ones can be kept or undone with a click. */
+.paper-sheet [contenteditable] ins[data-change-id],
+.paper-sheet [contenteditable] del[data-change-id],
+.paper-sheet [contenteditable] [data-suggest] {
+  cursor: pointer;
+}
+.paper-sheet [data-suggest="insert"] {
+  box-shadow: inset 2px 0 0 #1f7a45;
+  background: color-mix(in srgb, #1f7a45 6%, transparent);
+}
+.paper-sheet [data-suggest="delete"] {
+  text-decoration: line-through;
+  text-decoration-color: #c93c3c;
+  opacity: 0.6;
+}
+.paper-sheet [data-suggest="move"] {
+  box-shadow: inset 2px 0 0 #8a8a8e;
+}
+
+/* W4.11: the block the Coach is writing right now. */
+.paper-sheet .is-coach-writing {
+  border-radius: 4px;
+  background: color-mix(in srgb, #111114 6%, transparent);
+  transition: background-color 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}

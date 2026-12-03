@@ -25,7 +25,26 @@ export const COACH = {
   copy: "Copy",
   copied: "Copied",
   undoChanges: "Undo changes",
-  undoSoon: "Undo changes isn't ready yet.",
+  undoFailed: "Couldn't undo those changes. Try again.",
+  changesUndone: "Changes undone",
+  keep: "Keep",
+  undo: "Undo",
+  keepAll: "Keep all",
+  chatsOnCv: "Chats on this CV",
+  chatsOnLetter: "Chats on this letter",
+  askCoach: "Ask Coach",
+  weeklyUsage: "Weekly usage",
+  seeAll: "See all",
+  closePanel: "Close Coach",
+  openPanel: "Coach",
+  addFromPaper: "Add from Paper",
+  addJob: "Add a job from Apply",
+  pasteJobLink: "Paste a job link",
+  uploadAFile: "Upload a file",
+  recent: "Recent",
+  noLinkCopied: "Copy a job link first, then paste it here.",
+  selection: "Selection",
+  removeContext: (name: string) => `Remove ${name}`,
   capHeadline: "You've used this week's Coach chats.",
   upgrade: "Upgrade",
   chatMissing: "This chat isn't here. It may have been deleted.",
@@ -161,4 +180,16 @@ export function resetsLine(resetsAt: Instant, zone: Zone): string {
 export function backLine(resetsAt: Instant, zone: Zone): string {
   const { weekday } = dateParts(localDateOf(resetsAt, zone))
   return `Coach is back ${LONG_WEEKDAYS[weekday - 1]}`
+}
+
+/** After "Undo changes": how many came back and how many were already kept. */
+export function undoneLine(undone: number, kept: number): string {
+  const base = undone === 1 ? "Undid 1 change." : `Undid ${undone} changes.`
+  if (kept === 0) return base
+  return `${base} ${kept === 1 ? "1 was" : `${kept} were`} already kept or undone.`
+}
+
+/** "Changed three to 3": a pending change under the Coach's reply (W4.1). */
+export function pendingLine(n: number): string {
+  return n === 1 ? "1 change to keep or undo" : `${n} changes to keep or undo`
 }

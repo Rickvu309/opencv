@@ -100,10 +100,15 @@ function Skeleton() {
 /** Coach's side of one Run: activity line, Run steps, reply text, changed Paper. */
 export function RunReply({
   view,
+  runId,
+  paperId,
   startedAt,
   children,
 }: {
   view: RunView
+  runId?: string
+  /** The Paper open beside the chat: its own card would only point back at it. */
+  paperId?: string
   startedAt: Instant
   children?: ReactNode
 }) {
@@ -143,9 +148,11 @@ export function RunReply({
           </p>
         )}
       </div>
-      {view.artifacts.map((a) => (
-        <ArtifactCard key={`${a.paperId}-${a.title}`} artifact={a} />
-      ))}
+      {view.artifacts
+        .filter((a) => a.paperId !== paperId)
+        .map((a) => (
+          <ArtifactCard key={`${a.paperId}-${a.title}`} artifact={a} />
+        ))}
       {!working && (view.text || view.artifacts.length > 0) && (
         <div className="-ml-1.5 flex items-center gap-1">
           {view.text && (
@@ -155,7 +162,7 @@ export function RunReply({
               onClick={() => void copy()}
             />
           )}
-          {view.artifacts.length > 0 && <UndoChanges />}
+          {view.artifacts.length > 0 && runId && <UndoChanges runId={runId} />}
         </div>
       )}
       {children}
