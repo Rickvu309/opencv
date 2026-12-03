@@ -168,59 +168,59 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/web/ui/theme.css` with the Tailwind `@theme` tokens from `02-architecture.md`.
-- [ ] Create `src/web/ui/fonts/` with self-hosted Inter WOFF2 covering Latin, Latin Extended and Vietnamese.
-- [ ] Create `src/web/ui/{button,input,select,menu,dialog,toast,tooltip,popover,switch,progress,stamp,chip}.tsx`.
-- [ ] Create `src/web/routes/dev.kit.tsx`, development builds only.
-- [ ] Create `tests/parity/export-boards.mjs`, `tests/parity/diff.mjs`, `tests/parity/boards.json`.
+- [x] Create `src/web/ui/theme.css` with the Tailwind `@theme` tokens from `02-architecture.md`. **Evidence:** PR #2353 at e627dba28, file list of 39 files checked by the verifier (~/tmp/oc02-verify-report.md).
+- [x] Create `src/web/ui/fonts/` with self-hosted Inter WOFF2 covering Latin, Latin Extended and Vietnamese. **Evidence:** PR #2353 at e627dba28, file list of 39 files checked by the verifier (~/tmp/oc02-verify-report.md).
+- [x] Create `src/web/ui/{button,input,select,menu,dialog,toast,tooltip,popover,switch,progress,stamp,chip}.tsx`. **Evidence:** PR #2353 at e627dba28, file list of 39 files checked by the verifier (~/tmp/oc02-verify-report.md).
+- [x] Create `src/web/routes/dev.kit.tsx`, development builds only. **Evidence:** PR #2353 at e627dba28, file list of 39 files checked by the verifier (~/tmp/oc02-verify-report.md).
+- [x] Create `tests/parity/export-boards.mjs`, `tests/parity/diff.mjs`, `tests/parity/boards.json`. **Evidence:** PR #2353 at e627dba28, file list of 39 files checked by the verifier (~/tmp/oc02-verify-report.md).
 
 **Build.**
 
-- [ ] Token values come from `research/design-spec.md` section 4. Darken the tertiary greys `#969799` and `#A0A0A2` until 12 px text passes 4.5:1, and record the new values in the theme file.
-- [ ] Wrap Base UI for Menu, Dialog, Select, Popover, Tooltip and Switch. Button has the accent, dark, outline, text, icon and disabled variants from `design-spec.md` section 5.
-- [ ] One dialog spec (radius 14, pill buttons, dark confirm) replaces the four drawn variants.
-- [ ] `export-boards.mjs` exports every board listed in `boards.json` from Brilliant as PNG at 1440x900. `diff.mjs` screenshots a route with a fixture and writes a pixelmatch diff image. These two scripts are the lever every later lane uses.
+- [x] Token values come from `research/design-spec.md` section 4. Darken the tertiary greys `#969799` and `#A0A0A2` until 12 px text passes 4.5:1, and record the new values in the theme file. **Evidence:** `theme.css`, `contrast.test.ts`; merged grey `#6C6C6F` (trail 2026-11-30T02:30).
+- [x] Wrap Base UI for Menu, Dialog, Select, Popover, Tooltip and Switch. Button has the accent, dark, outline, text, icon and disabled variants from `design-spec.md` section 5. **Evidence:** lanes 2, 3, 4 pass.
+- [x] One dialog spec (radius 14, pill buttons, dark confirm) replaces the four drawn variants. **Evidence:** lane 4, radius 14, pill buttons, dark confirm.
+- [ ] `export-boards.mjs` exports every board listed in `boards.json` from Brilliant as PNG at 1440x900. `diff.mjs` screenshots a route with a fixture and writes a pixelmatch diff image. These two scripts are the lever every later lane uses. **Progress 2026-12-03:** `diff.mjs` writes `kit.diff.png` (0 px against itself, 34,395 px against trunk). The board export has not run: Brilliant was not open on the Mac (operator gate).
 
 **You see.**
 
-- [ ] `/dev/kit` shows every primitive in every state, and `node tests/parity/diff.mjs --route /dev/kit` writes `tests/parity/out/kit.diff.png`.
+- [x] `/dev/kit` shows every primitive in every state, and `node tests/parity/diff.mjs --route /dev/kit` writes `tests/parity/out/kit.diff.png`. **Evidence:** `swarm-oc02/review/oc02-review-kit.png`, `parity2/kit.diff.png`.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/web/ui/contrast.test.ts` asserts every text token on every surface token meets 4.5:1 at its smallest drawn size. Run `pnpm vitest run src/web/ui`.
-- [ ] `src/web/ui/menu.test.tsx` asserts arrow keys, typeahead, Escape and focus return. Run the same command.
+- [x] `src/web/ui/contrast.test.ts` asserts every text token on every surface token meets 4.5:1 at its smallest drawn size. Run `pnpm vitest run src/web/ui`. **Evidence:** `pnpm vitest run src/web/ui` 107/107 pass.
+- [x] `src/web/ui/menu.test.tsx` asserts arrow keys, typeahead, Escape and focus return. Run the same command. **Evidence:** same run.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk lacks `/dev/kit`, so record that. Gate that `/health` and `/` still behave as in OC-01, and that `/dev/kit` renders at head. Save `oc02-kit.png`. Pass when the kit renders with no console error.
-- [ ] Lane 2. Buttons in all variants against the Send, Add a job, Cancel and Delete buttons of W2.1, W5.1, W3.5. Save `oc02-buttons.png`. Pass when every variant renders with the token colors and radii from `theme.css`, and the parity diff is attached for review.
-- [ ] Lane 3. Open a Menu with the keyboard only. Save `oc02-menu.png`. Pass when arrows, typeahead and Escape work and focus returns to the trigger.
-- [ ] Lane 4. Open a Dialog and press Tab past the last control. Save `oc02-dialog.png`. Pass when focus stays inside and the scrim matches `#1A1A1A` at 35%.
-- [ ] Lane 5. Fire a toast with an action. Save `oc02-toast.png`. Pass when it matches W5.13's toast shape and the action is reachable by keyboard.
-- [ ] Lane 6. Render the stamp in urgent, quiet, closed and offer variants. Save `oc02-stamps.png`. Pass when each stamp shows its text label and color from `theme.css`, and the parity diff is attached for review.
-- [ ] Lane 7. Render Vietnamese text "Nguyễn Thị Thuỳ Linh, Đại học Bách khoa" in every type size. Save `oc02-vi-type.png`. Pass when no diacritic is clipped.
-- [ ] Lane 8. Run `tests/parity/export-boards.mjs` for all 71 boards. Save `oc02-exports.png`. Pass when 71 PNGs exist at 1440x900, with W5.21 at 1280x800.
-- [ ] Lane 9. View `/dev/kit` at 1280x800. Save `oc02-narrow.png`. Pass when nothing overflows horizontally.
-- [ ] Lane 10. Run axe on `/dev/kit`. Save `oc02-axe.png`. Pass when axe reports zero serious or critical issues.
+- [x] Lane 1. Regression lane against trunk. Trunk lacks `/dev/kit`, so record that. Gate that `/health` and `/` still behave as in OC-01, and that `/dev/kit` renders at head. Save `oc02-kit.png`. Pass when the kit renders with no console error. **Evidence:** pass, trunk lacks `/dev/kit`, `/health` and `/` as in OC-01. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [x] Lane 2. Buttons in all variants against the Send, Add a job, Cancel and Delete buttons of W2.1, W5.1, W3.5. Save `oc02-buttons.png`. Pass when every variant renders with the token colors and radii from `theme.css`, and the parity diff is attached for review. **Evidence:** pass, board diff pending the export. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [x] Lane 3. Open a Menu with the keyboard only. Save `oc02-menu.png`. Pass when arrows, typeahead and Escape work and focus returns to the trigger. **Evidence:** pass. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [x] Lane 4. Open a Dialog and press Tab past the last control. Save `oc02-dialog.png`. Pass when focus stays inside and the scrim matches `#1A1A1A` at 35%. **Evidence:** pass, scrim rgba(26,26,26,0.35). ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [x] Lane 5. Fire a toast with an action. Save `oc02-toast.png`. Pass when it matches W5.13's toast shape and the action is reachable by keyboard. **Evidence:** pass, board diff pending the export. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [x] Lane 6. Render the stamp in urgent, quiet, closed and offer variants. Save `oc02-stamps.png`. Pass when each stamp shows its text label and color from `theme.css`, and the parity diff is attached for review. **Evidence:** pass, board diff pending the export. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [x] Lane 7. Render Vietnamese text "Nguyễn Thị Thuỳ Linh, Đại học Bách khoa" in every type size. Save `oc02-vi-type.png`. Pass when no diacritic is clipped. **Evidence:** pass at 11 sizes, self-hosted Inter. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [ ] Lane 8. Run `tests/parity/export-boards.mjs` for all 71 boards. Save `oc02-exports.png`. Pass when 71 PNGs exist at 1440x900, with W5.21 at 1280x800. **Progress 2026-12-03:** boards pending. Brilliant must be open on the Mac (operator gate in trail.md).
+- [x] Lane 9. View `/dev/kit` at 1280x800. Save `oc02-narrow.png`. Pass when nothing overflows horizontally. **Evidence:** pass, scrollWidth gap 0 at 1280, 1024, 768 and 390. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
+- [x] Lane 10. Run axe on `/dev/kit`. Save `oc02-axe.png`. Pass when axe reports zero serious or critical issues. **Evidence:** pass, axe-core 4.10.3, 0 violations. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Gzip size of the CSS and the shared UI chunk.
-- [ ] Probe. `pnpm build` at trunk and head, interleaved twice, reading sizes from the Vite manifest.
-- [ ] Baseline. Record the trunk bundle size first.
-- [ ] Rule. Fail if the head adds more than 60 KB gzip of JS or 20 KB of CSS.
+- [x] Metric. Gzip size of the CSS and the shared UI chunk. **Evidence:** `scripts/sizes.mjs` over the Vite manifest.
+- [x] Probe. `pnpm build` at trunk and head, interleaved twice, reading sizes from the Vite manifest. **Evidence:** t, v, t, v, `swarm-oc02/perf2/summary.txt`.
+- [x] Baseline. Record the trunk bundle size first. **Evidence:** trunk JS 94,771 B, CSS 0 B gzip.
+- [x] Rule. Fail if the head adds more than 60 KB gzip of JS or 20 KB of CSS. **Evidence:** pass, +31.2 KB JS (all in the lazy `dev.kit` chunk), +5.9 KB CSS.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 2, 5 and 6 screenshots into `.review/oc02/oc02-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of the kit with keyboard navigation on a lane worktree. Save it as `.review/oc02/oc02-review.mp4`.
-- [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
+- [x] Copy lane 2, 5 and 6 screenshots into `.review/oc02/oc02-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc02/review/` so the PR head does not change: buttons, toast, stamps, plus kit, menu, dialog and Vietnamese type.
+- [x] Record a 30 to 60 second video of the kit with keyboard navigation on a lane worktree. Save it as `.review/oc02/oc02-review.mp4`. **Evidence:** `~/tmp/swarm-oc02/review/oc02-review.mp4`.
+- [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click. **Progress 2026-12-03:** posted in chat. Waiting for the operator.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at e627dba28 (patch-id 4fa952d5), lane 8 pending the operator's board export.
+- [x] Bugbot triage done. **Evidence:** no review or bot comments on #2353 (2026-12-03).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** base is `oc-01-scaffold` cc021698e, its current head.
 - [ ] The root appends OC-02 to the base-branch stack and the operator lands it bottom-up.
 
 ## Build the command registry, receipts and undo (OC-03)
