@@ -56,12 +56,12 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-02-design-kit` | `c58014d5` | **clean** at c58014d5 under the changed perf rule (+4.9 ms at 50% load, 463 commands/s) |
 | OC-04 [#2354](https://github.com/Rickvu309/opencv/pull/2354) | `oc-04-auth` | `oc-03-commands` | `5a909af1` | **clean** at 5a909af1. Review gate posted in chat |
 | OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `a82e9d86` | **clean** at a82e9d86. Review gate posted in chat |
-| OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a411770b` | fix round done (two-tab, steps route, body cap, paper favorites), CI 8/8. Single verifier queued |
-| OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `e52fff7c` | CI green on OC-10 48873812. Full swarm queued |
-| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `309d27d1` | clean at 309d27d1. Small fix (job favorites, `/api/board/seen` ids) after the restack, then a single verifier |
-| OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `e344778a` | perf fix: editor within 0.9 ms of the G1e spike sheet on cam (median, 4 of 5 rounds within 2 ms), gap to bare 8.4 to 4.6 ms. Full swarm queued |
-| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `5f6acc6a` | CI green, G2c replay 0 of 1,000. Full swarm running |
-| OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `2e163aa8` | CI green. Full swarm queued |
+| OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a411770b` | fix round done, CI 8/8. Single verifier running |
+| OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `7440e67f` | CI green on OC-10 a411770b, patch-id unchanged since e52fff7c. Full swarm queued |
+| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `1400f23c` | clean at 309d27d1; restacked with F2 and S5 fixed. Single verifier running |
+| OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `5950e164` | perf fixed; restacked, editor now stops on a 409 for a reused seq. Full swarm queued |
+| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `92996f39` | full swarm running at 5f6acc6a; restacked (patch changed), single verifier after |
+| OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `0d646293` | CI green after the restack. Full swarm queued |
 | OC-09 | `oc-09-detail` | `oc-08-capture` | building | owner running |
 
 ## Decision log
@@ -215,3 +215,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T14:40:00Z | spawn | started the OC-07 full swarm at 5f6acc6a7, recording its patch-id to carry across the coming restack | slot freed | delegate_task, ~/tmp/oc07-verify-report.md | running |
 | 2026-12-03T15:10:00Z | fix | OC-10 fix at a411770be on OC-05 a82e9d868: tabs confirm the person and key per-person queries by person id, a reused seq replays the first answer or refuses with 409, an out-of-range seq is a 400, the steps route has a body cap, paper favorites refuse foreign or deleted ids, `GET /api/favorites` is capped. Each has a test that fails before. CI 8/8, 210 unit, e2e 15/15 | owner finished | ~/tmp/oc10-fix-report.md | single verifier queued |
 | 2026-12-03T15:10:00Z | spawn | one agent restacks OC-18, OC-06, OC-07, OC-08 and OC-11 onto the fixed OC-10 and adds OC-06's F2 (job favorites refuse foreign or deleted jobs) and S5 (strict ids on `/api/board/seen`). OC-11 must keep both `steps.ts` changes and handle the new 409 and replay | one pass | delegate_task, ~/tmp/restack3-report.md | running |
+| 2026-12-03T15:40:00Z | restack | heads 18 7440e67f5, 06 1400f23c9, 07 92996f398, 08 0d646293e, 11 5950e164d on OC-10 a411770be, CI green. Patch-id changed for 06 (conflicts plus fix), 07 (`usePapers` takes the person id), 08 (hook rename), 11 (person cache keys, and the editor resent forever on the new 409 for a reused seq, now fixed). 18 unchanged | the restack caught a real bug: OC-11's editor would never stop retrying | ~/tmp/restack3-report.md | done |
+| 2026-12-03T15:40:00Z | fix | OC-06 1400f23c9: job favorites refuse foreign or deleted jobs (F2), `/api/board/seen` parses `ReceiptId` strictly, since the route carries receipt ids (S5). Tests fail before | | restack3 report | done |
+| 2026-12-03T15:40:00Z | spawn | one single verifier for OC-10 at a411770be, then OC-06 at 1400f23c9 | two small fix rounds share one slot | delegate_task, ~/tmp/fixv-oc10-oc06-report.md | running |
