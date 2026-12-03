@@ -1,11 +1,11 @@
 {
   "name": "default-en",
   "match": [],
+  "firstEventMs": 0,
   "turns": [
     {
       "script": [
         {
-          "waitMs": 300,
           "event": {
             "t": "run_step",
             "id": "think",
@@ -14,7 +14,7 @@
           }
         },
         {
-          "waitMs": 1200,
+          "waitMs": 1500,
           "event": {
             "t": "run_step",
             "id": "think",

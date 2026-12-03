@@ -114,6 +114,11 @@ const Scenario = z.strictObject({
   name: z.string(),
   /** Messages that pick this scenario, compared after NFC, trimming and lower-casing. */
   match: z.array(z.string()),
+  /**
+   * Scripted think time before the first model reply plays. The perf probe times the server,
+   * so the fixtures keep it at 0 and script later waits instead.
+   */
+  firstEventMs: z.number().int().nonnegative().default(0),
   /** One entry per model reply: cues played in order over real time, then the tool calls. */
   turns: z.array(
     z.strictObject({
@@ -236,6 +241,7 @@ async function playTurn(
   const turn = scenario.turns[index] ?? { script: [], tools: [] }
   const results = toolResults(call.messages)
   let text = ""
+  if (index === 0 && !(await sleep(scenario.firstEventMs * speed, call.signal))) return aborted()
   for (const cue of turn.script) {
     if (!(await sleep(cue.waitMs * speed, call.signal))) return aborted()
     if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results)))

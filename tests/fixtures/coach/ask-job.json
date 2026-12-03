@@ -1,10 +1,11 @@
 {
   "name": "ask-job",
   "match": ["Tailor my CV for my next application."],
+  "firstEventMs": 0,
   "turns": [
-    { "script": [{ "waitMs": 300 }], "tools": [{ "name": "read_board", "input": {} }] },
+    { "script": [], "tools": [{ "name": "read_board", "input": {} }] },
     {
-      "script": [{ "waitMs": 1500 }],
+      "script": [{ "waitMs": 1800 }],
       "tools": [
         {
           "name": "ask_question",

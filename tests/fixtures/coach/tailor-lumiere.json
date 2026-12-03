@@ -4,10 +4,11 @@
     "Tailor my CV for the Lumière marketing intern role.",
     "Tailor my CV for the Lumière posting."
   ],
+  "firstEventMs": 0,
   "turns": [
-    { "script": [{ "waitMs": 300 }], "tools": [{ "name": "read_paper", "input": {} }] },
+    { "script": [], "tools": [{ "name": "read_paper", "input": {} }] },
     {
-      "script": [{ "waitMs": 2500 }],
+      "script": [{ "waitMs": 2800 }],
       "tools": [{ "name": "read_job", "input": { "jobNumber": 12 } }]
     },
     {
