@@ -58,9 +58,9 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `a82e9d86` | **clean** at a82e9d86. Review gate posted in chat |
 | OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a411770b` | **clean** at a411770b |
 | OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `7440e67f` | CI green on OC-10 a411770b, patch-id unchanged since e52fff7c. Full swarm queued |
-| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `5487e5e0` | fix round done (board keyed by person, `person-query.ts` and its lint rule). Single verifier running |
+| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `5487e5e0` | **clean** at 5487e5e0. Review gate posted |
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `5950e164` | **blocked**: over 1,000 unsaved steps never save. Probes disagree by 9 ms. Fix round running |
-| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | restacked and fixed (cache map and `lastReceipts` per person). Single verifier running |
+| OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | **clean** at 817b4621. Review gate posted |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | restacked on OC-07 817b4621, CI green. Full swarm queued |
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | restacked, migrated to the helper, CI green. Full swarm queued |
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `d5978884` | restacked, migrated to the helper, CI green. Full swarm queued |
@@ -243,3 +243,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T19:40:00Z | spawn | OC-11 fix owner: batch pending steps within one shared server limit and tell the person on an unrecoverable refusal (B1), then reconcile the two probes and fix any real editor cost | | delegate_task, ~/tmp/oc11-fix-report.md | running |
 | 2026-12-03T20:10:00Z | restack | OC-07 817b46215, OC-08 3bc91ddfc, OC-09 787211516, OC-13 d59788849 on OC-06 5487e5e05, all moved to `person-query.ts`, CI 8/8, all patch-ids changed. OC-07's B1 fix: unit 3 fail before and pass after, e2e fails before. OC-09 and OC-13 extend the helper (enabled, staleTime, prefetch, refetchInterval) | | ~/tmp/restack4-report.md | done |
 | 2026-12-03T20:10:00Z | spawn | one single verifier for OC-06 at 5487e5e05, then OC-07 at 817b46215 | | delegate_task, ~/tmp/fixv2-oc06-oc07-report.md | running |
+| 2026-12-03T20:40:00Z | verdict | OC-06 clean at 5487e5e05 (B1 repro fails 4 of 4 at 1400f23c9 and passes 4 of 4 at the head, the lint rule fails a scratch import, lanes 10/10) and OC-07 clean at 817b46215 (probe 18: 1 `board.read` in 5 s against 255, `sentPaperId` and `Z` unchanged, lanes 10/10, range-diff loses nothing, patch-id bb2fc7ce) | single verifiers | ~/tmp/fixv2-oc06-oc07-report.md | clean |
+| 2026-12-03T20:40:00Z | plan | checked the boxes of OC-10, OC-06 and OC-07 against their verify reports. Left open in each: the operator's review click and landing | | 03-build-plan.md | done |

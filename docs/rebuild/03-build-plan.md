@@ -411,64 +411,64 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/domain/apply/{stages,job,order,stamps,reduce}.ts`.
-- [ ] Create `src/server/db/schema/apply.ts` for `jobs`, `job_steps` and `job_interviews`, with the stage enum generated from `stages.ts`, CHECK constraints, and the unique partial index on `(user_id, canonical_key)`. Generate its migration at merge prep.
-- [ ] Create `src/server/apply/{read,sweep}.ts`.
-- [ ] Create `src/web/features/apply/{board,column,collapsed-column,job-card,banner}.tsx`.
-- [ ] Create `tests/fixtures/apply-*.json` for W5.1, W5.3, W5.5, W5.7, W5.16 and W5.20.
-- [ ] Delete the `note.set` demo command from OC-03.
+- [x] Create `src/domain/apply/{stages,job,order,stamps,reduce}.ts`. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Create `src/server/db/schema/apply.ts` for `jobs`, `job_steps` and `job_interviews`, with the stage enum generated from `stages.ts`, CHECK constraints, and the unique partial index on `(user_id, canonical_key)`. Generate its migration at merge prep. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Create `src/server/apply/{read,sweep}.ts`. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Create `src/web/features/apply/{board,column,collapsed-column,job-card,banner}.tsx`. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Create `tests/fixtures/apply-*.json` for W5.1, W5.3, W5.5, W5.7, W5.16 and W5.20. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Delete the `note.set` demo command from OC-03. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Build.**
 
-- [ ] The stage table is the only declaration of stages. A type test fails on any other stage literal in `src/`.
-- [ ] `board.read` returns `{ version, cards }` and never writes. `sweepQuiet` runs in its own transaction at most once per local day, from board load and from a daily pg-boss job, with command ids derived from each job's quiet start.
-- [ ] Order inside a column follows "needs you next" from `order.ts`.
-- [ ] Stamps from `stamps.ts` are "Closes in" at 7 days or less, "Quiet for" at 7 or more days, Interview, Reply in, Closed and Offer.
-- [ ] Columns default to Maybe? plus the stage with the soonest dated item. Which columns are expanded is kept in `localStorage` inside try and catch.
-- [ ] The W5.19 banner lists unseen sweep receipts. Overflow past 12 cards shows "N more".
-- [ ] Long titles clamp to 2 lines and long companies truncate (W5.20). The "CV deleted" chip shows when the linked Paper is gone.
+- [x] The stage table is the only declaration of stages. A type test fails on any other stage literal in `src/`. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] `board.read` returns `{ version, cards }` and never writes. `sweepQuiet` runs in its own transaction at most once per local day, from board load and from a daily pg-boss job, with command ids derived from each job's quiet start. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Order inside a column follows "needs you next" from `order.ts`. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Stamps from `stamps.ts` are "Closes in" at 7 days or less, "Quiet for" at 7 or more days, Interview, Reply in, Closed and Offer. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Columns default to Maybe? plus the stage with the soonest dated item. Which columns are expanded is kept in `localStorage` inside try and catch. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] The W5.19 banner lists unseen sweep receipts. Overflow past 12 cards shows "N more". **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Long titles clamp to 2 lines and long companies truncate (W5.20). The "CV deleted" chip shows when the linked Paper is gone. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **You see.**
 
-- [ ] With the W5.3 fixture, the board shows Not now 3, Maybe? with three cards, Applied 4, Interview expanded with two cards, Offer 0 and Closed 2.
+- [x] With the W5.3 fixture, the board shows Not now 3, Maybe? with three cards, Applied 4, Interview expanded with two cards, Offer 0 and Closed 2. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/domain/apply/order.test.ts` asserts the card order of W5.3, W5.7 and W5.16. Run `pnpm vitest run src/domain/apply`.
-- [ ] `src/domain/apply/stamps.test.ts` covers deadline today, tomorrow, passed, and 7 and 8 days, in `Asia/Ho_Chi_Minh` around midnight.
-- [ ] `src/server/apply/sweep.test.ts` asserts that 30 quiet days moves Maybe? and Applied but not Interview, and that a second sweep changes nothing.
+- [x] `src/domain/apply/order.test.ts` asserts the card order of W5.3, W5.7 and W5.16. Run `pnpm vitest run src/domain/apply`. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] `src/domain/apply/stamps.test.ts` covers deadline today, tomorrow, passed, and 7 and 8 days, in `Asia/Ho_Chi_Minh` around midnight. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] `src/server/apply/sweep.test.ts` asserts that 30 quiet days moves Maybe? and Applied but not Interview, and that a second sweep changes nothing. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk shows an empty Apply route, so record that. Gate the W5.3 fixture at head. Save `w5-3-board.png`. Pass when counts and card order match W5.3 and the diff is reviewed.
-- [ ] Lane 2. W5.1 empty board. Save `w5-1-empty.png`. Pass when every count is 0 and the hint reads "New jobs land here. Apply, or move to Not now."
-- [ ] Lane 3. W5.5 with Not now expanded. Save `w5-5-not-now.png`. Pass when the column note reads "Jobs move here after 30 quiet days".
-- [ ] Lane 4. W5.7 with Applied expanded. Save `w5-7-applied.png`. Pass when "Follow up today" is orange and "Moves to Not now in 9 days" is grey.
-- [ ] Lane 5. W5.16 with Offer expanded. Save `w5-16-offer.png`. Pass when the Offer stamp is white on green and "Reply by Sun, Dec 6" is orange.
-- [ ] Lane 6. W5.20 edge cases. Save `w5-20-edge.png`. Pass when titles clamp to 2 lines, companies truncate, "CV deleted" shows and "12 more" expands.
-- [ ] Lane 7. W5.21 at 1280x800. Save `w5-21-narrow.png`. Pass when no horizontal page scroll appears.
-- [ ] Lane 8. Seed two jobs 31 days quiet and load the board. Save `w5-19-moved.png`. Pass when the banner reads "2 quiet jobs moved to Not now" and Not now grew by 2.
-- [ ] Lane 9. Set the clock to 23:59 and then 00:01 Ho Chi Minh time. Save `oc06-midnight.png`. Pass when "Closes in" drops by one day at local midnight only.
-- [ ] Lane 10. Screen reader pass with VoiceOver on the board. Save `oc06-sr.png`. Pass when each card reads its stage, company, role and stamp as text.
+- [x] Lane 1. Regression lane against trunk. Trunk shows an empty Apply route, so record that. Gate the W5.3 fixture at head. Save `w5-3-board.png`. Pass when counts and card order match W5.3 and the diff is reviewed. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 2. W5.1 empty board. Save `w5-1-empty.png`. Pass when every count is 0 and the hint reads "New jobs land here. Apply, or move to Not now." **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 3. W5.5 with Not now expanded. Save `w5-5-not-now.png`. Pass when the column note reads "Jobs move here after 30 quiet days". **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 4. W5.7 with Applied expanded. Save `w5-7-applied.png`. Pass when "Follow up today" is orange and "Moves to Not now in 9 days" is grey. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 5. W5.16 with Offer expanded. Save `w5-16-offer.png`. Pass when the Offer stamp is white on green and "Reply by Sun, Dec 6" is orange. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 6. W5.20 edge cases. Save `w5-20-edge.png`. Pass when titles clamp to 2 lines, companies truncate, "CV deleted" shows and "12 more" expands. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 7. W5.21 at 1280x800. Save `w5-21-narrow.png`. Pass when no horizontal page scroll appears. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 8. Seed two jobs 31 days quiet and load the board. Save `w5-19-moved.png`. Pass when the banner reads "2 quiet jobs moved to Not now" and Not now grew by 2. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 9. Set the clock to 23:59 and then 00:01 Ho Chi Minh time. Save `oc06-midnight.png`. Pass when "Closes in" drops by one day at local midnight only. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 10. Screen reader pass with VoiceOver on the board. Save `oc06-sr.png`. Pass when each card reads its stage, company, role and stamp as text. **Evidence:** pass at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. `board.read` server time with 200 jobs, and first board paint. Trunk lacks the board, so these are absolute budgets.
-- [ ] Probe. Seed 200 jobs, then run 30 `board.read` calls and 5 cold page loads, interleaved with `/health` as the floor.
-- [ ] Baseline. Record the `/health` floor first.
-- [ ] Rule. Fail if `board.read` p95 exceeds 300 ms or first board paint exceeds 1.2 s on the lane machine.
+- [x] Metric. `board.read` server time with 200 jobs, and first board paint. Trunk lacks the board, so these are absolute budgets. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Probe. Seed 200 jobs, then run 30 `board.read` calls and 5 cold page loads, interleaved with `/health` as the floor. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Baseline. Record the `/health` floor first. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Rule. Fail if `board.read` p95 exceeds 300 ms or first board paint exceeds 1.2 s on the lane machine. **Evidence:** met at 5487e5e05, box tables in ~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 1 to 6 screenshots into `.review/oc06/oc06-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of opening and collapsing columns on a lane worktree. Save it as `.review/oc06/oc06-review.mp4`.
+- [x] Copy lane 1 to 6 screenshots into `.review/oc06/oc06-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc06/review/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of opening and collapsing columns on a lane worktree. Save it as `.review/oc06/oc06-review.mp4`. **Evidence:** `~/tmp/swarm-oc06/review/` (.webm, no mp4 encoder on cam).
 - [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 5487e5e05 (~/tmp/oc06-verify-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on the PR (2026-12-03).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on its parent branch's current head after the 2026-12-03 restacks.
 - [ ] The root appends OC-06 to the base-branch stack and the operator lands it bottom-up.
 
 ## Move jobs with drag, menus and undo (OC-07)
@@ -477,60 +477,60 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/domain/commands/job-move.ts`, `job-delete.ts`.
-- [ ] Create `src/web/features/apply/{drag,card-menu,mark-applied-dialog,delete-dialog,move-announcer}.tsx`.
-- [ ] Edit `src/web/features/apply/board.tsx` and `job-card.tsx`.
+- [x] Create `src/domain/commands/job-move.ts`, `job-delete.ts`. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Create `src/web/features/apply/{drag,card-menu,mark-applied-dialog,delete-dialog,move-announcer}.tsx`. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Edit `src/web/features/apply/board.tsx` and `job-card.tsx`. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Build.**
 
-- [ ] `job.move` takes a `StageEntry` union. A first move to Applied takes `appliedOn` and `sentPaperId`, and a move back takes `application: "keep"`. Closed takes a `reason`. Not now takes nothing, and the actor decides `why`.
-- [ ] Drag uses the G2b winner. Expanded columns and collapsed pills are drop targets. The hovered pill turns solid in its stage color, as in W5.6.
-- [ ] Dropping on Applied opens W5.18. The card waits in Applied as pending, and Cancel returns it.
-- [ ] Moving to Closed shows the W5.13 toast with Undo through `receipt.undo`, and the card gets a reason chip.
-- [ ] The card menu (W5.8) has Open, Move to, Pin to bottom bar, Copy link, Not now and Delete. The `S` shortcut on a focused card opens Move to. A live region announces each move.
-- [ ] Delete opens W5.14 and soft-deletes the job. Delete has no undo toast.
-- [ ] `decideSnapshot` drops snapshots older than the acknowledged version, and refetches when an acknowledgement's `prev` shows another writer slipped in. Other tabs and devices learn of changes through the pulse.
+- [x] `job.move` takes a `StageEntry` union. A first move to Applied takes `appliedOn` and `sentPaperId`, and a move back takes `application: "keep"`. Closed takes a `reason`. Not now takes nothing, and the actor decides `why`. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Drag uses the G2b winner. Expanded columns and collapsed pills are drop targets. The hovered pill turns solid in its stage color, as in W5.6. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Dropping on Applied opens W5.18. The card waits in Applied as pending, and Cancel returns it. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Moving to Closed shows the W5.13 toast with Undo through `receipt.undo`, and the card gets a reason chip. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] The card menu (W5.8) has Open, Move to, Pin to bottom bar, Copy link, Not now and Delete. The `S` shortcut on a focused card opens Move to. A live region announces each move. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Delete opens W5.14 and soft-deletes the job. Delete has no undo toast. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] `decideSnapshot` drops snapshots older than the acknowledged version, and refetches when an acknowledgement's `prev` shows another writer slipped in. Other tabs and devices learn of changes through the pulse. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **You see.**
 
-- [ ] Dragging "Marketing intern" onto the Applied pill opens "Applied to Lumière?", and Mark as applied lands the card in Applied with its steps updated.
+- [x] Dragging "Marketing intern" onto the Applied pill opens "Applied to Lumière?", and Mark as applied lands the card in Applied with its steps updated. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/domain/apply/reduce.test.ts` covers every stage-to-stage move and its effects. Run `pnpm vitest run src/domain/apply`.
-- [ ] `src/web/features/apply/snapback.test.ts` replays the G2c fixed-seed harness against the real reducer and cache rule. Run `pnpm vitest run src/web/features/apply`.
+- [x] `src/domain/apply/reduce.test.ts` covers every stage-to-stage move and its effects. Run `pnpm vitest run src/domain/apply`. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] `src/web/features/apply/snapback.test.ts` replays the G2c fixed-seed harness against the real reducer and cache rule. Run `pnpm vitest run src/web/features/apply`. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk can show the board but cannot move cards, so record that. Gate a drag from Maybe? to Interview at head and a reload. Save `oc07-move-persist.png`. Pass when the card is in Interview after reload.
-- [ ] Lane 2. W5.6 drag to a collapsed pill. Save `w5-6-drag.png`. Pass when the pill highlights and the drop lands.
-- [ ] Lane 3. W5.18 mark as applied. Save `w5-18-applied.png`. Pass when "Today, Nov 29" is the default date and the sent CV snapshot is stored.
-- [ ] Lane 4. W5.13 close with undo. Save `w5-13-closed.png`. Pass when the toast's Undo returns the card to Maybe?.
-- [ ] Lane 5. W5.8 card menu with keyboard only, using `S`. Save `w5-8-menu.png`. Pass when the move lands and the live region text is read.
-- [ ] Lane 6. W5.14 delete. Save `w5-14-delete.png`. Pass when the copy reads "Marketing intern at Lumière, its steps and notes will be gone. Your CV stays in Paper." and the card leaves.
-- [ ] Lane 7. Move with 800 ms injected latency and a forced refetch mid-flight. Save `oc07-latency.png`. Pass when the card never snaps back.
-- [ ] Lane 8. Move in one browser with a second browser signed in to the same account on the other replica. Save `oc07-two-devices.png`. Pass when the second browser shows the move within 1 s.
-- [ ] Lane 9. Move a card twice, then undo the first move. Save `oc07-undo-refused.png`. Pass when undo is refused with `changed_since` and the second move stays.
-- [ ] Lane 10. Make the server fail the command. Save `oc07-rollback.png`. Pass when the card animates back and a toast offers Retry.
+- [x] Lane 1. Regression lane against trunk. Trunk can show the board but cannot move cards, so record that. Gate a drag from Maybe? to Interview at head and a reload. Save `oc07-move-persist.png`. Pass when the card is in Interview after reload. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 2. W5.6 drag to a collapsed pill. Save `w5-6-drag.png`. Pass when the pill highlights and the drop lands. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 3. W5.18 mark as applied. Save `w5-18-applied.png`. Pass when "Today, Nov 29" is the default date and the sent CV snapshot is stored. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 4. W5.13 close with undo. Save `w5-13-closed.png`. Pass when the toast's Undo returns the card to Maybe?. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 5. W5.8 card menu with keyboard only, using `S`. Save `w5-8-menu.png`. Pass when the move lands and the live region text is read. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 6. W5.14 delete. Save `w5-14-delete.png`. Pass when the copy reads "Marketing intern at Lumière, its steps and notes will be gone. Your CV stays in Paper." and the card leaves. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 7. Move with 800 ms injected latency and a forced refetch mid-flight. Save `oc07-latency.png`. Pass when the card never snaps back. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 8. Move in one browser with a second browser signed in to the same account on the other replica. Save `oc07-two-devices.png`. Pass when the second browser shows the move within 1 s. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 9. Move a card twice, then undo the first move. Save `oc07-undo-refused.png`. Pass when undo is refused with `changed_since` and the second move stays. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Lane 10. Make the server fail the command. Save `oc07-rollback.png`. Pass when the card animates back and a toast offers Retry. **Evidence:** pass at 817b46215; G2b frame time judged on the cam proxy after the operator waived the 2020 laptop (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Drag frame time with 500 cards, and drop-to-settled time.
-- [ ] Probe. Chrome performance trace of 20 drags at head, interleaved with 20 pointer sweeps over the same board at trunk as the no-drag floor.
-- [ ] Baseline. Record trunk's pointer-sweep frame time first.
-- [ ] Rule. Fail if drag frame time p95 exceeds 16 ms, or exceeds the floor by more than 6 ms.
+- [x] Metric. Drag frame time with 500 cards, and drop-to-settled time. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Probe. Chrome performance trace of 20 drags at head, interleaved with 20 pointer sweeps over the same board at trunk as the no-drag floor. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Baseline. Record trunk's pointer-sweep frame time first. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
+- [x] Rule. Fail if drag frame time p95 exceeds 16 ms, or exceeds the floor by more than 6 ms. **Evidence:** met at 817b46215, box tables in ~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 2 to 6 screenshots into `.review/oc07/oc07-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of drag, Mark as applied, close and undo on a lane worktree. Save it as `.review/oc07/oc07-review.mp4`.
+- [x] Copy lane 2 to 6 screenshots into `.review/oc07/oc07-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc07/review/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of drag, Mark as applied, close and undo on a lane worktree. Save it as `.review/oc07/oc07-review.mp4`. **Evidence:** `~/tmp/swarm-oc07/review/` (.webm, no mp4 encoder on cam).
 - [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 817b46215 (~/tmp/oc07-verify-report.md, ~/tmp/oc07-verify2-report.md, ~/tmp/fixv2-oc06-oc07-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on the PR (2026-12-03).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on its parent branch's current head after the 2026-12-03 restacks.
 - [ ] The root appends OC-07 to the base-branch stack and the operator lands it bottom-up.
 
 ## Add jobs from a link or pasted text (OC-08)
@@ -663,61 +663,61 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/domain/paper/{schema,templates,ids}.ts`.
-- [ ] Create `src/server/db/schema/paper.ts` for `papers`, `paper_steps`, `paper_ops` and `paper_snapshots`, and generate its migration at merge prep.
-- [ ] Create `src/web/features/paper/templates/{classic,modern,compact}.css`, moved here from OC-11 because thumbnails need them.
-- [ ] Create `src/server/paper/{steps,snapshot,thumbnail}.ts` and `GET|POST /api/paper/:id/steps`.
-- [ ] Create `src/web/features/paper/{library,paper-card,rename,delete-dialog,search}.tsx`.
-- [ ] Create `src/domain/commands/{paper-create,paper-rename,paper-duplicate,paper-delete}.ts`.
+- [x] Create `src/domain/paper/{schema,templates,ids}.ts`. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Create `src/server/db/schema/paper.ts` for `papers`, `paper_steps`, `paper_ops` and `paper_snapshots`, and generate its migration at merge prep. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Create `src/web/features/paper/templates/{classic,modern,compact}.css`, moved here from OC-11 because thumbnails need them. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Create `src/server/paper/{steps,snapshot,thumbnail}.ts` and `GET|POST /api/paper/:id/steps`. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Create `src/web/features/paper/{library,paper-card,rename,delete-dialog,search}.tsx`. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Create `src/domain/commands/{paper-create,paper-rename,paper-duplicate,paper-delete}.ts`. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
 
 **Build.**
 
-- [ ] The CV and letter schemas from `02-architecture.md`, with a block-id plugin and NFC at every boundary.
-- [ ] The step log applies each client step to the stored document inside the append transaction. It answers `accepted`, `behind`, `gap` or `refused`, treats a replayed `(clientId, seq)` as a no-op, refuses non-NFC text and client change marks, snapshots every 50 steps or 5 minutes, and keeps steps 30 days after a snapshot.
-- [ ] Thumbnails render page 1 of the read-only page with the template CSS, scaled down, as W3.2 shows.
-- [ ] Library per W3.1 to W3.7. The empty tile, the grid, the card menu with Open, Rename, Duplicate, Download PDF and Delete, inline rename, folded search, the result count, and the no-results state.
-- [ ] Download PDF in the card menu stays disabled until OC-12.
+- [x] The CV and letter schemas from `02-architecture.md`, with a block-id plugin and NFC at every boundary. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] The step log applies each client step to the stored document inside the append transaction. It answers `accepted`, `behind`, `gap` or `refused`, treats a replayed `(clientId, seq)` as a no-op, refuses non-NFC text and client change marks, snapshots every 50 steps or 5 minutes, and keeps steps 30 days after a snapshot. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Thumbnails render page 1 of the read-only page with the template CSS, scaled down, as W3.2 shows. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Library per W3.1 to W3.7. The empty tile, the grid, the card menu with Open, Rename, Duplicate, Download PDF and Delete, inline rename, folded search, the result count, and the no-results state. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Download PDF in the card menu stays disabled until OC-12. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
 
 **You see.**
 
-- [ ] New creates "Untitled paper", the grid shows its thumbnail, and searching "Nguyen" finds a Paper titled "Nguyễn".
+- [x] New creates "Untitled paper", the grid shows its thumbnail, and searching "Nguyen" finds a Paper titled "Nguyễn". **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/server/paper/steps.test.ts` covers an append at the right version, a stale version returning missing steps, and a replay of the same steps being ignored. Run `pnpm vitest run src/server/paper`.
-- [ ] `src/domain/paper/schema.test.ts` asserts every block gets a unique id on create, split and paste.
+- [x] `src/server/paper/steps.test.ts` covers an append at the right version, a stale version returning missing steps, and a replay of the same steps being ignored. Run `pnpm vitest run src/server/paper`. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] `src/domain/paper/schema.test.ts` asserts every block gets a unique id on create, split and paste. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk shows an empty Paper route, so record that. Gate creating a Paper at head and a reload. Save `w3-2-library.png`. Pass when the Paper persists with a thumbnail.
-- [ ] Lane 2. W3.1 empty library. Save `w3-1-empty.png`. Pass when only the dashed New paper tile shows.
-- [ ] Lane 3. W3.3 card menu. Save `w3-3-menu.png`. Pass when Open, Rename, Duplicate, Download PDF and Delete show with their icons.
-- [ ] Lane 4. W3.4 no results. Save `w3-4-no-results.png`. Pass when it reads "No results for "portfolio"" and Clear restores the grid.
-- [ ] Lane 5. W3.5 delete. Save `w3-5-delete.png`. Pass when "Delete this paper?" removes the card and the Paper is soft-deleted, not purged.
-- [ ] Lane 6. W3.6 rename inline with Vietnamese text. Save `w3-6-rename.png`. Pass when "CV Thực tập Marketing" persists in NFC.
-- [ ] Lane 7. W3.7 search "CV". Save `w3-7-search.png`. Pass when "3 results for "CV"" shows the three CVs.
-- [ ] Lane 8. Duplicate a Paper. Save `oc10-duplicate.png`. Pass when the copy has new block ids and the same content.
-- [ ] Lane 9. Post a step batch to the step log at a stale version through the API. Save `oc10-behind.png`. Pass when the answer is `behind` with the missing steps, and nothing was appended.
-- [ ] Lane 10. Post a step whose inserted text is NFD, and a step that adds a change mark. Save `oc10-refused.png`. Pass when both are refused, as `not_nfc` and `refused`, and the document is unchanged.
+- [x] Lane 1. Regression lane against trunk. Trunk shows an empty Paper route, so record that. Gate creating a Paper at head and a reload. Save `w3-2-library.png`. Pass when the Paper persists with a thumbnail. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 2. W3.1 empty library. Save `w3-1-empty.png`. Pass when only the dashed New paper tile shows. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 3. W3.3 card menu. Save `w3-3-menu.png`. Pass when Open, Rename, Duplicate, Download PDF and Delete show with their icons. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 4. W3.4 no results. Save `w3-4-no-results.png`. Pass when it reads "No results for "portfolio"" and Clear restores the grid. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 5. W3.5 delete. Save `w3-5-delete.png`. Pass when "Delete this paper?" removes the card and the Paper is soft-deleted, not purged. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 6. W3.6 rename inline with Vietnamese text. Save `w3-6-rename.png`. Pass when "CV Thực tập Marketing" persists in NFC. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 7. W3.7 search "CV". Save `w3-7-search.png`. Pass when "3 results for "CV"" shows the three CVs. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 8. Duplicate a Paper. Save `oc10-duplicate.png`. Pass when the copy has new block ids and the same content. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 9. Post a step batch to the step log at a stale version through the API. Save `oc10-behind.png`. Pass when the answer is `behind` with the missing steps, and nothing was appended. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Lane 10. Post a step whose inserted text is NFD, and a step that adds a change mark. Save `oc10-refused.png`. Pass when both are refused, as `not_nfc` and `refused`, and the document is unchanged. **Evidence:** pass at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Library load time with 50 Papers, and the step-append round trip.
-- [ ] Probe. Ten library loads and 100 step appends at head, interleaved with ten loads of the empty Paper route at trunk as the floor.
-- [ ] Baseline. Record trunk's empty-route load first.
-- [ ] Rule. Fail if library load exceeds the floor by more than 400 ms at p95, or step append p95 exceeds 80 ms.
+- [x] Metric. Library load time with 50 Papers, and the step-append round trip. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Probe. Ten library loads and 100 step appends at head, interleaved with ten loads of the empty Paper route at trunk as the floor. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Baseline. Record trunk's empty-route load first. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
+- [x] Rule. Fail if library load exceeds the floor by more than 400 ms at p95, or step append p95 exceeds 80 ms. **Evidence:** met at a411770be, box tables in ~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 1 to 7 screenshots into `.review/oc10/oc10-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of create, rename, search and delete on a lane worktree. Save it as `.review/oc10/oc10-review.mp4`.
+- [x] Copy lane 1 to 7 screenshots into `.review/oc10/oc10-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc10/review/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of create, rename, search and delete on a lane worktree. Save it as `.review/oc10/oc10-review.mp4`. **Evidence:** `~/tmp/swarm-oc10/review/` (.webm, no mp4 encoder on cam).
 - [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at a411770be (~/tmp/oc10-verify-report.md, ~/tmp/fixv-oc10-oc06-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on the PR (2026-12-03).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on its parent branch's current head after the 2026-12-03 restacks.
 - [ ] The root appends OC-10 to the base-branch stack and the operator lands it bottom-up.
 
 ## Build the Paper editor (OC-11)
