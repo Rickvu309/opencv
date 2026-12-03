@@ -1,0 +1,318 @@
+import { useQueryClient } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router"
+import type { Editor } from "@tiptap/core"
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
+import type { UserId } from "../../../../domain/ids.ts"
+import type { PaperDocJson } from "../../../../domain/paper/json.ts"
+import type { PaperId } from "../../../../domain/paper/ids.ts"
+import { DEFAULT_DESIGN, Design, type PaperKind } from "../../../../domain/paper/templates.ts"
+import { apiFetch, personKey, postJson } from "../../../lib/session.ts"
+import { useCommand } from "../../../lib/use-command.ts"
+import { favoritesKey, useFavorites } from "../../../shell/favorites.tsx"
+import { toast } from "../../../ui/toast.tsx"
+import "../../../ui/fonts/faces.css"
+import "../templates/sheet.css"
+import "../templates/classic.css"
+import "../templates/modern.css"
+import "../templates/compact.css"
+import "./editor.css"
+import { papersKey } from "../library.tsx"
+import { type AppendAnswer, PaperSync, type StepsSince, type Transport } from "./collab.ts"
+
+import { type Fit, FitMeter, fitLabel, fitPlugin } from "./fit-meter.tsx"
+import { IncomingGate } from "./incoming-gate.ts"
+import { PaperHeader } from "./menubar.tsx"
+import { type PendingRecord, type PendingStore, indexedDbStore } from "./pending-store.ts"
+import { EDITABLE_ATTRIBUTES, createPaperEditor, replaySteps } from "./setup.ts"
+import { Sheet } from "./sheet.tsx"
+import { Toolbar } from "./toolbar.tsx"
+import { useZoom } from "./zoom.tsx"
+
+export type EditablePaper = {
+  readonly id: string
+  readonly kind: PaperKind
+  readonly title: string
+  readonly doc: PaperDocJson
+  readonly docVersion: number
+}
+
+/** Sends land every 300 to 500 ms. */
+const TICK_MS = 400
+
+function transportFor(paperId: string): Transport {
+  const path = `/api/paper/${encodeURIComponent(paperId)}/steps`
+  return {
+    async post(batch) {
+      const res = await postJson(path, batch)
+      if (res.status === 401) throw new Error("unauthenticated")
+      if (![200, 409, 422].includes(res.status)) throw new Error(`steps ${res.status}`)
+      return (await res.json()) as AppendAnswer
+    },
+    async since(version) {
+      const res = await apiFetch(`${path}?since=${version}`)
+      if (!res.ok) throw new Error(`steps ${res.status}`)
+      return (await res.json()) as StepsSince
+    },
+  }
+}
+
+/** Holds a Web Lock for as long as this tab owns the client id, so two tabs never share one. */
+function tryLock(name: string): Promise<(() => void) | null> {
+  if (!("locks" in navigator)) return Promise.resolve(() => {})
+  return new Promise((resolve) => {
+    void navigator.locks.request(name, { ifAvailable: true }, (lock) => {
+      if (!lock) {
+        resolve(null)
+        return
+      }
+      return new Promise<void>((release) => resolve(release))
+    })
+  })
+}
+
+/** Adopts steps a closed or crashed tab left behind, or starts a fresh client. */
+async function claimClient(store: PendingStore, paperId: string, version: number) {
+  const records = await store.list(paperId).catch(() => [] as PendingRecord[])
+  for (const record of records) {
+    if (record.version > version) continue
+    const release = await tryLock(`opencv-paper:${record.clientId}`)
+    if (release) return { clientId: record.clientId, record, release }
+  }
+  const clientId = crypto.randomUUID()
+  return {
+    clientId,
+    record: null,
+    release: (await tryLock(`opencv-paper:${clientId}`)) ?? (() => {}),
+  }
+}
+
+function reloadSoon(message: string) {
+  toast(message)
+  setTimeout(() => window.location.reload(), 1500)
+}
+
+/** Builds the editor and its sync for one Paper, and tears both down on leave. */
+function usePaperEditor(current: EditablePaper, onFit: (fit: Fit) => void) {
+  const mount = useRef<HTMLDivElement>(null)
+  // The editor owns the text once open, so a refetch after a rename never rebuilds it.
+  // The route keys this component by Paper id, so another Paper mounts a fresh one.
+  const [opened] = useState(current)
+  const [editor, setEditor] = useState<Editor | null>(null)
+  const fitRef = useRef(onFit)
+  useLayoutEffect(() => {
+    fitRef.current = onFit
+  })
+  const lastFit = useRef("")
+
+  useEffect(() => {
+    const element = mount.current
+    const paper = opened
+    if (!element) return
+    let disposed = false
+    let cleanup = () => {}
+    const store = indexedDbStore
+    void claimClient(store, paper.id, paper.docVersion).then(({ clientId, record, release }) => {
+      if (disposed) {
+        release()
+        return
+      }
+      let lastInput = 0
+      let instance: Editor | null = null
+      const gate = new IncomingGate(() => instance?.view.composing ?? false)
+      instance = createPaperEditor({
+        element,
+        kind: paper.kind,
+        doc: record?.doc ?? paper.doc,
+        version: record?.version ?? paper.docVersion,
+        clientId,
+        gate,
+        onInput: () => {
+          lastInput = performance.now()
+        },
+        plugins: [
+          fitPlugin((fit) => {
+            if (fitLabel(fit) === lastFit.current) return
+            lastFit.current = fitLabel(fit)
+            fitRef.current(fit)
+          }),
+        ],
+      })
+      const created = instance
+      if (record) replaySteps(created.view, record.steps)
+      const sync = new PaperSync({
+        host: {
+          schema: created.schema,
+          state: () => created.state,
+          dispatch: (tr) => created.view.dispatch(tr),
+        },
+        paperId: paper.id,
+        clientId,
+        transport: transportFor(paper.id),
+        store,
+        gate,
+        doc: created.schema.nodeFromJSON(record?.doc ?? paper.doc),
+        confirmed: record?.confirmed ?? 0,
+        lastInput: () => lastInput,
+        onGap: () => reloadSoon("This Paper changed in another tab. Reloading it."),
+        onRefused: () => {
+          void store.remove(paper.id, clientId)
+          reloadSoon("Couldn't save your last change. Reloading this Paper.")
+        },
+      })
+      const timer = setInterval(() => void sync.tick(), TICK_MS)
+      const onHide = () => {
+        if (document.visibilityState === "hidden") void sync.tick()
+      }
+      document.addEventListener("visibilitychange", onHide)
+      setEditor(created)
+      cleanup = () => {
+        clearInterval(timer)
+        document.removeEventListener("visibilitychange", onHide)
+        void sync.tick().finally(() => {
+          sync.stop()
+          release()
+        })
+        created.destroy()
+      }
+    })
+    return () => {
+      disposed = true
+      cleanup()
+      setEditor(null)
+    }
+  }, [opened])
+
+  return { mount, editor }
+}
+
+function useSpellcheck(editor: Editor | null): [boolean, (on: boolean) => void] {
+  const [on, setOn] = useState(true)
+  return [
+    on,
+    (next) => {
+      setOn(next)
+      editor?.setOptions({
+        editorProps: { attributes: { ...EDITABLE_ATTRIBUTES, spellcheck: String(next) } },
+      })
+    },
+  ]
+}
+
+/** W4.1 to W4.10 with the Coach panel closed (W4.3): header, toolbar and the sheet. */
+export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: UserId }) {
+  const [fit, setFit] = useState<Fit | null>(null)
+  const { mount, editor } = usePaperEditor(paper, setFit)
+  const design = useDesign(editor, paper)
+  const [zoom, setZoom] = useZoom()
+  const [spellcheck, setSpellcheck] = useSpellcheck(editor)
+  const navigate = useNavigate()
+  const client = useQueryClient()
+  const favorites = useFavorites(userId)
+  const favorite = favorites.some((f) => f.kind === "paper" && f.targetId === paper.id)
+  const toggleFavorite = useCommand("favorite.toggle", { userId })
+  const rename = useCommand("paper.rename", { userId })
+  const create = useCommand("paper.create", { userId })
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key === "o") {
+        e.preventDefault()
+        void navigate({ to: "/paper" })
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [navigate])
+
+  const settled = async (sent: Promise<unknown>, keys: readonly (readonly unknown[])[]) => {
+    try {
+      await sent
+    } catch {
+      toast("Couldn't save that change. Try again.")
+    }
+    await Promise.all(keys.map((queryKey) => client.invalidateQueries({ queryKey })))
+  }
+
+  return (
+    <div className="paper-chrome flex h-dvh flex-col bg-editor">
+      {editor && (
+        <>
+          <PaperHeader
+            editor={editor}
+            title={paper.title}
+            favorite={favorite}
+            zoom={zoom}
+            spellcheck={spellcheck}
+            onRename={(title) =>
+              void settled(rename.send({ paperId: paper.id as PaperId, title }), [
+                personKey(userId, "paper", paper.id),
+                papersKey(userId),
+                favoritesKey(userId),
+              ])
+            }
+            onFavorite={(on) =>
+              void settled(toggleFavorite.send({ kind: "paper", targetId: paper.id, on }), [
+                favoritesKey(userId),
+              ])
+            }
+            onNew={() =>
+              void create
+                .send({ kind: "cv" })
+                .then((res) => {
+                  const { paperId } = res.result as { paperId: string }
+                  void navigate({ to: "/paper/$id", params: { id: paperId } })
+                })
+                .catch(() => toast("Couldn't make a new paper. Try again."))
+            }
+            onZoom={setZoom}
+            onSpellcheck={setSpellcheck}
+          />
+          <Toolbar
+            editor={editor}
+            zoom={zoom}
+            onZoom={setZoom}
+            spellcheck={spellcheck}
+            onSpellcheck={setSpellcheck}
+          />
+        </>
+      )}
+      <main className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
+        <div className="mx-auto w-fit">
+          <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
+            {editor && <FitMeter fit={fit} />}
+          </Sheet>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+/** The Template, font and size the sheet shows: the document's, live once the editor runs. */
+function useDesign(editor: Editor | null, paper: EditablePaper): Design {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      if (!editor) return () => {}
+      editor.on("transaction", onChange)
+      return () => {
+        editor.off("transaction", onChange)
+      }
+    },
+    [editor],
+  )
+  // The design attribute object changes only through its own step, so typing costs one compare.
+  const raw: unknown = useSyncExternalStore(subscribe, () =>
+    editor ? editor.state.doc.attrs.design : paper.doc.attrs?.design,
+  )
+  return useMemo(() => {
+    const parsed = Design.safeParse(raw)
+    return parsed.success ? parsed.data : DEFAULT_DESIGN
+  }, [raw])
+}

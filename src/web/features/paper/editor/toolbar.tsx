@@ -1,0 +1,212 @@
+import type { Editor } from "@tiptap/core"
+import {
+  Baseline,
+  Bold,
+  Highlighter,
+  Italic,
+  Minus,
+  Plus,
+  Printer,
+  Redo2,
+  SpellCheck,
+  Strikethrough,
+  Underline,
+  Undo2,
+} from "lucide-react"
+import { redo, undo } from "@tiptap/pm/history"
+import { COLOR_TOKENS, HIGHLIGHT_TOKENS } from "../../../../domain/paper/schema.ts"
+import { SIZES } from "../../../../domain/paper/templates.ts"
+import { cx } from "../../../ui/cx.ts"
+import { Popover, PopoverClose, PopoverPopup, PopoverTrigger } from "../../../ui/popover.tsx"
+import { setMark, stepSize, toggleMark } from "./commands.ts"
+import { FontMenu } from "./font-menu.tsx"
+import { MoreTools, MoreToolsButton } from "./more-tools.tsx"
+import { StyleMenu } from "./style-menu.tsx"
+import { ToolButton, ToolDivider, iconProps, toEditor } from "./tool-button.tsx"
+import { runCommand, useToolbarState } from "./toolbar-state.ts"
+import { ZoomMenu } from "./zoom.tsx"
+
+function Swatches({
+  editor,
+  mark,
+  tokens,
+  current,
+  label,
+}: {
+  editor: Editor
+  mark: "color" | "highlight"
+  tokens: readonly string[]
+  current: string | null
+  label: string
+}) {
+  const cell =
+    "size-6 rounded-full border border-line transition-transform duration-150 ease-micro hover:scale-110 aria-pressed:ring-2 aria-pressed:ring-focus"
+  return (
+    <div className="flex items-center gap-1.5">
+      <PopoverClose
+        aria-label={`No ${label.toLowerCase()}`}
+        aria-pressed={current === null}
+        className={cx(cell, "paper-swatch-none")}
+        onClick={() => runCommand(editor, setMark(mark, null))}
+      />
+      {tokens.map((token) => (
+        <PopoverClose
+          key={token}
+          aria-label={`${label} ${token}`}
+          aria-pressed={current === token}
+          data-swatch={mark}
+          data-token={token}
+          className={cell}
+          onClick={() => runCommand(editor, setMark(mark, { token }))}
+        />
+      ))}
+    </div>
+  )
+}
+
+function ColorTool({
+  editor,
+  mark,
+  current,
+  empty,
+}: {
+  editor: Editor
+  mark: "color" | "highlight"
+  current: string | null
+  empty: boolean
+}) {
+  const label = mark === "color" ? "Text color" : "Highlight color"
+  const Icon = mark === "color" ? Baseline : Highlighter
+  return (
+    <Popover>
+      <PopoverTrigger
+        disabled={empty}
+        render={<ToolButton label={label} icon={<Icon {...iconProps} />} />}
+      />
+      <PopoverPopup finalFocus={toEditor} className="w-auto p-2.5">
+        <Swatches
+          editor={editor}
+          mark={mark}
+          tokens={mark === "color" ? COLOR_TOKENS : HIGHLIGHT_TOKENS}
+          current={current}
+          label={label}
+        />
+      </PopoverPopup>
+    </Popover>
+  )
+}
+
+/** W4.3's toolbar. The second row sits inline when the toolbar is wide enough (W4.5). */
+export function Toolbar({
+  editor,
+  zoom,
+  onZoom,
+  spellcheck,
+  onSpellcheck,
+}: {
+  editor: Editor
+  zoom: number
+  onZoom: (zoom: number) => void
+  spellcheck: boolean
+  onSpellcheck: (on: boolean) => void
+}) {
+  const state = useToolbarState(editor)
+  const size = state.design.size
+  return (
+    <div
+      role="toolbar"
+      aria-label="Formatting"
+      className="@container mx-4 flex h-11 min-w-0 shrink-0 items-center gap-0.5 overflow-hidden rounded-full bg-card px-3 shadow-toolbar"
+    >
+      <ToolButton
+        label="Undo"
+        shortcut="⌘Z"
+        disabled={!state.canUndo}
+        icon={<Undo2 {...iconProps} />}
+        onClick={() => runCommand(editor, undo)}
+      />
+      <ToolButton
+        label="Redo"
+        shortcut="⌘⇧Z"
+        disabled={!state.canRedo}
+        icon={<Redo2 {...iconProps} />}
+        onClick={() => runCommand(editor, redo)}
+      />
+      <ToolButton
+        label="Print"
+        shortcut="⌘P"
+        icon={<Printer {...iconProps} />}
+        onClick={() => window.print()}
+      />
+      <ToolButton
+        label="Spelling"
+        active={spellcheck}
+        icon={<SpellCheck {...iconProps} />}
+        onClick={() => onSpellcheck(!spellcheck)}
+      />
+      <ZoomMenu zoom={zoom} onZoom={onZoom} />
+      <ToolDivider />
+      <StyleMenu editor={editor} current={state.style} />
+      <ToolDivider />
+      <FontMenu editor={editor} current={state.design.font} />
+      <ToolDivider />
+      <ToolButton
+        label="Decrease font size"
+        disabled={size === SIZES[0]}
+        icon={<Minus {...iconProps} />}
+        onClick={() => runCommand(editor, stepSize(-1))}
+      />
+      <output
+        aria-label="Font size"
+        className="flex h-7 w-9 items-center justify-center rounded-6 border border-line-strong text-14 text-ink"
+      >
+        {size}
+      </output>
+      <ToolButton
+        label="Increase font size"
+        disabled={size === SIZES.at(-1)}
+        icon={<Plus {...iconProps} />}
+        onClick={() => runCommand(editor, stepSize(1))}
+      />
+      <ToolDivider />
+      <ToolButton
+        label="Bold"
+        shortcut="⌘B"
+        active={state.marks.bold}
+        icon={<Bold {...iconProps} />}
+        onClick={() => runCommand(editor, toggleMark("bold"))}
+      />
+      <ToolButton
+        label="Italic"
+        shortcut="⌘I"
+        active={state.marks.italic}
+        icon={<Italic {...iconProps} />}
+        onClick={() => runCommand(editor, toggleMark("italic"))}
+      />
+      <ToolButton
+        label="Underline"
+        shortcut="⌘U"
+        active={state.marks.underline}
+        icon={<Underline {...iconProps} />}
+        onClick={() => runCommand(editor, toggleMark("underline"))}
+      />
+      <ToolButton
+        label="Strikethrough"
+        shortcut="⌘⇧X"
+        active={state.marks.strike}
+        icon={<Strikethrough {...iconProps} />}
+        onClick={() => runCommand(editor, toggleMark("strike"))}
+      />
+      <ColorTool editor={editor} mark="color" current={state.color} empty={state.empty} />
+      <ColorTool editor={editor} mark="highlight" current={state.highlight} empty={state.empty} />
+      <span className="hidden items-center gap-0.5 @[1160px]:flex">
+        <ToolDivider />
+        <MoreTools editor={editor} state={state} />
+      </span>
+      <span className="flex items-center @[1160px]:hidden">
+        <ToolDivider />
+        <MoreToolsButton editor={editor} state={state} />
+      </span>
+    </div>
+  )
+}

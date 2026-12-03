@@ -1,6 +1,7 @@
-import { Outlet, createFileRoute, redirect, useRouterState } from "@tanstack/react-router"
+import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router"
 import { useEffect } from "react"
-import { fetchMe, knownMe, rememberAppPath } from "../lib/session.ts"
+import { requireSetUp } from "../lib/require-set-up.ts"
+import { rememberAppPath } from "../lib/session.ts"
 import { BottomBar } from "../shell/bottom-bar.tsx"
 import { useFavorites } from "../shell/favorites.tsx"
 import { SettingsNav } from "../shell/settings-nav.tsx"
@@ -8,16 +9,7 @@ import { Sidebar } from "../shell/sidebar.tsx"
 import { Toaster } from "../ui/toast.tsx"
 
 export const Route = createFileRoute("/_app")({
-  beforeLoad: async ({ location }) => {
-    let me = await knownMe()
-    // The first run changes the person, so a cached unfinished one is fetched again.
-    if (me && (me.needsName || !me.setUp)) me = await fetchMe()
-    if (!me) throw redirect({ to: "/login", search: { next: location.href }, replace: true })
-    if (me.needsName || !me.setUp) {
-      throw redirect({ to: "/welcome", search: { next: location.href }, replace: true })
-    }
-    return { me }
-  },
+  beforeLoad: async ({ location }) => ({ me: await requireSetUp(location.href) }),
   component: AppShell,
 })
 

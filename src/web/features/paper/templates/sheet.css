@@ -3,14 +3,15 @@
   --paper-pad-y: 72px;
   --paper-pad-x: 88px;
   --paper-gap: 1;
+  --paper-height: 1123px;
   box-sizing: border-box;
   width: 794px;
-  height: 1123px;
+  height: var(--paper-height);
   overflow: hidden;
   padding: var(--paper-pad-y) var(--paper-pad-x);
   background: #ffffff;
   color: #1a1a1a;
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--paper-font, "Inter"), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--paper-font-size, 15px);
   line-height: 1.5;
   hyphens: manual;
@@ -94,5 +95,160 @@
   min-width: 10px;
 }
 .paper-sheet .p-link {
+  text-decoration: underline;
+}
+
+/* The Font menu's faces (W4.7), from web/ui/fonts/faces.css. */
+.paper-sheet[data-font="amatic-sc"] {
+  --paper-font: "Amatic SC";
+}
+.paper-sheet[data-font="anton"] {
+  --paper-font: "Anton";
+}
+.paper-sheet[data-font="carlito"] {
+  --paper-font: "Carlito";
+}
+.paper-sheet[data-font="comfortaa"] {
+  --paper-font: "Comfortaa";
+}
+.paper-sheet[data-font="cousine"] {
+  --paper-font: "Cousine";
+}
+.paper-sheet[data-font="eb-garamond"] {
+  --paper-font: "EB Garamond";
+}
+.paper-sheet[data-font="gelasio"] {
+  --paper-font: "Gelasio";
+}
+.paper-sheet[data-font="inconsolata"] {
+  --paper-font: "Inconsolata";
+}
+.paper-sheet[data-font="lexend"] {
+  --paper-font: "Lexend";
+}
+.paper-sheet[data-font="lobster"] {
+  --paper-font: "Lobster";
+}
+.paper-sheet[data-font="lora"] {
+  --paper-font: "Lora";
+}
+.paper-sheet[data-font="merriweather"] {
+  --paper-font: "Merriweather";
+}
+.paper-sheet[data-font="montserrat"] {
+  --paper-font: "Montserrat";
+}
+.paper-sheet[data-font="noto-sans"] {
+  --paper-font: "Noto Sans";
+}
+.paper-sheet[data-font="nunito"] {
+  --paper-font: "Nunito";
+}
+.paper-sheet[data-font="patrick-hand"] {
+  --paper-font: "Patrick Hand";
+}
+.paper-sheet[data-font="playpen-sans"] {
+  --paper-font: "Playpen Sans";
+}
+.paper-sheet[data-font="tinos"] {
+  --paper-font: "Tinos";
+}
+
+/* Text styles (W4.6), relative to the base size so the size buttons scale them. */
+.paper-sheet .p-para[data-style="title"] {
+  font-size: 2em;
+  line-height: 1.25;
+}
+.paper-sheet .p-para[data-style="subtitle"] {
+  font-size: 1.2em;
+  color: #6b6b70;
+}
+.paper-sheet .p-para[data-style="h1"] {
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.paper-sheet .p-para[data-style="h2"] {
+  font-size: 1.27em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.paper-sheet .p-para[data-style="h3"] {
+  font-size: 1.13em;
+  font-weight: 600;
+  color: #4a4a4f;
+}
+
+/* Line spacing multiplies the template's line height. */
+.paper-sheet .p-para[data-spacing="1.15"] {
+  line-height: 1.725;
+}
+.paper-sheet .p-para[data-spacing="1.5"] {
+  line-height: 2.25;
+}
+.paper-sheet .p-para[data-spacing="2"] {
+  line-height: 3;
+}
+
+.paper-sheet [data-indent="1"] {
+  margin-left: 24px;
+}
+.paper-sheet [data-indent="2"] {
+  margin-left: 48px;
+}
+.paper-sheet [data-indent="3"] {
+  margin-left: 72px;
+}
+.paper-sheet [data-indent="4"] {
+  margin-left: 96px;
+}
+
+/* W4.9: a check list may strike its checked items. */
+.paper-sheet .p-list[data-style="check"][data-strike="true"] .p-item[data-checked="true"] .p-para {
+  color: #6b6b70;
+  text-decoration: line-through;
+}
+
+.paper-sheet [data-color="gray"] {
+  color: #6b6b70;
+}
+.paper-sheet [data-color="red"] {
+  color: #c43b3b;
+}
+.paper-sheet [data-color="orange"] {
+  color: #bd4422;
+}
+.paper-sheet [data-color="green"] {
+  color: #1f7a45;
+}
+.paper-sheet [data-color="blue"] {
+  color: #2d68cc;
+}
+.paper-sheet [data-color="purple"] {
+  color: #6e4bd8;
+}
+.paper-sheet [data-highlight="yellow"] {
+  background: #fff3a3;
+}
+.paper-sheet [data-highlight="green"] {
+  background: #dff4e3;
+}
+.paper-sheet [data-highlight="blue"] {
+  background: #e5eefd;
+}
+.paper-sheet [data-highlight="pink"] {
+  background: #fde4ec;
+}
+.paper-sheet [data-highlight="gray"] {
+  background: #ececee;
+}
+
+/* A pending Coach change (W4.1): struck old words in red, new words underlined in green. */
+.paper-sheet del {
+  color: #c93c3c;
+  text-decoration: line-through;
+}
+.paper-sheet ins {
+  color: #1f7a45;
   text-decoration: underline;
 }

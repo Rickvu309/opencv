@@ -1,4 +1,6 @@
 import type { PaperDocJson } from "../../domain/paper/json.ts"
+import { SPACINGS } from "../../domain/paper/schema.ts"
+import { LIST_STYLES, MAX_INDENT, Numbering, listMarkers } from "../../domain/paper/lists.ts"
 import { DEFAULT_DESIGN, Design, type PaperKind } from "../../domain/paper/templates.ts"
 
 /** About what one A4 page holds. Past it the sheet clips anyway, so the library skips the rest. */
@@ -22,7 +24,7 @@ export function renderPageHtml(
   const body = children(doc, budget)
   return (
     `<article class="paper-sheet" lang="vi" data-kind="${kind}" data-template="${design.template}"` +
-    ` data-density="${design.density}" data-margins="${design.margins}"` +
+    ` data-font="${design.font}" data-density="${design.density}" data-margins="${design.margins}"` +
     ` data-size="${String(design.size).replace(".", "-")}">${body}</article>`
   )
 }
@@ -57,10 +59,13 @@ function render(node: PaperDocJson, budget: Budget): string {
       return `<p class="p-entry-date">${inner()}</p>`
     case "paragraph": {
       const align = token(node.attrs?.align)
-      return `<p class="p-para" data-style="${token(node.attrs?.style)}" data-align="${align}">${inner()}</p>`
+      const attrs = `data-indent="${indentOf(node)}" data-spacing="${spacingOf(node)}"`
+      return `<p class="p-para" data-style="${token(node.attrs?.style)}" data-align="${align}" ${attrs}>${inner()}</p>`
     }
-    case "list":
-      return `<div class="p-list" data-style="${token(node.attrs?.style)}">${listItems(node, budget)}</div>`
+    case "list": {
+      const strike = node.attrs?.strike === false ? "false" : "true"
+      return `<div class="p-list" data-style="${token(node.attrs?.style)}" data-strike="${strike}">${listItems(node, budget)}</div>`
+    }
     case "text":
       return text(node, budget)
     default:
@@ -70,21 +75,36 @@ function render(node: PaperDocJson, budget: Budget): string {
 
 /** Bullets and numbers are real characters, so the PDF text layer carries them too. */
 function listItems(list: PaperDocJson, budget: Budget): string {
-  const style = list.attrs?.style
+  const items = list.content ?? []
+  const numbering = Numbering.safeParse(list.attrs?.numbering)
+  const style = LIST_STYLES.find((s) => s === list.attrs?.style) ?? "bullet"
+  const markers = listMarkers({
+    style,
+    numbering: numbering.success ? numbering.data : null,
+    items: items.map((item) => ({ indent: indentOf(item), checked: item.attrs?.checked === true })),
+  })
   let out = ""
-  for (const [i, item] of (list.content ?? []).entries()) {
+  for (const [i, item] of items.entries()) {
     if (budget.left <= 0) break
-    const marker =
-      style === "numbered"
-        ? `${i + 1}.`
-        : style === "check"
-          ? item.attrs?.checked
-            ? "☑"
-            : "☐"
-          : "•"
-    out += `<div class="p-item"><span class="p-marker">${marker}</span><div>${children(item, budget)}</div></div>`
+    const checked = style === "check" ? ` data-checked="${item.attrs?.checked === true}"` : ""
+    out += `<div class="p-item" data-indent="${indentOf(item)}"${checked}><span class="p-marker">${markers[i]}</span><div>${children(item, budget)}</div></div>`
   }
   return out
+}
+
+function spacingOf(node: PaperDocJson): string {
+  const spacing = node.attrs?.spacing
+  return typeof spacing === "number" && SPACINGS.includes(spacing as never) ? String(spacing) : "1"
+}
+
+function indentOf(node: PaperDocJson): number {
+  const indent = node.attrs?.indent
+  return typeof indent === "number" &&
+    Number.isInteger(indent) &&
+    indent >= 0 &&
+    indent <= MAX_INDENT
+    ? indent
+    : 0
 }
 
 const MARK_TAGS: Record<string, string> = {
@@ -104,13 +124,17 @@ function text(node: PaperDocJson, budget: Budget): string {
     const tag = MARK_TAGS[mark.type]
     if (tag) html = `<${tag}>${html}</${tag}>`
     else if (mark.type === "link") html = `<span class="p-link">${html}</span>`
+    else if (mark.type === "color" || mark.type === "highlight") {
+      const value = token((mark.attrs as { token?: unknown } | undefined)?.token)
+      html = `<span data-${mark.type}="${value}">${html}</span>`
+    }
   }
   return html
 }
 
 /** Attribute values from stored JSON reach HTML only as lowercase words. */
 function token(value: unknown): string {
-  return typeof value === "string" && /^[a-z0-9-]{1,24}$/.test(value) ? value : ""
+  return typeof value === "string" && /^[a-z0-9.-]{1,24}$/.test(value) ? value : ""
 }
 
 function escapeHtml(value: string): string {

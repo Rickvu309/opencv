@@ -12,7 +12,7 @@ import { DeletePaperDialog } from "./delete-dialog.tsx"
 import { type CardActions, NewPaperTile, PaperCard, type PaperCardView } from "./paper-card.tsx"
 import { NoResults, PaperSearch, ResultCount, matchesSearch } from "./search.tsx"
 
-const PAPERS: DataKey = ["papers"]
+export const PAPERS: DataKey = ["papers"]
 
 export function usePapers(userId: UserId) {
   return usePersonQuery(userId, PAPERS, async (request) => {
