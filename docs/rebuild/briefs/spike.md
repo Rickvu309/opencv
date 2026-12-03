@@ -8,19 +8,19 @@ The operator wants opencv rebuilt from `docs/rebuild/03-build-plan.md`. The plan
 
 ## Read first
 
-1. `/Users/quanvu/.claude/skills/poteto-mode/SKILL.md` in full, including its Principles section.
+1. `/home/quan/.claude/skills/poteto-mode/SKILL.md` in full, including its Principles section.
 2. `GLOSSARY.md`, `docs/rebuild/01-tech-stack.md`, `docs/rebuild/02-architecture.md`.
 3. Your gate's box in "Run the gating prototypes" in `docs/rebuild/03-build-plan.md`, and the research sections your brief names.
 
-Read the docs from `/Users/quanvu/OpenCV`, which stays on branch `docs/rebuild-plan`. Do not edit that checkout.
+Read the docs from `/home/quan/projects/opencv`, which stays on branch `docs/rebuild-plan`. Do not edit that checkout.
 
 ## Where you work
 
-- `git -C /Users/quanvu/OpenCV fetch origin && git -C /Users/quanvu/OpenCV worktree add /Users/quanvu/OpenCV-wt/<gate> -b spike/<gate> origin/main`.
+- `git -C /home/quan/projects/opencv fetch origin && git -C /home/quan/projects/opencv worktree add /home/quan/tmp/wt-<gate> -b spike/<gate> origin/main`.
 - Put all code under `spikes/<gate>/`. It is throwaway and never merged. Push the branch. Open no PR.
-- Node 26.13.1 is at `$(mise where node@26.13.1)/bin`. Put it first on `PATH`. Use pnpm through `corepack pnpm@12.23.0` or npm.
+- Node 26.13.1 is at `/home/quan/.local/node/node-v26.13.1-linux-arm64/bin`. Put it first on `PATH`. Use pnpm through `corepack pnpm@12.23.0` or npm.
 - Pin the exact versions `01-tech-stack.md` names.
-- Docker runs on colima. If `docker ps` fails, run `colima start` and wait.
+- Docker: put `/home/quan/tmp/bin` first on `PATH`. Its `docker` wrapper runs `sudo -n -g docker docker`, with `docker compose` included. Never run plain `sudo`.
 
 ## What you deliver
 
@@ -38,3 +38,5 @@ Read the docs from `/Users/quanvu/OpenCV`, which stays on branch `docs/rebuild-p
 ## Report
 
 Return: branch, head SHA, a table of each predicate clause with result (pass, fail, not measured, operator) and evidence path, the one command that reruns it, and anything the root must decide.
+
+The machine is cam, an 8-core arm64 Linux box. At most three heavy jobs run at once across all agents, so run your heavy commands one at a time. Write your full report to `/home/quan/tmp/<gate>-report.md` and return only a STATUS line, the branch, the head SHA and that path, under 1,000 characters.
