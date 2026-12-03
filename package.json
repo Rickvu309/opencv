@@ -23,6 +23,7 @@
     "dev-login": "node scripts/dev-login.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
     "@atlaskit/pragmatic-drag-and-drop": "4.0.0",
     "@base-ui/react": "1.9.0",
     "@electric-sql/pglite": "0.6.1",

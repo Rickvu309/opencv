@@ -7,6 +7,7 @@ const production = {
   AUTH_SECRET: "s",
   MAIL_TRANSPORT: "resend",
   RESEND_API_KEY: "k",
+  ANTHROPIC_API_KEY: "k",
   APP_URL: "https://opencv.me",
 }
 
@@ -64,5 +65,17 @@ describe("parseEnv", () => {
     })
     expect(servesDevRoutes(staging)).toBe(false)
     expect(servesDevRoutes(parseEnv(production))).toBe(false)
+  })
+
+  it("runs the fake model without a key and refuses it in production", () => {
+    expect(parseEnv({}).COACH_RUNTIME).toBe("fake")
+    expect(parseEnv(production).COACH_RUNTIME).toBe("anthropic")
+    expect(() => parseEnv({ ...production, ANTHROPIC_API_KEY: undefined })).toThrow(
+      /COACH_RUNTIME is fake/,
+    )
+    expect(() => parseEnv({ ...production, COACH_RUNTIME: "fake" })).toThrow(
+      /COACH_RUNTIME is fake/,
+    )
+    expect(() => parseEnv({ COACH_RUNTIME: "anthropic" })).toThrow(/ANTHROPIC_API_KEY is missing/)
   })
 })
