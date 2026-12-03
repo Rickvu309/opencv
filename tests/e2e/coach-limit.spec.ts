@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url"
 import { type APIRequestContext, expect, test } from "@playwright/test"
 import { logIn } from "./login.ts"
 
-const STOPPED = /^Stopped because your Weekly limit is nearly used; it resets \w+day at \d{1,2}:\d{2}\.$/u
+const STOPPED =
+  /^Stopped because your Weekly limit is nearly used; it resets \w+day at \d{1,2}:\d{2}\.$/u
 
 /** Records spend and, like a reply streaming in another tab, a live hold of `holdMicros`. */
 async function use(
@@ -46,7 +47,9 @@ test("a run, a capture and an import stopped below the Weekly limit say why and 
   await page.goto("/apply")
   await page.getByRole("button", { name: "Add a job" }).click()
   await page.getByLabel("Role").fill("Brand intern")
-  await page.getByLabel("Job link").fill("Kite Studio is hiring a Brand intern in Ho Chi Minh City.")
+  await page
+    .getByLabel("Job link")
+    .fill("Kite Studio is hiring a Brand intern in Ho Chi Minh City.")
   await page.getByLabel("Role").focus()
   await expect(page.getByRole("status").filter({ hasText: STOPPED })).toBeVisible()
   await expect(page.getByLabel("Role")).toHaveValue("Brand intern")
