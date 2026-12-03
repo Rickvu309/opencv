@@ -23,7 +23,7 @@ export const CODE_ATTEMPTS = 3
 export const RESEND_COOLDOWN_MS = 15_000
 export const SENDS_PER_ADDRESS = 3
 export const ADDRESS_WINDOW_MS = 60_000
-/** High enough for a class signing up behind one campus or carrier NAT. */
+/** High enough for a class logging in for the first time behind one campus or carrier NAT. */
 export const SENDS_PER_IP = 60
 export const IP_WINDOW_MS = 3_600_000
 
@@ -322,9 +322,9 @@ export function createAuth(config: AuthConfig) {
     if (!sent) return c.json({ code: "wrong_code" }, 400)
     if (sent.browserId !== readBrowser(c)) return c.json({ code: "other_browser" }, 403)
 
-    let signedIn: Awaited<ReturnType<typeof signIn>>
+    let loggedIn: Awaited<ReturnType<typeof logIn>>
     try {
-      signedIn = await signIn(email, code, c.req.raw.headers)
+      loggedIn = await logIn(email, code, c.req.raw.headers)
     } catch (error) {
       const reason = (error as { body?: { code?: string } }).body?.code
       if (reason === "TOO_MANY_ATTEMPTS") return c.json({ code: "locked" }, 400)
@@ -333,13 +333,13 @@ export function createAuth(config: AuthConfig) {
       }
       throw error
     }
-    for (const cookie of signedIn.headers.getSetCookie())
+    for (const cookie of loggedIn.headers.getSetCookie())
       c.header("set-cookie", cookie, { append: true })
     deleteCookie(c, BROWSER_COOKIE, { path: "/api/login" })
-    return c.json({ next: afterLogin(signedIn.response.user as SessionUser, next) })
+    return c.json({ next: afterLogin(loggedIn.response.user as SessionUser, next) })
   })
 
-  const signIn = (email: string, otp: string, headers: Headers) =>
+  const logIn = (email: string, otp: string, headers: Headers) =>
     better.api.signInEmailOTP({ body: { email, otp }, headers, returnHeaders: true })
 
   routes.get("/me", async (c) => {
