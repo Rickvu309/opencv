@@ -103,6 +103,28 @@ test("two tabs of one Paper converge", async ({ page, baseURL }) => {
   }
 })
 
+test("a batch the server refuses keeps the text and offers Discard", async ({ page, baseURL }) => {
+  await openNewCv(page, baseURL!)
+  await page.route("**/api/paper/*/steps", (route) =>
+    route.request().method() === "POST"
+      ? route.fulfill({
+          status: 422,
+          contentType: "application/json",
+          body: JSON.stringify({ status: "refused", version: 0, code: "refused", index: 0 }),
+        })
+      : route.continue(),
+  )
+  await caretIn(page, ".p-name", 0)
+  await page.keyboard.type("Linh Nguyen")
+
+  const message = page.getByText("Couldn't save your changes. They're kept in this browser.")
+  await expect(message).toBeVisible({ timeout: 8000 })
+  await expect(page.locator(".p-name")).toHaveText("Linh Nguyen")
+  await page.getByRole("button", { name: "Discard" }).click()
+  await expect(message).toBeHidden({ timeout: 8000 })
+  await expect(page.locator(".p-name")).toHaveText("", { timeout: 8000 })
+})
+
 for (const keys of [1100, 5000]) {
   test(`${keys} keys typed offline save when the connection returns`, async ({ page, baseURL }) => {
     test.setTimeout(240_000)

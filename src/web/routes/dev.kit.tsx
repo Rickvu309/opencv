@@ -31,7 +31,7 @@ import { Progress } from "../ui/progress.tsx"
 import { Select } from "../ui/select.tsx"
 import { Stamp } from "../ui/stamp.tsx"
 import { Switch } from "../ui/switch.tsx"
-import { Toaster, toast } from "../ui/toast.tsx"
+import { toast } from "../ui/toast.tsx"
 import { Tooltip, TooltipProvider } from "../ui/tooltip.tsx"
 
 const KIT_ENABLED = import.meta.env.DEV || import.meta.env.VITE_DEV_KIT === "1"
@@ -290,7 +290,6 @@ function Kit() {
           </div>
         </section>
       </main>
-      <Toaster />
     </TooltipProvider>
   )
 }
