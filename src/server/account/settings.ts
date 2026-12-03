@@ -2,6 +2,7 @@ import { createHash, randomInt, timingSafeEqual } from "node:crypto"
 import { and, eq, isNull } from "drizzle-orm"
 import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
+import { getCookie } from "hono/cookie"
 import { z } from "zod"
 import type { Actor } from "../../domain/change/index.ts"
 import { planOf } from "../../domain/coach/plans.ts"
@@ -15,7 +16,12 @@ import type { BetterAuth } from "../auth.ts"
 import type { FileStore } from "../coach/attachments.ts"
 import { user, waitlist } from "../db/schema/account.ts"
 import { buildExport } from "../jobs/export.ts"
-import { changeEmailIdentifier, deleteAccount, photoKey } from "../jobs/delete-account.ts"
+import {
+  changeEmailIdentifier,
+  deleteAccount,
+  photoKey,
+  wasDeleted,
+} from "../jobs/delete-account.ts"
 import type { RenderJobs } from "../jobs/render.ts"
 import type { Mailer } from "../mail.ts"
 import { dispatch } from "../registry/dispatch.ts"
@@ -244,15 +250,27 @@ export function accountRoutes(deps: AccountDeps): Hono {
     if (!userId) return c.json({ code: "unauthenticated" }, 401)
     const body = DeleteAccountInput.safeParse(await c.req.json().catch(() => null))
     if (!body.success) return c.json({ code: "schema" }, 400)
+    const current = await deps.better.api.getSession({ headers: c.req.raw.headers })
     const out = await deps.better.api.signOut({ headers: c.req.raw.headers, returnHeaders: true })
     await deleteAccount(
       { db: deps.db, store: deps.store, mailer: deps.mailer, forget: deps.forget ?? [] },
       userId,
+      current?.session ?? null,
     )
     for (const cookie of out.headers.getSetCookie())
       c.header("set-cookie", cookie, { append: true })
     return c.json({ deleted: true })
   })
 
+  /** Why this browser's session ended: a 401 tab asks before it shows W6.6 or the deleted notice. */
+  api.get("/account/ended", async (c) => {
+    const cookie = Object.entries(getCookie(c)).find(([name]) => name.endsWith(SESSION_COOKIE))
+    const token = cookie?.[1].split(".")[0]
+    const deleted = token ? await wasDeleted(deps.db, token, new Date()) : false
+    return c.json({ ended: deleted ? "deleted" : "expired" })
+  })
+
   return api
 }
+
+const SESSION_COOKIE = "opencv.session_token"

@@ -14,13 +14,17 @@ import {
   lastLogin,
   knownMe,
   postJson,
+  onAccountDeleted,
+  reportAccountDeleted,
   sendCode,
   startGoogle,
-  useSessionExpired,
+  useSessionEnd,
 } from "../../lib/session.ts"
+import { toast } from "../../ui/toast.tsx"
 import { GoogleG } from "./layout.tsx"
 
 const CHECK_MS = 30_000
+const ACCOUNT_DELETED_COPY = "Your account is deleted. Log in to start a new one."
 const isAuthPath = (path: string) => path.startsWith("/login") || path.startsWith("/welcome")
 
 /**
@@ -69,11 +73,23 @@ export function SessionExpired() {
   const router = useRouter()
   const location = useRouterState({ select: (s) => s.location })
   const onAppScreen = !isAuthPath(location.pathname) && location.pathname !== "/"
-  const expired = useSessionExpired()
+  const end = useSessionEnd()
+  const expired = end === "expired"
   // Google is offered only to a person whose account has a Google link (OC-04 F4).
   const [google, setGoogle] = useState<GoogleProvider>(null)
   const [busy, setBusy] = useState(false)
-  useSessionWatch(onAppScreen && !expired)
+  useSessionWatch(onAppScreen && !end)
+
+  useEffect(() => onAccountDeleted(reportAccountDeleted), [])
+
+  // The account is gone, so nothing was saved: leave the shell, then drop the person's caches.
+  useEffect(() => {
+    if (end !== "deleted" || !onAppScreen) return
+    void router.navigate({ to: "/login", replace: true }).then(() => {
+      forgetLogin()
+      toast(ACCOUNT_DELETED_COPY)
+    })
+  }, [end, onAppScreen, router])
 
   useEffect(() => {
     if (expired) void googleProvider().then(setGoogle)

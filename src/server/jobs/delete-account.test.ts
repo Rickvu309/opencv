@@ -6,14 +6,14 @@ import { systemClock } from "../../domain/time.ts"
 import { insertJobs } from "../apply/jobs.ts"
 import type { FileStore } from "../coach/attachments.ts"
 import { type Database, openDatabase, queryRows } from "../db/client.ts"
-import { loginSends, session, user } from "../db/schema/account.ts"
+import { loginSends, session, user, verification } from "../db/schema/account.ts"
 import { files, usageLedger } from "../db/schema/coach.ts"
 import { userClock } from "../db/schema/core.ts"
 import { papers } from "../db/schema/paper.ts"
 import { withUserTx } from "../db/user-tx.ts"
 import { logMailer } from "../mail.ts"
 import { dispatch } from "../registry/dispatch.ts"
-import { deleteAccount } from "./delete-account.ts"
+import { deleteAccount, wasDeleted } from "./delete-account.ts"
 
 let database: Database
 const linh = UserId.parse("6a7b8c9d-0e1f-4a2b-8c3d-4e5f6a7b8c9d")
@@ -139,7 +139,8 @@ describe("deleteAccount", () => {
       mailer,
       forget: [async (id: string) => void forgotten.push(id)],
     }
-    expect(await deleteAccount(deps, linh)).toEqual({ deleted: true })
+    const current = { token: "t-current", expiresAt: new Date(Date.now() + 1e6) }
+    expect(await deleteAccount(deps, linh, current)).toEqual({ deleted: true })
 
     const after = await rowsHolding(linh)
     expect(Object.entries(after).filter(([, n]) => n > 0)).toEqual([])
@@ -152,6 +153,15 @@ describe("deleteAccount", () => {
     // Another person's data stays.
     expect(await database.db.select().from(papers).where(eq(papers.userId, minh))).toHaveLength(1)
     expect(await database.db.select().from(user).where(eq(user.id, minh))).toHaveLength(1)
+
+    // Every ended session, on this device and others, can still tell its tab why it ended.
+    const now = new Date()
+    expect(await wasDeleted(database.db, "t1", now)).toBe(true)
+    expect(await wasDeleted(database.db, "t-current", now)).toBe(true)
+    expect(await wasDeleted(database.db, "t-unknown", now)).toBe(false)
+    expect(await wasDeleted(database.db, "t1", new Date(Date.now() + 2e6))).toBe(false)
+    const marks = await database.db.select().from(verification)
+    expect(marks.map((m) => m.identifier).join()).not.toContain("t1")
 
     // Safe to repeat: nothing left to delete and no second email.
     expect(await deleteAccount(deps, linh)).toEqual({ deleted: false })

@@ -2,7 +2,7 @@ import { useRouter } from "@tanstack/react-router"
 import { useState } from "react"
 import { DELETE_WORD, confirmsDelete } from "../../../domain/commands/account-delete.ts"
 import { SETTINGS } from "../../i18n/settings.ts"
-import { forgetLogin, postJson } from "../../lib/session.ts"
+import { forgetLogin, markAccountDeleted, postJson } from "../../lib/session.ts"
 import { Button } from "../../ui/button.tsx"
 import {
   Dialog,
@@ -50,6 +50,7 @@ export function DeleteAccountDialog({
     }
     // Leave the shell first: clearing its queries while it is mounted refetches them as nobody.
     await router.navigate({ to: "/login" })
+    markAccountDeleted()
     forgetLogin()
     await forgetThisDevice()
   }

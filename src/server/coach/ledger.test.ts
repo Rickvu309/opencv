@@ -206,16 +206,20 @@ async function holdsOf(userId: UserId) {
 }
 
 /** A model that takes a moment to answer, so parallel calls overlap, and costs `usage` each time. */
-function slowModel(model: string, usage: ModelUsage) {
+function slowModel(name: string, usage: ModelUsage) {
   const counted = countingModel((call) =>
-    call.purpose === "import" ? { ...unparseable(), model, usage } : { ...fields(), model, usage },
+    call.purpose === "import"
+      ? { ...unparseable(), model: name, usage }
+      : { ...fields(), model: name, usage },
   )
-  const structured = counted.model.structured
-  counted.model.structured = async (call) => {
-    await sleep(5)
-    return structured(call)
+  const model: ModelClient = {
+    ...counted.model,
+    async structured(call) {
+      await sleep(5)
+      return counted.model.structured(call)
+    },
   }
-  return counted
+  return { model, calls: counted.calls }
 }
 
 describe("the Weekly limit holds when many calls start at once", () => {

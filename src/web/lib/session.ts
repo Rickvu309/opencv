@@ -12,33 +12,98 @@ export type Me = {
 
 export type GoogleProvider = "google" | "mock-google" | null
 
-let expired = false
+/** Why the tab's session ended: it timed out or was logged out, or the account was deleted. */
+export type SessionEnd = "expired" | "deleted"
+
+let ended: SessionEnd | null = null
+let asking = false
 const listeners = new Set<() => void>()
 const emit = () => {
   for (const listener of listeners) listener()
 }
 
-/** Any 401 from the API opens W6.6 over the current screen. */
-export function reportUnauthorized() {
-  if (expired) return
-  expired = true
+/**
+ * Set in this browser when its account is deleted. It is outside the `opencv.` keys the delete
+ * sweeps, so a tab that missed the `storage` event still knows on its next 401.
+ */
+export const ACCOUNT_DELETED = "opencv-account-deleted"
+
+function deletedHere(): boolean {
+  try {
+    return localStorage.getItem(ACCOUNT_DELETED) !== null
+  } catch {
+    return false
+  }
+}
+
+/** Another device's tab has no mark here, so the server says whether its session's account is gone. */
+async function endReason(): Promise<SessionEnd> {
+  if (deletedHere()) return "deleted"
+  const res = await fetch("/api/account/ended").catch(() => null)
+  const body = (res?.ok ? await res.json().catch(() => null) : null) as { ended?: string } | null
+  return body?.ended === "deleted" ? "deleted" : "expired"
+}
+
+function endSession(reason: SessionEnd) {
+  if (ended === reason) return
+  ended = reason
   emit()
+}
+
+/** Any 401 from the API ends the session on screen: W6.6, or the deleted notice. */
+export function reportUnauthorized() {
+  if (ended || asking) return
+  asking = true
+  void endReason().then((reason) => {
+    asking = false
+    if (!ended) endSession(reason)
+  })
 }
 
 export function clearExpired() {
-  if (!expired) return
-  expired = false
+  if (!ended) return
+  ended = null
   emit()
 }
 
-export function useSessionExpired(): boolean {
+export function useSessionEnd(): SessionEnd | null {
   return useSyncExternalStore(
     (listener) => {
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
-    () => expired,
+    () => ended,
   )
+}
+
+/**
+ * The deleting tab marks this browser, so every other tab knows why its session ended: at once
+ * through the `storage` event, or on its next 401 if it missed the event.
+ */
+export function markAccountDeleted() {
+  try {
+    localStorage.setItem(ACCOUNT_DELETED, String(Date.now()))
+  } catch {}
+  endSession("deleted")
+}
+
+/** Runs when another tab of this browser deletes the account. */
+export function onAccountDeleted(listener: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === ACCOUNT_DELETED && event.newValue !== null) listener()
+  }
+  window.addEventListener("storage", onStorage)
+  return () => window.removeEventListener("storage", onStorage)
+}
+
+export function reportAccountDeleted() {
+  endSession("deleted")
+}
+
+function clearDeletedMark() {
+  try {
+    localStorage.removeItem(ACCOUNT_DELETED)
+  } catch {}
 }
 
 /** Fetch for app screens: a 401 reports the expired session. */
@@ -80,6 +145,7 @@ function forgetPerson() {
 /** A code was accepted: the session is new and may belong to someone else. */
 export function startSession() {
   forgetPerson()
+  clearDeletedMark()
   clearExpired()
 }
 
@@ -93,6 +159,7 @@ export async function fetchMe(): Promise<Me | null> {
   if (!res.ok) throw new Error(`/api/me ${res.status}`)
   const me = (await res.json()) as Me
   if (known && known.id !== me.id) forgetPerson()
+  clearDeletedMark()
   known = me
   rememberLogin(me.email, me.google)
   return me
