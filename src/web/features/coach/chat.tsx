@@ -28,7 +28,7 @@ import {
 } from "./api.ts"
 import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
-import { Composer, type ComposerMode, type ComposerSubmit } from "./composer.tsx"
+import { Composer, type ComposerMode, type ComposerSubmit, useWaitNotice } from "./composer.tsx"
 import { FollowUps } from "./follow-ups.tsx"
 import { ChatSwitcher } from "./history-popover.tsx"
 import { PersonMessage, RunReply } from "./message.tsx"
@@ -91,6 +91,7 @@ export function ChatThread({
   const chat = useChat(chatId)
   const usage = useUsage()
   const send = useSendMessage()
+  const [waitNotice, showWait] = useWaitNotice()
   const [text, setText] = useState("")
   const [pending, setPending] = useState<Pending[]>([])
   const [answered, setAnswered] = useState<string | null>(null)
@@ -147,6 +148,11 @@ export function ChatThread({
       onSelectionUsed?.()
       if (result.kind === "limit_reached") {
         drop()
+        return false
+      }
+      if (result.kind === "too_fast") {
+        drop()
+        showWait(result.retryAfterMs)
         return false
       }
       await cache.invalidate(chatKey(chatId))
@@ -278,7 +284,11 @@ export function ChatThread({
             inputRef={input}
             backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
             notice={
-              limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              limit ? (
+                <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              ) : (
+                waitNotice
+              )
             }
             chips={<ContextChips chips={chips} />}
             attach={attachments.menu}

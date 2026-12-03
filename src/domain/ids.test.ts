@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest"
-import {
-  CommandId,
-  UserId,
-  deriveCommandId,
-  idSourceFor,
-  stableStringify,
-  uuidV5,
-} from "./ids.ts"
+import { CommandId, UserId, deriveCommandId, idSourceFor, stableStringify, uuidV5 } from "./ids.ts"
 
 const DNS_NAMESPACE = "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
 

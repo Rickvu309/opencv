@@ -16,6 +16,7 @@ import { account, loginSends, session, user, verification } from "./db/schema/ac
 import { userClock } from "./db/schema/core.ts"
 import type { Mailer } from "./mail.ts"
 import { MOCK_PROVIDER_ID, mockOidcRoutes, readMockCode } from "./mock-oidc.ts"
+import { VERIFY_RATE, slidingWindow } from "./rate-limit.ts"
 
 export const CODE_TTL_S = 300
 export const CODE_ATTEMPTS = 3
@@ -254,7 +255,9 @@ export function createAuth(config: AuthConfig) {
   }
 
   const hashCode = (email: string, browserId: string, code: string) =>
-    createHmac("sha256", `${secret}:login-code`).update(`${email}:${browserId}:${code}`).digest("hex")
+    createHmac("sha256", `${secret}:login-code`)
+      .update(`${email}:${browserId}:${code}`)
+      .digest("hex")
 
   /**
    * Each browser checks only the latest code it asked for, so a send from someone else's
@@ -323,6 +326,7 @@ export function createAuth(config: AuthConfig) {
   }
 
   const routes = new Hono()
+  const verifyLimited = slidingWindow(VERIFY_RATE)
 
   routes.all("/auth/*", async (c) => {
     // Codes go only through /api/login, which binds them to a browser and limits sends.
@@ -374,6 +378,9 @@ export function createAuth(config: AuthConfig) {
     const body = VerifyBody.safeParse(await c.req.json().catch(() => null))
     if (!body.success) return c.json(schemaError(body.error), 400)
     const { email, code, next } = body.data
+    const at = now().getTime()
+    const retryAt = verifyLimited(clientIp(c), at)
+    if (retryAt) return c.json({ code: "too_fast", retryAfterMs: retryAt - at }, 429)
     const verdict = await checkCode(email, readBrowser(c), code, now())
     if (verdict === "other_browser") return c.json({ code: verdict }, 403)
     if (verdict !== "ok") return c.json({ code: verdict }, 400)

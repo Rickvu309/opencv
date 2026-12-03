@@ -22,7 +22,7 @@ import { toast } from "../../ui/toast.tsx"
 import { useSendMessage, useUsage } from "./api.ts"
 import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
-import { Composer, type ComposerSubmit } from "./composer.tsx"
+import { Composer, type ComposerSubmit, useWaitNotice } from "./composer.tsx"
 import { ChatSwitcher } from "./history-popover.tsx"
 
 const ICONS: Record<IdeaIcon, LucideIcon> = {
@@ -57,6 +57,7 @@ export function CoachHome() {
   const ids = useRef<{ chatId: string; messageId: string } | null>(null)
   const limit = usage.data?.reached ? usage.data : null
 
+  const [waitNotice, showWait] = useWaitNotice()
   const submit = async ({ text: body, fileIds }: ComposerSubmit) => {
     ids.current ??= { chatId: crypto.randomUUID(), messageId: crypto.randomUUID() }
     const { chatId, messageId } = ids.current
@@ -64,6 +65,10 @@ export function CoachHome() {
       const context = attachments.context()
       const result = await send(chatId, { messageId, text: body, fileIds, context })
       if (result.kind === "limit_reached") return false
+      if (result.kind === "too_fast") {
+        showWait(result.retryAfterMs)
+        return false
+      }
       ids.current = null
       attachments.clear()
       setText("")
@@ -105,7 +110,11 @@ export function CoachHome() {
             mode={limit ? "limit" : "idle"}
             backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
             notice={
-              limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              limit ? (
+                <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              ) : (
+                waitNotice
+              )
             }
             chips={<ContextChips chips={attachments.chips} />}
             attach={attachments.menu}

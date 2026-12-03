@@ -113,7 +113,11 @@ describe("absent values", () => {
   const base = { id: "r1", deletedAt: null }
   it("keeps a user value shaped like the old absent marker through a stored receipt", () => {
     type Row = AggregateRow & { notes: Json }
-    const kind = { name: "probe", volatile: ["version"], keyed: [] } as unknown as AggregateKind<Row>
+    const kind = {
+      name: "probe",
+      volatile: ["version"],
+      keyed: [],
+    } as unknown as AggregateKind<Row>
     const before: Row = { ...base, version: 1, notes: { $absent: true } }
     const after: Row = { ...base, version: 2, notes: "plain" }
     const stored = JSON.parse(JSON.stringify(diffFields(kind, before, after))) as FieldChange[]
@@ -122,7 +126,11 @@ describe("absent values", () => {
 
   it("removes a field that did not exist before, after a stored round trip", () => {
     type Row = AggregateRow & { extra?: Json }
-    const kind = { name: "probe", volatile: ["version"], keyed: [] } as unknown as AggregateKind<Row>
+    const kind = {
+      name: "probe",
+      volatile: ["version"],
+      keyed: [],
+    } as unknown as AggregateKind<Row>
     const stored = JSON.parse(
       JSON.stringify(diffFields(kind, { ...base, version: 1 }, { ...base, version: 2, extra: 3 })),
     ) as FieldChange[]

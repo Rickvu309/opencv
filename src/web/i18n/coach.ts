@@ -57,6 +57,7 @@ export const COACH = {
   upgrade: "Upgrade",
   chatMissing: "This chat isn't here. It may have been deleted.",
   sendFailed: "Coach couldn't get that message. Try again.",
+  tooFast: "You're sending quickly. Wait a few seconds, then send again.",
   uploadTooLarge: (name: string) => `${name} is over 10 MB.`,
   uploadUnsupported: (name: string) => `${name} isn't a file Coach can read.`,
   uploadFailed: (name: string) => `${name} didn't upload. Try again.`,

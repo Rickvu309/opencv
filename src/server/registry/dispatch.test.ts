@@ -147,7 +147,10 @@ describe("dispatch", () => {
     const jobId = newId()
     for (const userId of [linh, other]) {
       const added = await run(
-        { commandId: jobId, input: { role: "Designer", company: "Lumière", deadline: null, url: null } },
+        {
+          commandId: jobId,
+          input: { role: "Designer", company: "Lumière", deadline: null, url: null },
+        },
         userId,
         "job.add",
       )

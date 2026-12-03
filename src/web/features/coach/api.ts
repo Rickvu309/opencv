@@ -54,6 +54,7 @@ export type SendResult =
   | { readonly kind: "started"; readonly runId: string }
   | { readonly kind: "queued" }
   | { readonly kind: "limit_reached"; readonly resetsAt: Instant }
+  | { readonly kind: "too_fast"; readonly retryAfterMs: number }
 
 type Me = { readonly id: string; readonly name: string }
 
@@ -136,7 +137,7 @@ export function useUsage() {
   )
 }
 
-/** Sends a message. A 429 marks the Weekly limit reached in the cached usage. */
+/** Sends a message. A 429 for the Weekly limit marks it reached in the cached usage. */
 export function useSendMessage() {
   const me = useMe()
   const cache = usePersonCache(me.id)

@@ -361,3 +361,19 @@ function AttachButton({
     </Menu>
   )
 }
+
+/** The one-sentence wait line a composer shows after a send was refused for speed. */
+export function useWaitNotice(): [ReactNode, (retryAfterMs: number) => void] {
+  const [until, setUntil] = useState(0)
+  useEffect(() => {
+    if (!until) return
+    const timer = setTimeout(() => setUntil(0), Math.max(0, until - Date.now()))
+    return () => clearTimeout(timer)
+  }, [until])
+  const notice = until ? (
+    <p role="status" className="px-3 pb-2 text-13 text-ink-2">
+      {COACH.tooFast}
+    </p>
+  ) : null
+  return [notice, (ms) => setUntil(Date.now() + Math.max(ms, 3_000))]
+}

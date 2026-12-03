@@ -25,6 +25,7 @@ import {
 import type { RenderJobs } from "../jobs/render.ts"
 import type { Mailer } from "../mail.ts"
 import { dispatch } from "../registry/dispatch.ts"
+import { uploads } from "../rate-limit.ts"
 import type { ApiDeps } from "../registry/http.ts"
 
 /** What Settings shows: the person, their Plan, their preferences and their Waitlist spot. */
@@ -193,6 +194,7 @@ export function accountRoutes(deps: AccountDeps): Hono {
 
   api.post(
     "/account/photo",
+    uploads,
     bodyLimit({
       maxSize: PHOTO_BYTES + 64 * 1024,
       onError: (c) => c.json({ code: "too_large" }, 413),

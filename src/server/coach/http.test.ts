@@ -7,6 +7,7 @@ import type { StoredEvent } from "../../domain/coach/events.ts"
 import { UserId } from "../../domain/ids.ts"
 import { type Database, openDatabase } from "../db/client.ts"
 import { type PulseHub, startPulseHub } from "../pulse.ts"
+import { COACH_SEND_RATE } from "../rate-limit.ts"
 import { MAX_FILE_BYTES, diskStore } from "./attachments.ts"
 import { fakeClient } from "./fake.ts"
 import { coachRoutes } from "./http.ts"
@@ -93,6 +94,23 @@ describe("Coach HTTP", () => {
     })
     expect(res.status).toBe(429)
     expect(await res.json()).toMatchObject({ kind: "limit_reached" })
+  })
+
+  it("answers too_fast past the send rate, even at the Weekly limit", async () => {
+    const api = app()
+    const send = () =>
+      api.request(`/coach/chats/${crypto.randomUUID()}/messages`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ messageId: crypto.randomUUID(), text: "Review my CV." }),
+      })
+    for (let i = 0; i < COACH_SEND_RATE.max; i++) expect((await send()).status).not.toBe(500)
+    const refused = await send()
+    expect(refused.status).toBe(429)
+    expect(await refused.json()).toMatchObject({
+      kind: "too_fast",
+      retryAfterMs: expect.any(Number),
+    })
   })
 
   it("keeps /health under 100 ms while it reads the pages of a crafted PDF", async () => {

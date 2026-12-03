@@ -60,9 +60,10 @@ function Profile({ userId, account }: { userId: UserId; account: Account }) {
     setBusy(true)
     const form = new FormData()
     form.set("file", picked)
-    const res = await personFetch(userId, "/api/account/photo", { method: "POST", body: form }).catch(
-      () => null,
-    )
+    const res = await personFetch(userId, "/api/account/photo", {
+      method: "POST",
+      body: form,
+    }).catch(() => null)
     setBusy(false)
     if (!res?.ok) return void toast(COPY.photoFailed)
     const { image } = (await res.json()) as { image: string }

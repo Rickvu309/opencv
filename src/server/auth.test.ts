@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 import { createApp } from "./app.ts"
 import { type Auth, clientIpFrom, createAuth } from "./auth.ts"
+import { VERIFY_RATE } from "./rate-limit.ts"
 import { type Database, openDatabase } from "./db/client.ts"
 import { logMailer, type Mailer } from "./mail.ts"
 
@@ -352,5 +353,16 @@ describe("client address", () => {
   it("reads only the header the trusted proxy sets", () => {
     expect(clientIpFrom(headers, "10.0.0.2", "cloudflare")).toBe("203.0.113.9")
     expect(clientIpFrom(headers, "10.0.0.2", "railway")).toBe("192.0.2.7")
+  })
+
+  it("limits code checks per client address", async () => {
+    const email = newEmail()
+    const person = browser()
+    await person.post("/api/login/code", { email })
+    let last = 0
+    for (let i = 0; i <= VERIFY_RATE.max; i++) {
+      last = (await person.post("/api/login/verify", { email, code: "000000" })).status
+    }
+    expect(last).toBe(429)
   })
 })

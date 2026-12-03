@@ -12,6 +12,7 @@ import { meteredCall } from "../coach/ledger.ts"
 import type { Db } from "../db/client.ts"
 import { priorReceipt, userRead } from "../db/user-tx.ts"
 import { dispatch } from "../registry/dispatch.ts"
+import { uploads } from "../rate-limit.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import { MAX_CHARS, MAX_LINES, cleanLines, numberedText } from "./import-text.ts"
 
@@ -372,7 +373,7 @@ export function importRoutes(deps: ApiDeps & { readonly model: ModelClient }): H
     maxSize: MAX_FILE_BYTES + 64 * 1024,
     onError: (c) => c.json({ code: "too_large" }, 413),
   })
-  api.post("/paper/import", upload, async (c) => {
+  api.post("/paper/import", uploads, upload, async (c) => {
     const userId = await deps.identify(c.req.raw)
     if (!userId) return c.json({ code: "unauthenticated" }, 401)
     const form = await c.req.parseBody().catch(() => null)

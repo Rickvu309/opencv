@@ -6,7 +6,7 @@ import { cx } from "../../ui/cx.ts"
 import { postJson, rememberLogin, sendCode, startSession } from "../../lib/session.ts"
 import { AuthTitle, ErrorRow } from "./layout.tsx"
 
-type Phase = "typing" | "verifying" | "wrong" | "other_browser"
+type Phase = "typing" | "verifying" | "wrong" | "other_browser" | "too_fast"
 
 export type CodeProps = {
   email: string
@@ -107,7 +107,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
     // The field empties so the next digit or paste starts a fresh code; the tried digits stay drawn.
     setTried(code)
     setValue("")
-    setPhase(body.code === "other_browser" ? "other_browser" : "wrong")
+    setPhase(body.code === "other_browser" || body.code === "too_fast" ? body.code : "wrong")
   }
 
   async function resend() {
@@ -123,7 +123,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
     }
   }
 
-  const failed = phase === "wrong" || phase === "other_browser"
+  const failed = phase === "wrong" || phase === "other_browser" || phase === "too_fast"
   const openEmail = (
     <Button
       variant="outline"
@@ -192,7 +192,9 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
             <CircleAlert aria-hidden className="size-4 shrink-0" />
             {phase === "wrong"
               ? "That code is wrong or expired."
-              : "This code was sent to another browser. Send a new code here."}
+              : phase === "too_fast"
+                ? "Too many tries from this network. Wait a few minutes, then try again."
+                : "This code was sent to another browser. Send a new code here."}
           </ErrorRow>
           <div className="mt-5 flex flex-col gap-2">
             <Button

@@ -13,6 +13,7 @@ import { findByKey } from "../jobs.ts"
 import { SITES, parseJobLink } from "./canonical.ts"
 import { CAPTURE_MAX_TOKENS, CAPTURE_MODEL, extractJobFields } from "./extract.ts"
 import { type Fetched, guardedFetch } from "./fetch.ts"
+import { CAPTURE_RATE, slidingWindow } from "../../rate-limit.ts"
 import { htmlToText, readJobPosting } from "./jsonld.ts"
 
 /** What `POST /api/apply/capture` takes: a link, pasted text, or both. */
@@ -151,25 +152,9 @@ async function fromText(
   return { status: "filled", link, source: "model", fields: call.value }
 }
 
-/** Captures per person in a window. Each can cost a model call. */
-const RATE = { max: 30, windowMs: 10 * 60_000 }
-
-function rateLimiter() {
-  const seen = new Map<UserId, number[]>()
-  return (userId: UserId, now: number): number | null => {
-    const recent = (seen.get(userId) ?? []).filter((t) => now - t < RATE.windowMs)
-    if (recent.length >= RATE.max) {
-      seen.set(userId, recent)
-      return (recent[0] ?? now) + RATE.windowMs
-    }
-    seen.set(userId, [...recent, now])
-    return null
-  }
-}
-
 export function captureRoutes(deps: ApiDeps & { readonly model: ModelClient }): Hono {
   const api = new Hono()
-  const limited = rateLimiter()
+  const limited = slidingWindow(CAPTURE_RATE)
   api.post(
     "/apply/capture",
     bodyLimit({ maxSize: 256 * 1024, onError: (c) => c.json({ code: "too_large" }, 413) }),
