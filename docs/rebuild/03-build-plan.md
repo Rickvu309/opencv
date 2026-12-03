@@ -1213,7 +1213,7 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Merge.**
 
-- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 92dae885b, patch-id 35c4b335 (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 84fd8b9d8, patch-id d39e2fa9 (~/tmp/oc18-verify2-report.md, ~/tmp/oc18-verify3-report.md).
 - [x] Bugbot triage done. **Evidence:** no bot or review comments on #2357 (2026-12-04).
 - [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-10-papers` a411770be, its current head.
 - [ ] The root appends OC-18 to the base-branch stack and the operator lands it bottom-up.
