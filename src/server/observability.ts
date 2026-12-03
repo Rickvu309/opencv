@@ -1,5 +1,4 @@
 import { createHash, randomUUID } from "node:crypto"
-import type { Hono } from "hono"
 import type { ModelClient, ModelUsage } from "./coach/anthropic.ts"
 
 /**
@@ -23,8 +22,6 @@ export type Observability = {
   track(userId: string, event: string, properties?: Readonly<Record<string, unknown>>): void
   /** Wraps a model client so each call sends its model, token counts and timing, never its text. */
   observeModel(model: ModelClient): ModelClient
-  /** PostHog's browser endpoints under our own origin, since PostHog has no Asia region. */
-  proxy(app: Hono): void
   flush(): Promise<void>
 }
 
@@ -188,19 +185,6 @@ export function createObservability(
           return turn
         },
       }
-    },
-    proxy(app) {
-      if (!env.POSTHOG_KEY) return
-      app.all("/ingest/*", async (c) => {
-        const url = new URL(c.req.url)
-        const upstream = `${posthogHost}${url.pathname.slice("/ingest".length)}${url.search}`
-        const res = await send(upstream, {
-          method: c.req.method,
-          headers: { "content-type": c.req.header("content-type") ?? "application/json" },
-          body: ["GET", "HEAD"].includes(c.req.method) ? undefined : await c.req.arrayBuffer(),
-        })
-        return new Response(res.body, { status: res.status, headers: res.headers })
-      })
     },
     async flush() {
       await Promise.all(pending)

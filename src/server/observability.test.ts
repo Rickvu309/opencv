@@ -59,6 +59,22 @@ describe("observability", () => {
     expect(received.length).toBe(before)
   })
 
+  it("forwards nothing from /ingest, since no browser SDK sends to PostHog", async () => {
+    const observability = createObservability({
+      POSTHOG_KEY: "phc_test",
+      POSTHOG_HOST: origin,
+      DEPLOY_ENV: "test",
+    })
+    const app = createApp({
+      web: { shell: async () => "", assets: (_c, next) => next() },
+      observability,
+    })
+    const before = received.length
+    expect((await app.request("/ingest/e/", { method: "POST", body: "{}" })).status).toBe(404)
+    await observability.flush()
+    expect(received.length).toBe(before)
+  })
+
   it("tracks a hashed person and scrubbed properties to PostHog", async () => {
     const observability = createObservability({
       POSTHOG_KEY: "phc_test",

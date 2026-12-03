@@ -76,7 +76,6 @@ export function createApp({
   if (api && model && coach) {
     app.route("/api", coachRoutes({ ...api, ...coach, model }, { devRoutes: seedRoutes }))
   }
-  observability?.proxy(app)
   if (seedRoutes) {
     // Lane 6 throws here to prove an error reaches Sentry with no email or name in it.
     app.post("/api/dev/throw", () => {
