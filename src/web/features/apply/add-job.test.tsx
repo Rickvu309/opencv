@@ -6,15 +6,18 @@ import { AddJob, type AddOutcome } from "./add-job.tsx"
 
 let captures: unknown[] = []
 let reply: unknown = { status: "needs_text", link: null, reason: "site_blocks_fetch" }
+let replyStatus = 200
 
 beforeEach(() => {
   captures = []
+  replyStatus = 200
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
       if (url === "/api/apply/capture") {
         captures.push(JSON.parse(init?.body as string))
         return new Response(JSON.stringify(reply), {
+          status: replyStatus,
           headers: { "content-type": "application/json" },
         })
       }
@@ -50,6 +53,23 @@ function setup(outcome: AddOutcome = { kind: "added" }) {
 const field = (name: string) => screen.getByLabelText(name) as HTMLInputElement
 
 describe("AddJob", () => {
+  test("a capture the Weekly limit stops says why and keeps what was typed", async () => {
+    reply = { code: "limit_reached", resetsAt: "2026-12-07T00:00:00.000Z", reached: false }
+    replyStatus = 429
+    setup()
+    fireEvent.change(field("Role"), { target: { value: "Brand intern" } })
+    fireEvent.paste(field("Job link"), {
+      clipboardData: { getData: () => "Kite Studio is hiring a Brand intern in Ho Chi Minh City." },
+    })
+    expect(
+      await screen.findByText(
+        /^Stopped because your Weekly limit is nearly used; it resets \w+day at /,
+      ),
+    ).toBeTruthy()
+    expect(field("Role").value).toBe("Brand intern")
+    expect(screen.getByRole("button", { name: /Add job/ })).toHaveProperty("disabled", false)
+  })
+
   test("opens with focus in Job link and role and company off autocomplete", () => {
     setup()
     expect(document.activeElement).toBe(field("Job link"))

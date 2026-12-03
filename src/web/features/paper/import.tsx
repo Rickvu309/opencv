@@ -3,7 +3,8 @@ import { CornerDownRight, FileUp } from "lucide-react"
 import { type ReactNode, useRef, useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
 import type { PaperId } from "../../../domain/paper/ids.ts"
-import { CV_IDEAS, IMPORT } from "../../i18n/coach.ts"
+import type { Instant } from "../../../domain/time.ts"
+import { CV_IDEAS, IMPORT, browserZone, limitStopLine } from "../../i18n/coach.ts"
 import { usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
 import { personFetch } from "../../lib/session.ts"
 import { useCommand } from "../../lib/use-command.ts"
@@ -55,7 +56,11 @@ export function CvIdeas({
     form.append("file", file)
     try {
       const res = await personFetch(me.id, "/api/paper/import", { method: "POST", body: form })
-      const body = (await res.json().catch(() => ({}))) as Partial<Imported> & { code?: string }
+      const body = (await res.json().catch(() => ({}))) as Partial<Imported> & {
+        code?: string
+        resetsAt?: Instant
+        reached?: boolean
+      }
       if (res.ok && body.paperId) {
         setStep({
           kind: "review",
@@ -63,7 +68,11 @@ export function CvIdeas({
         })
         return
       }
-      toast((FAILURES[body.code ?? ""] ?? (() => IMPORT.failed))(file.name))
+      if (body.code === "limit_reached" && body.resetsAt) {
+        toast(limitStopLine(body.resetsAt, browserZone(), body.reached ?? false))
+      } else {
+        toast((FAILURES[body.code ?? ""] ?? (() => IMPORT.failed))(file.name))
+      }
     } catch {
       toast(IMPORT.failed)
     }

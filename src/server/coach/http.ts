@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
@@ -7,6 +8,7 @@ import { type StoredEvent, isFinished } from "../../domain/coach/events.ts"
 import { uuidV5 } from "../../domain/ids.ts"
 import { systemClock } from "../../domain/time.ts"
 import { usageLedger } from "../db/schema/coach.ts"
+import { userClock } from "../db/schema/core.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import { MAX_FILE_BYTES, fileChips, isMediaType, saveFile } from "./attachments.ts"
 import { decideProposal } from "./proposals.ts"
@@ -226,14 +228,35 @@ export function coachRoutes(
   })
 
   if (options.devRoutes) {
-    /** Lanes put a person at the Weekly limit by recording spend, never through a real model. */
+    /**
+     * Lanes put a person at the Weekly limit by recording spend, never through a real model.
+     * `holdMicros` adds a live hold, like a reply streaming in another tab.
+     */
     api.post("/dev/coach/usage", json, async (c) => {
       const userId = await deps.identify(c.req.raw)
       if (!userId) return unauthenticated(c)
       const body = z
-        .strictObject({ costMicros: z.number().int().positive() })
+        .strictObject({
+          costMicros: z.number().int().positive(),
+          holdMicros: z.number().int().positive().optional(),
+        })
         .safeParse(await c.req.json().catch(() => null))
       if (!body.success) return c.json({ code: "schema" }, 400)
+      if (body.data.holdMicros) {
+        const hold = {
+          [`dev:${crypto.randomUUID()}`]: {
+            micros: body.data.holdMicros,
+            until: new Date(Date.now() + 15 * 60_000).toISOString(),
+          },
+        }
+        await deps.db
+          .insert(userClock)
+          .values({ userId, limitHolds: hold })
+          .onConflictDoUpdate({
+            target: userClock.userId,
+            set: { limitHolds: sql`${userClock.limitHolds} || ${JSON.stringify(hold)}::jsonb` },
+          })
+      }
       await deps.db.insert(usageLedger).values({
         id: uuidV5(`dev_usage:${userId}:${crypto.randomUUID()}`),
         userId,

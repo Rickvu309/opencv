@@ -12,8 +12,9 @@ import { z } from "zod"
 import type { JobDraft } from "../../../domain/apply/commands/job-add.ts"
 import { StageId } from "../../../domain/apply/stages.ts"
 import { toNfc } from "../../../domain/text.ts"
-import { LocalDate, formatDayMonthYear, parseDayMonthYear } from "../../../domain/time.ts"
+import { Instant, LocalDate, formatDayMonthYear, parseDayMonthYear } from "../../../domain/time.ts"
 import { ADD_JOB, STAGE_LABELS } from "../../i18n/apply.ts"
+import { browserZone, limitStopLine } from "../../i18n/coach.ts"
 import { apiFetch } from "../../lib/session.ts"
 import { Button } from "../../ui/button.tsx"
 import { cx } from "../../ui/cx.ts"
@@ -43,6 +44,14 @@ const Capture = z.discriminatedUnion("status", [
 ])
 type Capture = z.infer<typeof Capture>
 
+/** A capture the Weekly limit stopped: 429 `limit_reached`. */
+const CaptureLimit = z.object({
+  code: z.literal("limit_reached"),
+  resetsAt: Instant,
+  reached: z.boolean().default(false),
+})
+type CaptureLimit = z.infer<typeof CaptureLimit>
+
 /** How the board answers Add job. */
 export type AddOutcome =
   | { readonly kind: "added" }
@@ -62,13 +71,17 @@ const looksLikeLink = (text: string) => {
   )
 }
 
-async function requestCapture(body: { link?: string; text?: string }): Promise<Capture | null> {
+async function requestCapture(body: {
+  link?: string
+  text?: string
+}): Promise<Capture | CaptureLimit | null> {
   try {
     const res = await apiFetch("/api/apply/capture", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ captureId: crypto.randomUUID(), ...body }),
     })
+    if (res.status === 429) return CaptureLimit.safeParse(await res.json()).data ?? null
     if (!res.ok) return null
     const parsed = Capture.safeParse(await res.json())
     return parsed.success ? parsed.data : null
@@ -138,6 +151,7 @@ function AddJobForm({
   const [deadlineBad, setDeadlineBad] = useState(false)
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [limitLine, setLimitLine] = useState<string | null>(null)
   const latest = useRef(0)
   const captured = useRef<string | null>(null)
 
@@ -160,8 +174,15 @@ function AddJobForm({
     captured.current = key
     const run = ++latest.current
     setReading("reading")
+    setLimitLine(null)
     const res = await requestCapture(body)
     if (run !== latest.current) return
+    if (res && "code" in res) {
+      // The fields stay as they are, so the person can still type the job in.
+      setLimitLine(limitStopLine(res.resetsAt, browserZone(), res.reached))
+      setReading("read")
+      return
+    }
     if (!res) {
       setReading(body.text ? "read" : "needs_text")
       if (!body.text) setText((t) => t ?? "")
@@ -336,6 +357,12 @@ function AddJobForm({
             ? ADD_JOB.needsText
             : ""}
       </p>
+
+      {limitLine && (
+        <p role="status" className="mt-2 text-13 text-ink-secondary">
+          {limitLine}
+        </p>
+      )}
 
       {duplicate && (
         <DuplicateNotice job={duplicate} onOpen={() => onOpenJob(duplicate.id, duplicate.stage)} />
