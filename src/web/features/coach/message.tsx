@@ -104,6 +104,7 @@ export function RunReply({
   runId,
   decisions = {},
   changed = false,
+  undone = false,
   paperId,
   startedAt,
   children,
@@ -114,6 +115,8 @@ export function RunReply({
   decisions?: Readonly<Record<string, ProposalStatus>>
   /** The Run wrote something, so "Undo changes" shows even with no Paper card. */
   changed?: boolean
+  /** "Undo changes" already reverted everything the Run wrote. */
+  undone?: boolean
   /** The Paper open beside the chat: its own card would only point back at it. */
   paperId?: string
   startedAt: Instant
@@ -125,6 +128,7 @@ export function RunReply({
   const stepsId = useId()
   const waiting = working && !view.text && !view.question
   const [approved, setApproved] = useState(false)
+  const [undoneHere, setUndoneHere] = useState(false)
   const undoable = view.artifacts.length > 0 || changed || approved
 
   const copy = async () => {
@@ -167,6 +171,7 @@ export function RunReply({
           key={p.proposalId}
           proposal={p}
           status={decisions[p.proposalId] ?? "open"}
+          closed={undoneHere}
           onDecided={(status) => status === "approved" && setApproved(true)}
         />
       ))}
@@ -179,7 +184,9 @@ export function RunReply({
               onClick={() => void copy()}
             />
           )}
-          {undoable && runId && <UndoChanges runId={runId} />}
+          {undoable && runId && (
+            <UndoChanges runId={runId} undone={undone} onUndone={() => setUndoneHere(true)} />
+          )}
         </div>
       )}
       {children}

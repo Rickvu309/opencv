@@ -12,6 +12,7 @@ const DECIDED: Record<Exclude<ProposalStatus, "open">, string> = {
   approved: COACH.proposalApproved,
   denied: COACH.proposalDenied,
   stale: COACH.proposalStale,
+  expired: COACH.proposalExpired,
 }
 
 /**
@@ -21,13 +22,17 @@ const DECIDED: Record<Exclude<ProposalStatus, "open">, string> = {
 export function ProposalCard({
   proposal,
   status: stored,
+  closed = false,
   onDecided,
 }: {
   proposal: Proposal
   status: ProposalStatus
+  /** The person undid this run's changes here, so a waiting card closes without a reload. */
+  closed?: boolean
   onDecided?: (status: ProposalStatus) => void
 }) {
-  const [status, setStatus] = useState(stored)
+  const [decided, setStatus] = useState(stored)
+  const status = closed && decided === "open" ? "expired" : decided
   const [busy, setBusy] = useState(false)
   const decide = async (decision: "approve" | "deny") => {
     setBusy(true)

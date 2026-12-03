@@ -33,6 +33,7 @@ export const COACH = {
   proposalApproved: "Approved. The job moved.",
   proposalDenied: "Denied. Nothing changed.",
   proposalStale: "This job changed since. Ask Coach again.",
+  proposalExpired: "Closed because you undid this run's changes.",
   proposalFailed: "Couldn't reach Coach. Try again.",
   keep: "Keep",
   undo: "Undo",
@@ -222,7 +223,9 @@ export function backLine(resetsAt: Instant, zone: Zone): string {
 
 /** After "Undo changes": how many came back and how many were already kept. */
 export function undoneLine(undone: number, kept: number): string {
-  const base = undone === 1 ? "Undid 1 change." : `Undid ${undone} changes.`
+  if (undone === 0 && kept === 0) return "Nothing left to undo."
+  const base =
+    undone === 0 ? "Nothing undone." : undone === 1 ? "Undid 1 change." : `Undid ${undone} changes.`
   if (kept === 0) return base
   return `${base} ${kept === 1 ? "1 was" : `${kept} were`} already kept or undone.`
 }

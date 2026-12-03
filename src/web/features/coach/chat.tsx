@@ -221,6 +221,7 @@ export function ChatThread({
                     runId={item.run?.id}
                     decisions={item.run?.decisions}
                     changed={item.run?.changed}
+                    undone={item.run?.undone}
                     paperId={paper?.id}
                     startedAt={item.message.createdAt}
                   >

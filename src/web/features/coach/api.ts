@@ -38,6 +38,7 @@ export type ChatRun = {
   readonly view: RunView
   readonly decisions: Readonly<Record<string, ProposalStatus>>
   readonly changed: boolean
+  readonly undone: boolean
 }
 
 export type ChatItem = { readonly message: ChatMessage; readonly run: ChatRun | null }
@@ -233,7 +234,10 @@ export async function resolveChanges(paperId: string, body: ResolveBody): Promis
   return res.ok
 }
 
-/** Approve or Deny of a Proposal. `stale` means the job changed since the Coach read it. */
+/**
+ * Approve or Deny of a Proposal. `stale` means the job changed since the Coach read it, and
+ * `expired` that the person undid the run it belongs to.
+ */
 export async function decideProposal(
   proposalId: string,
   decision: "approve" | "deny",
