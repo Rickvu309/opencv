@@ -220,7 +220,7 @@ describe("mock OIDC", () => {
   })
 })
 
-describe("the code endpoints of Better Auth", () => {
+describe("the routes of Better Auth", () => {
   it("are closed, so no code skips the browser binding", async () => {
     const person = browser()
     const send = await person.post("/api/auth/email-otp/send-verification-otp", {
@@ -230,5 +230,63 @@ describe("the code endpoints of Better Auth", () => {
     expect(send.status).toBe(404)
     const verify = await person.post("/api/auth/sign-in/email-otp", { email: "a@b.c", otp: "1" })
     expect(verify.status).toBe(404)
+  })
+
+  it("are closed unless the product uses them, so none of them sends mail", async () => {
+    const email = newEmail()
+    const person = browser()
+    await person.post("/api/login/code", { email })
+    await person.post("/api/login/verify", { email, code: lastCode(email) })
+    const sent = mailer.outbox!.length
+
+    const unused = [
+      ["POST", "/forget-password/email-otp", { email }],
+      ["POST", "/email-otp/request-password-reset", { email }],
+      ["POST", "/email-otp/request-email-change", { newEmail: newEmail() }],
+      ["POST", "/email-otp/check-verification-otp", { email, type: "sign-in", otp: "1" }],
+      ["POST", "/request-password-reset", { email }],
+      ["POST", "/send-verification-email", { email }],
+      ["POST", "/change-email", { newEmail: newEmail() }],
+      ["POST", "/sign-up/email", { email: newEmail(), password: "a-long-password", name: "x" }],
+      ["POST", "/sign-in/email", { email, password: "a-long-password" }],
+      ["GET", "/get-session", null],
+      ["GET", "/list-accounts", null],
+      ["POST", "/delete-user", {}],
+      ["POST", "/sign-in/social/", { provider: "mock-google" }],
+      ["POST", "/Sign-Out", {}],
+      ["GET", "/callback/..%2Fforget-password", null],
+    ] as const
+    for (const [method, path, body] of unused) {
+      const res =
+        method === "GET"
+          ? await person.request(`/api/auth${path}`)
+          : await person.post(`/api/auth${path}`, body)
+      expect({ method, path, status: res.status }).toEqual({ method, path, status: 404 })
+    }
+    expect(mailer.outbox!.length).toBe(sent)
+    expect((await person.request("/api/me")).status).toBe(200)
+  })
+
+  it("send no code mail when called around /api/login", async () => {
+    const email = newEmail()
+    const person = browser()
+    await person.post("/api/login/code", { email })
+    await person.post("/api/login/verify", { email, code: lastCode(email) })
+    const sent = mailer.outbox!.length
+
+    const api = auth.better.api
+    await api.forgetPasswordEmailOTP({ body: { email } }).catch(() => null)
+    await api.requestPasswordResetEmailOTP({ body: { email } }).catch(() => null)
+    await api.sendVerificationOTP({ body: { email, type: "sign-in" } }).catch(() => null)
+    expect(mailer.outbox!.length).toBe(sent)
+  })
+
+  it("still logs out", async () => {
+    const email = newEmail()
+    const person = browser()
+    await person.post("/api/login/code", { email })
+    await person.post("/api/login/verify", { email, code: lastCode(email) })
+    expect((await person.post("/api/auth/sign-out", {})).status).toBe(200)
+    expect((await person.request("/api/me")).status).toBe(401)
   })
 })

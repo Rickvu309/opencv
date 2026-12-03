@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks"
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
@@ -31,6 +32,18 @@ const BROWSER_COOKIE = "opencv.login_browser"
 const DEV_SECRET = "opencv-local-dev-secret-not-for-production-use"
 const GOOGLE_PROVIDERS = ["google", MOCK_PROVIDER_ID]
 
+/** The Better Auth routes the product calls. Every other one answers 404. */
+const BETTER_AUTH_ROUTES: ReadonlyArray<readonly [method: string, path: RegExp]> = [
+  ["POST", /^\/sign-in\/social$/],
+  ["GET", /^\/callback\/[a-z0-9-]+$/],
+  ["POST", /^\/callback\/[a-z0-9-]+$/],
+  ["GET", /^\/error$/],
+  ["POST", /^\/sign-out$/],
+]
+
+/** Holds the address /api/login/code cleared, so no other caller can make Better Auth send mail. */
+const clearedSend = new AsyncLocalStorage<string>()
+
 export type AuthConfig = {
   db: Db
   mailer: Mailer
@@ -57,7 +70,12 @@ function makeBetterAuth(config: AuthConfig, secret: string) {
       otpLength: 6,
       expiresIn: CODE_TTL_S,
       allowedAttempts: CODE_ATTEMPTS,
-      sendVerificationOTP: ({ email, otp }) => config.mailer.send(codeMail(email, otp)),
+      sendVerificationOTP: async ({ email, otp, type }) => {
+        if (type !== "sign-in" || clearedSend.getStore() !== email) {
+          throw new Error("code mail goes only through /api/login/code")
+        }
+        await config.mailer.send(codeMail(email, otp))
+      },
     }),
     ...(config.mockOidc
       ? [
@@ -96,6 +114,7 @@ function makeBetterAuth(config: AuthConfig, secret: string) {
     basePath: "/api/auth",
     secret,
     telemetry: { enabled: false },
+    // Only the routes in BETTER_AUTH_ROUTES reach Better Auth, and none of them sends mail.
     // Code sends carry our own per-address and per-IP limits in Postgres, shared by both replicas.
     rateLimit: { enabled: false },
     database: drizzleAdapter(config.db, {
@@ -272,10 +291,9 @@ export function createAuth(config: AuthConfig) {
 
   routes.all("/auth/*", async (c) => {
     // Codes go only through /api/login, which binds them to a browser and limits sends.
-    const path = c.req.path.slice("/api/auth".length)
-    if (path.startsWith("/email-otp/") || path === "/sign-in/email-otp") {
-      return c.json({ code: "not_found" }, 404)
-    }
+    const path = new URL(c.req.url).pathname.slice("/api/auth".length)
+    const allowed = BETTER_AUTH_ROUTES.some(([m, p]) => m === c.req.method && p.test(path))
+    if (!allowed) return c.json({ code: "not_found" }, 404)
     return better.handler(c.req.raw)
   })
 
@@ -306,7 +324,9 @@ export function createAuth(config: AuthConfig) {
     if (allowedAt) {
       return c.json({ code: "limit_reached", ...wait(allowedAt, at) }, 429)
     }
-    await better.api.sendVerificationOTP({ body: { email, type: "sign-in" } })
+    await clearedSend.run(email, () =>
+      better.api.sendVerificationOTP({ body: { email, type: "sign-in" } }),
+    )
     return c.json({
       email,
       ...wait(await nextAllowedAt(db, email, ip, at), at),
