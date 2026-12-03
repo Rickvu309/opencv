@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
 import { useId, useState } from "react"
 import { Button } from "../../ui/button.tsx"
@@ -25,8 +26,12 @@ export function Name({
     const res = await postJson("/api/me/name", { name }).catch(() => null)
     setSaving(false)
     if (res?.ok) return onDone(((await res.json()) as { name: string }).name)
-    const body = res ? ((await res.json().catch(() => ({}))) as { message?: string }) : {}
-    setProblem(body.message ?? "We couldn't save your name. Try again.")
+    // The server's schema message is English, so the screen says it in the person's language.
+    setProblem(
+      res?.status === 400
+        ? t`Enter your name, up to 80 characters.`
+        : t`We couldn't save your name. Try again.`,
+    )
   }
 
   return (

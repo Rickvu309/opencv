@@ -76,7 +76,7 @@ function ColorTool({
   current: string | null
   empty: boolean
 }) {
-  const label = mark === "color" ? "Text color" : "Highlight color"
+  const label = mark === "color" ? t`Text color` : t`Highlight color`
   const Icon = mark === "color" ? Baseline : Highlighter
   return (
     <Popover>

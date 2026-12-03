@@ -20,9 +20,9 @@ export function placeholderFor(node: Node, ancestors: readonly Node[]): string |
     case "sectionTitle":
       return t`Section title`
     case "entryTitle":
-      return section === "education" ? "School, degree" : "Role, company"
+      return section === "education" ? t`School, degree` : t`Role, company`
     case "entryDate":
-      return section === "education" ? "Years" : "Dates"
+      return section === "education" ? t`Years` : t`Dates`
     case "paragraph":
       if (inEntry && inList) return t`What you did, and what changed because of it`
       if (section === "skills" && !inEntry) return t`Tools, software and languages`

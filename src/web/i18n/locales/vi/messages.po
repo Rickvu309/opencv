@@ -8,6 +8,7 @@ msgstr ""
 "Language: vi\n"
 
 #: src/web/i18n/settings.ts
+#: src/web/lib/session.ts
 msgid "Enter an email address like name@example.com."
 msgstr "Nhập địa chỉ email, ví dụ name@example.com."
 
@@ -528,6 +529,10 @@ msgstr "Chọn một gợi ý, hoặc hỏi bất cứ điều gì bên dưới.
 msgid "Add job"
 msgstr "Thêm việc làm"
 
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Years"
+msgstr "Năm học"
+
 #: src/web/features/auth/code.tsx
 msgid "Verifying"
 msgstr "Đang kiểm tra"
@@ -561,6 +566,10 @@ msgstr "Bỏ"
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Print"
 msgstr "In"
+
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Highlight color"
+msgstr "Màu tô sáng"
 
 #: src/web/i18n/coach.ts
 msgid "PDF"
@@ -994,6 +1003,10 @@ msgstr "Không tìm thấy đoạn chat này. Có thể nó đã bị xóa."
 msgid "Copy a job link first, then paste it here."
 msgstr "Hãy sao chép liên kết việc làm trước, rồi dán vào đây."
 
+#: src/web/features/auth/name.tsx
+msgid "We couldn't save your name. Try again."
+msgstr "Chưa lưu được tên của bạn. Hãy thử lại."
+
 #: src/web/i18n/apply.ts
 msgid "Paste"
 msgstr "Dán"
@@ -1218,6 +1231,10 @@ msgstr "Tiêu đề 1"
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Numbered list"
 msgstr "Danh sách đánh số"
+
+#: src/web/features/paper/editor/toolbar.tsx
+msgid "Text color"
+msgstr "Màu chữ"
 
 #: src/web/features/apply/card-menu.tsx
 #: src/web/i18n/apply.ts
@@ -1483,6 +1500,10 @@ msgstr "Bạn đã làm gì, và nhờ đó điều gì thay đổi"
 msgid "Remove step"
 msgstr "Gỡ bước"
 
+#: src/web/features/auth/name.tsx
+msgid "Enter your name, up to 80 characters."
+msgstr "Nhập tên của bạn, tối đa 80 ký tự."
+
 #: src/web/i18n/coach.ts
 msgid "Ask Coach anything"
 msgstr "Hỏi Coach bất cứ điều gì"
@@ -1671,6 +1692,10 @@ msgstr "Tiêu đề 3"
 msgid "Setting up your space."
 msgstr "Đang thiết lập không gian của bạn."
 
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Role, company"
+msgstr "Vị trí, công ty"
+
 #: src/web/features/auth/layout.tsx
 msgid "By continuing, you agree to the "
 msgstr "Khi tiếp tục, bạn đồng ý với "
@@ -1737,6 +1762,10 @@ msgstr "So sánh hai offer"
 #: src/web/shell/sidebar.tsx
 msgid "Settings"
 msgstr "Cài đặt"
+
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Dates"
+msgstr "Thời gian"
 
 #: src/web/i18n/coach.ts
 msgid "More ideas"
@@ -1938,6 +1967,10 @@ msgstr "Văn bản"
 #: src/web/features/auth/name.tsx
 msgid "Continue"
 msgstr "Tiếp tục"
+
+#: src/web/features/paper/editor/placeholders.ts
+msgid "School, degree"
+msgstr "Trường, bằng cấp"
 
 #: src/web/i18n/apply.ts
 msgid "Activity"

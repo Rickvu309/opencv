@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useSyncExternalStore } from "react"
 
 export type Me = {
@@ -277,5 +278,5 @@ export async function sendCode(email: string): Promise<SendResult> {
   const body = (await res.json()) as { waitMs?: number; code?: string; message?: string }
   if (res.ok) return { ok: true, waitMs: body.waitMs ?? 0 }
   if (res.status === 429) return { ok: false, code: "limit_reached", waitMs: body.waitMs ?? 0 }
-  return { ok: false, code: "schema", message: body.message ?? "Enter an email address." }
+  return { ok: false, code: "schema", message: t`Enter an email address like name@example.com.` }
 }

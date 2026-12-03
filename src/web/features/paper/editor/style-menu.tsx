@@ -41,7 +41,7 @@ export function StyleMenu({ editor, current }: { editor: Editor; current: Paragr
       <MenuTrigger
         aria-label={t`Text style`}
         onMouseDown={(e) => e.preventDefault()}
-        className="inline-flex h-8 w-[118px] shrink-0 items-center justify-between rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
+        className="inline-flex h-8 min-w-[118px] shrink-0 items-center justify-between gap-1 whitespace-nowrap rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
       >
         {STYLE_LABELS[current ?? "normal"]}
         <ChevronDown size={14} aria-hidden className="text-ink-secondary" />
