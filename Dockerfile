@@ -4,7 +4,6 @@
 # PDF printing needs. The full Playwright image also ships Firefox and WebKit
 # and pushes the image past the 1.6 GB budget.
 ARG UBUNTU_IMAGE=ubuntu:noble
-ARG PLAYWRIGHT_VERSION=1.65.1
 
 FROM ${UBUNTU_IMAGE} AS node-dist
 ARG NODE_VERSION=26.13.1
@@ -47,11 +46,13 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --prod
 
 FROM node
-ARG PLAYWRIGHT_VERSION
 ARG DEBIAN_FRONTEND=noninteractive
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+# The Chromium build follows the `playwright` dependency, so the PDF worker and its browser never drift.
+COPY package.json /tmp/package.json
 RUN set -eux; \
-    npx --yes "playwright@${PLAYWRIGHT_VERSION}" install --with-deps --only-shell chromium; \
+    version="$(node -p 'require("/tmp/package.json").dependencies.playwright')"; \
+    npx --yes "playwright@${version}" install --with-deps --only-shell chromium; \
     rm -rf /var/lib/apt/lists/* /root/.npm /root/.cache /tmp/*; \
     useradd --create-home --uid 10001 --shell /usr/sbin/nologin app
 WORKDIR /app
@@ -64,6 +65,9 @@ COPY --chown=app:app src/domain ./src/domain
 COPY --chown=app:app src/server ./src/server
 COPY --chown=app:app tests/fixtures/coach ./tests/fixtures/coach
 RUN mkdir -p /app/.data && chown app:app /app/.data
+# The print HTML lays out with the editor's own template CSS and fonts.
+COPY --chown=app:app src/web/features/paper/templates ./src/web/features/paper/templates
+COPY --chown=app:app src/web/ui/fonts ./src/web/ui/fonts
 USER app
 EXPOSE 8080
 HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=10 \

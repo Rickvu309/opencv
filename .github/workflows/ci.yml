@@ -29,7 +29,11 @@ jobs:
           - check: domain
             run: pnpm typecheck:domain
           - check: vitest
-            run: pnpm test
+            # The PDF tests render in Playwright's Chromium and read the files back with poppler.
+            run: >-
+              pnpm exec playwright install --with-deps --only-shell chromium &&
+              sudo apt-get install -y --no-install-recommends poppler-utils &&
+              pnpm test
           - check: build
             run: pnpm build
     steps:
