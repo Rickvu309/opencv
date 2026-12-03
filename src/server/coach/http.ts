@@ -149,11 +149,15 @@ export function coachRoutes(
     })
   })
 
-  api.post("/coach/files", async (c) => {
+  // Counts streamed bytes too, so a chunked body without Content-Length stops at the cap.
+  const upload = bodyLimit({
+    maxSize: MAX_FILE_BYTES + 64 * 1024,
+    onError: (c) => c.json({ code: "too_large" }, 413),
+  })
+
+  api.post("/coach/files", upload, async (c) => {
     const userId = await deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
-    const length = Number(c.req.header("content-length") ?? 0)
-    if (length > MAX_FILE_BYTES + 64 * 1024) return c.json({ code: "too_large" }, 413)
     const form = await c.req.parseBody().catch(() => null)
     const file = form?.file
     if (!(file instanceof File)) return c.json({ code: "schema" }, 400)

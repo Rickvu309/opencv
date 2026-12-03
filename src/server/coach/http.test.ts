@@ -1,12 +1,13 @@
 import { mkdtempSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { Hono } from "hono"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { StoredEvent } from "../../domain/coach/events.ts"
 import { UserId } from "../../domain/ids.ts"
 import { type Database, openDatabase } from "../db/client.ts"
 import { type PulseHub, startPulseHub } from "../pulse.ts"
-import { diskStore } from "./attachments.ts"
+import { MAX_FILE_BYTES, diskStore } from "./attachments.ts"
 import { fakeClient } from "./fake.ts"
 import { coachRoutes } from "./http.ts"
 import { buildCatalog } from "./tools.ts"
@@ -92,5 +93,57 @@ describe("Coach HTTP", () => {
     })
     expect(res.status).toBe(429)
     expect(await res.json()).toMatchObject({ kind: "limit_reached" })
+  })
+
+  it("keeps /health under 100 ms while it reads the pages of a crafted PDF", async () => {
+    const server = new Hono().get("/health", (c) => c.text("ok")).route("/", app())
+    const form = new FormData()
+    const crafted = `%PDF-1.4\n${"/Type /Pages ".repeat(31_507)}`
+    form.set("file", new File([crafted], "crafted.pdf", { type: "application/pdf" }))
+    let done = false
+    const upload = Promise.resolve(server.request("/coach/files", { method: "POST", body: form }))
+    void upload.finally(() => {
+      done = true
+    })
+    // Each check is due 10 ms after the last answer, so a stalled event loop shows as lateness.
+    const health: number[] = []
+    while (!done) {
+      const due = performance.now() + 10
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      expect((await server.request("/health")).status).toBe(200)
+      health.push(performance.now() - due)
+    }
+    const res = await upload
+    expect(res.status).toBe(200)
+    expect(await res.json()).toMatchObject({ mediaType: "application/pdf", pages: null })
+    expect(Math.max(...health)).toBeLessThan(100)
+  })
+
+  it("refuses a 150 MB chunked upload with 413 once it passes the limit", async () => {
+    const total = 150 * 1024 * 1024
+    const chunk = new Uint8Array(64 * 1024).fill(97)
+    const head = new TextEncoder().encode(
+      '--b\r\nContent-Disposition: form-data; name="file"; filename="big.pdf"\r\nContent-Type: application/pdf\r\n\r\n',
+    )
+    let pulled = 0
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (pulled >= total) return controller.close()
+        const next = pulled === 0 ? head : chunk
+        pulled += next.byteLength
+        controller.enqueue(next)
+      },
+    })
+    const rss = process.memoryUsage().rss
+    const res = await app().request("/coach/files", {
+      method: "POST",
+      headers: { "content-type": "multipart/form-data; boundary=b" },
+      body,
+      duplex: "half",
+    } as RequestInit)
+    expect(res.status).toBe(413)
+    expect(await res.json()).toEqual({ code: "too_large" })
+    expect(pulled).toBeLessThan(MAX_FILE_BYTES + 64 * 1024 + 2 * chunk.byteLength)
+    expect(process.memoryUsage().rss - rss).toBeLessThan(50 * 1024 * 1024)
   })
 })
