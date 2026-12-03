@@ -11,10 +11,14 @@ test("the shell opens on the start page, follows the sidebar and keeps its place
   await logIn(api, `shell-${randomUUID()}@example.test`)
   await api.post("/api/me/name", { headers, data: { name: "Linh Nguyen" } })
   await api.post("/api/me/setup", { headers, data: {} })
-  const favorite = { kind: "paper", targetId: randomUUID(), title: "Junior Marketing CV", on: true }
+  const created = await api.post("/api/commands/paper.create", {
+    headers,
+    data: { commandId: randomUUID(), input: { kind: "cv", title: "Junior Marketing CV" } },
+  })
+  const { paperId } = ((await created.json()) as { result: { paperId: string } }).result
   const toggled = await api.post("/api/commands/favorite.toggle", {
     headers,
-    data: { commandId: randomUUID(), input: favorite },
+    data: { commandId: randomUUID(), input: { kind: "paper", targetId: paperId, on: true } },
   })
   expect(toggled.status()).toBe(200)
 

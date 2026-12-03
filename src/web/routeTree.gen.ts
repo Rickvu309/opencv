@@ -15,9 +15,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AppApplyRouteImport } from './routes/_app/apply'
 import { Route as AppCoachRouteImport } from './routes/_app/coach'
-import { Route as AppPaperRouteImport } from './routes/_app/paper'
 import { Route as DevKitRouteImport } from './routes/dev.kit'
 import { Route as LoginCodeRouteImport } from './routes/login.code'
+import { Route as AppPaperIndexRouteImport } from './routes/_app/paper.index'
+import { Route as AppPaperIdRouteImport } from './routes/_app/paper.$id'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings.index'
 import { Route as AppSettingsSectionRouteImport } from './routes/_app/settings.$section'
 
@@ -50,11 +51,6 @@ const AppCoachRoute = AppCoachRouteImport.update({
   path: '/coach',
   getParentRoute: () => AppRoute,
 } as any)
-const AppPaperRoute = AppPaperRouteImport.update({
-  id: '/paper',
-  path: '/paper',
-  getParentRoute: () => AppRoute,
-} as any)
 const DevKitRoute = DevKitRouteImport.update({
   id: '/dev/kit',
   path: '/dev/kit',
@@ -64,6 +60,16 @@ const LoginCodeRoute = LoginCodeRouteImport.update({
   id: '/code',
   path: '/code',
   getParentRoute: () => LoginRoute,
+} as any)
+const AppPaperIndexRoute = AppPaperIndexRouteImport.update({
+  id: '/paper/',
+  path: '/paper/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPaperIdRoute = AppPaperIdRouteImport.update({
+  id: '/paper/$id',
+  path: '/paper/$id',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   id: '/settings/',
@@ -82,10 +88,11 @@ export interface FileRoutesByFullPath {
   '/welcome': typeof WelcomeRoute
   '/apply': typeof AppApplyRoute
   '/coach': typeof AppCoachRoute
-  '/paper': typeof AppPaperRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/paper/$id': typeof AppPaperIdRoute
   '/settings/$section': typeof AppSettingsSectionRoute
+  '/paper/': typeof AppPaperIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -94,10 +101,11 @@ export interface FileRoutesByTo {
   '/welcome': typeof WelcomeRoute
   '/apply': typeof AppApplyRoute
   '/coach': typeof AppCoachRoute
-  '/paper': typeof AppPaperRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/paper/$id': typeof AppPaperIdRoute
   '/settings/$section': typeof AppSettingsSectionRoute
+  '/paper': typeof AppPaperIndexRoute
   '/settings': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesById {
@@ -108,10 +116,11 @@ export interface FileRoutesById {
   '/welcome': typeof WelcomeRoute
   '/_app/apply': typeof AppApplyRoute
   '/_app/coach': typeof AppCoachRoute
-  '/_app/paper': typeof AppPaperRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/_app/paper/$id': typeof AppPaperIdRoute
   '/_app/settings/$section': typeof AppSettingsSectionRoute
+  '/_app/paper/': typeof AppPaperIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRouteTypes {
@@ -122,10 +131,11 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/apply'
     | '/coach'
-    | '/paper'
     | '/dev/kit'
     | '/login/code'
+    | '/paper/$id'
     | '/settings/$section'
+    | '/paper/'
     | '/settings/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -134,10 +144,11 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/apply'
     | '/coach'
-    | '/paper'
     | '/dev/kit'
     | '/login/code'
+    | '/paper/$id'
     | '/settings/$section'
+    | '/paper'
     | '/settings'
   id:
     | '__root__'
@@ -147,10 +158,11 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/_app/apply'
     | '/_app/coach'
-    | '/_app/paper'
     | '/dev/kit'
     | '/login/code'
+    | '/_app/paper/$id'
     | '/_app/settings/$section'
+    | '/_app/paper/'
     | '/_app/settings/'
   fileRoutesById: FileRoutesById
 }
@@ -206,13 +218,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCoachRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/paper': {
-      id: '/_app/paper'
-      path: '/paper'
-      fullPath: '/paper'
-      preLoaderRoute: typeof AppPaperRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/dev/kit': {
       id: '/dev/kit'
       path: '/dev/kit'
@@ -226,6 +231,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/login/code'
       preLoaderRoute: typeof LoginCodeRouteImport
       parentRoute: typeof LoginRoute
+    }
+    '/_app/paper/': {
+      id: '/_app/paper/'
+      path: '/paper'
+      fullPath: '/paper/'
+      preLoaderRoute: typeof AppPaperIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/paper/$id': {
+      id: '/_app/paper/$id'
+      path: '/paper/$id'
+      fullPath: '/paper/$id'
+      preLoaderRoute: typeof AppPaperIdRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/settings/': {
       id: '/_app/settings/'
@@ -247,16 +266,18 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppApplyRoute: typeof AppApplyRoute
   AppCoachRoute: typeof AppCoachRoute
-  AppPaperRoute: typeof AppPaperRoute
+  AppPaperIdRoute: typeof AppPaperIdRoute
   AppSettingsSectionRoute: typeof AppSettingsSectionRoute
+  AppPaperIndexRoute: typeof AppPaperIndexRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppApplyRoute: AppApplyRoute,
   AppCoachRoute: AppCoachRoute,
-  AppPaperRoute: AppPaperRoute,
+  AppPaperIdRoute: AppPaperIdRoute,
   AppSettingsSectionRoute: AppSettingsSectionRoute,
+  AppPaperIndexRoute: AppPaperIndexRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
 }
 

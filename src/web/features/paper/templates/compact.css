@@ -1,0 +1,24 @@
+/* Compact: a smaller name and tighter lines, for a full page of experience. */
+.paper-sheet[data-template="compact"] {
+  line-height: 1.48;
+}
+.paper-sheet[data-template="compact"] .p-name {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.paper-sheet[data-template="compact"] .p-contact {
+  margin-top: 2px;
+  font-size: 12px;
+}
+.paper-sheet[data-template="compact"] .p-section {
+  margin-top: calc(14px * var(--paper-gap));
+}
+.paper-sheet[data-template="compact"] .p-section-title {
+  padding-bottom: 2px;
+  border-bottom: 1px solid #dcdce0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
