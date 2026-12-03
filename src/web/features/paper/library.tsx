@@ -9,6 +9,7 @@ import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { Button } from "../../ui/button.tsx"
 import { toast } from "../../ui/toast.tsx"
 import { DeletePaperDialog } from "./delete-dialog.tsx"
+import { downloadPaper } from "./download.ts"
 import { type CardActions, NewPaperTile, PaperCard, type PaperCardView } from "./paper-card.tsx"
 import { NoResults, PaperSearch, ResultCount, matchesSearch } from "./search.tsx"
 
@@ -90,6 +91,7 @@ export function PaperLibrary({
     },
     duplicate: (id) => void commands.duplicate(id),
     askDelete: setDeleting,
+    download: (card) => void downloadPaper(card.id, card.title, "pdf"),
   }
 
   const searching = text.trim() !== ""

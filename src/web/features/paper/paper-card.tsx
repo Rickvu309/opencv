@@ -76,6 +76,7 @@ export type CardActions = {
   rename: (id: string, title: string | null) => void
   duplicate: (id: string) => void
   askDelete: (card: PaperCardView) => void
+  download: (card: PaperCardView) => void
 }
 
 export function PaperCard({
@@ -122,7 +123,7 @@ export function PaperCard({
           <MenuItem icon={icon(Copy)} onClick={() => actions.duplicate(card.id)}>
             Duplicate
           </MenuItem>
-          <MenuItem icon={icon(Download)} disabled>
+          <MenuItem icon={icon(Download)} onClick={() => actions.download(card)}>
             Download PDF
           </MenuItem>
           <MenuSeparator />

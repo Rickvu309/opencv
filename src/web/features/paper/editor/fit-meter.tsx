@@ -1,27 +1,11 @@
 import { Plugin } from "@tiptap/pm/state"
 import type { EditorView } from "@tiptap/pm/view"
 import { useSyncExternalStore } from "react"
+import { type Fit, type FitVerdict, fitLabel, fitVerdict } from "../../../../domain/paper/fit.ts"
+import { type Design, SIZES } from "../../../../domain/paper/templates.ts"
 import { cx } from "../../../ui/cx.ts"
+import { type Command, designOf, setDesign } from "./commands.ts"
 import { whenIdle } from "./idle.ts"
-
-export type Fit =
-  | { readonly kind: "fits" }
-  | { readonly kind: "almost" }
-  | { readonly kind: "over"; readonly lines: number }
-
-/** "Almost full" means the content ends within one line of the bottom margin. */
-export function fitVerdict(contentPx: number, availablePx: number, linePx: number): Fit {
-  const over = contentPx - availablePx
-  if (over > 0.5) return { kind: "over", lines: Math.ceil(over / linePx) }
-  if (-over < linePx) return { kind: "almost" }
-  return { kind: "fits" }
-}
-
-export function fitLabel(fit: Fit): string {
-  if (fit.kind === "fits") return "Fits"
-  if (fit.kind === "almost") return "Almost full"
-  return fit.lines === 1 ? "1 line over" : `${fit.lines} lines over`
-}
 
 /**
  * The client's FitHint. The editable sits in the sheet's padding box, so its content height
@@ -44,16 +28,43 @@ function measure(view: EditorView): Fit | null {
   return fitVerdict(content, available, line)
 }
 
-/** Holds the verdict, so a new one re-renders the meter alone. */
+type Shown = { readonly fit: Fit; readonly source: "hint" | "server" }
+
+/**
+ * Holds what the meter shows: the server's FitVerdict for the current version once it arrives,
+ * else the client's FitHint. Any document change makes the server's verdict stale.
+ */
 export class FitStore {
-  private fit: Fit | null = null
+  private hint: Fit | null = null
+  private server: Fit | null = null
+  private shown: Shown | null = null
   private readonly listeners = new Set<() => void>()
 
-  get = (): Fit | null => this.fit
+  get = (): Shown | null => this.shown
 
   set(fit: Fit): void {
-    if (this.fit && fitLabel(this.fit) === fitLabel(fit)) return
-    this.fit = fit
+    this.hint = fit
+    this.show()
+  }
+
+  setServer(verdict: FitVerdict): void {
+    this.server = fitVerdict(verdict.contentPx, verdict.availablePx, verdict.linePx)
+    this.show()
+  }
+
+  stale(): void {
+    if (!this.server) return
+    this.server = null
+    this.show()
+  }
+
+  private show(): void {
+    const fit = this.server ?? this.hint
+    if (!fit) return
+    const source = this.server ? "server" : "hint"
+    if (this.shown && this.shown.source === source && fitLabel(this.shown.fit) === fitLabel(fit))
+      return
+    this.shown = { fit, source }
     for (const listener of this.listeners) listener()
   }
 
@@ -61,6 +72,59 @@ export class FitStore {
     this.listeners.add(listener)
     return () => this.listeners.delete(listener)
   }
+}
+
+const DENSITIES: readonly Design["density"][] = ["roomy", "normal", "compact"]
+const MARGINS: readonly Design["margins"][] = ["wide", "normal", "narrow"]
+
+/** Each tighter design in turn: density first, then margins, then size. */
+export function tighterDesigns(design: Design): Design[] {
+  const out: Design[] = []
+  let current = design
+  for (const density of DENSITIES.slice(DENSITIES.indexOf(design.density) + 1)) {
+    current = { ...current, density }
+    out.push(current)
+  }
+  for (const margins of MARGINS.slice(MARGINS.indexOf(design.margins) + 1)) {
+    current = { ...current, margins }
+    out.push(current)
+  }
+  for (const size of SIZES.slice(0, SIZES.indexOf(design.size)).reverse()) {
+    current = { ...current, size }
+    out.push(current)
+  }
+  return out
+}
+
+/**
+ * "Fit to one page": tries each tighter design on the sheet until the text fits, then applies
+ * the first that does (or the tightest) as one design step, so one Undo restores the page.
+ */
+export const fitToOnePage: Command = (state, dispatch, view) => {
+  const sheet = view?.dom.closest<HTMLElement>(".paper-sheet")
+  if (!view || !sheet) return false
+  const now = measure(view)
+  if (!now || now.kind !== "over") return false
+  const candidates = tighterDesigns(designOf(state.doc))
+  if (candidates.length === 0) return false
+  if (!dispatch) return true
+  const current = designOf(state.doc)
+  const tryOn = (design: Design) => {
+    sheet.dataset.density = design.density
+    sheet.dataset.margins = design.margins
+    sheet.dataset.size = String(design.size).replace(".", "-")
+  }
+  let chosen = candidates.at(-1) as Design
+  for (const design of candidates) {
+    tryOn(design)
+    const fit = measure(view)
+    if (fit && fit.kind !== "over") {
+      chosen = design
+      break
+    }
+  }
+  tryOn(current)
+  return setDesign(chosen)(state, dispatch)
 }
 
 /** Waits at most this long for an idle moment before measuring anyway. */
@@ -82,7 +146,9 @@ export function fitPlugin(store: FitStore): Plugin {
       document.fonts?.addEventListener("loadingdone", schedule)
       return {
         update: (_view, prev) => {
-          if (_view.state.doc !== prev.doc && !_view.composing) schedule()
+          if (_view.state.doc === prev.doc) return
+          store.stale()
+          if (!_view.composing) schedule()
         },
         destroy: () => {
           cancel?.()
@@ -95,11 +161,12 @@ export function fitPlugin(store: FitStore): Plugin {
 
 /** The bottom margin line and the verdict beside it. Red once text runs past the margin. */
 export function FitMeter({ store }: { store: FitStore }) {
-  const fit = useSyncExternalStore(store.subscribe, store.get)
-  if (!fit) return null
+  const shown = useSyncExternalStore(store.subscribe, store.get)
+  if (!shown) return null
+  const { fit, source } = shown
   const over = fit.kind === "over"
   return (
-    <div aria-hidden={false} className="paper-fit" data-over={over || undefined}>
+    <div className="paper-fit" data-over={over || undefined} data-source={source}>
       <span role="status" className={cx("paper-fit-label", over && "text-error")}>
         {fitLabel(fit)}
       </span>
