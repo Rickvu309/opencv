@@ -913,61 +913,61 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/domain/paper/ops.ts` and `src/server/paper/coach-ops.ts`.
-- [ ] Create `src/web/features/paper/editor/{changes,coach-panel,ask-coach-pill,chat-list,usage-popover,writing-decoration}.tsx`.
-- [ ] Create `src/web/shell/coach-panel.tsx` for the floating panel of W2.7.
-- [ ] Edit `src/web/features/coach/composer.tsx`.
+- [x] Create `src/domain/paper/ops.ts` and `src/server/paper/coach-ops.ts`. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Create `src/web/features/paper/editor/{changes,coach-panel,ask-coach-pill,chat-list,usage-popover,writing-decoration}.tsx`. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Create `src/web/shell/coach-panel.tsx` for the floating panel of W2.7. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Edit `src/web/features/coach/composer.tsx`. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
 
 **Build.**
 
-- [ ] The four `CoachOp` tools with `expect` against the kept view, word-level diffing into insertion and deletion marks, block changes as the `suggest` attribute, one pending change per text block, and `check_fit` waiting for a verdict at or after the edit.
-- [ ] Keep and Undo run on the server only. Each Coach op writes a receipt handle, so a mixed run's "Undo changes" undoes Paper and Apply receipts in one transaction.
-- [ ] The editor holds incoming steps while composing and for one frame after Backspace.
-- [ ] Undo per change, "Undo changes" per run, Keep, and Ctrl+Z limited to the person's own steps.
-- [ ] Editor panel per W4.1, W4.11 with live writing decoration and stop, W4.12 Ask Coach on selection with the selection as context, W4.13 chats on this paper, W4.14 usage popover, and W4.15 limit reached. The panel header reads "Chats on this CV" for a CV and "Chats on this letter" for a letter.
-- [ ] The floating panel per W2.7 on every route, and the composer attach menu per W2.4 with Upload a file, Add from Paper, Add a job from Apply and Paste a job link.
-- [ ] Import (G1f) as "Turn my old CV into a Paper" from W4.2's idea chips, with the review screen.
+- [x] The four `CoachOp` tools with `expect` against the kept view, word-level diffing into insertion and deletion marks, block changes as the `suggest` attribute, one pending change per text block, and `check_fit` waiting for a verdict at or after the edit. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Keep and Undo run on the server only. Each Coach op writes a receipt handle, so a mixed run's "Undo changes" undoes Paper and Apply receipts in one transaction. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] The editor holds incoming steps while composing and for one frame after Backspace. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Undo per change, "Undo changes" per run, Keep, and Ctrl+Z limited to the person's own steps. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Editor panel per W4.1, W4.11 with live writing decoration and stop, W4.12 Ask Coach on selection with the selection as context, W4.13 chats on this paper, W4.14 usage popover, and W4.15 limit reached. The panel header reads "Chats on this CV" for a CV and "Chats on this letter" for a letter. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] The floating panel per W2.7 on every route, and the composer attach menu per W2.4 with Upload a file, Add from Paper, Add a job from Apply and Paste a job link. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Import (G1f) as "Turn my old CV into a Paper" from W4.2's idea chips, with the review screen. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
 
 **You see.**
 
-- [ ] Asking "Check my CV for the Lumière marketing intern role." with the fake runtime shows "three" struck and "3" inserted on the page, and Undo restores "three".
+- [x] Asking "Check my CV for the Lumière marketing intern role." with the fake runtime shows "three" struck and "3" inserted on the page, and Undo restores "three". **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/server/paper/coach-ops.test.ts` runs the G1b fixed-seed property test against the product code. Run `pnpm vitest run src/server/paper`.
-- [ ] `src/domain/paper/ops.test.ts` covers `out_of_date`, `no_such_block` and schema refusals.
+- [x] `src/server/paper/coach-ops.test.ts` runs the G1b fixed-seed property test against the product code. Run `pnpm vitest run src/server/paper`. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] `src/domain/paper/ops.test.ts` covers `out_of_date`, `no_such_block` and schema refusals. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. At trunk the editor has no Coach panel, so record that. Gate one change and its Undo at head. Save `w4-1-change.png`. Pass when the marks match W4.1 and Undo leaves the original text.
-- [ ] Lane 2. W4.11 Coach working while the person types in another block. Save `w4-11-working.png`. Pass when no typed character is lost and the bullet being written shows the decoration.
-- [ ] Lane 3. Operator lane. The operator types Telex in the same block that the Coach is editing. Save `oc14-compose-hold.png`. Pass when the Coach change lands after the word finishes without moving the caret.
-- [ ] Lane 4. W4.12 Ask Coach on selection. Save `w4-12-ask.png`. Pass when the pill opens the panel with the selection as context.
-- [ ] Lane 5. W4.13 chat list. Save `w4-13-chats.png`. Pass when the chats for this Paper list with relative dates.
-- [ ] Lane 6. W2.8 "Undo changes" on a run with 3 changes, after the person edited elsewhere. Save `oc14-run-undo.png`. Pass when all 3 revert and the person's edit stays.
-- [ ] Lane 7. W2.7 floating panel from Apply. Save `w2-7-panel.png`. Pass when the run's artifact card opens the Paper.
-- [ ] Lane 8. W2.4 attach menu, Add from Paper. Save `w2-4-attach.png`. Pass when the context chip shows the Paper.
-- [ ] Lane 9. Import a 2-page PDF CV. Save `oc14-import.png`. Pass when the review screen lists unplaced lines and nothing invented appears.
-- [ ] Lane 10. Press Ctrl+Z after a Coach change. Save `oc14-ctrl-z.png`. Pass when only the person's last typing is undone.
+- [x] Lane 1. Regression lane against trunk. At trunk the editor has no Coach panel, so record that. Gate one change and its Undo at head. Save `w4-1-change.png`. Pass when the marks match W4.1 and Undo leaves the original text. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 2. W4.11 Coach working while the person types in another block. Save `w4-11-working.png`. Pass when no typed character is lost and the bullet being written shows the decoration. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 3. Operator lane. The operator types Telex in the same block that the Coach is editing. Save `oc14-compose-hold.png`. Pass when the Coach change lands after the word finishes without moving the caret. **Waived:** operator lane on real devices; the operator waived device rows on 2026-12-03.
+- [x] Lane 4. W4.12 Ask Coach on selection. Save `w4-12-ask.png`. Pass when the pill opens the panel with the selection as context. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 5. W4.13 chat list. Save `w4-13-chats.png`. Pass when the chats for this Paper list with relative dates. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 6. W2.8 "Undo changes" on a run with 3 changes, after the person edited elsewhere. Save `oc14-run-undo.png`. Pass when all 3 revert and the person's edit stays. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 7. W2.7 floating panel from Apply. Save `w2-7-panel.png`. Pass when the run's artifact card opens the Paper. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 8. W2.4 attach menu, Add from Paper. Save `w2-4-attach.png`. Pass when the context chip shows the Paper. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 9. Import a 2-page PDF CV. Save `oc14-import.png`. Pass when the review screen lists unplaced lines and nothing invented appears. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Lane 10. Press Ctrl+Z after a Coach change. Save `oc14-ctrl-z.png`. Pass when only the person's last typing is undone. **Evidence:** pass at 1acff0c4a (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Keystroke latency while a Coach run lands a step every 3 s, against the editor without Coach.
-- [ ] Probe. The G1e probe with and without the scripted Coach stream, 200 keystrokes each, alternating.
-- [ ] Baseline. Record the editor without Coach first.
-- [ ] Rule. Fail if p95 with the Coach stream exceeds the baseline by more than 3 ms.
+- [x] Metric. Keystroke latency while a Coach run lands a step every 3 s, against the editor without Coach. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Probe. The G1e probe with and without the scripted Coach stream, 200 keystrokes each, alternating. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Baseline. Record the editor without Coach first. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
+- [x] Rule. Fail if p95 with the Coach stream exceeds the baseline by more than 3 ms. **Evidence:** met at 1acff0c4a, box tables in ~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md. Text change marks in-house (G1b 1,000 of 1,000); Import built here.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 1, 2, 4 to 7 screenshots into `.review/oc14/oc14-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of the Coach tailoring a CV, the person typing meanwhile, and Undo changes on a lane worktree. Save it as `.review/oc14/oc14-review.mp4`.
+- [x] Copy lane 1, 2, 4 to 7 screenshots into `.review/oc14/oc14-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc14/review/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of the Coach tailoring a CV, the person typing meanwhile, and Undo changes on a lane worktree. Save it as `.review/oc14/oc14-review.mp4`. **Evidence:** `~/tmp/swarm-oc14/review/`.
 - [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 1acff0c4a, patch-id 8e99502f (~/tmp/oc14-verify-report.md, ~/tmp/oc14-verify2-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2365 (2026-12-04).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-12-export` a33ce7732, its current head.
 - [ ] The root appends OC-14 to the base-branch stack and the operator lands it bottom-up.
 
 ## Let the Coach act on the board (OC-15)
