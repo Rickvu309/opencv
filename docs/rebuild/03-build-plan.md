@@ -34,7 +34,7 @@ Board ids such as W5.13 refer to `research/design-spec.md`. Each lane screenshot
 ### Arm the program
 
 - [x] State the protocol and this plan to the operator, then stop. Start execution only on the operator's explicit go. **Evidence:** the operator's /goal message of 2026-11-29 is the go, and the root restated the goal before any code (trail.md, arm rows).
-- [ ] Read these from trunk at program start. Re-read them at every tick.
+- [x] Read these from trunk at program start. Re-read them at every tick. **Evidence:** every sub-box below is checked. On resume (2026-12-03) the root reread the plan, architecture, stack, glossary and autopilot-stack from the docs branch (trail resume row).
   - [x] `git show origin/main:docs/rebuild/03-build-plan.md` **Evidence:** read from docs/rebuild-plan, since trunk is an empty commit until the docs PR lands (trail.md arm row).
   - [x] `git show origin/main:docs/rebuild/02-architecture.md` **Evidence:** read from docs/rebuild-plan, same reason.
   - [x] `cat ~/.claude/skills/poteto-mode/playbooks/autopilot-stack.md` **Evidence:** read at program start, with autopilot-full.md.
@@ -42,7 +42,7 @@ Board ids such as W5.13 refer to `research/design-spec.md`. Each lane screenshot
   - [x] `agent-browser skills get core --full`, the browser control playbook for every live lane. **Evidence:** the root read the playbook's outline. Every live lane brief tells the lane to read it in full before driving the browser.
   - [x] `cat ~/.claude/skills/poteto-mode/playbooks/opening-a-pr.md` **Evidence:** read at program start.
   - [x] `cat ~/.claude/skills/principle-prove-it-works/SKILL.md` and `cat ~/.claude/skills/principle-sequence-verifiable-units/SKILL.md` **Evidence:** both read at program start.
-- [ ] On the operator's go, arm the audit tick as `/loop 1h` with the tick prompt below. Never leave the cadence to memory.
+- [ ] On the operator's go, arm the audit tick as `/loop 1h` with the tick prompt below. Never leave the cadence to memory. **Deviation 2026-12-03:** not armed. The operator's ~/AGENTS.md forbids loops and polling and says to let the harness wake the root. Each T3 completion notice and the /goal stop hook wake the root, and every wake runs the tick prompt's audit and logs a trail row.
 - [ ] Use this tick prompt, verbatim. "Re-read the execution playbook from trunk. Audit the operation against it and fix drift in this tick. Probe every active lane and judge progress by side effects only. Stand down a stuck lane and dispatch its replacement now. Then post a short status message to the operator in chat only when the audit found a tracked change that no earlier status message reported, such as a PR opened, a code-ready head, a round launched or closed, a verdict, a merge, a stuck agent and the action taken, a blocker added or cleared, or a decision only the operator can make. Name every such change and nothing else. Do not repeat a table, the merged list, or an unchanged blocker. If the audit found none, end the turn with no reply text. Either way, log this tick's row in your decision trail. The row names the items reported, or none."
 - [ ] On the operator's hold or stand-down, send every owner a zero-writes order at once.
 
@@ -79,7 +79,7 @@ Each prototype is throwaway code under `spikes/<id>/` on its own branch, never m
 
 ### PR mechanics, for every PR
 
-- [ ] Resolve the forge once. Default to `gh`; if `command -v origin` succeeds and Origin can resolve the repository, use `origin pr` for every PR operation. Record any fallback to `gh`. Never require `gt`.
+- [x] Resolve the forge once. Default to `gh`; if `command -v origin` succeeds and Origin can resolve the repository, use `origin pr` for every PR operation. Record any fallback to `gh`. Never require `gt`. **Evidence:** `command -v origin` finds nothing on cam (2026-12-03), so every PR operation uses `gh` 2.103.3 or the T3 PR tools.
 - [ ] Open the PR ready, never draft, per **Opening a PR**. Use the run's built-in PR tool when it has one, else `origin pr create --status open --base <base-branch>` or `gh pr create --base <base-branch>` according to the resolved forge. A stack child targets its parent branch.
 - [ ] Run the repo's lint and typecheck once before the PR-facing push. Push with hooks on.
 - [ ] Run `/deslop` before each commit and `/no-comments` before review. Where those skills are missing, reread the diff and cut slop and comments by hand, per the poteto-mode Harness section.
