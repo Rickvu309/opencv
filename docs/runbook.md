@@ -16,19 +16,21 @@ Railway ignores `railway.json`, so these live in each app service's settings.
 
 Variables each app service needs, besides `PORT` (Railway sets it):
 
-| Variable                                                                  | Staging                                              | Production                 |
-| ------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------- |
-| `DEPLOY_ENV`                                                              | `staging`                                            | `production`               |
-| `DATABASE_URL`                                                            | `${{Postgres.DATABASE_URL}}` (private, non-pooled)   | same                       |
-| `APP_URL`                                                                 | the staging origin                                   | `https://opencv.me`        |
-| `AUTH_SECRET`                                                             | 32+ random bytes                                     | different 32+ random bytes |
-| `TRUST_PROXY`                                                             | `railway`, or `cloudflare` when Cloudflare fronts it | same                       |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                | the Google OAuth client                              | its own client             |
-| `MAIL_TRANSPORT`                                                          | `log` with `ALLOW_LOG_MAIL=true`, or `resend`        | `resend`                   |
-| `RESEND_API_KEY`, `MAIL_FROM`                                             | when `resend`                                        | required                   |
-| `ANTHROPIC_API_KEY`                                                       | the key, or `COACH_RUNTIME=fake`                     | required                   |
-| `R2_*`                                                                    | four values, or unset for local files                | required                   |
-| `SENTRY_DSN`, `POSTHOG_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` | optional                                             | optional                   |
+| Variable                                                                  | Staging                                            | Production                 |
+| ------------------------------------------------------------------------- | -------------------------------------------------- | -------------------------- |
+| `DEPLOY_ENV`                                                              | `staging`                                          | `production`               |
+| `DATABASE_URL`                                                            | `${{Postgres.DATABASE_URL}}` (private, non-pooled) | same                       |
+| `APP_URL`                                                                 | the staging origin                                 | `https://opencv.me`        |
+| `AUTH_SECRET`                                                             | 32+ random bytes                                   | different 32+ random bytes |
+| `TRUST_PROXY`                                                             | `railway` (see below)                              | same                       |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                | the Google OAuth client                            | its own client             |
+| `MAIL_TRANSPORT`                                                          | `log` with `ALLOW_LOG_MAIL=true`, or `resend`      | `resend`                   |
+| `RESEND_API_KEY`, `MAIL_FROM`                                             | when `resend`                                      | required                   |
+| `ANTHROPIC_API_KEY`                                                       | the key, or `COACH_RUNTIME=fake`                   | required                   |
+| `R2_*`                                                                    | four values, or unset for local files              | required                   |
+| `SENTRY_DSN`, `POSTHOG_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` | optional                                           | optional                   |
+
+`TRUST_PROXY` picks the header the per-address limits read. `railway` reads the leftmost `X-Forwarded-For` entry, which Railway's edge sets to the client with or without its CDN in the path. Use `cloudflare` (`CF-Connecting-IP`) only when the Railway origin accepts traffic from Cloudflare alone, for example through a Cloudflare Tunnel with no public Railway domain. Otherwise anyone can send that header straight to the origin and pick their own address, which resets the log-in limits. With Cloudflare in front and the origin still public, keep `railway`.
 
 Never set `VITE_DEV_KIT` or `MOCK_OIDC` on Railway. The image build fails if `VITE_DEV_KIT` reaches it there, and the server refuses to start with `MOCK_OIDC` on staging or production.
 
