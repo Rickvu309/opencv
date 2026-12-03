@@ -78,6 +78,37 @@ export const IDEAS: readonly Idea[] = [
   { label: "Negotiate an offer", icon: "handshake" },
 ]
 
+/** W4.2: a new CV's ideas. The first opens Import; the others are sent as messages. */
+export const CV_IDEAS = {
+  title: "Start your CV with Coach",
+  hint: "Pick one, or ask anything below.",
+  importCv: "Turn my old CV into a Paper",
+  prompts: [
+    "Write a first draft from my notes",
+    "Turn my LinkedIn into a CV",
+    "What should a student CV include?",
+  ],
+} as const
+
+/** Import (G1f) and its review screen. */
+export const IMPORT = {
+  reading: (name: string) => `Reading ${name}…`,
+  readingHint: "Coach copies each line into your new Paper. Nothing is added.",
+  reviewTitle: "Check your new Paper",
+  allPlaced: "Every line of your file found a place.",
+  unplaced: (n: number) => `${n} ${n === 1 ? "line" : "lines"} didn't find a place`,
+  unplacedHint: "These are left out of the Paper. Copy any you want to keep.",
+  lineNumber: (n: number) => `Line ${n}`,
+  keep: "Keep",
+  discard: "Discard",
+  discarded: "Paper discarded",
+  failed: "Coach couldn't read that file. Try again.",
+  unreadable: (name: string) => `${name} has no text Coach can read.`,
+  tooLong: (name: string) => `${name} is too long for a CV.`,
+  tooLarge: (name: string) => `${name} is over 10 MB.`,
+  unsupported: (name: string) => `${name} isn't a PDF or Word file.`,
+} as const
+
 /** W2.3: More ideas puts these ahead of the W2.1 set. */
 export const MORE_IDEAS: readonly Idea[] = [
   { label: "Follow up on an application", icon: "send" },

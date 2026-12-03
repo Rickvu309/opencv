@@ -5,6 +5,7 @@ import { COACH } from "../../../i18n/coach.ts"
 import { IconButton } from "../../../ui/button.tsx"
 import { useChats } from "../../coach/api.ts"
 import { ChatThread, type OpenPaper } from "../../coach/chat.tsx"
+import { CvIdeas } from "../import.tsx"
 import { PendingChanges } from "./changes.tsx"
 import { ChatList } from "./chat-list.tsx"
 import { UsagePopover } from "./usage-popover.tsx"
@@ -61,6 +62,7 @@ export function EditorCoachPanel({
             onSelectionUsed={onSelectionUsed}
             inputRef={inputRef}
             onWriting={setWriting}
+            empty={paper.kind === "cv" ? CvIdeas : undefined}
           />
         )}
       </div>

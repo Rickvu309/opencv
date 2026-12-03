@@ -1,5 +1,13 @@
 import { X } from "lucide-react"
-import { Fragment, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react"
+import {
+  type ComponentType,
+  Fragment,
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
 import type { UserId } from "../../../domain/ids.ts"
 import { type RunView, isFinished } from "../../../domain/coach/events.ts"
 import { systemClock } from "../../../domain/time.ts"
@@ -71,6 +79,8 @@ export type ChatThreadProps = {
   inputRef?: RefObject<HTMLTextAreaElement | null>
   /** The block a live run's write tool is changing on `paper`, for W4.11's decoration. */
   onWriting?: (blockId: string | null) => void
+  /** What an empty chat shows above the composer, such as W4.2's ideas for a new CV. */
+  empty?: ComponentType<{ onSend: (text: string) => void; disabled: boolean }>
 }
 
 type Attached =
@@ -86,6 +96,7 @@ export function ChatThread({
   onSelectionUsed,
   inputRef,
   onWriting,
+  empty: Empty,
 }: ChatThreadProps) {
   const me = useMe()
   const cache = usePersonCache(me.id)
@@ -283,6 +294,9 @@ export function ChatThread({
       </div>
       <div className={cx("shrink-0 pb-4", page ? "px-6" : "px-3")}>
         <div className={column}>
+          {Empty && !chat.isPending && items.length === 0 && shownPending.length === 0 && (
+            <Empty onSend={(prompt) => void sendMessage(prompt)} disabled={mode === "limit"} />
+          )}
           <Composer
             text={text}
             onText={setText}
