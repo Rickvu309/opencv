@@ -67,7 +67,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `1766fd24` | on OC-11 537de937, CI green, patch-id unchanged. Full swarm queued |
 | OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `d78f7c1e` | import built, CI green. Restack after OC-11 and OC-12, then full swarm |
 | OC-15 | `oc-15-coach-board` | `oc-14-coach-papers` | building | owner running |
-| OC-16 | `oc-16-settings` | `oc-14-coach-papers` (moves onto OC-15) | building | owner running |
+| OC-16 [#2366](https://github.com/Rickvu309/opencv/pull/2366) | `oc-16-settings` | `oc-14-coach-papers` (moves onto OC-15) | `a372a560` | CI green. Restack, then full swarm |
 
 ## Decision log
 
@@ -294,3 +294,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T04:30:00Z | spawn | started the OC-16 owner on `oc-16-settings` from `oc-14-coach-papers`, to move onto OC-15 when it opens. Carries OC-08's unmetered capture replay, the waitlist link, OC-04 F4 and "no unlimited" | | delegate_task, ~/tmp/oc16-report.md | running |
 | 2026-12-04T05:00:00Z | fix | OC-11 at 7927c2e57 on OC-13 ca8f64ac9: one root Toaster, so a refused batch shows the message and Discard (test fails before); the profile's limiters were decorations on every list item and ProseMirror's scroll walking every ancestor, so bullet and check markers now come from CSS and numbered lists keep decorations. Owner's probe: editor minus spike 2.2 to 1.1 ms median, 7 of 7 rounds within 2 ms. 477 unit, e2e 38 pass. Two earlier full e2e runs failed on a long-running stack (a timeout, then 25 failures from an empty log-in outbox) and a fresh stack ran green | | ~/tmp/oc11-fix2-report.md | single verifier spawned |
 | 2026-12-04T05:00:00Z | followups | e2e on a long-running local stack can drain the log-in outbox and fail 25 tests; a fresh stack passes. To OC-17: make the outbox per test or reset it, so a long-lived stack stays usable | test environment, not product | oc11 fix2 report | routed |
+| 2026-12-04T05:30:00Z | pr | OC-16 open as #2366 at a372a560b on `oc-14-coach-papers` d78f7c1e0, CI 8/8. The unmetered model spend fix fails 4 of 4 tests on the base and passes here; a live walk of W6.1 to W6.9 matched the boards | owner finished | ~/tmp/oc16-report.md | open |
+| 2026-12-04T05:30:00Z | spawn | restack agent moves OC-12 onto OC-11 7927c2e57 (drops OC-12's duplicate root Toaster, checks the PDF still shows bullets now that the editor draws them with CSS), then OC-14 and OC-16 | | delegate_task, ~/tmp/restack7-report.md | running |
