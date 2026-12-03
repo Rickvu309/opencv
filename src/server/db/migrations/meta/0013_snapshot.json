@@ -236,7 +236,7 @@
           "name": "code_hash",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "attempts": {
           "name": "attempts",

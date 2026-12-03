@@ -98,8 +98,12 @@ export const loginSends = pgTable(
     ip: text("ip").notNull(),
     browserId: text("browser_id").notNull(),
     sentAt: timestamp("sent_at", { withTimezone: true }).notNull(),
-    /** HMAC of the code, bound to the address and the browser that asked for it. */
-    codeHash: text("code_hash").notNull(),
+    /**
+     * HMAC of the code, bound to the address and the browser that asked for it. Null on a send
+     * from a release before migration 0013, which can still run during a rollback; such a code
+     * never verifies. Make it NOT NULL once no release before 0013 can run (see the runbook).
+     */
+    codeHash: text("code_hash"),
     attempts: integer("attempts").notNull().default(0),
   },
   (t) => [

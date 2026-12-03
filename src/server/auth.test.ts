@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 import { createApp } from "./app.ts"
 import { type Auth, clientIpFrom, createAuth } from "./auth.ts"
@@ -107,6 +108,24 @@ describe("email codes", () => {
     const accepted = await person.post("/api/login/verify", { email, code })
     expect(accepted.status).toBe(200)
     expect((await person.request("/api/me")).status).toBe(200)
+  })
+
+  // Rollback: the release before migration 0013 inserts sends without a code hash. Those inserts
+  // must succeed, and such a send must never verify, while new sends keep working.
+  it("accepts a send from the release before 0013 and never verifies it", async () => {
+    const email = newEmail()
+    const before0013 = newEmail()
+    const person = browser()
+    expect((await person.post("/api/login/code", { email })).status).toBe(200)
+    const code = lastCode(email)
+    const browserId = person.jar.get("opencv.login_browser")?.split(".")[0] ?? ""
+    await database.db.execute(
+      sql`INSERT INTO login_sends (email, ip, browser_id, sent_at) VALUES (${before0013}, '203.0.113.9', ${browserId}, ${at(offset).toISOString()})`,
+    )
+    const refused = await person.post("/api/login/verify", { email: before0013, code })
+    expect(refused.status).toBe(400)
+    expect(await refused.json()).toEqual({ code: "wrong_code" })
+    expect((await person.post("/api/login/verify", { email, code })).status).toBe(200)
   })
 
   it("spends a code on its first use", async () => {

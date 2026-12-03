@@ -46,7 +46,9 @@ Target: the previous image serves within 5 minutes.
 1. Railway, the app service, **Deployments**.
 2. On the last good deployment, open its menu and choose **Rollback**. Railway redeploys that exact image; nothing rebuilds.
 3. Watch the new deployment turn **Active**, then open `/health` and log in.
-4. If the bad deploy ran a migration, the old code still has to run on the new schema. Migrations only add columns or tables, so it does; if one ever drops or renames, restore the database first (below).
+4. The old code now runs on the schema the bad deploy migrated to. That is safe when every migration between the two releases only expands: new tables, new indexes, and new columns that are nullable or have a default. From `0013_login_codes` on, `src/server/db/rollback-safe.test.ts` fails CI on anything else, so a rollback to any release from OC-17 on is safe. Two cases need care:
+   - A migration listed in that test's `CONTRACTS` (a drop, a rename, or `NOT NULL` on an existing column) runs only once the oldest release named there is the oldest you would roll back to. To go further back, restore the database to before that migration first (below).
+   - Rolling back past `0013_login_codes` to a release before OC-17 is safe too: `login_sends.code_hash` is nullable, so the old code's sends insert, and they never verify on the new code. Make it `NOT NULL` in a contract migration once no release before OC-17 can run.
 5. Leave `production` pointing at the bad commit until a fixed tag moves it forward.
 
 ## Back up

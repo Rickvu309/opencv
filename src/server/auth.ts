@@ -2,7 +2,7 @@ import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { emailOTP, genericOAuth } from "better-auth/plugins"
-import { and, desc, eq, gt, inArray, sql } from "drizzle-orm"
+import { and, desc, eq, gt, inArray, isNotNull, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Context } from "hono"
 import { deleteCookie, getCookie, setCookie } from "hono/cookie"
@@ -271,7 +271,11 @@ export function createAuth(config: AuthConfig) {
   ): Promise<"ok" | "wrong_code" | "locked" | "other_browser"> {
     return db.transaction(async (tx) => {
       await tx.execute(sqlLock(email))
-      const live = gt(loginSends.sentAt, new Date(at.getTime() - CODE_TTL_S * 1000))
+      // A send without a hash came from a release before 0013, during a rollback; it never verifies.
+      const live = and(
+        gt(loginSends.sentAt, new Date(at.getTime() - CODE_TTL_S * 1000)),
+        isNotNull(loginSends.codeHash),
+      )
       const [sent] = browserId
         ? await tx
             .select()
@@ -289,7 +293,8 @@ export function createAuth(config: AuthConfig) {
         return elsewhere ? "other_browser" : "wrong_code"
       }
       if (sent.attempts >= CODE_ATTEMPTS) return "locked"
-      const right = safeEqual(sent.codeHash, hashCode(email, sent.browserId, code))
+      const right =
+        sent.codeHash !== null && safeEqual(sent.codeHash, hashCode(email, sent.browserId, code))
       await tx
         .update(loginSends)
         .set({ attempts: right ? CODE_ATTEMPTS : sent.attempts + 1 })
