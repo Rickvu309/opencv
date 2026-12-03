@@ -63,7 +63,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | **clean** at 817b4621. Review gate posted |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | **clean** at 3bc91ddf. Review gate posted |
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
-| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `d5978884` | **blocked**: crafted PDF stalls a replica, uploads buffer before the size check, perf probe measures the fake's 300 ms sleep. Fix round running |
+| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `3014d45f` | fix round done (unpdf page count, streamed upload limit, fixture delay). Single verifier queued |
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `6ccacc95` | CI green, inline dates. Rebase onto OC-13's fix, then full swarm |
 | OC-14 | `oc-14-coach-papers` | `oc-12-export` | building | owner running |
 
@@ -269,3 +269,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T00:10:00Z | spawn | started the OC-14 owner on `oc-14-coach-papers` from `oc-12-export`, with the G1b rules and the G3 tool rules | OC-11, OC-12 and OC-13 now sit under one base | delegate_task, ~/tmp/oc14-report.md | running |
 | 2026-12-04T00:40:00Z | fix | OC-18 at 92dae885b: invented story content deleted, `grep -rl "Kim Ji-woo" dist/` finds 0 files, the site build scans every built asset and fails on both scratch re-insertions, gzip brings the wire size to 236.5 KB median against 334 KB (was 472). 263 tests, e2e 15/15, CI 8/8. Hono `compress` has no brotli, so gzip | | ~/tmp/oc18-fix-report.md | single verifier spawned |
 | 2026-12-04T00:40:00Z | history | the invented names stay in the `oc-18-site` branch history; nothing deployed reads history, and rewriting it would force-push a shared branch. A squash merge of OC-18 keeps them out of `main` | | | recorded for the operator's landing |
+| 2026-12-04T01:10:00Z | fix | OC-13 at 3014d45ff: crafted PDF upload 238 ms (was 8.9 s) with `/health` at most 9 ms meanwhile; 150 MB chunked upload gets 413 with memory +29 MiB (was +854); perf gap p95 36.1 ms in both runs with the fake's first-event delay at 0 (was 352 and 361). `unpdf` 2.2.3 pinned. 428 unit, e2e 19/19, CI 8/8. New tests fail on the old code | | ~/tmp/oc13-fix-report.md | single verifier queued |
+| 2026-12-04T01:10:00Z | flake | `tests/e2e/apply.spec.ts:182` (Apply, not touched by the OC-13 fix) failed once in CI and passed on rerun. Recorded; a second failure makes it a bug to chase in the PR that owns it | a flaky test can hide a race | OC-13 fix CI | watching |
+| 2026-12-04T01:10:00Z | spawn | rebase OC-11 and OC-12 onto OC-13 3014d45ff | | delegate_task, ~/tmp/restack6-report.md | running |
