@@ -17,7 +17,10 @@ const createdAt = () =>
 const updatedAt = () =>
   timestamp("updated_at", { withTimezone: true }).notNull().default(sql`now()`)
 
-/** Written only by Better Auth. The preference columns stay null until the first run fills them. */
+/**
+ * Written by Better Auth, except the preference columns and `version`, which only `prefs.set`
+ * changes. The preference columns stay null until the first run fills them.
+ */
 export const user = pgTable("user", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
@@ -29,6 +32,7 @@ export const user = pgTable("user", {
   plan: text("plan"),
   notifyEmail: boolean("notify_email"),
   notifyBrowser: boolean("notify_browser"),
+  version: integer("version").notNull().default(0),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 })
@@ -118,3 +122,13 @@ export const favorites = pgTable(
     check("favorites_kind", sql.raw(`kind in (${FAVORITE_KINDS.map((k) => `'${k}'`).join(", ")})`)),
   ],
 )
+
+/** Pro's Waitlist, one row per person. Written only by `waitlist.join`. */
+export const waitlist = pgTable("waitlist", {
+  userId: uuid("user_id").primaryKey(),
+  email: text("email").notNull(),
+  joinedAt: timestamp("joined_at", { withTimezone: true }).notNull(),
+  version: integer("version").notNull(),
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
+  updatedAt: updatedAt(),
+})

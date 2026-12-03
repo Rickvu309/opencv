@@ -85,6 +85,13 @@
       "when": 1796305172048,
       "tag": "0011_coach_board",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796307464566,
+      "tag": "0012_settings",
+      "breakpoints": true
     }
   ]
 }
