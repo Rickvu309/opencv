@@ -29,8 +29,12 @@ const COLUMNS = [
   ["note", "Note"],
 ] as const satisfies readonly (readonly [keyof ExportJob, string])[]
 
-const cell = (value: string | number | null) => {
-  const text = value === null ? "" : String(value)
+/** A spreadsheet runs a cell that starts with one of these as a formula. */
+const FORMULA_START = /^[=+\-@\t\r]/
+
+export const csvCell = (value: string | number | null) => {
+  const raw = value === null ? "" : String(value)
+  const text = FORMULA_START.test(raw) ? `'${raw}` : raw
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
 }
 
@@ -38,7 +42,7 @@ const cell = (value: string | number | null) => {
 export function boardCsv(jobs: readonly ExportJob[]): string {
   const lines = [
     COLUMNS.map(([, label]) => label),
-    ...jobs.map((job) => COLUMNS.map(([key]) => cell(job[key]))),
+    ...jobs.map((job) => COLUMNS.map(([key]) => csvCell(job[key]))),
   ]
   return `﻿${lines.map((line) => line.join(",")).join("\r\n")}\r\n`
 }
