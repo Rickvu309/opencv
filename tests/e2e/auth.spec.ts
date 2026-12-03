@@ -1,11 +1,19 @@
 import { randomUUID } from "node:crypto"
-import { expect, test } from "@playwright/test"
+import { type APIRequestContext, expect, type Page, test } from "@playwright/test"
 
-const codeFor = async (request: import("@playwright/test").APIRequestContext, email: string) => {
-  const [mail] = (await (
-    await request.get(`/api/dev/outbox?to=${encodeURIComponent(email)}`)
-  ).json()) as { code: string }[]
-  return mail!.code
+/** Waits for the code screen, then for the code to reach the outbox. */
+async function codeFor(page: Page, request: APIRequestContext, email: string): Promise<string> {
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible()
+  let code: string | undefined
+  await expect
+    .poll(async () => {
+      const res = await request.get(`/api/dev/outbox?to=${encodeURIComponent(email)}`)
+      const [mail] = (await res.json()) as { code: string | null }[]
+      code = mail?.code ?? undefined
+      return code
+    })
+    .toMatch(/^\d{6}$/)
+  return code!
 }
 
 test("a new email logs in, names itself, gets set up and lands on the start page", async ({
@@ -19,7 +27,7 @@ test("a new email logs in, names itself, gets set up and lands on the start page
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible()
   await expect(page.getByText(/Resend in 0:1\d/)).toBeVisible()
 
-  await page.getByLabel("6-digit code").fill(await codeFor(request, email))
+  await page.getByLabel("6-digit code").fill(await codeFor(page, request, email))
   await expect(page.getByRole("heading", { name: "What's your name?" })).toBeVisible()
   await page.getByLabel("Full name").fill("Nguyễn Thị Linh")
   await page.getByRole("button", { name: "Continue" }).click()
@@ -38,7 +46,7 @@ test("a wrong code says so, and an expired session opens the logged-out dialog",
   await page.goto("/login")
   await page.getByLabel("Email").fill(email)
   await page.getByRole("button", { name: "Continue with email" }).click()
-  const code = await codeFor(request, email)
+  const code = await codeFor(page, request, email)
   const wrong = String((Number(code) + 1) % 1_000_000).padStart(6, "0")
   await page.getByLabel("6-digit code").fill(wrong)
   await expect(page.getByText("That code is wrong or expired.")).toBeVisible()
