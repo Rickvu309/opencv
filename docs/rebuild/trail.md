@@ -20,6 +20,9 @@ The goal, as the root restated it on 2026-11-29: run the rebuild plan top to bot
 | Railway previews and staging | Cleared on 2026-11-30. Project `opencv-v2` is set up on Railway Postgres 17 (no Neon) | nothing. If an automatic PR environment's Postgres lacks a volume, add one at `/var/lib/postgresql/data` | Staging tracks `main`; preview for PR 2351 serves `/health` at https://web-pr-2351.up.railway.app |
 | Terms and Privacy text | Cleared on 2026-12-03: the operator said to write them as normal. The OC-18 owner drafts both pages. A lawyer's read before launch is recommended, not a gate | nothing | operator message 2026-12-03 |
 | The 7 stories | Only real stories with consent. The operator offered fake ones. The root declined to show invented people as real, per the glossary's Story definition. OC-18 shows a story only when marked `keep`, and none are, so the stories page and blocks stay hidden. Clearly labeled "Example" stories are the fallback if the operator wants the page live | nothing blocks: OC-18 ships with no story shown | operator message 2026-12-03 |
+| OC-17 native Vietnamese review | Read the `vi` catalog's first 20 strings the OC-17 owner lists, and say OK or give corrections | OC-17's "native reviewer" Build box only | The owner writes the full catalog |
+| OC-17 Google client | A Google OAuth client id and secret, with the redirect URI the OC-17 report lists, set on `opencv-v2` staging | OC-17's "real Google log-in works on staging" box | The mock provider covers every lane |
+| OC-17 observability keys | Sentry DSN, PostHog EU key and Langfuse keys for staging | turning observability on (lane 6 is proven against a local receiver) | `observability.ts` is optional by env, with PII scrubbing |
 | Review gate | Look at each review-gated PR's screenshots and video in chat and say OK or what to change | that PR's merge only, never the work above it | OC-02 approved on 2026-12-03 |
 
 ## Where the run stands (2026-12-03, resumed on cam)
@@ -66,7 +69,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `ca8f64ac` | **clean** at ca8f64ac. Review gate posted |
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `1766fd24` | on OC-11 537de937, CI green, patch-id unchanged. Full swarm queued |
 | OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `d78f7c1e` | import built, CI green. Restack after OC-11 and OC-12, then full swarm |
-| OC-15 | `oc-15-coach-board` | `oc-14-coach-papers` | building | owner running |
+| OC-15 [#2367](https://github.com/Rickvu309/opencv/pull/2367) | `oc-15-coach-board` | `oc-14-coach-papers` | `31d039e2` | CI green, 8 strict tools. Restack onto the new OC-14, then full swarm |
+| OC-17 | `oc-17-launch` | `oc-16-settings` | building | owner running |
 | OC-16 [#2366](https://github.com/Rickvu309/opencv/pull/2366) | `oc-16-settings` | `oc-14-coach-papers` (moves onto OC-15) | `a372a560` | CI green. Restack, then full swarm |
 
 ## Decision log
@@ -296,3 +300,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T05:00:00Z | followups | e2e on a long-running local stack can drain the log-in outbox and fail 25 tests; a fresh stack passes. To OC-17: make the outbox per test or reset it, so a long-lived stack stays usable | test environment, not product | oc11 fix2 report | routed |
 | 2026-12-04T05:30:00Z | pr | OC-16 open as #2366 at a372a560b on `oc-14-coach-papers` d78f7c1e0, CI 8/8. The unmetered model spend fix fails 4 of 4 tests on the base and passes here; a live walk of W6.1 to W6.9 matched the boards | owner finished | ~/tmp/oc16-report.md | open |
 | 2026-12-04T05:30:00Z | spawn | restack agent moves OC-12 onto OC-11 7927c2e57 (drops OC-12's duplicate root Toaster, checks the PDF still shows bullets now that the editor draws them with CSS), then OC-14 and OC-16 | | delegate_task, ~/tmp/restack7-report.md | running |
+| 2026-12-04T06:00:00Z | pr | OC-15 open as #2367 at 31d039e26 on `oc-14-coach-papers` d78f7c1e0, CI green, 8 strict tools (limit 15). Moves to Applied and Closed become Proposals; a job moved since the Proposal refuses it as stale | owner finished | ~/tmp/oc15-report.md | open |
+| 2026-12-04T06:00:00Z | design | accept that a Proposal does not pause the run: the glossary only requires that the action waits for approval, and it does. The run ends with an approval card left open, which suits a person who answers later. The OC-15 verifier compares it with the W2 boards | Experience First | oc15 report | accepted |
+| 2026-12-04T06:00:00Z | spawn | started the OC-17 owner on `oc-17-launch` from `oc-16-settings` with the 18 routed follow-ups in ~/tmp/oc17-followups.md. Neon restore becomes a Railway Postgres drill on a local container, since the operator chose Railway Postgres. The native review, the Google client and the observability keys are the operator's, so OC-17 ends with checklists for them | last PR before the cutover | delegate_task, ~/tmp/oc17-report.md | running |
