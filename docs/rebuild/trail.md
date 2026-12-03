@@ -62,7 +62,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `5950e164` | perf fixed; restacked, editor now stops on a 409 for a reused seq. Full swarm queued |
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `92996f39` | full swarm running at 5f6acc6a; restacked (patch changed), single verifier after |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `0d646293` | CI green after the restack. Full swarm queued |
-| OC-09 | `oc-09-detail` | `oc-08-capture` | building | owner running |
+| OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `40d30c7c` | CI green. Full swarm queued |
+| OC-13 | `oc-13-coach` | `oc-09-detail` | building | owner running |
 
 ## Decision log
 
@@ -218,3 +219,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T15:40:00Z | restack | heads 18 7440e67f5, 06 1400f23c9, 07 92996f398, 08 0d646293e, 11 5950e164d on OC-10 a411770be, CI green. Patch-id changed for 06 (conflicts plus fix), 07 (`usePapers` takes the person id), 08 (hook rename), 11 (person cache keys, and the editor resent forever on the new 409 for a reused seq, now fixed). 18 unchanged | the restack caught a real bug: OC-11's editor would never stop retrying | ~/tmp/restack3-report.md | done |
 | 2026-12-03T15:40:00Z | fix | OC-06 1400f23c9: job favorites refuse foreign or deleted jobs (F2), `/api/board/seen` parses `ReceiptId` strictly, since the route carries receipt ids (S5). Tests fail before | | restack3 report | done |
 | 2026-12-03T15:40:00Z | spawn | one single verifier for OC-10 at a411770be, then OC-06 at 1400f23c9 | two small fix rounds share one slot | delegate_task, ~/tmp/fixv-oc10-oc06-report.md | running |
+| 2026-12-03T16:10:00Z | pr | OC-09 open as #2362 at 40d30c7cd on `oc-08-capture` 0d646293e, CI 8/8. Job page, steps, notes, Move to rail, CV menu and filter chips work live | owner finished | ~/tmp/oc09-report.md | open |
+| 2026-12-03T16:10:00Z | spawn | started the OC-13 owner on `oc-13-coach` from `oc-09-detail`, with the G3 decisions (Free on Sonnet 5.5, strict tools on write tools only, the 15-tool boot check, generated tools, fake runtime everywhere but production) | OC-06, OC-08 and OC-10 are all below `oc-09-detail` | delegate_task, ~/tmp/oc13-report.md | running |
