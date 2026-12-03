@@ -11,19 +11,24 @@ export type WeeklyUsage = {
 }
 
 /**
- * The week the limit counts. It starts Monday 07:00 in the zone the person had when the week
- * began, so a zone change takes effect at the next week boundary and never starts a week early.
+ * The week the limit counts. `anchor` is the week stored when it began, in the zone the person
+ * had then, so a zone change takes effect at the next week boundary and never starts a week
+ * early. Once the anchor ends, the week runs from that boundary to Monday 07:00 in the current
+ * zone, so no spend is counted in two weeks.
  */
-export function limitWeek(
-  now: Instant,
-  zone: Zone,
-  previous: { readonly at: Instant; readonly zone: Zone } | null,
-): Week {
-  if (previous) {
-    const week = weekOf(previous.at, previous.zone)
-    if (compareInstants(now, week.end) < 0) return week
+export function limitWeek(now: Instant, zone: Zone, anchor: Week | null): Week {
+  if (anchor && compareInstants(now, anchor.start) >= 0 && compareInstants(now, anchor.end) < 0) {
+    return anchor
   }
-  return weekOf(now, zone)
+  const week = weekOf(now, zone)
+  if (
+    anchor &&
+    compareInstants(anchor.end, now) <= 0 &&
+    compareInstants(anchor.end, week.start) > 0
+  ) {
+    return { start: anchor.end, end: week.end }
+  }
+  return week
 }
 
 export function weeklyUsage(plan: PlanId, usedMicros: number, week: Week): WeeklyUsage {

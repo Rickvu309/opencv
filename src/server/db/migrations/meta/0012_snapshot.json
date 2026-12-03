@@ -1980,6 +1980,31 @@
           "type": "date",
           "primaryKey": false,
           "notNull": false
+        },
+        "limit_zone": {
+          "name": "limit_zone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limit_week_start": {
+          "name": "limit_week_start",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limit_week_end": {
+          "name": "limit_week_end",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limit_holds": {
+          "name": "limit_holds",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
         }
       },
       "indexes": {},

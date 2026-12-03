@@ -5,13 +5,13 @@ import type { StageId } from "../../../domain/apply/stages.ts"
 import { type UserId, uuidV5 } from "../../../domain/ids.ts"
 import { type Instant, LocalDate, systemClock } from "../../../domain/time.ts"
 import type { ModelClient } from "../../coach/anthropic.ts"
-import { meteredCall } from "../../coach/ledger.ts"
+import { meteredCall, worstCaseMicros } from "../../coach/ledger.ts"
 import type { Db } from "../../db/client.ts"
 import { userRead } from "../../db/user-tx.ts"
 import type { ApiDeps } from "../../registry/http.ts"
 import { findByKey } from "../jobs.ts"
 import { SITES, parseJobLink } from "./canonical.ts"
-import { extractJobFields } from "./extract.ts"
+import { CAPTURE_MAX_TOKENS, CAPTURE_MODEL, extractJobFields } from "./extract.ts"
 import { type Fetched, guardedFetch } from "./fetch.ts"
 import { htmlToText, readJobPosting } from "./jsonld.ts"
 
@@ -130,6 +130,7 @@ async function fromText(
       userId,
       purpose: "capture",
       now: systemClock().now,
+      worstCaseMicros: worstCaseMicros(CAPTURE_MODEL, text, CAPTURE_MAX_TOKENS),
     },
     async () => {
       const { fields, reply } = await extractJobFields(deps.model, text)

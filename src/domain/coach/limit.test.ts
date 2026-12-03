@@ -22,15 +22,32 @@ describe("the Weekly limit", () => {
   })
 
   it("keeps the week's zone after a zone change until the next Monday", () => {
-    const previous = { at: at("2026-12-08T02:00:00.000Z"), zone: hcm }
-    expect(limitWeek(at("2026-12-10T12:00:00.000Z"), london, previous).end).toBe(
-      "2026-12-14T00:00:00.000Z",
-    )
-    // Once that week ends, the new zone counts: Monday 07:00 in London is 07:00 UTC in winter.
-    expect(limitWeek(at("2026-12-14T03:00:00.000Z"), london, previous)).toEqual({
-      start: "2026-12-07T07:00:00.000Z",
+    const anchor = { start: at("2026-12-07T00:00:00.000Z"), end: at("2026-12-14T00:00:00.000Z") }
+    expect(limitWeek(at("2026-12-10T12:00:00.000Z"), london, anchor)).toEqual(anchor)
+    // Once that week ends, the new zone counts from that boundary: Monday 07:00 in London is
+    // 07:00 UTC in winter, so the first London week is the seven hours left of it.
+    expect(limitWeek(at("2026-12-14T03:00:00.000Z"), london, anchor)).toEqual({
+      start: "2026-12-14T00:00:00.000Z",
       end: "2026-12-14T07:00:00.000Z",
     })
+    expect(limitWeek(at("2026-12-14T08:00:00.000Z"), london, anchor)).toEqual({
+      start: "2026-12-14T07:00:00.000Z",
+      end: "2026-12-21T07:00:00.000Z",
+    })
+  })
+
+  it("never starts a week early when the new zone's Monday 07:00 comes first", () => {
+    // Kiritimati (UTC+14) reaches Monday 07:00 at Sunday 17:00 UTC, seven hours before HCM.
+    const kiritimati = Zone.parse("Pacific/Kiritimati")
+    const anchor = { start: at("2026-11-30T00:00:00.000Z"), end: at("2026-12-07T00:00:00.000Z") }
+    expect(limitWeek(at("2026-12-06T18:00:00.000Z"), kiritimati, anchor)).toEqual(anchor)
+    expect(limitWeek(at("2026-12-07T00:00:00.000Z"), kiritimati, anchor)).toEqual({
+      start: "2026-12-07T00:00:00.000Z",
+      end: "2026-12-13T17:00:00.000Z",
+    })
+    expect(limitWeek(at("2026-12-06T18:00:00.000Z"), kiritimati, null).start).toBe(
+      "2026-12-06T17:00:00.000Z",
+    )
   })
 
   it("turns micro-dollars into a whole percent of the plan's limit", () => {

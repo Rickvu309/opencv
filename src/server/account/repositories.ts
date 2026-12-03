@@ -7,6 +7,7 @@ import {
 } from "../../domain/commands/waitlist-join.ts"
 import { DEFAULT_START_PAGE, START_PAGES } from "../../domain/routes.ts"
 import { DEFAULT_ZONE, Zone, dateFromInstant, instantFromDate } from "../../domain/time.ts"
+import { anchorLimitWeek } from "../coach/limit-week.ts"
 import { user, waitlist } from "../db/schema/account.ts"
 import type { Repository } from "../registry/repositories.ts"
 
@@ -28,6 +29,12 @@ export const prefsRepository: Repository<Prefs> = {
       notifyBrowser: row.notifyBrowser ?? true,
     }
     return new Map([[PREFS_ID, prefs]])
+  },
+  /** W6.1. The Weekly limit keeps the week it began in the old zone, so pin it before the change. */
+  async beforeWrites(tx, before, next, now) {
+    const was = before.get(PREFS_ID)?.timeZone
+    const will = next.get(PREFS_ID)?.timeZone
+    if (was && will && was !== will) await anchorLimitWeek(tx, now)
   },
   writes(tx, _before, next) {
     return [...next.values()].map((p) =>

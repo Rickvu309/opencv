@@ -17,7 +17,19 @@ export const userClock = pgTable("user_clock", {
   boardVersion: integer("board_version").notNull().default(0),
   /** The person's local day the quiet sweep last ran, so it runs at most once a day. */
   lastSweptOn: date("last_swept_on", { mode: "string" }),
+  /** The Weekly limit's current week, fixed with the zone the person had when it began. */
+  limitZone: text("limit_zone"),
+  limitWeekStart: timestamp("limit_week_start", { withTimezone: true }),
+  limitWeekEnd: timestamp("limit_week_end", { withTimezone: true }),
+  /** Model calls in flight, each holding its worst-case cost against the Weekly limit. */
+  limitHolds: jsonb("limit_holds")
+    .$type<Record<string, LimitHold>>()
+    .notNull()
+    .default(sql`'{}'::jsonb`),
 })
+
+/** A model call's reserved cost, counted until it settles or `until` passes. */
+export type LimitHold = { readonly micros: number; readonly until: string }
 
 /** What each command changed, written in the same transaction as the change. */
 export const receipts = pgTable(

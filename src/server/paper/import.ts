@@ -8,7 +8,7 @@ import { DEFAULT_DESIGN } from "../../domain/paper/templates.ts"
 import { systemClock } from "../../domain/time.ts"
 import { MAX_FILE_BYTES, parseInWorker } from "../coach/attachments.ts"
 import type { ModelClient } from "../coach/anthropic.ts"
-import { meteredCall } from "../coach/ledger.ts"
+import { meteredCall, worstCaseMicros } from "../coach/ledger.ts"
 import type { Db } from "../db/client.ts"
 import { priorReceipt, userRead } from "../db/user-tx.ts"
 import { dispatch } from "../registry/dispatch.ts"
@@ -17,6 +17,7 @@ import { MAX_CHARS, MAX_LINES, cleanLines, numberedText } from "./import-text.ts
 
 /** G1f: Sonnet keeps entry dates and bullet types right, at about 2 cents a CV. */
 export const IMPORT_MODEL = "claude-sonnet-5-5"
+const IMPORT_MAX_TOKENS = 16_000
 
 const IMPORT_TYPES = {
   "application/pdf": "pdf",
@@ -310,6 +311,7 @@ export async function importCv(
       userId,
       purpose: "import",
       now: clock.now,
+      worstCaseMicros: worstCaseMicros(IMPORT_MODEL, numberedText(lines), IMPORT_MAX_TOKENS),
     },
     async () => {
       const reply = await deps.model.structured({
@@ -319,7 +321,7 @@ export async function importCv(
         document: numberedText(lines),
         instruction: INSTRUCTION,
         schema: IMPORT_SCHEMA,
-        maxTokens: 16_000,
+        maxTokens: IMPORT_MAX_TOKENS,
         timeoutMs: 90_000,
       })
       return {

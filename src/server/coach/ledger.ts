@@ -1,12 +1,15 @@
-import { and, desc, eq, gte, sql } from "drizzle-orm"
+import { and, eq, gte, sql } from "drizzle-orm"
 import { type WeeklyUsage, limitWeek, weeklyUsage } from "../../domain/coach/limit.ts"
-import { type PlanId, planOf } from "../../domain/coach/plans.ts"
-import type { UserId } from "../../domain/ids.ts"
-import { type Instant, Zone, dateFromInstant, instantFromDate } from "../../domain/time.ts"
+import { PLANS, type PlanId, planOf } from "../../domain/coach/plans.ts"
+import { CommandId, type UserId } from "../../domain/ids.ts"
+import { type Instant, type Zone, compareInstants, dateFromInstant } from "../../domain/time.ts"
 import { zoneOf } from "../apply/sweep.ts"
 import type { Db } from "../db/client.ts"
 import { user } from "../db/schema/account.ts"
-import { type UsagePurpose, coachRuns, usageLedger } from "../db/schema/coach.ts"
+import { type UsagePurpose, usageLedger } from "../db/schema/coach.ts"
+import { type LimitHold, userClock } from "../db/schema/core.ts"
+import { withUserTx } from "../db/user-tx.ts"
+import { anchorLimitWeek, storedLimitWeek } from "./limit-week.ts"
 import type { ModelUsage } from "./anthropic.ts"
 
 /** US dollars per million tokens, which is also micro-dollars per token. */
@@ -40,32 +43,115 @@ export function costMicros(model: string, usage: ModelUsage): number {
 
 export type Usage = WeeklyUsage & { readonly plan: PlanId; readonly zone: Zone }
 
-/** This week's spend against the plan's Weekly limit. Every ledger purpose counts. */
-export async function usageFor(db: Db, userId: UserId, now: Instant): Promise<Usage> {
-  const zone = await zoneOf(db, userId)
-  const [last] = await db
-    .select({ createdAt: coachRuns.createdAt, zone: coachRuns.zone })
-    .from(coachRuns)
-    .where(eq(coachRuns.userId, userId))
-    .orderBy(desc(coachRuns.createdAt))
-    .limit(1)
-  const lastZone = Zone.safeParse(last?.zone)
-  const week = limitWeek(
-    now,
-    zone,
-    last
-      ? { at: instantFromDate(last.createdAt), zone: lastZone.success ? lastZone.data : zone }
-      : null,
+/** How long a call's hold counts if the call never settles, such as after a crash. */
+const HOLD_LEASE_MS = 15 * 60_000
+/** Room for the system prompt, the instruction and the schema, in bytes. */
+const PROMPT_ALLOWANCE_BYTES = 16 * 1024
+
+/**
+ * The most one call can cost: every input byte as a token at the cache-write price (never below
+ * the input price), plus every output token it may write.
+ */
+export function worstCaseMicros(model: string, input: string, maxTokens: number): number {
+  return costMicros(model, {
+    inputTokens: 0,
+    outputTokens: maxTokens,
+    cacheReadTokens: 0,
+    cacheWriteTokens: new TextEncoder().encode(input).length + PROMPT_ALLOWANCE_BYTES,
+  })
+}
+
+const clockColumns = { limitHolds: userClock.limitHolds }
+
+function liveHolds(
+  clock: { readonly limitHolds: Readonly<Record<string, LimitHold>> } | undefined,
+  now: Instant,
+): Record<string, LimitHold> {
+  return Object.fromEntries(
+    Object.entries(clock?.limitHolds ?? {}).filter(
+      ([, hold]) => compareInstants(hold.until as Instant, now) > 0,
+    ),
   )
+}
+
+async function spentSince(db: Db, userId: UserId, start: Instant): Promise<number> {
   const [spent] = await db
     .select({ total: sql<number>`coalesce(sum(${usageLedger.costMicros}), 0)::int` })
     .from(usageLedger)
-    .where(
-      and(eq(usageLedger.userId, userId), gte(usageLedger.createdAt, dateFromInstant(week.start))),
-    )
+    .where(and(eq(usageLedger.userId, userId), gte(usageLedger.createdAt, dateFromInstant(start))))
+  return spent?.total ?? 0
+}
+
+async function planFor(db: Db, userId: UserId): Promise<PlanId> {
   const [person] = await db.select({ plan: user.plan }).from(user).where(eq(user.id, userId))
-  const plan = planOf(person?.plan)
-  return { ...weeklyUsage(plan, spent?.total ?? 0, week), plan, zone }
+  return planOf(person?.plan)
+}
+
+/** This week's spend against the plan's Weekly limit. Every ledger purpose counts. */
+export async function usageFor(db: Db, userId: UserId, now: Instant): Promise<Usage> {
+  const zone = await zoneOf(db, userId)
+  const week = limitWeek(now, zone, await storedLimitWeek(db, userId))
+  const plan = await planFor(db, userId)
+  return { ...weeklyUsage(plan, await spentSince(db, userId, week.start), week), plan, zone }
+}
+
+type Hold =
+  | { readonly kind: "held"; readonly id: string }
+  | { readonly kind: "limit_reached"; readonly resetsAt: Instant }
+
+/**
+ * Reserves a call's worst-case cost, capped at the per-run ceiling, under the person's
+ * `user_clock` lock. A call starts only while this week's spend plus every live hold is under
+ * the limit, so parallel calls can pass the limit by at most one hold.
+ */
+async function hold(
+  db: Db,
+  userId: UserId,
+  now: Instant,
+  worstCase: number | undefined,
+): Promise<Hold> {
+  return withUserTx(db, userId, CommandId.parse(crypto.randomUUID()), async (tx) => {
+    const week = await anchorLimitWeek(tx, now)
+    const [clock] = await tx.db
+      .select(clockColumns)
+      .from(userClock)
+      .where(eq(userClock.userId, userId))
+    const holds = liveHolds(clock, now)
+    const held = Object.values(holds).reduce((sum, h) => sum + h.micros, 0)
+    const planId = await planFor(tx.db, userId)
+    const spent = await spentSince(tx.db, userId, week.start)
+    if (weeklyUsage(planId, spent + held, week).reached) {
+      return { kind: "limit_reached", resetsAt: week.end }
+    }
+    const id = crypto.randomUUID()
+    const micros = Math.min(
+      PLANS[planId].perRunCeilingMicros,
+      worstCase ?? Number.POSITIVE_INFINITY,
+    )
+    const until = new Date(dateFromInstant(now).getTime() + HOLD_LEASE_MS).toISOString()
+    await tx.db
+      .update(userClock)
+      .set({ limitHolds: { ...holds, [id]: { micros, until } } })
+      .where(eq(userClock.userId, userId))
+    return { kind: "held", id }
+  })
+}
+
+/** Ends a hold, recording the call's real spend in the same transaction when there is one. */
+async function settle(
+  db: Db,
+  userId: UserId,
+  holdId: string,
+  row: typeof usageLedger.$inferInsert | null,
+): Promise<void> {
+  await withUserTx(db, userId, CommandId.parse(crypto.randomUUID()), async (tx) => {
+    if (row)
+      await tx.db.insert(usageLedger).values(row).onConflictDoNothing({ target: usageLedger.id })
+    await tx.db
+      .update(userClock)
+      .set({ limitHolds: sql`${userClock.limitHolds} - ${holdId}::text` })
+      .where(eq(userClock.userId, userId))
+  })
 }
 
 /** What one model call produced: the value a replay gets back, and the spend to record. */
@@ -82,9 +168,10 @@ export type Metered<T> =
 
 /**
  * The only way to call a model. The ledger id comes from what caused the call, so:
- * a known id returns the stored value and calls nothing; otherwise the Weekly limit is checked
- * first, then the model is called once and one row records its spend and its value.
- * A call that spent nothing (the model was unreachable) records nothing, so a retry calls again.
+ * a known id returns the stored value and calls nothing; otherwise the call's worst-case cost is
+ * held against the Weekly limit first, then the model is called once, and one row records its
+ * real spend and its value as the hold ends. A call that throws or spent nothing (the model was
+ * unreachable) ends its hold and records nothing, so a retry calls again.
  */
 export async function meteredCall<T>(
   db: Db,
@@ -93,6 +180,8 @@ export async function meteredCall<T>(
     readonly userId: UserId
     readonly purpose: UsagePurpose
     readonly now: Instant
+    /** From `worstCaseMicros`. Without it the call holds the plan's per-run ceiling. */
+    readonly worstCaseMicros?: number
   },
   invoke: () => Promise<ModelAnswer<T>>,
   parse: (stored: unknown) => T | null,
@@ -104,23 +193,29 @@ export async function meteredCall<T>(
   const stored = prior ? parse(prior.result) : null
   if (stored !== null) return { kind: "replayed", value: stored }
 
-  const usage = await usageFor(db, call.userId, call.now)
-  if (usage.reached) return { kind: "limit_reached", resetsAt: usage.resetsAt }
+  const held = await hold(db, call.userId, call.now, call.worstCaseMicros)
+  if (held.kind === "limit_reached") return held
 
-  const answer = await invoke()
-  if (!answer.usage) return { kind: "called", value: answer.value, costMicros: 0 }
+  let answer: ModelAnswer<T>
+  try {
+    answer = await invoke()
+  } catch (error) {
+    await settle(db, call.userId, held.id, null)
+    throw error
+  }
+  if (!answer.usage) {
+    await settle(db, call.userId, held.id, null)
+    return { kind: "called", value: answer.value, costMicros: 0 }
+  }
   const cost = costMicros(answer.model, answer.usage)
-  await db
-    .insert(usageLedger)
-    .values({
-      id: call.id,
-      userId: call.userId,
-      purpose: call.purpose,
-      model: answer.model,
-      ...answer.usage,
-      costMicros: cost,
-      result: answer.value,
-    })
-    .onConflictDoNothing({ target: usageLedger.id })
+  await settle(db, call.userId, held.id, {
+    id: call.id,
+    userId: call.userId,
+    purpose: call.purpose,
+    model: answer.model,
+    ...answer.usage,
+    costMicros: cost,
+    result: answer.value,
+  })
   return { kind: "called", value: answer.value, costMicros: cost }
 }
