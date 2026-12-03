@@ -49,3 +49,5 @@ You do not run the live or perf lanes. The root runs them on your head and sends
 Return, in this order: the PR URL, the head SHA, CI state at that head, every box of your PR's Files, Build, You see and Verify, unit sections with its evidence (file path, test command and its result line), deviations with reasons, and anything the root must decide.
 
 The machine is cam, an 8-core arm64 Linux box. At most three heavy jobs (installs, builds, Docker, test runs) run at once across all agents, so run your heavy commands one at a time. Write your full report to `/home/quan/tmp/<pr-id>-report.md` and return only a STATUS line, the PR URL, the head SHA and that path, under 1,000 characters.
+
+When you clean up, remove your compose stack with `docker compose -p <project> down -v --rmi local`, so the image it built does not stay on cam's disk.

@@ -38,6 +38,6 @@ Apply the blocking rule to every finding. The verdict is **clean** when nothing 
 
 ## Report
 
-Write the full report to `/home/quan/tmp/<pr-id>-verify-report.md`: the verdict and the exact head SHA in the first line, setup, each lane with its predicate, result and evidence path, parity, perf table, both audits, the blocking-rule table, follow-ups, and what you cleaned up. Then `docker compose -p <project> down -v` and `git worktree remove` your worktree.
+Write the full report to `/home/quan/tmp/<pr-id>-verify-report.md`: the verdict and the exact head SHA in the first line, setup, each lane with its predicate, result and evidence path, parity, perf table, both audits, the blocking-rule table, follow-ups, and what you cleaned up. Then `docker compose -p <project> down -v --rmi local` (each stack builds a 1.5 GB image; leaving them filled cam's disk on 2026-12-04) and `git worktree remove` your worktree.
 
 Return only `STATUS: clean|blocked|incomplete at <SHA>. Blockers: <short list or none>. Report: <path>`, under 1,000 characters.
