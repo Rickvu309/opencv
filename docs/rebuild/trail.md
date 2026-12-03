@@ -61,7 +61,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `309d27d1` | stamps fixed, rebased onto OC-10 48873812 by the root (lint, typecheck, format, 234 tests pass). Full swarm queued |
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `e344778a` | perf fix: editor within 0.9 ms of the G1e spike sheet on cam (median, 4 of 5 rounds within 2 ms), gap to bare 8.4 to 4.6 ms. Full swarm queued |
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `5f6acc6a` | CI green, G2c replay 0 of 1,000. Full swarm queued |
-| OC-08 | `oc-08-capture` | `oc-07-move` | building | owner running |
+| OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `2e163aa8` | CI green. Full swarm queued |
+| OC-09 | `oc-09-detail` | `oc-08-capture` | building | owner running |
 
 ## Decision log
 
@@ -206,3 +207,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T13:10:00Z | followups | two tabs: after B logs in elsewhere, A's leftover tab keeps A's name and shows B's favorites on focus. Same on the old head, and no UI creates favorites at OC-05. OC-10 adds favorites, so the fix lands with OC-10: key per-person queries by the person, or check `/api/me` before refetching on focus | a person can hit it once favorites exist | verify2 report | routed to OC-10 |
 | 2026-12-03T13:40:00Z | verdict | OC-10 clean at 488738127: CI 8/8, 204 tests, lanes 10/10, perf +153 ms (rule 400) and append p95 13.5 ms (rule 80), forged ids 404, merge-tree onto OC-05 a82e9d868 clean | full swarm | ~/tmp/oc10-verify-report.md | clean |
 | 2026-12-03T13:40:00Z | scope | the root still sends OC-10 a small fix round: the two-tab favorites leak routed here from OC-05, the steps route's 500 on a reused or out-of-range seq (a retry from OC-11's editor would hit it), no body cap on the steps route, and favorites that accept foreign or deleted ids with no list cap. NFC per step and change marks in recovery snapshots go to OC-11 | each becomes a bug a person hits the moment OC-10's favorites and OC-11's editor ship. Fixing them at the PR that owns the code keeps one writer per file | verify report F1 to F5 | fix owner spawned |
+| 2026-12-03T14:10:00Z | pr | OC-08 open as #2361 at 2e163aa8c on `oc-07-move` 5f6acc6a7, CI 8/8 | owner finished | ~/tmp/oc08-report.md | open |
+| 2026-12-03T14:10:00Z | followups | production needs `ANTHROPIC_API_KEY`: without it the model runtime falls back to the fake one, which production refuses. Staging keeps `COACH_RUNTIME=fake`. Added to the OC-19 cutover list with the Resend key and Google client | production only | oc08 report | recorded for OC-19 |
+| 2026-12-03T14:10:00Z | spawn | started the OC-09 owner on `oc-09-detail` from `oc-08-capture` | next in the Apply chain | delegate_task, ~/tmp/oc09-report.md | running |
