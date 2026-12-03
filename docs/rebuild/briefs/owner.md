@@ -1,5 +1,7 @@
 # PR owner brief
 
+Read /home/quan/.claude/skills/poteto-mode/worker.md before anything else.
+
 Every PR owner in the opencv rebuild reads this file first, then the PR-specific brief the root gives it.
 
 ## The goal

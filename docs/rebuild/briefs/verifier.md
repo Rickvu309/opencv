@@ -1,5 +1,7 @@
 # Verifier brief
 
+Read /home/quan/.claude/skills/poteto-mode/worker.md before anything else.
+
 Every verifier in the opencv rebuild reads this file first, then the PR-specific brief the root gives it. A verifier judges one PR at one exact head SHA. It never edits the PR's code, never pushes to its branch, never merges and never deploys.
 
 ## The goal

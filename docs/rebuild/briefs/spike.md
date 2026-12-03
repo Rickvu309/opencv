@@ -1,5 +1,7 @@
 # Gate spike brief
 
+Read /home/quan/.claude/skills/poteto-mode/worker.md before anything else.
+
 Every gate spike agent in the opencv rebuild reads this file first, then the gate-specific brief the root gives it.
 
 ## The goal
