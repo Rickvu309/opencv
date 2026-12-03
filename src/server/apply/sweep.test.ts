@@ -6,7 +6,8 @@ import { type Database, openDatabase } from "../db/client.ts"
 import { userClock } from "../db/schema/core.ts"
 import { withUserTx } from "../db/user-tx.ts"
 import { type SeedJob, insertJobs } from "./jobs.ts"
-import { markMovesSeen, readBoard } from "./read.ts"
+import type { PulseHub } from "../pulse.ts"
+import { boardRoutes, markMovesSeen, readBoard } from "./read.ts"
 import { sweepQuiet } from "./sweep.ts"
 
 let database: Database
@@ -82,5 +83,35 @@ describe("sweepQuiet", () => {
     const again = await readBoard(database.db, linh)
     expect(again.quietMoves).toEqual([])
     expect(again.version).toBe(board.version)
+  })
+})
+
+describe("POST /api/board/seen", () => {
+  const post = (body: unknown) =>
+    boardRoutes({ db: database.db, pulses: {} as PulseHub, identify: () => linh }).request(
+      "/board/seen",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: typeof body === "string" ? body : JSON.stringify(body),
+      },
+    )
+
+  it("refuses anything but a list of receipt ids with 400", async () => {
+    for (const body of [
+      "not json",
+      {},
+      { receiptIds: "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f" },
+      { receiptIds: [42] },
+      { receiptIds: ["------------------------------------"] },
+      { receiptIds: ["3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6fx"] },
+      { receiptIds: [], extra: true },
+    ]) {
+      expect((await post(body)).status, JSON.stringify(body)).toBe(400)
+    }
+  })
+
+  it("marks receipt ids seen with 204", async () => {
+    expect((await post({ receiptIds: [crypto.randomUUID()] })).status).toBe(204)
   })
 })

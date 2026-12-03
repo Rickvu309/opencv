@@ -32,19 +32,20 @@ export const favoriteRepository: Repository<Favorite> = {
     return new Map(rows.map((r) => [r.targetId, toRow(r)]))
   },
   /**
-   * Turning on a paper favorite needs a live Paper of this person's, so no row points at
-   * another person's or a deleted Paper. Jobs get the same check once the jobs table exists.
+   * Turning on a favorite needs a live Paper or job of this person's, so no row points at
+   * another person's or a deleted one.
    */
   async refuse(tx, _command, input) {
     const target = favoriteToggle.input.parse(input)
-    if (!target.on || target.kind !== "paper") return null
-    const [paper] = await tx.db
-      .select({ id: papers.id })
-      .from(papers)
+    if (!target.on) return null
+    const table = target.kind === "paper" ? papers : jobs
+    const [row] = await tx.db
+      .select({ id: table.id })
+      .from(table)
       .where(
-        and(eq(papers.userId, tx.userId), eq(papers.id, target.targetId), isNull(papers.deletedAt)),
+        and(eq(table.userId, tx.userId), eq(table.id, target.targetId), isNull(table.deletedAt)),
       )
-    return paper ? null : { code: "not_found" }
+    return row ? null : { code: "not_found" }
   },
   writes(tx, _before, next) {
     return [...next.values()].map((row) => {

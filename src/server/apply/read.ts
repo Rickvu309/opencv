@@ -2,7 +2,8 @@ import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Board, BoardCard } from "../../domain/apply/job.ts"
 import { STAGE } from "../../domain/apply/stages.ts"
-import type { UserId } from "../../domain/ids.ts"
+import { z } from "zod"
+import { ReceiptId, type UserId } from "../../domain/ids.ts"
 import { type Instant, type LocalDate, instantFromDate, systemClock } from "../../domain/time.ts"
 import type { Db } from "../db/client.ts"
 import { jobInterviews, jobs } from "../db/schema/apply.ts"
@@ -122,6 +123,8 @@ export async function markMovesSeen(db: Db, userId: UserId, receiptIds: readonly
     .where(and(eq(receipts.userId, userId), inArray(receipts.id, [...receiptIds])))
 }
 
+const SeenBody = z.strictObject({ receiptIds: z.array(ReceiptId) })
+
 export function boardRoutes(deps: ApiDeps): Hono {
   const api = new Hono()
 
@@ -136,12 +139,11 @@ export function boardRoutes(deps: ApiDeps): Hono {
   api.post("/board/seen", async (c) => {
     const userId = await deps.identify(c.req.raw)
     if (!userId) return c.json({ code: "unauthenticated" }, 401)
-    const body = (await c.req.json().catch(() => null)) as { receiptIds?: unknown } | null
-    const ids = Array.isArray(body?.receiptIds) ? body.receiptIds : null
-    if (!ids?.every((id) => typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id))) {
+    const body = SeenBody.safeParse(await c.req.json().catch(() => null))
+    if (!body.success) {
       return c.json({ code: "schema", path: "receiptIds", message: "Expected receipt ids." }, 400)
     }
-    await markMovesSeen(deps.db, userId, ids as string[])
+    await markMovesSeen(deps.db, userId, body.data.receiptIds)
     return c.body(null, 204)
   })
 

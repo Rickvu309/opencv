@@ -146,6 +146,42 @@ describe("favorite.toggle", () => {
     }
   })
 
+  it("refuses a job that is missing, another person's or deleted, and stores nothing", async () => {
+    const seed = (number: number) => {
+      const now = systemClock().now
+      return {
+        number,
+        stage: DEFAULT_STAGE,
+        role: "Brand intern",
+        company: "Nami Labs",
+        createdAt: now,
+        stageEnteredAt: now,
+        lastActivityAt: now,
+      }
+    }
+    const [theirJob] = await withUserTx(
+      database.db,
+      other,
+      crypto.randomUUID() as CommandId,
+      (tx) => insertJobs(tx, [seed(1)]),
+    )
+    const [deleted] = await withUserTx(database.db, linh, crypto.randomUUID() as CommandId, (tx) =>
+      insertJobs(tx, [seed(40)]),
+    )
+    if (!theirJob || !deleted) throw new Error("jobs not seeded")
+    await queryRows(database.db, sql`update jobs set deleted_at = now() where id = ${deleted}`)
+
+    for (const targetId of [crypto.randomUUID(), theirJob, deleted]) {
+      const refused = await toggle({ kind: "job", targetId, on: true })
+      expect(refused).toEqual({ ok: false, error: { code: "not_found" } })
+      const [row] = await queryRows<{ n: number }>(
+        database.db,
+        sql`select count(*)::int as n from favorites where target_id = ${targetId}`,
+      )
+      expect(row?.n).toBe(0)
+    }
+  })
+
   it("lists the newest favorites the sidebar can show, oldest first", async () => {
     const many = UserId.parse("5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b")
     const now = systemClock().now
