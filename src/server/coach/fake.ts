@@ -197,6 +197,11 @@ function fill(value: unknown, results: readonly unknown[]): unknown {
   const answer = results.findLast(
     (r): r is { answer: string } => typeof r === "object" && r !== null && "answer" in r,
   )?.answer
+  const outline = results.findLast(
+    (r): r is { outline: string } => typeof r === "object" && r !== null && "outline" in r,
+  )?.outline
+  const block = outlineRef(outline ?? "", value)
+  if (block !== null) return block
   const swap = (text: string) =>
     text
       .replaceAll("$paper.id", paper?.id ?? "")
@@ -208,6 +213,23 @@ function fill(value: unknown, results: readonly unknown[]): unknown {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v, results)]))
   }
   return value
+}
+
+/**
+ * `$blockId:<words>` is the id of the first outline block whose text holds the words, and
+ * `$itemId:<words>` the id of the list item around it, so a scenario names blocks by their text.
+ */
+function outlineRef(outline: string, value: unknown): string | null {
+  if (typeof value !== "string") return null
+  const ref = value.match(/^\$(blockId|itemId):(.+)$/u)
+  if (!ref) return null
+  const lines = outline.split("\n")
+  const at = lines.findIndex((line) => line.includes(": ") && line.includes(ref[2]!))
+  if (at < 0) return ""
+  const id = (line: string) => line.trim().split(" ")[1]?.replace(/:$/u, "") ?? ""
+  if (ref[1] === "blockId") return id(lines[at]!)
+  const parent = lines.slice(0, at).findLast((line) => line.trim().startsWith("listItem "))
+  return parent ? id(parent) : ""
 }
 
 function sleep(ms: number, signal: AbortSignal): Promise<boolean> {

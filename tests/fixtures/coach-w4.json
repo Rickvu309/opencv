@@ -1,0 +1,54 @@
+{
+  "email": "linh@example.test",
+  "name": "Linh Nguyen",
+  "papers": [
+    {
+      "kind": "cv",
+      "title": "Junior Marketing CV",
+      "name": "Linh Nguyen",
+      "contact": "Marketing  |  Ho Chi Minh City",
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "EXPERIENCE",
+          "entries": [
+            {
+              "title": "Marketing Intern, Kite Studio",
+              "date": "2025",
+              "bullets": [
+                "Ran 12 social campaigns across Facebook and TikTok.",
+                "Wrote three short videos a week for TikTok.",
+                "Grew TikTok followers by 38% in four months."
+              ]
+            },
+            {
+              "title": "Content Lead, Business Club",
+              "date": "2024",
+              "bullets": ["Helped with the club newsletter every week."]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "EDUCATION",
+          "entries": [
+            {
+              "title": "University of Economics",
+              "date": "2026"
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "SKILLS",
+          "paragraphs": ["Figma, SQL, Google Analytics, Canva, Vietnamese, English"]
+        }
+      ]
+    },
+    {
+      "kind": "letter",
+      "title": "Cover letter, Lumière",
+      "paragraphs": ["Dear Lumière team,", "I would love to join your marketing team as an intern."]
+    }
+  ]
+}

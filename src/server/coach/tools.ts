@@ -9,7 +9,17 @@ import {
   stableStringify,
   uuidV5,
 } from "../../domain/ids.ts"
+import { ID_NODE_TYPES, TEXT_BLOCK_TYPES } from "../../domain/paper/ids.ts"
 import type { PaperDocJson } from "../../domain/paper/json.ts"
+import {
+  COACH_OP_INPUTS,
+  COACH_OP_NAMES,
+  type CoachOp,
+  type CoachOpName,
+  keptView,
+  pendingChanges,
+} from "../../domain/paper/ops.ts"
+import { schemaFor } from "../../domain/paper/schema.ts"
 import { ALL_COMMANDS } from "../../domain/registry.ts"
 import { type Clock, LocalDate, daysBetween } from "../../domain/time.ts"
 import { CaptureInput, captureJob } from "../apply/capture/capture.ts"
@@ -17,7 +27,9 @@ import { readBoard, readJob } from "../apply/read.ts"
 import type { Db } from "../db/client.ts"
 import { coachProposals } from "../db/schema/coach.ts"
 import { userRead } from "../db/user-tx.ts"
-import { listPapers, readPaper } from "../paper/papers.ts"
+import type { RenderJobs } from "../jobs/render.ts"
+import { refusalText, writeCoachOp } from "../paper/coach-ops.ts"
+import { listPapers, readPaper, readPrintable } from "../paper/papers.ts"
 import { dispatch } from "../registry/dispatch.ts"
 import type { ModelClient, ToolDefinition } from "./anthropic.ts"
 
@@ -31,6 +43,8 @@ export type ToolContext = {
   readonly runId: RunId
   readonly toolUseId: ToolUseId
   readonly clock: Clock
+  /** The fit verdict, for `check_fit`. Absent in tests, where the verdict is unknown. */
+  readonly renders?: RenderJobs
 }
 
 export type StepLabel = { readonly label: string; readonly detail?: string }
@@ -225,11 +239,92 @@ export function paperText(doc: PaperDocJson): { text: string; roles: number; bul
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
+/** One line per block with an id, indented by depth: `listItem b7` or `paragraph b8: text`. */
+export function paperOutline(doc: PaperDocJson): string {
+  const lines: string[] = []
+  const inline = (node: PaperDocJson): string =>
+    node.text ?? (node.content ?? []).map(inline).join("")
+  const walk = (node: PaperDocJson, depth: number) => {
+    const id = node.attrs?.id as string | undefined
+    const named = id && ID_NODE_TYPES.includes(node.type)
+    if (named) {
+      const text = (TEXT_BLOCK_TYPES as readonly string[]).includes(node.type)
+        ? `: ${inline(node)}`
+        : ""
+      lines.push(`${"  ".repeat(depth)}${node.type} ${id}${text}`)
+    }
+    if ((TEXT_BLOCK_TYPES as readonly string[]).includes(node.type)) return
+    for (const child of node.content ?? []) walk(child, named ? depth + 1 : depth)
+  }
+  walk(doc, 0)
+  return lines.join("\n")
+}
+
+const OP_TOOLS: Record<CoachOpName, { description: string; working: string; done: string }> = {
+  replace_text: {
+    description:
+      "Rewrite the text of one block as a change the person can keep or undo. `expect` must be the block's current text from read_paper. Never invent employers, dates, numbers or qualifications.",
+    working: "Editing your Paper",
+    done: "Rewrote a line",
+  },
+  insert_block: {
+    description:
+      "Add a paragraph or a bullet after a block, as a change the person can keep or undo. A listItem goes after a listItem; a paragraph goes after a paragraph, list or entry.",
+    working: "Editing your Paper",
+    done: "Added a line",
+  },
+  delete_block: {
+    description:
+      "Remove a bullet, paragraph, list, entry or section, as a change the person can keep or undo. `expect` is the block's text from read_paper, lines joined by newlines.",
+    working: "Editing your Paper",
+    done: "Removed a line",
+  },
+  move_block: {
+    description:
+      "Move a bullet, paragraph, entry or section to just after another block, as a change the person can keep or undo.",
+    working: "Editing your Paper",
+    done: "Moved a block",
+  },
+}
+
+/** The Paper ops as strict write tools. They write through the step log, never the dispatcher. */
+function opTool(name: CoachOpName): CatalogTool {
+  const spec = OP_TOOLS[name]
+  const input = COACH_OP_INPUTS[name]
+  return {
+    write: true,
+    working: spec.working,
+    definition: {
+      name,
+      description: spec.description,
+      input_schema: strictSchema(name, input),
+      strict: true,
+    },
+    async run(ctx, raw) {
+      const parsed = input.safeParse(raw)
+      if (!parsed.success) return invalid(parsed.error)
+      const op = { op: name, ...parsed.data } as CoachOp
+      const res = await writeCoachOp(
+        ctx.db,
+        { userId: ctx.userId, runId: ctx.runId, toolUseId: ctx.toolUseId },
+        op,
+        ctx.clock,
+      )
+      if (!res.ok) return { kind: "result", content: refusalText(res.error), isError: true }
+      return {
+        kind: "result",
+        content: stableStringify({ changeId: res.value.changeId, status: "pending" }),
+        step: { label: spec.done },
+      }
+    },
+  }
+}
+
 const READ_TOOLS: readonly CatalogTool[] = [
   readTool({
     name: "read_paper",
     description:
-      "Read one of the person's Papers as plain text. Without paperId, reads their most recently edited CV.",
+      "Read one of the person's Papers as an outline, one block per line as `type id: text`. Without paperId, reads their most recently edited CV. Edit tools name blocks by these ids, and `expect` is the text shown here.",
     working: "Reading your Paper",
     input: z.strictObject({ paperId: z.uuid().optional() }),
     async run(ctx, input) {
@@ -238,12 +333,13 @@ const READ_TOOLS: readonly CatalogTool[] = [
         input.paperId ?? (await listPapers(tx)).find((paper) => paper.kind === "cv")?.id ?? null
       const paper = id ? await readPaper(tx, id as Parameters<typeof readPaper>[1]) : null
       if (!paper) return { kind: "result", content: "No such Paper.", isError: true }
-      const { text, roles, bullets } = paperText(paper.doc)
+      const kept = keptView(schemaFor(paper.kind).nodeFromJSON(paper.doc)).toJSON() as PaperDocJson
+      const { roles, bullets } = paperText(kept)
       return {
         kind: "result",
         content: stableStringify({
           paper: { id: paper.id, title: paper.title, kind: paper.kind },
-          text,
+          outline: paperOutline(kept),
         }),
         step: {
           label: `Read ${paper.title}`,
@@ -305,6 +401,40 @@ const READ_TOOLS: readonly CatalogTool[] = [
         kind: "result",
         content: stableStringify(capture as unknown as Parameters<typeof stableStringify>[0]),
         step: { label: "Read the job post" },
+      }
+    },
+  }),
+  readTool({
+    name: "check_fit",
+    description:
+      "Check whether a Paper still fits on one page after your changes, and show the person the Paper with its changes. Call it once after your last edit.",
+    working: "Checking it still fits one page",
+    input: z.strictObject({ paperId: z.uuid() }),
+    async run(ctx, input) {
+      const tx = userRead(ctx.db, ctx.userId)
+      const paper = await readPrintable(tx, input.paperId as Parameters<typeof readPrintable>[1])
+      if (!paper) return { kind: "result", content: "No such Paper.", isError: true }
+      const verdict = ctx.renders
+        ? await ctx.renders.verdict(input.paperId, () =>
+            readPrintable(tx, input.paperId as Parameters<typeof readPrintable>[1]),
+          )
+        : null
+      const changes = pendingChanges(schemaFor(paper.kind).nodeFromJSON(paper.live)).filter(
+        (c) => c.runId === ctx.runId,
+      ).length
+      const fits = verdict ? verdict.fits : null
+      return {
+        kind: "result",
+        content: stableStringify(
+          verdict
+            ? { fits: verdict.fits, pages: verdict.pages, version: verdict.version }
+            : { fits: null, note: "The fit check is not available right now." },
+        ),
+        step: {
+          label: "Check it still fits one page",
+          ...(fits === null ? {} : { detail: fits ? "Fits one page" : `${verdict?.pages} pages` }),
+        },
+        events: [{ t: "artifact", paperId: input.paperId, title: paper.title, changes, fits }],
       }
     },
   }),
@@ -378,13 +508,17 @@ function closesInText(days: number): string {
 }
 
 /**
- * The Coach's tools, built at boot: every command whose `coach` policy is not `never` (strict),
- * then the read tools (not strict). Fails when the strict count passes the API's limit.
+ * The Coach's tools, built at boot: every command whose `coach` policy is not `never` and the
+ * Paper ops (strict), then the read tools (not strict). Fails when the strict count passes the API's limit.
  */
 export function buildCatalog(
   commands: readonly AnyCommand[] = ALL_COMMANDS as readonly AnyCommand[],
 ): Catalog {
-  const tools = [...commands.flatMap((c) => commandTool(c) ?? []), ...READ_TOOLS]
+  const tools = [
+    ...commands.flatMap((c) => commandTool(c) ?? []),
+    ...COACH_OP_NAMES.map(opTool),
+    ...READ_TOOLS,
+  ]
   const strict = tools.filter((t) => t.definition.strict).length
   if (strict > MAX_STRICT_TOOLS) {
     throw new Error(

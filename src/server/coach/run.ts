@@ -36,6 +36,7 @@ import {
 import { pulseNotify } from "../pulse.ts"
 import type { ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
+import type { RenderJobs } from "../jobs/render.ts"
 import { recordModelCall } from "./ledger.ts"
 import { SYSTEM_PROMPT, firstMessage } from "./prompt.ts"
 import { type Catalog, type ToolOutcome, toolDefinitions } from "./tools.ts"
@@ -45,6 +46,8 @@ export type CoachDeps = {
   readonly model: ModelClient
   readonly catalog: Catalog
   readonly store: FileStore
+  /** The fit verdict behind `check_fit`. */
+  readonly renders?: RenderJobs
   readonly now?: () => Instant
 }
 
@@ -591,6 +594,7 @@ async function toolPhase(
           runId: run.id as RunId,
           toolUseId: id as ToolUseId,
           clock,
+          ...(deps.renders ? { renders: deps.renders } : {}),
         },
         use.input,
       )

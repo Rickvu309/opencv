@@ -4,6 +4,7 @@ import type { Node, Schema } from "prosemirror-model"
 import {
   AddMarkStep,
   AddNodeMarkStep,
+  AttrStep,
   ReplaceAroundStep,
   ReplaceStep,
   Step,
@@ -12,11 +13,12 @@ import { z } from "zod"
 import type { UserId } from "../../domain/ids.ts"
 import type { PaperId } from "../../domain/paper/ids.ts"
 import type { PaperDocJson } from "../../domain/paper/json.ts"
+import type { PaperKind } from "../../domain/paper/templates.ts"
 import { MAX_STEPS_PER_BATCH } from "../../domain/paper/step-limits.ts"
 import { CHANGE_MARKS, isNfcDoc, parsePaperDoc, schemaFor } from "../../domain/paper/schema.ts"
 import { type Result, err, ok } from "../../domain/result.ts"
 import type { Db } from "../db/client.ts"
-import { paperSteps, papers } from "../db/schema/paper.ts"
+import { paperOps, paperSteps, papers } from "../db/schema/paper.ts"
 import { saveRecoverySnapshot, snapshotIfDue } from "./snapshot.ts"
 
 /** `version` and `seq` are int4 columns. */
@@ -36,6 +38,8 @@ export const StepBatch = z.strictObject({
     }),
   /** The tab's whole text, kept as a recovery snapshot if the answer is `gap`. */
   doc: z.unknown().optional(),
+  /** The block the caret is in and the blocks around it, so the Coach holds edits there. */
+  typing: z.array(z.string().max(64)).max(12).optional(),
 })
 export type StepBatch = z.infer<typeof StepBatch>
 
@@ -151,8 +155,9 @@ export async function appendSteps(
 
     const schema = schemaFor(paper.kind)
     let doc = schema.nodeFromJSON(paper.doc)
+    const pending = lazyPending(tx, paperId)
     for (const [index, { step: json }] of batch.steps.entries()) {
-      const applied = applyStep(doc, schema, json)
+      const applied = await applyStep(doc, schema, json, pending)
       if (!applied.ok)
         return ok({ status: "refused", version: current, code: applied.error, index })
       doc = applied.value
@@ -182,7 +187,12 @@ export async function appendSteps(
     )
     await tx
       .update(papers)
-      .set({ doc: docJson, docVersion: version, updatedAt: now })
+      .set({
+        doc: docJson,
+        docVersion: version,
+        updatedAt: now,
+        ...(batch.typing ? { typingIds: batch.typing, typingAt: now } : {}),
+      })
       .where(eq(papers.id, paperId))
     await snapshotIfDue(
       tx,
@@ -191,6 +201,99 @@ export async function appendSteps(
     )
     return ok({ status: "accepted", version })
   })
+}
+
+export type LockedPaper = {
+  readonly id: string
+  readonly userId: UserId
+  readonly kind: PaperKind
+  readonly title: string
+  readonly doc: Node
+  readonly docVersion: number
+  readonly createdAt: Date
+  readonly typingIds: readonly string[] | null
+  readonly typingAt: Date | null
+}
+
+/** Locks one of the person's Papers for a server write, the same lock a tab's append takes. */
+export async function lockPaper(
+  db: Db,
+  userId: UserId,
+  paperId: string,
+): Promise<LockedPaper | null> {
+  const [row] = await db
+    .select({
+      id: papers.id,
+      kind: papers.kind,
+      title: papers.title,
+      doc: papers.doc,
+      docVersion: papers.docVersion,
+      createdAt: papers.createdAt,
+      typingIds: papers.typingIds,
+      typingAt: papers.typingAt,
+    })
+    .from(papers)
+    .where(and(eq(papers.id, paperId), eq(papers.userId, userId), isNull(papers.deletedAt)))
+    .for("update")
+  if (!row) return null
+  return { ...row, userId, doc: schemaFor(row.kind).nodeFromJSON(row.doc) }
+}
+
+/**
+ * Appends steps the server made, for Coach changes and their Keep and Undo, under a lock from
+ * `lockPaper` in the caller's transaction. Open tabs receive them as remote steps, which never
+ * enter the person's Ctrl+Z history.
+ */
+export async function appendServerSteps(
+  db: Db,
+  paper: LockedPaper,
+  steps: readonly Step[],
+  doc: Node,
+  clientId: string,
+  now: Date,
+): Promise<number> {
+  if (steps.length === 0) return paper.docVersion
+  const version = paper.docVersion + steps.length
+  const docJson = doc.toJSON() as PaperDocJson
+  await db.insert(paperSteps).values(
+    steps.map((step, i) => ({
+      paperId: paper.id,
+      version: paper.docVersion + i + 1,
+      clientId,
+      seq: i,
+      step: step.toJSON(),
+      createdAt: now,
+    })),
+  )
+  await db
+    .update(papers)
+    .set({ doc: docJson, docVersion: version, updatedAt: now })
+    .where(eq(papers.id, paper.id))
+  await snapshotIfDue(
+    db,
+    {
+      id: paper.id,
+      userId: paper.userId,
+      createdAt: paper.createdAt,
+      doc: docJson,
+      docVersion: version,
+    },
+    now,
+  )
+  return version
+}
+
+/** The change ids still pending on a Paper, read once and only when a step needs them. */
+function lazyPending(db: Db, paperId: string): () => Promise<ReadonlySet<string>> {
+  let read: Promise<ReadonlySet<string>> | null = null
+  return () => {
+    read ??= db
+      .select({ id: paperOps.id })
+      .from(paperOps)
+      .where(and(eq(paperOps.paperId, paperId), eq(paperOps.status, "pending")))
+      .then((rows) => new Set(rows.map((r) => r.id)))
+    return read
+  }
 }
 
 /**
@@ -226,14 +329,25 @@ async function matchRetry(
   return same ? "same" : "differs"
 }
 
-function applyStep(doc: Node, schema: Schema, json: unknown): Result<Node, StepRefusal> {
+async function applyStep(
+  doc: Node,
+  schema: Schema,
+  json: unknown,
+  pending: () => Promise<ReadonlySet<string>>,
+): Promise<Result<Node, StepRefusal>> {
   let step: Step
   try {
     step = Step.fromJSON(schema, json)
   } catch {
     return err("refused")
   }
-  if (addsChangeMark(step)) return err("refused")
+  const carried = changeIdsWritten(step)
+  if (carried === "refused") return err("refused")
+  if (carried.size > 0) {
+    // Ctrl+Z of a cut can put back text or a block that still holds a pending change.
+    const open = await pending()
+    if ([...carried].some((id) => !open.has(id))) return err("refused")
+  }
   try {
     const next = step.apply(doc).doc
     next?.check()
@@ -245,18 +359,25 @@ function applyStep(doc: Node, schema: Schema, json: unknown): Result<Node, StepR
 
 const isChangeMark = (name: string) => (CHANGE_MARKS as readonly string[]).includes(name)
 
-/** Only the server writes Coach change marks, so a tab that adds one is refused. */
-function addsChangeMark(step: Step): boolean {
+/**
+ * Only the server writes Coach changes. A tab may not mark text or set a block's `suggest`; it
+ * may only put back content that carries a change still pending, whose ids this returns.
+ */
+function changeIdsWritten(step: Step): ReadonlySet<string> | "refused" {
   if (step instanceof AddMarkStep || step instanceof AddNodeMarkStep) {
-    return isChangeMark(step.mark.type.name)
+    return isChangeMark(step.mark.type.name) ? "refused" : new Set()
   }
+  if (step instanceof AttrStep) return step.attr === "suggest" ? "refused" : new Set()
+  const ids = new Set<string>()
   if (step instanceof ReplaceStep || step instanceof ReplaceAroundStep) {
-    let found = false
     step.slice.content.descendants((node) => {
-      if (node.marks.some((m) => isChangeMark(m.type.name))) found = true
-      return !found
+      const suggest = node.attrs.suggest as { changeId?: string } | null | undefined
+      if (suggest?.changeId) ids.add(suggest.changeId)
+      for (const mark of node.marks) {
+        if (isChangeMark(mark.type.name)) ids.add(mark.attrs.changeId as string)
+      }
+      return true
     })
-    return found
   }
-  return false
+  return ids
 }
