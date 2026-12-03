@@ -371,7 +371,13 @@ describe("client address", () => {
   })
   it("reads only the header the trusted proxy sets", () => {
     expect(clientIpFrom(headers, "10.0.0.2", "cloudflare")).toBe("203.0.113.9")
-    expect(clientIpFrom(headers, "10.0.0.2", "railway")).toBe("192.0.2.7")
+    expect(clientIpFrom(headers, "10.0.0.2", "railway")).toBe("198.51.100.1")
+  })
+  it("reads the client, not the CDN edge, behind Railway's Fastly hop", () => {
+    const viaCdn = new Headers({ "x-forwarded-for": "198.51.100.1, 151.101.2.15" })
+    const direct = new Headers({ "x-forwarded-for": "198.51.100.1" })
+    expect(clientIpFrom(viaCdn, "10.0.0.2", "railway")).toBe("198.51.100.1")
+    expect(clientIpFrom(direct, "10.0.0.2", "railway")).toBe("198.51.100.1")
   })
 
   it("limits code checks per client address", async () => {

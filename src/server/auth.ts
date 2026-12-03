@@ -477,7 +477,9 @@ export function clientIpFrom(
     trust === "cloudflare"
       ? headers.get("cf-connecting-ip")?.trim()
       : trust === "railway"
-        ? headers.get("x-forwarded-for")?.split(",").at(-1)?.trim()
+        ? // Railway's edge sets the client as the leftmost entry; a CDN hop appends after it.
+          // https://station.railway.com/questions/which-header-should-i-rely-on-for-real-c-d78a6f96
+          headers.get("x-forwarded-for")?.split(",")[0]?.trim()
         : undefined
   return fromProxy || socketAddress || "unknown"
 }
