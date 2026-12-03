@@ -1,53 +1,165 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { getRouteApi } from "@tanstack/react-router"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { useHotkeys } from "react-hotkeys-hook"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { columnsOf, defaultExpanded } from "../../../domain/apply/order.ts"
+import type { StageEntry } from "../../../domain/apply/reduce.ts"
 import {
-  type BoardSync,
-  appliedSnapshot,
-  decideSnapshot,
-  startSync,
-} from "../../../domain/apply/snapshot.ts"
-import {
+  type CloseReason,
   STAGE,
   STAGES,
   type StageId,
   StageId as StageIdSchema,
 } from "../../../domain/apply/stages.ts"
+import { type Actor, type CommandResponse, UNDO_COMMAND } from "../../../domain/change/index.ts"
+import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
-import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
-import { postJson } from "../../lib/session.ts"
-import { COMMAND_SCOPE } from "../../lib/use-command.ts"
+import { STAGE_LABELS } from "../../i18n/apply.ts"
+import { apiFetch, postJson } from "../../lib/session.ts"
+import { COMMAND_SCOPE, CommandRefused, postCommand } from "../../lib/use-command.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
+import { toast } from "../../ui/toast.tsx"
 import { QuietMovesBanner } from "./banner.tsx"
+import {
+  type AppliedDraft,
+  type BoardCache,
+  type BoardOp,
+  acked,
+  drain,
+  failed,
+  received,
+  sent,
+  shown,
+  startCache,
+  withDraft,
+} from "./board-cache.ts"
+import { type BoardActions, BoardActionsContext } from "./card-menu.tsx"
 import { CollapsedColumn } from "./collapsed-column.tsx"
-import { Column } from "./column.tsx"
+import { Column, type Landing } from "./column.tsx"
+import { DeleteJobDialog } from "./delete-dialog.tsx"
+import { useJobDrop } from "./drag.tsx"
+import { OPEN_MOVE_TO } from "./job-card.tsx"
+import { type Application, MarkAppliedDialog } from "./mark-applied-dialog.tsx"
+import { useMoveAnnouncer } from "./move-announcer.tsx"
 
-const BOARD: DataKey = ["board"]
+export const BOARD_KEY = ["board"] as const
 const NO_CARDS: readonly BoardCard[] = []
+const appRoute = getRouteApi("/_app/apply")
 
-/**
- * `board.read` through the snap-back rule: a snapshot older than the floor, or one that
- * lands while a command is pending, keeps the cached board. The floor belongs to one person:
- * the next person's first snapshot starts from their own cache, never the last person's floor.
- */
-function useBoard(personId: string) {
-  const cache = usePersonCache(personId)
-  const sync = useRef<{ readonly personId: string; readonly state: BoardSync } | null>(null)
-  return usePersonQuery(personId, BOARD, async (request) => {
-    const res = await request("/api/reads/board.read", { method: "POST", body: "{}" })
-    if (!res.ok) throw new Error(`board.read ${res.status}`)
-    const board = (await res.json()) as Board
-    const cached = cache.get<Board>(BOARD)
-    const pending = cache.isMutating({
-      predicate: (m) => m.options.scope?.id === COMMAND_SCOPE.id,
-    })
-    const last = sync.current?.personId === personId ? sync.current.state : null
-    const state = { ...(last ?? startSync(cached?.version ?? board.version)), pending }
-    if (cached && !decideSnapshot(state, board).apply) return cached
-    sync.current = { personId, state: appliedSnapshot(state, board.version) }
-    return board
+// The cache outlives the board's mount, so a command still in flight after the person
+// leaves Apply settles into the same cache they come back to.
+const caches = new WeakMap<QueryClient, BoardCache>()
+const cacheOf = (client: QueryClient) => caches.get(client) ?? null
+const keepCache = (client: QueryClient, cache: BoardCache) => caches.set(client, cache)
+
+const zoneOf = (board: Board | null | undefined) =>
+  (board?.zone as Zone | undefined) ?? DEFAULT_ZONE
+
+/** `board.read` through the snap-back rule in `board-cache.ts`. */
+function useBoard(actor: Actor) {
+  const client = useQueryClient()
+  return useQuery({
+    queryKey: BOARD_KEY,
+    queryFn: async () => {
+      const res = await apiFetch("/api/reads/board.read", { method: "POST", body: "{}" })
+      if (!res.ok) throw new Error(`board.read ${res.status}`)
+      const board = (await res.json()) as Board
+      const cached = cacheOf(client)
+      const next = drain(cached ? received(cached, board) : startCache(board))
+      keepCache(client, next.cache)
+      // A snapshot older than one already shown is dropped; fetch the current one.
+      if (next.fetch) setTimeout(() => void client.refetchQueries({ queryKey: BOARD_KEY }), 0)
+      return shown(next.cache, systemClock(zoneOf(board)), actor)
+    },
   })
 }
+
+type Sent = { ok: true; response: CommandResponse } | { ok: false; error: Error }
+
+const commandOf = (op: BoardOp) => {
+  switch (op.kind) {
+    case "move":
+      return { name: "job.move", input: { jobId: op.jobId, entry: op.entry } }
+    case "delete":
+      return { name: "job.delete", input: { jobId: op.jobId } }
+    case "undo":
+      return { name: UNDO_COMMAND, input: { receiptId: op.receiptId } }
+  }
+}
+
+/**
+ * Board commands in one mutation scope, in order. Each one lands in the cache before the
+ * request leaves, an acknowledgement folds it into the confirmed board, and a failure drops
+ * it, so the card goes back to where the server has it.
+ */
+function useBoardCommands(actor: Actor) {
+  const client = useQueryClient()
+  const publish = useCallback(
+    (cache: BoardCache) => {
+      keepCache(client, cache)
+      const clock = systemClock(zoneOf(cache.confirmed))
+      client.setQueryData(BOARD_KEY, shown(cache, clock, actor))
+    },
+    [client, actor],
+  )
+  const mutation = useMutation({
+    scope: COMMAND_SCOPE,
+    retry: (failures, error) => !(error instanceof CommandRefused) && failures < 3,
+    mutationFn: (op: BoardOp) => {
+      const { name, input } = commandOf(op)
+      return postCommand(name, { commandId: op.commandId, input })
+    },
+    onSuccess: (response, op) => {
+      const cache = cacheOf(client)
+      if (!cache) return
+      const clock = systemClock(zoneOf(cache.confirmed))
+      publish(acked(cache, op.commandId, response.board, clock, actor))
+    },
+    onError: (_error, op) => {
+      const cache = cacheOf(client)
+      if (cache) publish(failed(cache, op.commandId))
+    },
+    onSettled: () => {
+      const cache = cacheOf(client)
+      if (!cache) return
+      const next = drain(cache)
+      keepCache(client, next.cache)
+      if (next.fetch) void client.refetchQueries({ queryKey: BOARD_KEY })
+    },
+  })
+  const { mutateAsync } = mutation
+  return useCallback(
+    async (op: BoardOp): Promise<Sent> => {
+      const cache = cacheOf(client)
+      if (!cache) return { ok: false, error: new Error("board not loaded") }
+      publish(sent(cache, op))
+      try {
+        return { ok: true, response: await mutateAsync(op) }
+      } catch (error) {
+        return { ok: false, error: error instanceof Error ? error : new Error(String(error)) }
+      }
+    },
+    [client, publish, mutateAsync],
+  )
+}
+
+/** Live changes from other tabs, devices and the Coach arrive as a pulse with the new version. */
+function usePulse() {
+  const client = useQueryClient()
+  useEffect(() => {
+    if (typeof EventSource === "undefined") return
+    const source = new EventSource("/api/pulse")
+    source.addEventListener("pulse", (event) => {
+      const { version } = JSON.parse((event as MessageEvent<string>).data) as { version: number }
+      const known = cacheOf(client)?.sync.lastKnown ?? 0
+      if (version > known) void client.refetchQueries({ queryKey: BOARD_KEY })
+    })
+    return () => source.close()
+  }, [client])
+}
+
+const newCommandId = () => crypto.randomUUID() as CommandId
 
 /** Ticks each minute, so "Closes in" drops at local midnight without a reload. */
 function useClock(zone: Zone): Clock {
@@ -86,13 +198,24 @@ function storeColumns(stages: readonly StageId[]) {
 }
 
 /** W5.1 to W5.21: six stage columns, opened and folded per person, from real jobs. */
-export function ApplyBoard({ personId }: { readonly personId: string }) {
-  const board = useBoard(personId)
-  const clock = useClock((board.data?.zone as Zone | undefined) ?? DEFAULT_ZONE)
+export function ApplyBoard() {
+  const { me } = appRoute.useRouteContext()
+  const actor = useMemo<Actor>(() => ({ kind: "person", userId: me.id as UserId }), [me.id])
+  const board = useBoard(actor)
+  const send = useBoardCommands(actor)
+  usePulse()
+  const clock = useClock(zoneOf(board.data))
+  const { announce, region } = useMoveAnnouncer()
   const [chosen, setChosen] = useState<StageId[] | null>(storedColumns)
   const [seen, setSeen] = useState<ReadonlySet<string>>(new Set())
+  const [draft, setDraft] = useState<AppliedDraft | null>(null)
+  const [deleting, setDeleting] = useState<BoardCard | null>(null)
+  const [landing, setLanding] = useState<Landing | null>(null)
 
-  const cards = board.data?.cards ?? NO_CARDS
+  const cards = useMemo(
+    () => (board.data ? withDraft(board.data, draft).cards : NO_CARDS),
+    [board.data, draft],
+  )
   const columns = useMemo(() => columnsOf(cards, clock), [cards, clock])
   const expanded = new Set(chosen ?? defaultExpanded(cards, clock))
   const moves = (board.data?.quietMoves ?? []).filter((m) => !seen.has(m.receiptId))
@@ -107,12 +230,101 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     void postJson("/api/board/seen", { receiptIds: moves.map((m) => m.receiptId) })
   }
 
+  const land = (jobId: string) => setLanding((l) => ({ jobId, n: (l?.n ?? 0) + 1 }))
+
+  const undo = async (receiptId: ReceiptId) => {
+    const res = await send({ kind: "undo", commandId: newCommandId(), receiptId })
+    if (res.ok) announce("Move undone.")
+    else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
+      toast("This job changed since. Undo skipped.")
+    else toast("Couldn't undo. Try again.")
+  }
+
+  const run = async (card: BoardCard, entry: StageEntry) => {
+    const closing = entry.to === STAGE.closed && card.stage !== STAGE.closed
+    const done = send({ kind: "move", commandId: newCommandId(), jobId: card.id, entry })
+    if (card.stage !== entry.to) {
+      if (!expanded.has(entry.to)) setExpanded(entry.to, true)
+      announce(`${card.role} moved to ${STAGE_LABELS[entry.to]}.`)
+      land(card.id)
+    }
+    if (closing) {
+      toast.success(`Moved to ${STAGE_LABELS[STAGE.closed]}`, {
+        action: {
+          label: "Undo",
+          onClick: () =>
+            void done.then((res) => (res.ok ? undo(res.response.receiptId) : undefined)),
+        },
+      })
+    }
+    const res = await done
+    if (res.ok || res.error.message === "unauthenticated") return
+    land(card.id)
+    announce(`${card.role} couldn't move. It's back in ${STAGE_LABELS[card.stage]}.`)
+    toast(`Couldn't move ${card.role}.`, {
+      action: { label: "Retry", onClick: () => void run(card, entry) },
+    })
+  }
+
+  const actions: BoardActions = {
+    move(card, to) {
+      if (card.stage === to) return
+      if (to === STAGE.applied && !card.appliedOn) {
+        if (!expanded.has(to)) setExpanded(to, true)
+        setDraft({ jobId: card.id, appliedOn: clock.today })
+        return
+      }
+      const entry: StageEntry =
+        to === STAGE.applied
+          ? { to, application: "keep" }
+          : to === STAGE.closed
+            ? { to, reason: null }
+            : { to }
+      void run(card, entry)
+      refocus(card.id)
+    },
+    setReason(card, reason: CloseReason) {
+      void run(card, { to: STAGE.closed, reason })
+    },
+    remove(card) {
+      setDeleting(card)
+    },
+  }
+
+  const confirmApplied = (card: BoardCard, application: Application) => {
+    setDraft(null)
+    void run(card, { to: STAGE.applied, application })
+    refocus(card.id)
+  }
+
+  const confirmDelete = async (card: BoardCard) => {
+    const res = await send({ kind: "delete", commandId: newCommandId(), jobId: card.id })
+    if (res.ok) announce(`${card.role} deleted.`)
+    else toast(`Couldn't delete ${card.role}.`)
+  }
+
+  useJobDrop((jobId, stage) => {
+    const card = cards.find((c) => c.id === jobId)
+    if (card) actions.move(card, stage)
+  })
+
+  // `S` on a focused card opens its Move to menu.
+  useHotkeys("s", (event) => {
+    const focused = document.activeElement
+    if (!(focused instanceof HTMLElement) || !focused.dataset.jobId) return
+    event.preventDefault()
+    focused.dispatchEvent(new Event(OPEN_MOVE_TO))
+  })
+
+  const draftCard = draft ? (cards.find((c) => c.id === draft.jobId) ?? null) : null
+
   return (
     <MainPanel title="Apply">
+      {region}
       {board.isError ? (
         <PanelEmpty>Your board didn't load. Reload the page to try again.</PanelEmpty>
       ) : board.isPending ? null : (
-        <>
+        <BoardActionsContext.Provider value={actions}>
           {moves.length > 0 && (
             <QuietMovesBanner
               count={moves.length}
@@ -131,6 +343,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
                   stage={id}
                   cards={columns[id]}
                   clock={clock}
+                  landing={landing}
                   onCollapse={() => setExpanded(id, false)}
                 />
               ) : (
@@ -143,8 +356,33 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
               ),
             )}
           </div>
-        </>
+          <MarkAppliedDialog
+            userId={actor.userId}
+            card={draftCard}
+            today={clock.today}
+            onConfirm={confirmApplied}
+            onCancel={() => {
+              if (draft) refocus(draft.jobId)
+              setDraft(null)
+            }}
+          />
+          <DeleteJobDialog
+            card={deleting}
+            onOpenChange={(open) => !open && setDeleting(null)}
+            onConfirm={(card) => void confirmDelete(card)}
+          />
+        </BoardActionsContext.Provider>
       )}
     </MainPanel>
+  )
+}
+
+/** After a keyboard move the card remounts in its new column; focus follows it there. */
+function refocus(jobId: string) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const card = document.querySelector<HTMLElement>(`[data-job-id="${jobId}"]`)
+      if (card && document.activeElement?.closest("[data-job-id], [role=menu]")) card.focus()
+    }),
   )
 }
