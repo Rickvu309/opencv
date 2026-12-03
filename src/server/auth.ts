@@ -14,7 +14,7 @@ import { DEFAULT_ZONE } from "../domain/time.ts"
 import type { Db } from "./db/client.ts"
 import { account, loginSends, session, user, verification } from "./db/schema/account.ts"
 import { userClock } from "./db/schema/core.ts"
-import type { Mailer } from "./mail.ts"
+import { type Mailer, loginCodeMail, mailLocale } from "./mail.ts"
 import { MOCK_PROVIDER_ID, mockOidcRoutes, readMockCode } from "./mock-oidc.ts"
 import { VERIFY_RATE, slidingWindow } from "./rate-limit.ts"
 
@@ -58,14 +58,6 @@ export type AuthConfig = {
 export type TrustProxy = "cloudflare" | "railway"
 
 export type GoogleProvider = "google" | typeof MOCK_PROVIDER_ID | null
-
-function codeMail(email: string, code: string) {
-  return {
-    to: email,
-    subject: `Your opencv code is ${code}`,
-    text: `Your opencv code is ${code}. It works for 5 minutes, in the browser where you asked for it.\n\nIf you didn't ask for it, you can ignore this email.`,
-  }
-}
 
 export type BetterAuth = ReturnType<typeof makeBetterAuth>
 
@@ -170,7 +162,7 @@ const Email = z
   .toLowerCase()
   .pipe(z.email({ message: "Enter an email address like name@example.com." }))
 
-const SendBody = z.object({ email: Email })
+const SendBody = z.object({ email: Email, locale: z.unknown().optional() })
 const VerifyBody = z.object({
   email: Email,
   code: z.string().regex(/^\d{6}$/, "The code is 6 digits."),
@@ -371,7 +363,7 @@ export function createAuth(config: AuthConfig) {
     if (allowedAt) {
       return c.json({ code: "limit_reached", ...wait(allowedAt, at) }, 429)
     }
-    await config.mailer.send(codeMail(email, code))
+    await config.mailer.send(loginCodeMail(email, code, mailLocale(body.data.locale)))
     return c.json({
       email,
       ...wait(await nextAllowedAt(db, email, ip, at), at),

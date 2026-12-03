@@ -1,3 +1,4 @@
+import { i18n } from "@lingui/core"
 import { t } from "@lingui/core/macro"
 import { useSyncExternalStore } from "react"
 
@@ -274,7 +275,7 @@ export type SendResult =
   | { ok: false; code: "schema"; message: string }
 
 export async function sendCode(email: string): Promise<SendResult> {
-  const res = await postJson("/api/login/code", { email })
+  const res = await postJson("/api/login/code", { email, locale: i18n.locale })
   const body = (await res.json()) as { waitMs?: number; code?: string; message?: string }
   if (res.ok) return { ok: true, waitMs: body.waitMs ?? 0 }
   if (res.status === 429) return { ok: false, code: "limit_reached", waitMs: body.waitMs ?? 0 }

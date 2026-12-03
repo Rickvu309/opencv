@@ -1,3 +1,4 @@
+import { i18n } from "@lingui/core"
 import { t } from "@lingui/core/macro"
 import { useRouter } from "@tanstack/react-router"
 import { useRef, useState } from "react"
@@ -166,7 +167,10 @@ function EmailRow({ userId, email }: { userId: UserId; email: string }) {
     setError(null)
     const res =
       step.kind === "email"
-        ? await postJson("/api/account/email/code", { email: value.trim() }).catch(() => null)
+        ? await postJson("/api/account/email/code", {
+            email: value.trim(),
+            locale: i18n.locale,
+          }).catch(() => null)
         : await postJson("/api/account/email", { code: value.trim() }).catch(() => null)
     setBusy(false)
     const body = ((await res?.json().catch(() => null)) ?? {}) as {

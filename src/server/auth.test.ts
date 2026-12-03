@@ -128,6 +128,20 @@ describe("email codes", () => {
     expect((await person.post("/api/login/verify", { email, code })).status).toBe(200)
   })
 
+  it("writes the code mail in the page's language", async () => {
+    const vi = newEmail()
+    await browser().post("/api/login/code", { email: vi, locale: "vi" })
+    const mail = mailer.outbox?.filter((m) => m.to === vi).at(-1)
+    expect(mail?.subject).toBe(`Mã opencv của bạn là ${lastCode(vi)}`)
+    expect(mail?.text).toContain("Mã dùng được trong 5 phút")
+
+    const en = newEmail()
+    await browser().post("/api/login/code", { email: en })
+    expect(mailer.outbox?.filter((m) => m.to === en).at(-1)?.subject).toBe(
+      `Your opencv code is ${lastCode(en)}`,
+    )
+  })
+
   it("spends a code on its first use", async () => {
     const email = newEmail()
     const person = browser()
