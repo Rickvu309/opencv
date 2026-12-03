@@ -8,6 +8,7 @@ let database: Database
 let pulses: PulseHub
 let app: ReturnType<typeof createApp>
 const linh = "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
+const other = "4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a"
 
 beforeAll(async () => {
   database = openDatabase()
@@ -96,4 +97,21 @@ describe("POST /api/commands/:name", () => {
     expect(unknown.status).toBe(404)
     expect((await app.request("/api/nope")).status).toBe(404)
   })
+
+  it("refuses another person's command id on a create instead of failing", async () => {
+    const commandId = crypto.randomUUID()
+    const mine = await post("/api/commands/note.set", { commandId, input: { text: "mine" } })
+    const { noteId } = (await mine.json()).result
+
+    const theirs = await post(
+      "/api/commands/note.set",
+      { commandId, input: { text: "theirs" } },
+      other,
+    )
+    expect(theirs.status).toBe(422)
+    expect(await theirs.json()).toEqual({ code: "idempotency_mismatch" })
+    const read = await post("/api/reads/note.get", { input: { noteId } })
+    expect(await read.json()).toMatchObject({ text: "mine", version: 1 })
+  })
+
 })

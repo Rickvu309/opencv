@@ -1,5 +1,6 @@
 import { Hono } from "hono"
 import type { MiddlewareHandler } from "hono"
+import { HTTPException } from "hono/http-exception"
 import { APP_PREFIXES } from "../domain/routes.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
@@ -39,6 +40,17 @@ export function createApp({ web, api, dev = false }: AppOptions): Hono {
 
   app.use(web.assets)
   app.notFound((c) => c.html(NOT_FOUND_HTML, 404))
+  app.onError((error, c) => {
+    if (error instanceof HTTPException) return error.getResponse()
+    console.error(`${c.req.method} ${c.req.path} failed: ${errorLabel(error)}`)
+    return c.json({ error: "internal" }, 500)
+  })
 
   return app
+}
+
+/** Names the error without its message: a failed query's message carries its params, which hold user content. */
+function errorLabel(error: Error): string {
+  const cause = error.cause as { code?: unknown } | undefined
+  return typeof cause?.code === "string" ? `${error.name} (${cause.code})` : error.name
 }

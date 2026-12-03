@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { createApp } from "./app.ts"
 
 const SHELL = '<!doctype html><div id="root"></div>'
@@ -42,5 +42,27 @@ describe("app", () => {
       expect(res.headers.get("strict-transport-security"), path).toBeTruthy()
       expect(res.headers.get("x-content-type-options"), path).toBe("nosniff")
     }
+  })
+
+  it("answers a crash with 500 and logs no query params", async () => {
+    const crashing = createApp({
+      web: {
+        shell: async () => {
+          throw new Error(
+            'Failed query: update "demo_notes" set "text" = $1\nparams: Linh private note',
+            {
+              cause: { code: "23505" },
+            },
+          )
+        },
+        assets: (_c, next) => next(),
+      },
+    })
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined)
+    const res = await crashing.request("/")
+    expect(res.status).toBe(500)
+    expect(log).toHaveBeenCalledWith("GET / failed: Error (23505)")
+    expect(JSON.stringify(log.mock.calls)).not.toContain("private note")
+    log.mockRestore()
   })
 })
