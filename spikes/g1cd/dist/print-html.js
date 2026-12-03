@@ -30,6 +30,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 let NOBREAK = false;
 let FILLER = false;
+let DATE_FIRST = false;
 
 const words = (s) => (NOBREAK ? esc(s).replace(/\S*-\S*/g, (w) => `<span class="nb">${w}</span>`) : esc(s));
 
@@ -47,10 +48,11 @@ function block(b) {
 }
 
 function entry(e) {
-  return (
-    `<div class="entry"><div class="head"><h3>${inline(e.title)}</h3>${FILLER ? `<span class="fill">${"\u00a0".repeat(160)}</span>` : ""}` +
-    `<span class="date">${esc(e.date)}</span></div>${e.blocks.map(block).join("")}</div>`
-  );
+  const date = `<span class="date">${esc(e.date)}</span>`;
+  const head = DATE_FIRST
+    ? `${date}<h3>${inline(e.title)}</h3>`
+    : `<h3>${inline(e.title)}</h3>${FILLER ? `<span class="fill">${"\u00a0".repeat(160)}</span>` : ""}${date}`;
+  return `<div class="entry"><div class="head">${head}</div>${e.blocks.map(block).join("")}</div>`;
 }
 
 export function bodyHtml(doc) {
@@ -65,12 +67,19 @@ export function bodyHtml(doc) {
 export const VARIANT_CSS = {
   "date-inline": ".head{display:block}.head h3{display:inline}.date{display:inline;margin-left:8px}",
   "date-filler": ".head h3{flex:0 1 auto}.fill{flex:1 1 0;min-width:16px;overflow:hidden;white-space:pre}.date{margin-left:0}",
+  // Raise the entry head so its baseline sits more than 1.5 font sizes above the next line.
+  // pdftotext then keeps the title and the text below it in separate blocks. Paint only, no layout change.
+  "head-lift": ".head{position:relative;top:min(0px,calc(var(--lh) - 1.5 * var(--fs) - 1px))}",
+  "date-justify": ".head{display:block;text-align:justify;text-align-last:justify}.head h3{display:inline}.date{display:inline;margin-left:16px}",
+  "date-float": ".head{display:block}.date{float:right}.head h3{display:block}",
+  "date-table": ".head{display:table;width:100%}.head h3{display:table-cell}.date{display:table-cell;width:1%;text-align:right;padding-left:16px;margin-left:0}",
 };
 
 export function printDocument(doc, opts = {}) {
   const L = layoutOf(doc.design);
   NOBREAK = Boolean(opts.nobreak);
   FILLER = (opts.css ?? []).includes("date-filler");
+  DATE_FIRST = (opts.css ?? []).includes("date-float");
   const extra = (opts.css ?? []).map((k) => VARIANT_CSS[k]).join("");
   const base = opts.baseHref ? `<base href="${esc(opts.baseHref)}">` : "";
   const vars =
