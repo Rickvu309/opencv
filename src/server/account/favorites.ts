@@ -1,8 +1,9 @@
-import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm"
+import { and, asc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import { type Favorite, favoriteAggregate } from "../../domain/account/favorites.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { favorites } from "../db/schema/account.ts"
+import { papers } from "../db/schema/paper.ts"
 import { type Tx, userRead } from "../db/user-tx.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import type { Repository } from "../registry/repositories.ts"
@@ -51,14 +52,39 @@ export const favoriteRepository: Repository<Favorite> = {
   },
 }
 
-export type FavoriteView = Pick<Favorite, "kind" | "title"> & { readonly targetId: string }
+export type FavoriteView = Pick<Favorite, "kind"> & {
+  readonly targetId: string
+  readonly title: string
+}
 
-/** The person's live favorites, oldest first, as the sidebar lists them. */
+/**
+ * The person's live favorites, oldest first, as the sidebar lists them. A paper favorite
+ * takes its title from `papers` and drops out while the paper is deleted or missing.
+ */
 export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
   const rows = await tx.db
-    .select({ targetId: favorites.targetId, kind: favorites.kind, title: favorites.title })
+    .select({
+      targetId: favorites.targetId,
+      kind: favorites.kind,
+      title: sql<string>`coalesce(${papers.title}, ${favorites.title})`,
+    })
     .from(favorites)
-    .where(and(eq(favorites.userId, tx.userId), isNull(favorites.deletedAt)))
+    .leftJoin(
+      papers,
+      and(
+        eq(favorites.kind, "paper"),
+        eq(papers.id, favorites.targetId),
+        eq(papers.userId, favorites.userId),
+        isNull(papers.deletedAt),
+      ),
+    )
+    .where(
+      and(
+        eq(favorites.userId, tx.userId),
+        isNull(favorites.deletedAt),
+        or(eq(favorites.kind, "job"), isNotNull(papers.id)),
+      ),
+    )
     .orderBy(asc(favorites.favoritedAt), asc(favorites.targetId))
   return rows
 }
