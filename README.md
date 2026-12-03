@@ -42,7 +42,7 @@ This builds the Dockerfile and runs it against Postgres 17, the same shape CI us
 
 ## Deploy
 
-`railway.json` sets the Dockerfile build and the `/health` check. Staging deploys every merge to `main`. Production deploys from the `production` branch, which `.github/workflows/release.yml` moves when a `v*` tag on `main` is pushed.
+Railway ignores `railway.json`, so the Dockerfile build and the `/health` check live in each service's settings (see `docs/runbook.md`). Staging deploys every merge to `main`. Production deploys from the `production` branch, which `.github/workflows/release.yml` moves when a `v*` tag on `main` is pushed.
 
 ## Credits
 

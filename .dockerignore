@@ -10,3 +10,6 @@ dist
 test-results
 playwright-report
 !tests/fixtures/coach
+**/*.test.ts
+**/*.test.tsx
+src/server/coach/fixtures

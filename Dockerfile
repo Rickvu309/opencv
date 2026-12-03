@@ -3,7 +3,7 @@
 # Playwright's Chromium headless shell and its system libraries, which is what
 # PDF printing needs. The full Playwright image also ships Firefox and WebKit
 # and pushes the image past the 1.6 GB budget.
-ARG UBUNTU_IMAGE=ubuntu:noble
+ARG UBUNTU_IMAGE=ubuntu:noble@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
 FROM ${UBUNTU_IMAGE} AS node-dist
 ARG NODE_VERSION=26.13.1
@@ -33,6 +33,11 @@ RUN npm install -g pnpm@12.23.0 && rm -rf /root/.npm
 
 FROM pnpm AS build
 ARG VITE_DEV_KIT
+# Railway passes service variables as build args, so the dev kit can never be built there.
+ARG RAILWAY_ENVIRONMENT_NAME
+RUN if [ -n "${RAILWAY_ENVIRONMENT_NAME}" ] && [ -n "${VITE_DEV_KIT}" ]; then \
+      echo "VITE_DEV_KIT stays off Railway" >&2; exit 1; \
+    fi
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile

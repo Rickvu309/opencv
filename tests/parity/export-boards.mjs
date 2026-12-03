@@ -69,7 +69,7 @@ function check() {
 
 async function exportWithMcp() {
   const project = process.env.BRILLIANT_PROJECT ?? "OpenCV"
-  const command = (process.env.BRILLIANT_MCP ?? "npx -y @brilliant-hq/mcp").split(" ")
+  const command = (process.env.BRILLIANT_MCP ?? "npx -y @brilliant-hq/mcp@0.1.11").split(" ")
   const mcp = connect(command)
   try {
     await mcp.request("initialize", {

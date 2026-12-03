@@ -7,14 +7,27 @@ on:
 permissions:
   contents: write
 
+# Two tags pushed close together must not race to move the production branch.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   production-branch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: Require the tagged commit to be on main
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Refuse a tag that would move production backwards
+        run: |
+          git fetch origin production || exit 0
+          if [ "$(git rev-parse origin/production)" != "$GITHUB_SHA" ] &&
+            git merge-base --is-ancestor "$GITHUB_SHA" origin/production; then
+            echo "This tag is behind production. Roll back with docs/runbook.md, not a tag." >&2
+            exit 1
+          fi
       - name: Point the production branch at the tag
         run: git push --force origin "$GITHUB_SHA:refs/heads/production"
