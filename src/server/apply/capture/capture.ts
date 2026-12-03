@@ -3,9 +3,9 @@ import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
 import type { StageId } from "../../../domain/apply/stages.ts"
 import { type UserId, uuidV5 } from "../../../domain/ids.ts"
-import type { LocalDate } from "../../../domain/time.ts"
+import { type Instant, LocalDate, systemClock } from "../../../domain/time.ts"
 import type { ModelClient } from "../../coach/anthropic.ts"
-import { recordModelCall } from "../../coach/ledger.ts"
+import { meteredCall } from "../../coach/ledger.ts"
 import type { Db } from "../../db/client.ts"
 import { userRead } from "../../db/user-tx.ts"
 import type { ApiDeps } from "../../registry/http.ts"
@@ -44,6 +44,8 @@ export type Capture =
         readonly stage: StageId
       }
     }
+  /** Reading the post needs the model, and the person is at their Weekly limit. */
+  | { readonly status: "limit_reached"; readonly resetsAt: Instant }
   /** The page cannot be read from the server, so "Paste the job text" opens. */
   | { readonly status: "needs_text"; readonly link: string | null; readonly reason: NeedsText }
   | {
@@ -108,6 +110,12 @@ export async function captureJob(
     : filled
 }
 
+const StoredFields = z.object({
+  role: z.string().nullable(),
+  company: z.string().nullable(),
+  deadline: LocalDate.nullable(),
+})
+
 async function fromText(
   deps: CaptureDeps,
   userId: UserId,
@@ -115,17 +123,22 @@ async function fromText(
   link: string | null,
   text: string,
 ): Promise<Capture> {
-  const { fields, reply } = await extractJobFields(deps.model, text)
-  if (reply.usage) {
-    await recordModelCall(deps.db, {
+  const call = await meteredCall(
+    deps.db,
+    {
       id: uuidV5(`usage:${userId}:capture:${captureId}`),
       userId,
       purpose: "capture",
-      model: reply.model,
-      usage: reply.usage,
-    })
-  }
-  return { status: "filled", link, source: "model", fields: reply.ok ? fields : NONE }
+      now: systemClock().now,
+    },
+    async () => {
+      const { fields, reply } = await extractJobFields(deps.model, text)
+      return { model: reply.model, usage: reply.usage, value: reply.ok ? fields : NONE }
+    },
+    (stored) => StoredFields.safeParse(stored).data ?? null,
+  )
+  if (call.kind === "limit_reached") return { status: "limit_reached", resetsAt: call.resetsAt }
+  return { status: "filled", link, source: "model", fields: call.value }
 }
 
 /** Captures per person in a window. Each can cost a model call. */
@@ -165,7 +178,11 @@ export function captureRoutes(deps: ApiDeps & { readonly model: ModelClient }): 
       if (resetsAt) {
         return c.json({ code: "limit_reached", resetsAt: new Date(resetsAt).toISOString() }, 429)
       }
-      return c.json(await captureJob(deps, userId, body.data))
+      const captured = await captureJob(deps, userId, body.data)
+      if (captured.status === "limit_reached") {
+        return c.json({ code: "limit_reached", resetsAt: captured.resetsAt }, 429)
+      }
+      return c.json(captured)
     },
   )
   return api

@@ -1,4 +1,5 @@
 import { and, asc, desc, eq, gte, inArray, isNull, lt, ne, or, sql } from "drizzle-orm"
+import { z } from "zod"
 import {
   type ProposalStatus,
   type RunEvent,
@@ -9,8 +10,7 @@ import {
   isFinished,
   transition,
 } from "../../domain/coach/events.ts"
-import { type WeeklyUsage, limitWeek, weeklyUsage } from "../../domain/coach/limit.ts"
-import { PLANS, type PlanId, planOf } from "../../domain/coach/plans.ts"
+import { PLANS } from "../../domain/coach/plans.ts"
 import { type RunId, type ToolUseId, type UserId, uuidV5 } from "../../domain/ids.ts"
 import { toNfc } from "../../domain/text.ts"
 import {
@@ -23,9 +23,7 @@ import {
   instantFromDate,
   systemClock,
 } from "../../domain/time.ts"
-import { zoneOf } from "../apply/sweep.ts"
 import type { Db } from "../db/client.ts"
-import { user } from "../db/schema/account.ts"
 import {
   type TranscriptEntry,
   coachChats,
@@ -39,10 +37,10 @@ import { receipts } from "../db/schema/core.ts"
 import { papers } from "../db/schema/paper.ts"
 import { undoneRuns } from "../paper/coach-ops.ts"
 import { pulseNotify } from "../pulse.ts"
-import type { ModelClient } from "./anthropic.ts"
+import type { CoachTurn, ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
 import type { RenderJobs } from "../jobs/render.ts"
-import { recordModelCall } from "./ledger.ts"
+import { type Usage, meteredCall, usageFor } from "./ledger.ts"
 import { proposalStatuses } from "./proposals.ts"
 import { SYSTEM_PROMPT, firstMessage } from "./prompt.ts"
 import { type Catalog, type ToolOutcome, toolDefinitions } from "./tools.ts"
@@ -76,36 +74,6 @@ const nowOf = (deps: Pick<CoachDeps, "now">): Instant => deps.now?.() ?? systemC
 /** A run's id comes from the person and the message that caused it, so a retried send makes one run. */
 export function runIdFor(userId: UserId, messageId: string): RunId {
   return uuidV5(`coach_run:${userId}:${messageId}`) as RunId
-}
-
-export type Usage = WeeklyUsage & { readonly plan: PlanId; readonly zone: Zone }
-
-/** This week's Coach spend against the plan's Weekly limit. Every ledger purpose counts. */
-export async function usageFor(db: Db, userId: UserId, now: Instant): Promise<Usage> {
-  const zone = await zoneOf(db, userId)
-  const [last] = await db
-    .select({ createdAt: coachRuns.createdAt, zone: coachRuns.zone })
-    .from(coachRuns)
-    .where(eq(coachRuns.userId, userId))
-    .orderBy(desc(coachRuns.createdAt))
-    .limit(1)
-  const lastZone = Zone.safeParse(last?.zone)
-  const week = limitWeek(
-    now,
-    zone,
-    last
-      ? { at: instantFromDate(last.createdAt), zone: lastZone.success ? lastZone.data : zone }
-      : null,
-  )
-  const [spent] = await db
-    .select({ total: sql<number>`coalesce(sum(${usageLedger.costMicros}), 0)::int` })
-    .from(usageLedger)
-    .where(
-      and(eq(usageLedger.userId, userId), gte(usageLedger.createdAt, dateFromInstant(week.start))),
-    )
-  const [person] = await db.select({ plan: user.plan }).from(user).where(eq(user.id, userId))
-  const plan = planOf(person?.plan)
-  return { ...weeklyUsage(plan, spent?.total ?? 0, week), plan, zone }
 }
 
 export type SendInput = {
@@ -432,6 +400,16 @@ async function loop(deps: CoachDeps, start: RunRow, controller: AbortController)
 
     const reply = await modelPhase(deps, run, controller)
     if (reply.kind === "stopped") continue
+    if (reply.kind === "limit") {
+      await endRun(
+        deps,
+        run,
+        "limit",
+        { t: "done", workedMs: worked(), reason: "limit" },
+        { workedMs: worked() },
+      )
+      return
+    }
     if (reply.kind === "failed") {
       await endRun(deps, run, "fail", { t: "error", message: FAILED }, { workedMs: worked() })
       return
@@ -454,7 +432,20 @@ async function loop(deps: CoachDeps, start: RunRow, controller: AbortController)
 type ModelPhase =
   | { readonly kind: "replied"; readonly run: RunRow; readonly toolCount: number }
   | { readonly kind: "stopped" }
+  | { readonly kind: "limit" }
   | { readonly kind: "failed" }
+
+/** One ledger row per turn: a resumed turn replays its stored reply instead of calling again. */
+const callIdFor = (run: RunRow, turn: number) =>
+  uuidV5(`coach_call:${run.userId}:${run.id}:${turn}`)
+
+const callIdsThrough = (run: RunRow, turn: number) =>
+  Array.from({ length: turn + 1 }, (_, t) => callIdFor(run, t))
+
+const StoredTurn = z.object({
+  reply: z.custom<CoachTurn>((v) => typeof v === "object" && v !== null && "ok" in v),
+  events: z.array(z.custom<RunEvent>((v) => typeof v === "object" && v !== null && "t" in v)),
+})
 
 /**
  * One model call is one turn. Text streams into one stored event per 200 ms. A tick checks the
@@ -468,7 +459,9 @@ async function modelPhase(
   const turn = run.turn
   let buffer = ""
   let writes = Promise.resolve()
+  const emitted: RunEvent[] = []
   const queue = (events: RunEvent[]) => {
+    emitted.push(...events)
     writes = writes.then(() => append(deps.db, run, turn, events))
   }
   const flush = () => {
@@ -510,46 +503,53 @@ async function modelPhase(
         ...rest,
       ]
     : rest
-  let reply: Awaited<ReturnType<ModelClient["coachTurn"]>>
-  try {
-    reply = await deps.model.coachTurn({
-      model: run.model,
-      system: SYSTEM_PROMPT,
-      tools: toolDefinitions(deps.catalog),
-      messages,
-      maxTokens: MAX_TOKENS,
-      signal: controller.signal,
-      onText: (delta) => {
-        buffer += delta
-      },
-      onEvent: (event) => {
+  const callId = callIdFor(run, turn)
+  const call = await meteredCall(
+    deps.db,
+    { id: callId, userId: run.userId as UserId, purpose: "coach", now: nowOf(deps) },
+    async () => {
+      try {
+        const reply = await deps.model.coachTurn({
+          model: run.model,
+          system: SYSTEM_PROMPT,
+          tools: toolDefinitions(deps.catalog),
+          messages,
+          maxTokens: MAX_TOKENS,
+          signal: controller.signal,
+          onText: (delta) => {
+            buffer += delta
+          },
+          onEvent: (event) => {
+            flush()
+            queue([event])
+          },
+        })
         flush()
-        queue([event])
-      },
-    })
-  } finally {
-    clearInterval(flusher)
-    clearInterval(ticker)
-  }
-  flush()
-  await writes
+        await writes
+        return { model: reply.model, usage: reply.usage, value: { reply, events: emitted } }
+      } finally {
+        clearInterval(flusher)
+        clearInterval(ticker)
+      }
+    },
+    (stored) => StoredTurn.safeParse(stored).data ?? null,
+  )
+  clearInterval(flusher)
+  clearInterval(ticker)
+  if (call.kind === "limit_reached") return { kind: "limit" }
+  // A turn replayed after a crash plays its stored events again; `turn_reset` dropped the first ones.
+  if (call.kind === "replayed") await append(deps.db, run, turn, call.value.events)
+  const reply = call.value.reply
 
   if (reply.usage) {
-    const callId = uuidV5(`coach_call:${run.userId}:${run.id}:${turn}`)
-    await recordModelCall(deps.db, {
-      id: callId,
-      userId: run.userId as UserId,
-      purpose: "coach",
-      model: reply.model,
-      usage: reply.usage,
-    })
-    const [ledger] = await deps.db
-      .select({ cost: usageLedger.costMicros })
+    const [spent] = await deps.db
+      .select({ total: sql<number>`coalesce(sum(${usageLedger.costMicros}), 0)::int` })
       .from(usageLedger)
-      .where(eq(usageLedger.id, callId))
-    const cost = ledger?.cost ?? 0
+      .where(inArray(usageLedger.id, callIdsThrough(run, turn)))
+    const total = spent?.total ?? 0
+    const cost = total - run.costMicros
     if (cost > 0) await append(deps.db, run, turn, [{ t: "usage", costMicros: cost }])
-    run = await save(deps.db, run, { costMicros: run.costMicros + cost })
+    run = await save(deps.db, run, { costMicros: total })
   }
   if (!reply.ok) {
     if (reply.reason === "aborted") return { kind: "stopped" }

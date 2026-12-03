@@ -8,8 +8,7 @@ import { DEFAULT_DESIGN } from "../../domain/paper/templates.ts"
 import { systemClock } from "../../domain/time.ts"
 import { MAX_FILE_BYTES, parseInWorker } from "../coach/attachments.ts"
 import type { ModelClient } from "../coach/anthropic.ts"
-import { recordModelCall } from "../coach/ledger.ts"
-import { usageFor } from "../coach/run.ts"
+import { meteredCall } from "../coach/ledger.ts"
 import type { Db } from "../db/client.ts"
 import { priorReceipt, userRead } from "../db/user-tx.ts"
 import { dispatch } from "../registry/dispatch.ts"
@@ -274,6 +273,9 @@ export type ImportFile = {
   readonly bytes: Uint8Array
 }
 
+/** A failed call is stored too, as `output: null`, so its replay fails without a second call. */
+const StoredOutput = z.object({ output: z.unknown().transform((v) => v ?? null) })
+
 const ImportedResult = z.object({ paperId: z.string(), unplaced: z.array(UnplacedLine) })
 
 /**
@@ -296,35 +298,40 @@ export async function importCv(
   }
 
   const clock = systemClock()
-  const usage = await usageFor(deps.db, userId, clock.now)
-  if (usage.reached) return { kind: "limit_reached", resetsAt: usage.resetsAt }
-
   const lines = await importLines(file.mediaType, file.bytes)
   if (!lines) return { kind: "unreadable" }
   if (lines.length === 0) return { kind: "no_text" }
   if (lines.length > MAX_LINES || lines.join("\n").length > MAX_CHARS) return { kind: "too_long" }
 
-  const reply = await deps.model.structured({
-    purpose: "import",
-    model: IMPORT_MODEL,
-    system: IMPORT_SYSTEM,
-    document: numberedText(lines),
-    instruction: INSTRUCTION,
-    schema: IMPORT_SCHEMA,
-    maxTokens: 16_000,
-    timeoutMs: 90_000,
-  })
-  if (reply.usage) {
-    await recordModelCall(deps.db, {
+  const call = await meteredCall(
+    deps.db,
+    {
       id: uuidV5(`usage:${userId}:import:${file.importId}`),
       userId,
       purpose: "import",
-      model: reply.model,
-      usage: reply.usage,
-    })
-  }
-  if (!reply.ok) return { kind: "failed" }
-  const output = ImportOutput.safeParse(reply.output)
+      now: clock.now,
+    },
+    async () => {
+      const reply = await deps.model.structured({
+        purpose: "import",
+        model: IMPORT_MODEL,
+        system: IMPORT_SYSTEM,
+        document: numberedText(lines),
+        instruction: INSTRUCTION,
+        schema: IMPORT_SCHEMA,
+        maxTokens: 16_000,
+        timeoutMs: 90_000,
+      })
+      return {
+        model: reply.model,
+        usage: reply.usage,
+        value: { output: reply.ok ? reply.output : null },
+      }
+    },
+    (stored) => StoredOutput.safeParse(stored).data ?? null,
+  )
+  if (call.kind === "limit_reached") return { kind: "limit_reached", resetsAt: call.resetsAt }
+  const output = ImportOutput.safeParse(call.value.output)
   if (!output.success) return { kind: "failed" }
   const { doc, unplaced } = guardImport(output.data, lines)
 
