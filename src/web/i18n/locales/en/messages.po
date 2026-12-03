@@ -865,6 +865,10 @@ msgstr "{pages, plural, one {# page} other {# pages}}"
 msgid "Log in to"
 msgstr "Log in to"
 
+#: src/web/i18n/coach.ts
+msgid "Nothing left to undo."
+msgstr "Nothing left to undo."
+
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Formatting"
 msgstr "Formatting"
@@ -1954,6 +1958,10 @@ msgstr "Strikethrough"
 msgid "{name} has no text Coach can read."
 msgstr "{name} has no text Coach can read."
 
+#: src/web/i18n/coach.ts
+msgid "Closed because you undid this run's changes."
+msgstr "Closed because you undid this run's changes."
+
 #: src/web/i18n/apply.ts
 msgid "Applied"
 msgstr "Applied"
@@ -2167,6 +2175,10 @@ msgstr "Starts on"
 #: src/web/i18n/coach.ts
 msgid "{kept, plural, one {# was already kept or undone.} other {# were already kept or undone.}}"
 msgstr "{kept, plural, one {# was already kept or undone.} other {# were already kept or undone.}}"
+
+#: src/web/i18n/coach.ts
+msgid "Nothing undone."
+msgstr "Nothing undone."
 
 #: src/web/features/auth/code.tsx
 msgid "Didn't get it? "

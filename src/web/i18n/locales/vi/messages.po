@@ -865,6 +865,10 @@ msgstr "{pages, plural, other {# trang}}"
 msgid "Log in to"
 msgstr "Đăng nhập vào"
 
+#: src/web/i18n/coach.ts
+msgid "Nothing left to undo."
+msgstr "Không còn gì để hoàn tác."
+
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Formatting"
 msgstr "Định dạng"
@@ -1954,6 +1958,10 @@ msgstr "Gạch ngang"
 msgid "{name} has no text Coach can read."
 msgstr "{name} không có chữ nào Coach đọc được."
 
+#: src/web/i18n/coach.ts
+msgid "Closed because you undid this run's changes."
+msgstr "Đã đóng vì bạn đã hoàn tác các thay đổi của lần chạy này."
+
 #: src/web/i18n/apply.ts
 msgid "Applied"
 msgstr "Đã ứng tuyển"
@@ -2167,6 +2175,10 @@ msgstr "Bắt đầu ngày"
 #: src/web/i18n/coach.ts
 msgid "{kept, plural, one {# was already kept or undone.} other {# were already kept or undone.}}"
 msgstr "{kept, plural, other {# thay đổi đã được giữ hoặc hoàn tác trước đó.}}"
+
+#: src/web/i18n/coach.ts
+msgid "Nothing undone."
+msgstr "Chưa hoàn tác gì."
 
 #: src/web/features/auth/code.tsx
 msgid "Didn't get it? "
