@@ -62,9 +62,9 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `5950e164` | **blocked**: over 1,000 unsaved steps never save. Probes disagree by 9 ms. Fix round running |
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | **clean** at 817b4621. Review gate posted |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | restacked on OC-07 817b4621, CI green. Full swarm queued |
-| OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | restacked, migrated to the helper, CI green. Full swarm queued |
+| OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | restacked, migrated to the helper, CI green. Full swarm running |
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `d5978884` | restacked, migrated to the helper, CI green. Full swarm queued |
-| OC-12 | `oc-12-export` | `oc-11-editor` | building | owner running, date prototype first |
+| OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `70283de2` | CI green, inline dates. Moves onto OC-13 with OC-11, then full swarm |
 
 ## Decision log
 
@@ -245,3 +245,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T20:10:00Z | spawn | one single verifier for OC-06 at 5487e5e05, then OC-07 at 817b46215 | | delegate_task, ~/tmp/fixv2-oc06-oc07-report.md | running |
 | 2026-12-03T20:40:00Z | verdict | OC-06 clean at 5487e5e05 (B1 repro fails 4 of 4 at 1400f23c9 and passes 4 of 4 at the head, the lint rule fails a scratch import, lanes 10/10) and OC-07 clean at 817b46215 (probe 18: 1 `board.read` in 5 s against 255, `sentPaperId` and `Z` unchanged, lanes 10/10, range-diff loses nothing, patch-id bb2fc7ce) | single verifiers | ~/tmp/fixv2-oc06-oc07-report.md | clean |
 | 2026-12-03T20:40:00Z | plan | checked the boxes of OC-10, OC-06 and OC-07 against their verify reports. Left open in each: the operator's review click and landing | | 03-build-plan.md | done |
+| 2026-12-03T21:10:00Z | gate | G1d closed: the two new right-aligned date variants each reached 24/30 in pdftotext under the rule written first, so OC-12 ships inline dates (30/30 in all three readers) | settled by prototype, as the operator asked | spike/g1cd 384564499, ~/tmp/oc12-report.md | inline dates |
+| 2026-12-03T21:10:00Z | pr | OC-12 open as #2364 at 70283de2f on `oc-11-editor`, CI 8/8. On the 30-CV corpus PDF page count equals the server verdict and pdftotext reads every word in order 30/30 | owner finished | ~/tmp/oc12-report.md | open |
+| 2026-12-03T21:10:00Z | design | accept both OC-12 deviations: fit verdicts are coalesced in-process instead of a pg-boss job (a verdict can always be recomputed, so it needs no durable delivery; pg-boss arrives with the first job that does), and the printed sheet uses static Inter because variable Inter embedded as Type 3 fonts, which recruiter parsers read badly | Laziness Protocol; G1d's reading-order goal | oc12 report | accepted |
+| 2026-12-03T21:10:00Z | stack | OC-14 needs OC-11, OC-12 and OC-13, which sit on two branches off OC-10. After OC-11's fix round, OC-11 and OC-12 move on top of OC-13, so the stack is one line again: 10, 06, 07, 08, 09, 13, 11, 12, then 14, 15, 16, 17. OC-18 stays a sibling on OC-10 | a GitHub PR has one base | plan dependency graph | decided |
+| 2026-12-03T21:10:00Z | spawn | started the OC-09 full swarm at 787211516 | slot freed | delegate_task, ~/tmp/oc09-verify-report.md | running |
