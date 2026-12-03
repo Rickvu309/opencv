@@ -1,5 +1,4 @@
-import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { getRouteApi } from "@tanstack/react-router"
+import { useMutation } from "@tanstack/react-query"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
@@ -16,7 +15,8 @@ import { type Actor, type CommandResponse, UNDO_COMMAND } from "../../../domain/
 import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
 import { STAGE_LABELS } from "../../i18n/apply.ts"
-import { apiFetch, postJson } from "../../lib/session.ts"
+import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
+import { postJson } from "../../lib/session.ts"
 import { COMMAND_SCOPE, CommandRefused, postCommand } from "../../lib/use-command.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { toast } from "../../ui/toast.tsx"
@@ -43,15 +43,16 @@ import { OPEN_MOVE_TO } from "./job-card.tsx"
 import { type Application, MarkAppliedDialog } from "./mark-applied-dialog.tsx"
 import { useMoveAnnouncer } from "./move-announcer.tsx"
 
-export const BOARD_KEY = ["board"] as const
+const BOARD: DataKey = ["board"]
 const NO_CARDS: readonly BoardCard[] = []
-const appRoute = getRouteApi("/_app/apply")
 
 // The cache outlives the board's mount, so a command still in flight after the person
 // leaves Apply settles into the same cache they come back to.
-const caches = new WeakMap<QueryClient, BoardCache>()
-const cacheOf = (client: QueryClient) => caches.get(client) ?? null
-const keepCache = (client: QueryClient, cache: BoardCache) => caches.set(client, cache)
+let boardCache: BoardCache | null = null
+const cacheOf = () => boardCache
+const keepCache = (cache: BoardCache) => {
+  boardCache = cache
+}
 
 /** The person's last receipt from this board, which `Z` undoes, and what to say each way. */
 type LastReceipt = {
@@ -59,7 +60,7 @@ type LastReceipt = {
   readonly undone: string
   readonly redone: string
 }
-const lastReceipts = new WeakMap<QueryClient, LastReceipt>()
+let lastReceipt: LastReceipt | null = null
 const receiptOf = (receiptId: ReceiptId, what: "Move" | "Delete"): LastReceipt => ({
   receiptId,
   undone: `${what} undone.`,
@@ -71,20 +72,17 @@ const zoneOf = (board: Board | null | undefined) =>
 
 /** `board.read` through the snap-back rule in `board-cache.ts`. */
 function useBoard(actor: Actor) {
-  const client = useQueryClient()
-  return useQuery({
-    queryKey: BOARD_KEY,
-    queryFn: async () => {
-      const res = await apiFetch("/api/reads/board.read", { method: "POST", body: "{}" })
-      if (!res.ok) throw new Error(`board.read ${res.status}`)
-      const board = (await res.json()) as Board
-      const cached = cacheOf(client)
-      const next = drain(cached ? received(cached, board) : startCache(board))
-      keepCache(client, next.cache)
-      // A snapshot older than one already shown is dropped; fetch the current one.
-      if (next.fetch) setTimeout(() => void client.refetchQueries({ queryKey: BOARD_KEY }), 0)
-      return shown(next.cache, systemClock(zoneOf(board)), actor)
-    },
+  const entries = usePersonCache(actor.userId)
+  return usePersonQuery(actor.userId, BOARD, async (request) => {
+    const res = await request("/api/reads/board.read", { method: "POST", body: "{}" })
+    if (!res.ok) throw new Error(`board.read ${res.status}`)
+    const board = (await res.json()) as Board
+    const cached = cacheOf()
+    const next = drain(cached ? received(cached, board) : startCache(board))
+    keepCache(next.cache)
+    // A snapshot older than one already shown is dropped; fetch the current one.
+    if (next.fetch) setTimeout(() => void entries.invalidate(BOARD), 0)
+    return shown(next.cache, systemClock(zoneOf(board)), actor)
   })
 }
 
@@ -107,14 +105,14 @@ const commandOf = (op: BoardOp) => {
  * it, so the card goes back to where the server has it.
  */
 function useBoardCommands(actor: Actor) {
-  const client = useQueryClient()
+  const entries = usePersonCache(actor.userId)
   const publish = useCallback(
     (cache: BoardCache) => {
-      keepCache(client, cache)
+      keepCache(cache)
       const clock = systemClock(zoneOf(cache.confirmed))
-      client.setQueryData(BOARD_KEY, shown(cache, clock, actor))
+      entries.set<Board>(BOARD, () => shown(cache, clock, actor))
     },
-    [client, actor],
+    [entries, actor],
   )
   const mutation = useMutation({
     scope: COMMAND_SCOPE,
@@ -124,27 +122,27 @@ function useBoardCommands(actor: Actor) {
       return postCommand(name, { commandId: op.commandId, input })
     },
     onSuccess: (response, op) => {
-      const cache = cacheOf(client)
+      const cache = cacheOf()
       if (!cache) return
       const clock = systemClock(zoneOf(cache.confirmed))
       publish(acked(cache, op.commandId, response.board, clock, actor))
     },
     onError: (_error, op) => {
-      const cache = cacheOf(client)
+      const cache = cacheOf()
       if (cache) publish(failed(cache, op.commandId))
     },
     onSettled: () => {
-      const cache = cacheOf(client)
+      const cache = cacheOf()
       if (!cache) return
       const next = drain(cache)
-      keepCache(client, next.cache)
-      if (next.fetch) void client.refetchQueries({ queryKey: BOARD_KEY })
+      keepCache(next.cache)
+      if (next.fetch) void entries.invalidate(BOARD)
     },
   })
   const { mutateAsync } = mutation
   return useCallback(
     async (op: BoardOp): Promise<Sent> => {
-      const cache = cacheOf(client)
+      const cache = cacheOf()
       if (!cache) return { ok: false, error: new Error("board not loaded") }
       publish(sent(cache, op))
       try {
@@ -153,23 +151,23 @@ function useBoardCommands(actor: Actor) {
         return { ok: false, error: error instanceof Error ? error : new Error(String(error)) }
       }
     },
-    [client, publish, mutateAsync],
+    [publish, mutateAsync],
   )
 }
 
 /** Live changes from other tabs, devices and the Coach arrive as a pulse with the new version. */
-function usePulse() {
-  const client = useQueryClient()
+function usePulse(personId: UserId) {
+  const entries = usePersonCache(personId)
   useEffect(() => {
     if (typeof EventSource === "undefined") return
     const source = new EventSource("/api/pulse")
     source.addEventListener("pulse", (event) => {
       const { version } = JSON.parse((event as MessageEvent<string>).data) as { version: number }
-      const known = cacheOf(client)?.sync.lastKnown ?? 0
-      if (version > known) void client.refetchQueries({ queryKey: BOARD_KEY })
+      const known = cacheOf()?.sync.lastKnown ?? 0
+      if (version > known) void entries.invalidate(BOARD)
     })
     return () => source.close()
-  }, [client])
+  }, [entries])
 }
 
 const newCommandId = () => crypto.randomUUID() as CommandId
@@ -211,13 +209,11 @@ function storeColumns(stages: readonly StageId[]) {
 }
 
 /** W5.1 to W5.21: six stage columns, opened and folded per person, from real jobs. */
-export function ApplyBoard() {
-  const { me } = appRoute.useRouteContext()
-  const actor = useMemo<Actor>(() => ({ kind: "person", userId: me.id as UserId }), [me.id])
-  const client = useQueryClient()
+export function ApplyBoard({ personId }: { readonly personId: string }) {
+  const actor = useMemo<Actor>(() => ({ kind: "person", userId: personId as UserId }), [personId])
   const board = useBoard(actor)
   const send = useBoardCommands(actor)
-  usePulse()
+  usePulse(actor.userId)
   const clock = useClock(zoneOf(board.data))
   const { announce, region } = useMoveAnnouncer()
   const [chosen, setChosen] = useState<StageId[] | null>(storedColumns)
@@ -246,18 +242,15 @@ export function ApplyBoard() {
 
   const land = (jobId: string) => setLanding((l) => ({ jobId, n: (l?.n ?? 0) + 1 }))
 
-  const remember = (receiptId: ReceiptId, what: "Move" | "Delete") =>
-    lastReceipts.set(client, receiptOf(receiptId, what))
+  const remember = (receiptId: ReceiptId, what: "Move" | "Delete") => {
+    lastReceipt = receiptOf(receiptId, what)
+  }
 
   /** The toast's Undo and `Z` both send the generic receipt undo. */
   const undo = async ({ receiptId, undone, redone }: LastReceipt) => {
     const res = await send({ kind: "undo", commandId: newCommandId(), receiptId })
     if (res.ok) {
-      lastReceipts.set(client, {
-        receiptId: res.response.receiptId,
-        undone: redone,
-        redone: undone,
-      })
+      lastReceipt = { receiptId: res.response.receiptId, undone: redone, redone: undone }
       announce(undone)
     } else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
       toast("This job changed since. Undo skipped.")
@@ -356,7 +349,7 @@ export function ApplyBoard() {
   // `Z` undoes the person's last receipt, as the toast's Undo does. Text fields keep their `z`.
   useHotkeys("z", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-    const last = lastReceipts.get(client)
+    const last = lastReceipt
     if (!last) return
     event.preventDefault()
     void undo(last)
