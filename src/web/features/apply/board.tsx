@@ -19,7 +19,7 @@ import {
   StageId as StageIdSchema,
 } from "../../../domain/apply/stages.ts"
 import { type Actor, type CommandResponse, UNDO_COMMAND } from "../../../domain/change/index.ts"
-import type { JobAddInput } from "../../../domain/apply/commands/job-add.ts"
+import type { JobDraft } from "../../../domain/apply/commands/job-add.ts"
 import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
 import { JOB_PAGE, STAGE_LABELS } from "../../i18n/apply.ts"
@@ -382,12 +382,12 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     )
   }
 
-  const addJob = async (input: JobAddInput): Promise<AddOutcome> => {
-    const res = await send({ kind: "add", commandId: newCommandId(), input })
+  const addJob = async (draft: JobDraft): Promise<AddOutcome> => {
+    const res = await send({ kind: "add", commandId: newCommandId(), input: { jobs: [draft] } })
     if (res.ok) {
-      const { jobId } = res.response.result as { jobId: string }
-      announce(`${input.role} added to ${STAGE_LABELS[STAGE.maybe]}.`)
-      land(jobId)
+      const [jobId] = (res.response.result as { jobIds: string[] }).jobIds
+      announce(`${draft.role} added to ${STAGE_LABELS[STAGE.maybe]}.`)
+      if (jobId) land(jobId)
       return { kind: "added" }
     }
     if (res.error instanceof CommandRefused && res.error.refusal.code === "duplicate") {

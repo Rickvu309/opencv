@@ -66,8 +66,11 @@ async function add(input: {
   deadline: string | null
   url: string | null
 }) {
-  const body = { commandId: crypto.randomUUID() as CommandId, input }
-  return dispatch(database.db, "job.add", body, person, systemClock())
+  const body = { commandId: crypto.randomUUID() as CommandId, input: { jobs: [input] } }
+  const res = await dispatch(database.db, "job.add", body, person, systemClock())
+  if (!res.ok) return res
+  const [jobId] = (res.value.response.result as { jobIds: string[] }).jobIds
+  return { ...res, jobId: jobId as string }
 }
 
 describe("job.capture", () => {
@@ -165,7 +168,7 @@ describe("job.add", () => {
       url: null,
     })
     if (!res.ok) throw new Error(res.error.code)
-    const { jobId } = res.value.response.result as { jobId: string }
+    const { jobId } = res
     const [row] = await database.db.select().from(jobs).where(eq(jobs.id, jobId))
     expect(row).toMatchObject({
       role: "Thực tập sinh Marketing",
@@ -183,7 +186,11 @@ describe("job.add", () => {
     const res = await add({ role: "  ", company: "Kite Studio", deadline: null, url: null })
     expect(res).toEqual({
       ok: false,
-      error: { code: "schema", path: "input.role", message: "Add the role to save this job." },
+      error: {
+        code: "schema",
+        path: "input.jobs.0.role",
+        message: "Add the role to save this job.",
+      },
     })
   })
 
@@ -191,7 +198,7 @@ describe("job.add", () => {
     const url = "https://careerviet.vn/vi/tim-viec-lam/ke-toan-tong-hop.35C8EE7E.html"
     const first = await add({ role: "Kế Toán Tổng Hợp", company: "Phúc Lâm", deadline: null, url })
     if (!first.ok) throw new Error(first.error.code)
-    const { jobId } = first.value.response.result as { jobId: string }
+    const { jobId } = first
     const again = await add({
       role: "Kế Toán",
       company: "Phúc Lâm",
@@ -204,7 +211,9 @@ describe("job.add", () => {
   it("replays the same command id without a second job", async () => {
     const body = {
       commandId: crypto.randomUUID() as CommandId,
-      input: { role: "Growth analyst intern", company: "Nami Labs", deadline: null, url: null },
+      input: {
+        jobs: [{ role: "Growth analyst intern", company: "Nami Labs", deadline: null, url: null }],
+      },
     }
     const a = await dispatch(database.db, "job.add", body, person, systemClock())
     const b = await dispatch(database.db, "job.add", body, person, systemClock())
@@ -232,7 +241,7 @@ describe("job.add", () => {
       systemClock(),
     )
     expect(undo.ok).toBe(true)
-    const { jobId } = res.value.response.result as { jobId: string }
+    const { jobId } = res
     expect((await readBoard(database.db, userId)).cards.some((c) => c.id === jobId)).toBe(false)
   })
 })

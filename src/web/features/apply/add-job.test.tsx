@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
-import type { JobAddInput } from "../../../domain/apply/commands/job-add.ts"
+import type { JobDraft } from "../../../domain/apply/commands/job-add.ts"
 import { AddJob, type AddOutcome } from "./add-job.tsx"
 
 let captures: unknown[] = []
@@ -28,7 +28,7 @@ afterEach(() => {
 })
 
 function setup(outcome: AddOutcome = { kind: "added" }) {
-  const added: JobAddInput[] = []
+  const added: JobDraft[] = []
   const onClose = vi.fn()
   const onOpenJob = vi.fn()
   render(
