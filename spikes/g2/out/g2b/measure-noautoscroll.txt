@@ -1,0 +1,6 @@
+G2B r0 pragmatic six   x4 load=3.44 work p95=43.3 interval p95=16.8 frames=505 over16work=143 loaf=2/100ms trace busy p95=16.65 slots>16=118/635 drops=ok,ok
+G2B r0 pragmatic pills x4 load=3.45 work p95=32.7 interval p95=16.8 frames=512 over16work=96 loaf=0/0ms trace busy p95=16.64 slots>16=62/625 drops=ok,ok
+chromium 159.0.8154.6, 1 rounds, drag 4000 ms per drag, 2 drags per run, 1440x900 @2x
+lib        layout throttle | work p95 (each round) | trace busy p95 (each round) | slots>16ms | interval p95 | long frames (max ms) | drops
+pragmatic  six    x4       | 43.3 | 16.65 | 118/635 | 16.8 | 2(100) | 2/2
+pragmatic  pills  x4       | 32.7 | 16.64 | 62/625 | 16.8 | 0(0) | 2/2

@@ -1,0 +1,1 @@
+G2C rule=advance profile=idle bug=none seed=20261129 sequences=300 frames=7579 violating_sequences=0 {} digest=ec5438c2f0b3e503 46808ms

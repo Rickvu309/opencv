@@ -1,0 +1,3 @@
+library bundle: the imports each board uses, minified, react and react-dom external
+pragmatic  min= 32242 B gzip=  9579 B
+dndkit     min=101963 B gzip= 34371 B

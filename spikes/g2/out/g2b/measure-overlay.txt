@@ -1,0 +1,18 @@
+G2B r0 pragmatic six   x4 load=4.75 work p95=18.5 interval p95=16.7 frames=513 over16work=39 loaf=3/60ms trace busy p95=16.6 slots>16=39/644 drops=ok,ok
+G2B r0 dndkit    six   x4 load=4.45 work p95=25.4 interval p95=16.7 frames=531 over16work=259 loaf=6/446ms trace busy p95=16.67 slots>16=109/679 drops=ok,ok
+G2B r0 pragmatic pills x4 load=4 work p95=24.9 interval p95=16.7 frames=506 over16work=109 loaf=1/82ms trace busy p95=16.61 slots>16=66/629 drops=ok,ok
+G2B r0 dndkit    pills x4 load=4.22 work p95=24.9 interval p95=16.8 frames=530 over16work=250 loaf=4/310ms trace busy p95=16.67 slots>16=66/665 drops=ok,ok
+G2B r0 pragmatic six   x1 load=3.8 work p95=6.1 interval p95=16.8 frames=497 over16work=0 loaf=0/0ms trace busy p95=6.23 slots>16=0/594 drops=ok,ok
+G2B r0 dndkit    six   x1 load=3.62 work p95=10.3 interval p95=16.8 frames=512 over16work=3 loaf=1/110ms trace busy p95=7.69 slots>16=10/613 drops=ok,ok
+G2B r0 pragmatic pills x1 load=4.32 work p95=5.4 interval p95=16.8 frames=497 over16work=2 loaf=0/0ms trace busy p95=5.98 slots>16=0/594 drops=ok,ok
+G2B r0 dndkit    pills x1 load=3.89 work p95=10.1 interval p95=16.8 frames=514 over16work=2 loaf=1/80ms trace busy p95=7.04 slots>16=5/612 drops=ok,ok
+chromium 159.0.8154.6, 1 rounds, drag 4000 ms per drag, 2 drags per run, 1440x900 @2x
+lib        layout throttle | work p95 (each round) | trace busy p95 (each round) | slots>16ms | interval p95 | long frames (max ms) | drops
+pragmatic  six    x4       | 18.5 | 16.6 | 39/644 | 16.7 | 3(60) | 2/2
+dndkit     six    x4       | 25.4 | 16.67 | 109/679 | 16.7 | 6(446) | 2/2
+pragmatic  pills  x4       | 24.9 | 16.61 | 66/629 | 16.7 | 1(82) | 2/2
+dndkit     pills  x4       | 24.9 | 16.67 | 66/665 | 16.8 | 4(310) | 2/2
+pragmatic  six    x1       | 6.1 | 6.23 | 0/594 | 16.8 | 0(0) | 2/2
+dndkit     six    x1       | 10.3 | 7.69 | 10/613 | 16.8 | 1(110) | 2/2
+pragmatic  pills  x1       | 5.4 | 5.98 | 0/594 | 16.8 | 0(0) | 2/2
+dndkit     pills  x1       | 10.1 | 7.04 | 5/612 | 16.8 | 1(80) | 2/2

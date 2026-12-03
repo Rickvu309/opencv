@@ -9,45 +9,45 @@
       "throttle": 4,
       "rendered": 500,
       "loadavg": [
-        7.43,
-        6.88,
-        5.18
+        3.44,
+        3.47,
+        3.18
       ],
       "meter": {
         "lib": "pragmatic",
         "layout": "six",
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
         "hardwareConcurrency": 8,
-        "durationMs": 10721,
-        "dragFrames": 508,
+        "durationMs": 10572,
+        "dragFrames": 505,
         "refreshHzEstimate": 60,
         "intervalMs": {
           "p50": 16.7,
           "p95": 16.8,
           "p99": 33.3,
-          "max": 33.4
+          "max": 83.4
         },
         "workMs": {
-          "p50": 10,
-          "p95": 44.9,
-          "p99": 56.2,
-          "max": 65.2
+          "p50": 9.8,
+          "p95": 43.3,
+          "p99": 53.8,
+          "max": 95.5
         },
-        "framesOver16msInterval": 165,
-        "framesOver16msWork": 168,
-        "longAnimationFrames": 1,
-        "longestAnimationFrameMs": 65,
-        "dragEvents": 341
+        "framesOver16msInterval": 137,
+        "framesOver16msWork": 143,
+        "longAnimationFrames": 2,
+        "longestAnimationFrameMs": 100,
+        "dragEvents": 375
       },
       "trace": {
-        "slots": 644,
+        "slots": 635,
         "busyPerSlotMs": {
-          "p50": 9.48,
-          "p95": 16.67,
+          "p50": 9.38,
+          "p95": 16.65,
           "p99": 16.67,
           "max": 16.67
         },
-        "slotsOver16ms": 139
+        "slotsOver16ms": 118
       },
       "drops": [
         {
@@ -73,45 +73,45 @@
       "throttle": 4,
       "rendered": 333,
       "loadavg": [
-        7.84,
-        7,
-        5.25
+        3.45,
+        3.47,
+        3.19
       ],
       "meter": {
         "lib": "pragmatic",
         "layout": "pills",
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
         "hardwareConcurrency": 8,
-        "durationMs": 10497,
-        "dragFrames": 503,
+        "durationMs": 10406,
+        "dragFrames": 512,
         "refreshHzEstimate": 60,
         "intervalMs": {
           "p50": 16.7,
-          "p95": 16.7,
-          "p99": 33.3,
-          "max": 66.7
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 33.3
         },
         "workMs": {
-          "p50": 10.1,
-          "p95": 33.1,
-          "p99": 45.6,
-          "max": 68.4
+          "p50": 8.8,
+          "p95": 32.7,
+          "p99": 39.1,
+          "max": 65.2
         },
-        "framesOver16msInterval": 124,
-        "framesOver16msWork": 146,
-        "longAnimationFrames": 2,
-        "longestAnimationFrameMs": 66,
-        "dragEvents": 414
+        "framesOver16msInterval": 134,
+        "framesOver16msWork": 96,
+        "longAnimationFrames": 0,
+        "longestAnimationFrameMs": 0,
+        "dragEvents": 461
       },
       "trace": {
-        "slots": 630,
+        "slots": 625,
         "busyPerSlotMs": {
-          "p50": 9.51,
-          "p95": 16.63,
-          "p99": 16.67,
+          "p50": 8.98,
+          "p95": 16.64,
+          "p99": 16.66,
           "max": 16.67
         },
-        "slotsOver16ms": 73
+        "slotsOver16ms": 62
       },
       "drops": [
         {

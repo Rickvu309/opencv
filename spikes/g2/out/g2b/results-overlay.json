@@ -9,42 +9,170 @@
       "throttle": 4,
       "rendered": 500,
       "loadavg": [
-        7.37,
-        7.01,
-        5.32
+        4.75,
+        3.56,
+        3.17
       ],
       "meter": {
         "lib": "pragmatic",
         "layout": "six",
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
         "hardwareConcurrency": 8,
-        "durationMs": 10664,
+        "durationMs": 10738,
         "dragFrames": 513,
         "refreshHzEstimate": 60,
         "intervalMs": {
           "p50": 16.7,
           "p95": 16.7,
           "p99": 16.8,
-          "max": 33.4
+          "max": 33.3
         },
         "workMs": {
-          "p50": 9.3,
-          "p95": 25.2,
-          "p99": 37.3,
-          "max": 47.2
+          "p50": 7.9,
+          "p95": 18.5,
+          "p99": 30.7,
+          "max": 62.4
         },
-        "framesOver16msInterval": 133,
-        "framesOver16msWork": 90,
-        "longAnimationFrames": 1,
-        "longestAnimationFrameMs": 59,
-        "dragEvents": 358
+        "framesOver16msInterval": 152,
+        "framesOver16msWork": 39,
+        "longAnimationFrames": 3,
+        "longestAnimationFrameMs": 60,
+        "dragEvents": 446
       },
       "trace": {
-        "slots": 640,
+        "slots": 644,
         "busyPerSlotMs": {
-          "p50": 9.36,
-          "p95": 16.63,
-          "p99": 16.66,
+          "p50": 8.63,
+          "p95": 16.6,
+          "p99": 16.67,
+          "max": 16.67
+        },
+        "slotsOver16ms": 39
+      },
+      "drops": [
+        {
+          "card": "j001",
+          "to": "offer",
+          "landed": "offer",
+          "ok": true,
+          "target": "column"
+        },
+        {
+          "card": "j002",
+          "to": "not_now",
+          "landed": "not_now",
+          "ok": true,
+          "target": "column"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "lib": "dndkit",
+      "layout": "six",
+      "throttle": 4,
+      "rendered": 500,
+      "loadavg": [
+        4.45,
+        3.55,
+        3.17
+      ],
+      "meter": {
+        "lib": "dndkit",
+        "layout": "six",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "durationMs": 11313,
+        "dragFrames": 531,
+        "refreshHzEstimate": 60,
+        "intervalMs": {
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 483.4
+        },
+        "workMs": {
+          "p50": 13.5,
+          "p95": 25.4,
+          "p99": 29.6,
+          "max": 497.8
+        },
+        "framesOver16msInterval": 146,
+        "framesOver16msWork": 259,
+        "longAnimationFrames": 6,
+        "longestAnimationFrameMs": 446,
+        "dragEvents": 260
+      },
+      "trace": {
+        "slots": 679,
+        "busyPerSlotMs": {
+          "p50": 9.51,
+          "p95": 16.67,
+          "p99": 16.67,
+          "max": 16.67
+        },
+        "slotsOver16ms": 109
+      },
+      "drops": [
+        {
+          "card": "j001",
+          "to": "offer",
+          "landed": "offer",
+          "ok": true,
+          "target": "column"
+        },
+        {
+          "card": "j002",
+          "to": "not_now",
+          "landed": "not_now",
+          "ok": true,
+          "target": "column"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "lib": "pragmatic",
+      "layout": "pills",
+      "throttle": 4,
+      "rendered": 333,
+      "loadavg": [
+        4,
+        3.49,
+        3.16
+      ],
+      "meter": {
+        "lib": "pragmatic",
+        "layout": "pills",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "durationMs": 10481,
+        "dragFrames": 506,
+        "refreshHzEstimate": 60,
+        "intervalMs": {
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 66.7
+        },
+        "workMs": {
+          "p50": 9.8,
+          "p95": 24.9,
+          "p99": 36,
+          "max": 84.1
+        },
+        "framesOver16msInterval": 152,
+        "framesOver16msWork": 109,
+        "longAnimationFrames": 1,
+        "longestAnimationFrameMs": 82,
+        "dragEvents": 407
+      },
+      "trace": {
+        "slots": 629,
+        "busyPerSlotMs": {
+          "p50": 9.5,
+          "p95": 16.61,
+          "p99": 16.67,
           "max": 16.67
         },
         "slotsOver16ms": 66
@@ -52,6 +180,134 @@
       "drops": [
         {
           "card": "j001",
+          "to": "closed",
+          "landed": "closed",
+          "ok": true,
+          "target": "pill"
+        },
+        {
+          "card": "j002",
+          "to": "not_now",
+          "landed": "not_now",
+          "ok": true,
+          "target": "pill"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "lib": "dndkit",
+      "layout": "pills",
+      "throttle": 4,
+      "rendered": 333,
+      "loadavg": [
+        4.22,
+        3.56,
+        3.18
+      ],
+      "meter": {
+        "lib": "dndkit",
+        "layout": "pills",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "durationMs": 11081,
+        "dragFrames": 530,
+        "refreshHzEstimate": 60,
+        "intervalMs": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 333.2
+        },
+        "workMs": {
+          "p50": 11.9,
+          "p95": 24.9,
+          "p99": 29,
+          "max": 357.3
+        },
+        "framesOver16msInterval": 167,
+        "framesOver16msWork": 250,
+        "longAnimationFrames": 4,
+        "longestAnimationFrameMs": 310,
+        "dragEvents": 259
+      },
+      "trace": {
+        "slots": 665,
+        "busyPerSlotMs": {
+          "p50": 10.86,
+          "p95": 16.67,
+          "p99": 16.67,
+          "max": 16.67
+        },
+        "slotsOver16ms": 66
+      },
+      "drops": [
+        {
+          "card": "j001",
+          "to": "closed",
+          "landed": "closed",
+          "ok": true,
+          "target": "pill"
+        },
+        {
+          "card": "j002",
+          "to": "not_now",
+          "landed": "not_now",
+          "ok": true,
+          "target": "pill"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "lib": "pragmatic",
+      "layout": "six",
+      "throttle": 1,
+      "rendered": 500,
+      "loadavg": [
+        3.8,
+        3.5,
+        3.17
+      ],
+      "meter": {
+        "lib": "pragmatic",
+        "layout": "six",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "durationMs": 9890,
+        "dragFrames": 497,
+        "refreshHzEstimate": 60,
+        "intervalMs": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "workMs": {
+          "p50": 2.5,
+          "p95": 6.1,
+          "p99": 9.6,
+          "max": 14.5
+        },
+        "framesOver16msInterval": 123,
+        "framesOver16msWork": 0,
+        "longAnimationFrames": 0,
+        "longestAnimationFrameMs": 0,
+        "dragEvents": 660
+      },
+      "trace": {
+        "slots": 594,
+        "busyPerSlotMs": {
+          "p50": 3.14,
+          "p95": 6.23,
+          "p99": 8.76,
+          "max": 12.6
+        },
+        "slotsOver16ms": 0
+      },
+      "drops": [
+        {
+          "card": "j001",
           "to": "offer",
           "landed": "offer",
           "ok": true,
@@ -70,48 +326,48 @@
       "round": 0,
       "lib": "dndkit",
       "layout": "six",
-      "throttle": 4,
+      "throttle": 1,
       "rendered": 500,
       "loadavg": [
-        6.91,
-        6.92,
-        5.32
+        3.62,
+        3.47,
+        3.17
       ],
       "meter": {
         "lib": "dndkit",
         "layout": "six",
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
         "hardwareConcurrency": 8,
-        "durationMs": 11389,
-        "dragFrames": 534,
+        "durationMs": 10202,
+        "dragFrames": 512,
         "refreshHzEstimate": 60,
         "intervalMs": {
           "p50": 16.7,
           "p95": 16.8,
           "p99": 16.8,
-          "max": 466.6
+          "max": 100
         },
         "workMs": {
-          "p50": 12.4,
-          "p95": 26.8,
-          "p99": 29.6,
-          "max": 492.1
+          "p50": 6.5,
+          "p95": 10.3,
+          "p99": 13,
+          "max": 119.7
         },
-        "framesOver16msInterval": 150,
-        "framesOver16msWork": 248,
-        "longAnimationFrames": 6,
-        "longestAnimationFrameMs": 438,
-        "dragEvents": 253
+        "framesOver16msInterval": 165,
+        "framesOver16msWork": 3,
+        "longAnimationFrames": 1,
+        "longestAnimationFrameMs": 110,
+        "dragEvents": 490
       },
       "trace": {
-        "slots": 684,
+        "slots": 613,
         "busyPerSlotMs": {
-          "p50": 8.72,
-          "p95": 16.67,
+          "p50": 4.11,
+          "p95": 7.69,
           "p99": 16.67,
           "max": 16.67
         },
-        "slotsOver16ms": 107
+        "slotsOver16ms": 10
       },
       "drops": [
         {
@@ -134,368 +390,112 @@
       "round": 0,
       "lib": "pragmatic",
       "layout": "pills",
-      "throttle": 4,
+      "throttle": 1,
       "rendered": 333,
       "loadavg": [
-        5.74,
-        6.67,
-        5.26
+        4.32,
+        3.63,
+        3.22
       ],
       "meter": {
         "lib": "pragmatic",
         "layout": "pills",
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
         "hardwareConcurrency": 8,
-        "durationMs": 10772,
+        "durationMs": 9884,
+        "dragFrames": 497,
+        "refreshHzEstimate": 60,
+        "intervalMs": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "workMs": {
+          "p50": 2.5,
+          "p95": 5.4,
+          "p99": 9.6,
+          "max": 20.4
+        },
+        "framesOver16msInterval": 137,
+        "framesOver16msWork": 2,
+        "longAnimationFrames": 0,
+        "longestAnimationFrameMs": 0,
+        "dragEvents": 697
+      },
+      "trace": {
+        "slots": 594,
+        "busyPerSlotMs": {
+          "p50": 3.05,
+          "p95": 5.98,
+          "p99": 8.81,
+          "max": 12.92
+        },
+        "slotsOver16ms": 0
+      },
+      "drops": [
+        {
+          "card": "j001",
+          "to": "closed",
+          "landed": "closed",
+          "ok": true,
+          "target": "pill"
+        },
+        {
+          "card": "j002",
+          "to": "not_now",
+          "landed": "not_now",
+          "ok": true,
+          "target": "pill"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "lib": "dndkit",
+      "layout": "pills",
+      "throttle": 1,
+      "rendered": 333,
+      "loadavg": [
+        3.89,
+        3.56,
+        3.2
+      ],
+      "meter": {
+        "lib": "dndkit",
+        "layout": "pills",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "durationMs": 10185,
         "dragFrames": 514,
         "refreshHzEstimate": 60,
         "intervalMs": {
           "p50": 16.7,
           "p95": 16.8,
           "p99": 16.8,
-          "max": 66.7
+          "max": 66.6
         },
         "workMs": {
-          "p50": 10,
-          "p95": 26.3,
-          "p99": 45.5,
-          "max": 84
+          "p50": 6.6,
+          "p95": 10.1,
+          "p99": 12,
+          "max": 89.3
         },
-        "framesOver16msInterval": 161,
-        "framesOver16msWork": 99,
-        "longAnimationFrames": 2,
-        "longestAnimationFrameMs": 79,
-        "dragEvents": 378
-      },
-      "trace": {
-        "slots": 647,
-        "busyPerSlotMs": {
-          "p50": 9.5,
-          "p95": 16.63,
-          "p99": 16.67,
-          "max": 16.67
-        },
-        "slotsOver16ms": 72
-      },
-      "drops": [
-        {
-          "card": "j001",
-          "to": "closed",
-          "landed": "closed",
-          "ok": true,
-          "target": "pill"
-        },
-        {
-          "card": "j002",
-          "to": "not_now",
-          "landed": "not_now",
-          "ok": true,
-          "target": "pill"
-        }
-      ]
-    },
-    {
-      "round": 0,
-      "lib": "dndkit",
-      "layout": "pills",
-      "throttle": 4,
-      "rendered": 333,
-      "loadavg": [
-        6.88,
-        6.88,
-        5.36
-      ],
-      "meter": {
-        "lib": "dndkit",
-        "layout": "pills",
-        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-        "hardwareConcurrency": 8,
-        "durationMs": 11363,
-        "dragFrames": 532,
-        "refreshHzEstimate": 60,
-        "intervalMs": {
-          "p50": 16.7,
-          "p95": 16.8,
-          "p99": 33.2,
-          "max": 399.9
-        },
-        "workMs": {
-          "p50": 11.2,
-          "p95": 30.5,
-          "p99": 44.8,
-          "max": 818.2
-        },
-        "framesOver16msInterval": 159,
-        "framesOver16msWork": 226,
-        "longAnimationFrames": 5,
-        "longestAnimationFrameMs": 360,
-        "dragEvents": 228
-      },
-      "trace": {
-        "slots": 682,
-        "busyPerSlotMs": {
-          "p50": 10.51,
-          "p95": 16.67,
-          "p99": 16.67,
-          "max": 16.67
-        },
-        "slotsOver16ms": 126
-      },
-      "drops": [
-        {
-          "card": "j001",
-          "to": "closed",
-          "landed": "closed",
-          "ok": true,
-          "target": "pill"
-        },
-        {
-          "card": "j002",
-          "to": "not_now",
-          "landed": "not_now",
-          "ok": true,
-          "target": "pill"
-        }
-      ]
-    },
-    {
-      "round": 0,
-      "lib": "pragmatic",
-      "layout": "six",
-      "throttle": 1,
-      "rendered": 500,
-      "loadavg": [
-        6.82,
-        6.87,
-        5.38
-      ],
-      "meter": {
-        "lib": "pragmatic",
-        "layout": "six",
-        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-        "hardwareConcurrency": 8,
-        "durationMs": 10524,
-        "dragFrames": 473,
-        "refreshHzEstimate": 60,
-        "intervalMs": {
-          "p50": 16.7,
-          "p95": 16.8,
-          "p99": 66.6,
-          "max": 150.1
-        },
-        "workMs": {
-          "p50": 3.1,
-          "p95": 13,
-          "p99": 58.5,
-          "max": 77.4
-        },
-        "framesOver16msInterval": 178,
-        "framesOver16msWork": 14,
-        "longAnimationFrames": 7,
-        "longestAnimationFrameMs": 143,
-        "dragEvents": 461
-      },
-      "trace": {
-        "slots": 632,
-        "busyPerSlotMs": {
-          "p50": 2.82,
-          "p95": 9.31,
-          "p99": 16.65,
-          "max": 16.67
-        },
-        "slotsOver16ms": 9
-      },
-      "drops": [
-        {
-          "card": "j001",
-          "to": "offer",
-          "landed": "offer",
-          "ok": true,
-          "target": "column"
-        },
-        {
-          "card": "j002",
-          "to": "not_now",
-          "landed": "not_now",
-          "ok": true,
-          "target": "column"
-        }
-      ]
-    },
-    {
-      "round": 0,
-      "lib": "dndkit",
-      "layout": "six",
-      "throttle": 1,
-      "rendered": 500,
-      "loadavg": [
-        9.8,
-        7.56,
-        5.63
-      ],
-      "meter": {
-        "lib": "dndkit",
-        "layout": "six",
-        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-        "hardwareConcurrency": 8,
-        "durationMs": 10307,
-        "dragFrames": 515,
-        "refreshHzEstimate": 60,
-        "intervalMs": {
-          "p50": 16.7,
-          "p95": 16.7,
-          "p99": 16.8,
-          "max": 100
-        },
-        "workMs": {
-          "p50": 6.5,
-          "p95": 11.5,
-          "p99": 15.7,
-          "max": 111.3
-        },
-        "framesOver16msInterval": 138,
-        "framesOver16msWork": 5,
-        "longAnimationFrames": 2,
-        "longestAnimationFrameMs": 105,
-        "dragEvents": 446
-      },
-      "trace": {
-        "slots": 619,
-        "busyPerSlotMs": {
-          "p50": 4.07,
-          "p95": 8.15,
-          "p99": 16.67,
-          "max": 16.67
-        },
-        "slotsOver16ms": 13
-      },
-      "drops": [
-        {
-          "card": "j001",
-          "to": "offer",
-          "landed": "offer",
-          "ok": true,
-          "target": "column"
-        },
-        {
-          "card": "j002",
-          "to": "not_now",
-          "landed": "not_now",
-          "ok": true,
-          "target": "column"
-        }
-      ]
-    },
-    {
-      "round": 0,
-      "lib": "pragmatic",
-      "layout": "pills",
-      "throttle": 1,
-      "rendered": 333,
-      "loadavg": [
-        9.01,
-        7.5,
-        5.64
-      ],
-      "meter": {
-        "lib": "pragmatic",
-        "layout": "pills",
-        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-        "hardwareConcurrency": 8,
-        "durationMs": 9901,
-        "dragFrames": 497,
-        "refreshHzEstimate": 60,
-        "intervalMs": {
-          "p50": 16.7,
-          "p95": 16.7,
-          "p99": 16.8,
-          "max": 16.8
-        },
-        "workMs": {
-          "p50": 2.7,
-          "p95": 5.7,
-          "p99": 8,
-          "max": 23.6
-        },
-        "framesOver16msInterval": 140,
+        "framesOver16msInterval": 121,
         "framesOver16msWork": 2,
-        "longAnimationFrames": 0,
-        "longestAnimationFrameMs": 0,
-        "dragEvents": 661
+        "longAnimationFrames": 1,
+        "longestAnimationFrameMs": 80,
+        "dragEvents": 491
       },
       "trace": {
-        "slots": 595,
+        "slots": 612,
         "busyPerSlotMs": {
-          "p50": 2.87,
-          "p95": 6.37,
-          "p99": 9.44,
-          "max": 16.11
-        },
-        "slotsOver16ms": 1
-      },
-      "drops": [
-        {
-          "card": "j001",
-          "to": "closed",
-          "landed": "closed",
-          "ok": true,
-          "target": "pill"
-        },
-        {
-          "card": "j002",
-          "to": "not_now",
-          "landed": "not_now",
-          "ok": true,
-          "target": "pill"
-        }
-      ]
-    },
-    {
-      "round": 0,
-      "lib": "dndkit",
-      "layout": "pills",
-      "throttle": 1,
-      "rendered": 333,
-      "loadavg": [
-        9.42,
-        7.66,
-        5.73
-      ],
-      "meter": {
-        "lib": "dndkit",
-        "layout": "pills",
-        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-        "hardwareConcurrency": 8,
-        "durationMs": 10414,
-        "dragFrames": 511,
-        "refreshHzEstimate": 60,
-        "intervalMs": {
-          "p50": 16.7,
-          "p95": 16.7,
-          "p99": 33.3,
-          "max": 66.7
-        },
-        "workMs": {
-          "p50": 6.3,
-          "p95": 13.6,
-          "p99": 40.7,
-          "max": 175.9
-        },
-        "framesOver16msInterval": 158,
-        "framesOver16msWork": 14,
-        "longAnimationFrames": 4,
-        "longestAnimationFrameMs": 91,
-        "dragEvents": 394
-      },
-      "trace": {
-        "slots": 625,
-        "busyPerSlotMs": {
-          "p50": 3.97,
-          "p95": 8.91,
-          "p99": 16.59,
+          "p50": 4.28,
+          "p95": 7.04,
+          "p99": 15.03,
           "max": 16.67
         },
-        "slotsOver16ms": 7
+        "slotsOver16ms": 5
       },
       "drops": [
         {

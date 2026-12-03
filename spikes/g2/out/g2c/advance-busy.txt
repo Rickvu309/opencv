@@ -1,1 +1,1 @@
-G2C rule=advance profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 101126ms
+G2C rule=advance profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 95173ms

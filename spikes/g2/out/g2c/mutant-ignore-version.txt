@@ -1,0 +1,35 @@
+G2C rule=advance profile=idle bug=ignore-version seed=20261129 sequences=200 frames=5048 violating_sequences=28 {"stale-regression":33} digest=d3e5c9d1a4066d2d 23630ms
+FIRST VIOLATION sequence=8: {"kind":"stale-regression","time":7210,"reason":"snapshot:focus","cardId":"c05","shown":"maybe","detail":"card c05 shown in maybe; server never had it there at a version in [7, 7] (it did earlier, so the board went backwards)"}
+236ms intent u0 c00->applied
+489ms intent u5 c02->offer
+625ms intent u7 c02->closed
+641ms request u0
+1400ms ack u0 v1
+2142ms request u5
+2395ms intent u4 c01->applied
+2431ms intent u2 c03->closed
+2561ms ack u5 v2
+2620ms intent u6 c11->not_now
+2675ms intent u1 c04->maybe
+2892ms intent u3 c05->offer
+3206ms request u7
+3419ms failure u7
+3951ms request u4
+3987ms ack u4 v3
+4294ms request u2
+4713ms ack u2 v4
+4822ms request u6
+5589ms ack u6 v5
+5756ms request u1
+5828ms focus
+6340ms ack u1 v6
+6391ms focus
+6483ms fetch(focus)
+6492ms request u3
+7012ms fetch(focus)
+7109ms ack u3 v7
+7210ms snapshot:focus v6
+7392ms snapshot:focus v7
+11521ms focus
+11534ms fetch(focus)
+12042ms snapshot:focus v7

@@ -1,0 +1,53 @@
+G2C rule=advance profile=idle bug=stale-snapshots seed=20261129 sequences=200 frames=5820 violating_sequences=193 {"overlay-lost":3046,"stale-regression":308} digest=335741766c7e54ee 22326ms
+FIRST VIOLATION sequence=0: {"kind":"overlay-lost","time":4209,"reason":"snapshot:pulse","cardId":"c02","shown":"not_now","detail":"card c02 has own pending move to applied but frame shows not_now"}
+7ms intent u4 c05->maybe
+128ms intent u7 c07->interview
+631ms request u4
+699ms intent u2 c01->not_now
+949ms intent u9 c08->maybe
+1265ms ack u4 v1
+1521ms request u7
+1580ms ack u7 v2
+1595ms intent u11 c03->applied
+1729ms intent u6 c02->applied
+2109ms intent u1 c03->interview
+2121ms intent u3 c04->closed
+2345ms request u2
+2374ms intent u5 c10->offer
+2466ms intent u8 c03->applied
+2489ms intent u10 c05->closed
+2760ms intent u0 c05->closed
+2889ms ack u2 v3
+2895ms coach c06->not_now
+3347ms request u9
+3517ms coach c06->maybe
+3577ms ack u9 v5
+4130ms request u11
+4209ms snapshot:pulse v6
+4664ms ack u11 v7
+4805ms request u6
+5212ms ack u6 v8
+5896ms request u1
+6192ms ack u1 v9
+6556ms coach c05->maybe
+6691ms snapshot:pulse v10
+6741ms request u3
+6885ms ack u3 v11
+7238ms focus
+7661ms request u5
+7908ms fetch(focus)
+7952ms ack u5 v12
+8362ms request u8
+8405ms ack u8 v13
+8458ms snapshot:focus v12
+9112ms request u10
+9732ms ack u10 v14
+10496ms request u0
+11273ms ack u0 v15
+11404ms focus
+11589ms fetch(focus)
+12035ms fetch(refetch)
+12276ms snapshot:refetch v15
+12367ms snapshot:focus v15
+14522ms coach c06->offer
+15186ms snapshot:pulse v16

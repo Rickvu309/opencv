@@ -1,7 +1,15 @@
       Tests  2 passed (2)
-   Start at  01:14:23
-   Duration  679ms (tests 41%, transform 36%, import 15%, worker 7%)
+   Start at  14:06:37
+   Duration  277ms (transform 66%, import 23%, tests 6%, worker 6%)
 
-literal-busy                 expect=clean      exit=0 ok | G2C rule=literal profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 113031ms
-literal-idle                 expect=violations exit=0 ok | G2C rule=literal profile=idle bug=none seed=20261129 sequences=1000 frames=25115 violating_sequences=103 {"stale-regression":139} digest=08c76434eaf87aba 129675ms
-advance-busy                 expect=clean      exit=0 ok | G2C rule=advance profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 101126ms
+literal-busy                 expect=clean      exit=0 ok | G2C rule=literal profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 88825ms
+literal-idle                 expect=violations exit=0 ok | G2C rule=literal profile=idle bug=none seed=20261129 sequences=1000 frames=25115 violating_sequences=103 {"stale-regression":139} digest=08c76434eaf87aba 109645ms
+advance-busy                 expect=clean      exit=0 ok | G2C rule=advance profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 95173ms
+advance-idle                 expect=clean      exit=0 ok | G2C rule=advance profile=idle bug=none seed=20261129 sequences=1000 frames=25114 violating_sequences=0 {} digest=485348ed6ce84108 108417ms
+mutant-stale-snapshots       expect=violations exit=0 ok | G2C rule=advance profile=idle bug=stale-snapshots seed=20261129 sequences=200 frames=5820 violating_sequences=193 {"overlay-lost":3046,"stale-regression":308} digest=335741766c7e54ee 22326ms
+mutant-ignore-pending        expect=violations exit=0 ok | G2C rule=advance profile=idle bug=ignore-pending seed=20261129 sequences=200 frames=5675 violating_sequences=186 {"overlay-lost":2464} digest=24cb450acc5d38f8 24504ms
+mutant-ignore-version        expect=violations exit=0 ok | G2C rule=advance profile=idle bug=ignore-version seed=20261129 sequences=200 frames=5048 violating_sequences=28 {"stale-regression":33} digest=d3e5c9d1a4066d2d 23630ms
+mutant-ack-clobbers-pending  expect=violations exit=0 ok | G2C rule=advance profile=idle bug=ack-clobbers-pending seed=20261129 sequences=200 frames=5048 violating_sequences=170 {"overlay-lost":1399} digest=6e29cdaa1a0727b8 24163ms
+mutant-no-gap-refetch        expect=violations exit=0 ok | G2C rule=advance profile=busy bug=no-gap-refetch seed=20261129 sequences=1000 frames=21164 violating_sequences=4 {"silent-divergence":5} digest=e3323d4931abc13b 95419ms
+advance-idle-realtime        expect=clean      exit=0 ok | G2C rule=advance profile=idle bug=none seed=20261129 sequences=300 frames=7579 violating_sequences=0 {} digest=ec5438c2f0b3e503 46808ms
+G2C SUITE: every case matched its expectation

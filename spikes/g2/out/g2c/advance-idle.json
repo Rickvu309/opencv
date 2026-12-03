@@ -1,0 +1,32 @@
+{
+  "bug": null,
+  "rule": "advance",
+  "profile": "idle",
+  "seed": 20261129,
+  "sequences": 1000,
+  "realtime": false,
+  "params": {
+    "maxLatencyMs": 800,
+    "cards": 12,
+    "failureRate": 0.08,
+    "pulseLossRate": 0.2
+  },
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "frames": 25114,
+  "sequencesWithViolations": 0,
+  "violationsByKind": {},
+  "firstViolations": [],
+  "totals": {
+    "snapshotsApplied": 4994,
+    "snapshotsDroppedPending": 4101,
+    "snapshotsDroppedStale": 222,
+    "gapAcks": 1767,
+    "gapRefetches": 1203,
+    "failures": 798,
+    "dropRefetches": 4323,
+    "coachMoves": 4014,
+    "userMoves": 10060
+  },
+  "digest": "485348ed6ce84108e2285aa496f5fb703183c46fe439e8b125c8fb92f2444569",
+  "elapsedMs": 108417
+}

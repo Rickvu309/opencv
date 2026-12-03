@@ -1,0 +1,39 @@
+G2C rule=advance profile=busy bug=no-gap-refetch seed=20261129 sequences=1000 frames=21164 violating_sequences=4 {"silent-divergence":5} digest=e3323d4931abc13b 95419ms
+FIRST VIOLATION sequence=190: {"kind":"silent-divergence","time":10185,"reason":"end","cardId":"c01","shown":"interview","detail":"client believes it is at version 13 (the server's latest) but shows c01 in interview; server has not_now"}
+167ms intent u6 c06->maybe
+191ms intent u7 c08->closed
+559ms intent u3 c05->interview
+668ms request u6
+820ms intent u2 c04->interview
+830ms ack u6 v1
+1079ms request u7
+1331ms ack u7 v2
+1741ms request u3
+1935ms intent u5 c04->applied
+2051ms intent u1 c09->maybe
+2078ms intent u4 c10->offer
+2287ms intent u8 c08->not_now
+2344ms intent u10 c08->maybe
+2372ms ack u3 v3
+2405ms intent u0 c05->offer
+2432ms intent u9 c08->closed
+2750ms request u2
+2977ms intent u11 c11->interview
+3006ms ack u2 v4
+3252ms request u5
+3418ms coach c01->not_now
+3793ms ack u5 v5
+3980ms request u1
+4688ms ack u1 v7
+5310ms request u4
+5403ms ack u4 v8
+5790ms request u8
+6441ms ack u8 v9
+6891ms request u10
+7238ms ack u10 v10
+7734ms request u0
+7970ms ack u0 v11
+8365ms request u9
+9113ms ack u9 v12
+9668ms request u11
+10185ms ack u11 v13
