@@ -24,7 +24,7 @@ function AppShell() {
   const { me } = Route.useRouteContext()
   const location = useRouterState({ select: (s) => s.location })
   const inSettings = location.pathname.startsWith("/settings")
-  const favorites = useFavorites()
+  const favorites = useFavorites(me.id)
 
   useEffect(() => {
     if (!inSettings) rememberAppPath(location.href)

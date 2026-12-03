@@ -3,8 +3,9 @@ import { useNavigate } from "@tanstack/react-router"
 import { useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
 import type { PaperId } from "../../../domain/paper/ids.ts"
-import { apiFetch } from "../../lib/session.ts"
+import { personFetch, personKey } from "../../lib/session.ts"
 import { useCommand } from "../../lib/use-command.ts"
+import { favoritesKey } from "../../shell/favorites.tsx"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { Button } from "../../ui/button.tsx"
 import { toast } from "../../ui/toast.tsx"
@@ -12,13 +13,13 @@ import { DeletePaperDialog } from "./delete-dialog.tsx"
 import { type CardActions, NewPaperTile, PaperCard, type PaperCardView } from "./paper-card.tsx"
 import { NoResults, PaperSearch, ResultCount, matchesSearch } from "./search.tsx"
 
-export const PAPERS_KEY = ["papers"] as const
+const papersKey = (userId: UserId) => personKey(userId, "papers")
 
-export function usePapers() {
+export function usePapers(userId: UserId) {
   return useQuery({
-    queryKey: PAPERS_KEY,
+    queryKey: papersKey(userId),
     queryFn: async () => {
-      const res = await apiFetch("/api/papers")
+      const res = await personFetch(userId, "/api/papers")
       if (!res.ok) throw new Error(`/api/papers ${res.status}`)
       return ((await res.json()) as { papers: PaperCardView[] }).papers
     },
@@ -33,9 +34,10 @@ function usePaperCommands(userId: UserId) {
   const duplicate = useCommand("paper.duplicate", { userId })
   const remove = useCommand("paper.delete", { userId })
 
+  const papers = papersKey(userId)
   const patch = async (fn: (cards: PaperCardView[]) => PaperCardView[]) => {
-    await client.cancelQueries({ queryKey: PAPERS_KEY })
-    client.setQueryData<PaperCardView[]>(PAPERS_KEY, (cards) => cards && fn(cards))
+    await client.cancelQueries({ queryKey: papers })
+    client.setQueryData<PaperCardView[]>(papers, (cards) => cards && fn(cards))
   }
   const settle = async (sent: Promise<unknown>) => {
     try {
@@ -44,8 +46,8 @@ function usePaperCommands(userId: UserId) {
       toast("Couldn't save that change. Try again.")
     } finally {
       await Promise.all([
-        client.invalidateQueries({ queryKey: PAPERS_KEY }),
-        client.invalidateQueries({ queryKey: ["favorites"] }),
+        client.invalidateQueries({ queryKey: papers }),
+        client.invalidateQueries({ queryKey: favoritesKey(userId) }),
       ])
     }
   }
@@ -76,7 +78,7 @@ export function PaperLibrary({
   onQuery: (next: string) => void
 }) {
   const navigate = useNavigate()
-  const papers = usePapers()
+  const papers = usePapers(userId)
   const commands = usePaperCommands(userId)
   // The input owns its text so a route update never resets it mid-composition.
   const [text, setText] = useState(query)

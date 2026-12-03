@@ -1,6 +1,24 @@
 import { randomUUID } from "node:crypto"
-import { expect, test } from "@playwright/test"
+import { type APIRequestContext, expect, test } from "@playwright/test"
 import { logIn } from "./login.ts"
+
+/** Creates a CV titled `title` for the logged-in person and adds it to their favorites. */
+async function favoritePaper(
+  request: APIRequestContext,
+  headers: Record<string, string>,
+  title: string,
+) {
+  const created = await request.post("/api/commands/paper.create", {
+    headers,
+    data: { commandId: randomUUID(), input: { kind: "cv", title } },
+  })
+  const { paperId } = ((await created.json()) as { result: { paperId: string } }).result
+  const toggled = await request.post("/api/commands/favorite.toggle", {
+    headers,
+    data: { commandId: randomUUID(), input: { kind: "paper", targetId: paperId, on: true } },
+  })
+  expect(toggled.status()).toBe(200)
+}
 
 test("the shell opens on the start page, follows the sidebar and keeps its place", async ({
   page,
@@ -61,13 +79,7 @@ test("the next person on the same tab never sees the last person's favorites", a
   await logIn(page.request, `alice-${randomUUID()}@example.test`)
   await page.request.post("/api/me/name", { headers, data: { name: "Alice Tran" } })
   await page.request.post("/api/me/setup", { headers, data: {} })
-  await page.request.post("/api/commands/favorite.toggle", {
-    headers,
-    data: {
-      commandId: randomUUID(),
-      input: { kind: "paper", targetId: randomUUID(), title: secret, on: true },
-    },
-  })
+  await favoritePaper(page.request, headers, secret)
 
   await page.goto("/apply")
   const nav = page.getByRole("navigation", { name: "App" })
@@ -116,4 +128,55 @@ test("the next person on the same tab never sees the last person's favorites", a
   await page.waitForResponse("**/api/favorites")
   await expect(nav.getByRole("link", { name: secret })).toHaveCount(0)
   expect(await page.evaluate(() => (window as unknown as { leaked?: string[] }).leaked)).toEqual([])
+})
+
+test("a tab left open checks who is logged in when it comes back, and never mixes two people", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const headers = { origin: baseURL! }
+  const aliceCv = `Alice private CV ${randomUUID()}`
+  const baoCv = `Bao CV ${randomUUID()}`
+  await logIn(page.request, `alice-${randomUUID()}@example.test`)
+  await page.request.post("/api/me/name", { headers, data: { name: "Alice Tran" } })
+  await page.request.post("/api/me/setup", { headers, data: {} })
+  await favoritePaper(page.request, headers, aliceCv)
+
+  await page.goto("/paper")
+  const nav = page.getByRole("navigation", { name: "App" })
+  await expect(nav.getByText("Alice Tran")).toBeVisible()
+  await expect(nav.getByRole("link", { name: aliceCv })).toBeVisible()
+  // Records any frame that shows Alice's name next to Bao's favorite, or Alice's CV under Bao's name.
+  await page.evaluate(
+    ([alice, bao]) => {
+      const w = window as unknown as { mixed: string[] }
+      w.mixed = []
+      new MutationObserver(() => {
+        const text = document.body.textContent ?? ""
+        if (text.includes("Alice Tran") && text.includes(bao)) w.mixed.push("alice-with-bao")
+        if (text.includes("Bao Le") && text.includes(alice)) w.mixed.push("bao-with-alice")
+      }).observe(document, { subtree: true, childList: true, characterData: true })
+    },
+    [aliceCv, baoCv] as const,
+  )
+
+  // Bao logs in from a second tab. The cookie changes for both tabs and the first is not told.
+  const second = await context.newPage()
+  await logIn(second.request, `bao-${randomUUID()}@example.test`)
+  await second.request.post("/api/me/name", { headers, data: { name: "Bao Le" } })
+  await second.request.post("/api/me/setup", { headers, data: {} })
+  await favoritePaper(second.request, headers, baoCv)
+
+  await page.bringToFront()
+  await page.evaluate(() => {
+    document.dispatchEvent(new Event("visibilitychange", { bubbles: true }))
+    window.dispatchEvent(new Event("focus"))
+  })
+  await expect(nav.getByText("Bao Le")).toBeVisible()
+  await expect(nav.getByRole("link", { name: baoCv })).toBeVisible()
+  await expect(page).toHaveURL(/\/apply$/)
+  await expect(nav.getByText("Alice Tran")).toHaveCount(0)
+  await expect(nav.getByRole("link", { name: aliceCv })).toHaveCount(0)
+  expect(await page.evaluate(() => (window as unknown as { mixed: string[] }).mixed)).toEqual([])
 })
