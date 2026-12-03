@@ -9,6 +9,7 @@ import { boardRoutes } from "./apply/read.ts"
 import type { ModelClient } from "./coach/anthropic.ts"
 import { coachRoutes } from "./coach/http.ts"
 import type { CoachDeps } from "./coach/run.ts"
+import type { RenderJobs } from "./jobs/render.ts"
 import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
@@ -23,6 +24,8 @@ export type AppOptions = {
   api?: ApiDeps
   /** Log-in, session and first-run routes, mounted under /api. */
   auth?: Hono
+  /** PDF and fit renders. Without it, PDF and fit answer 503. */
+  renders?: RenderJobs
   dev?: boolean
   /** The model behind job capture and the Coach, real or fake. */
   model?: ModelClient
@@ -39,6 +42,7 @@ export function createApp({
   web,
   api,
   auth,
+  renders,
   model,
   coach,
   dev = false,
@@ -54,7 +58,7 @@ export function createApp({
   if (api && seedRoutes) app.route("/api", devJobRoutes(api))
   if (api) app.route("/api", registryRoutes(api))
   if (api) app.route("/api", favoritesRoutes(api))
-  if (api) app.route("/api", paperRoutes(api))
+  if (api) app.route("/api", paperRoutes(api, renders))
   if (api && model) app.route("/api", captureRoutes({ ...api, model }))
   if (api && model && coach) {
     app.route("/api", coachRoutes({ ...api, ...coach, model }, { devRoutes: seedRoutes }))

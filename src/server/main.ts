@@ -7,6 +7,7 @@ import { anthropicClient } from "./coach/anthropic.ts"
 import { diskStore, r2Store } from "./coach/attachments.ts"
 import { fakeClient } from "./coach/fake.ts"
 import { buildCatalog } from "./coach/tools.ts"
+import { renderJobs } from "./jobs/render.ts"
 import { openDatabase } from "./db/client.ts"
 import { parseEnv, servesDevRoutes } from "./env.ts"
 import { logMailer, resendMailer } from "./mail.ts"
@@ -73,8 +74,10 @@ const stopCoach = await startCoachRecovery(env.DATABASE_URL, {
 
 const dev = production ? null : await devWeb()
 const web = dev?.host ?? (await prodWeb(fileURLToPath(new URL("../../dist/web", import.meta.url))))
+const renders = renderJobs()
 const app = createApp({
   web,
+  renders,
   auth: auth.routes,
   api: { db: database.db, pulses, identify: auth.identify },
   model,
@@ -96,6 +99,7 @@ async function stop() {
   await stopSweep?.()
   await stopCoach()
   await pulses.close()
+  await renders.close()
   await database.close()
   process.exit(0)
 }

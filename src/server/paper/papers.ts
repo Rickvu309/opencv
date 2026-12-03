@@ -8,8 +8,10 @@ import { MAX_STEP_BATCH_BYTES } from "../../domain/paper/step-limits.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { papers } from "../db/schema/paper.ts"
 import { type Tx, userRead } from "../db/user-tx.ts"
+import type { PrintablePaper, RenderJobs } from "../jobs/render.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import type { Repository } from "../registry/repositories.ts"
+import { paperDocx } from "./docx.ts"
 import { StepBatch, appendSteps, readSteps } from "./steps.ts"
 import { renderPageHtml } from "./thumbnail.ts"
 
@@ -119,7 +121,39 @@ export async function readPaper(tx: Tx, id: PaperId): Promise<PaperPage | null> 
   }
 }
 
-export function paperRoutes(deps: ApiDeps): Hono {
+/** The stored Paper for export, or null when it is not this person's or is deleted. */
+async function readPrintable(tx: Tx, id: PaperId): Promise<PrintablePaper | null> {
+  const [row] = await tx.db
+    .select({
+      kind: papers.kind,
+      title: papers.title,
+      doc: papers.doc,
+      docVersion: papers.docVersion,
+    })
+    .from(papers)
+    .where(and(eq(papers.userId, tx.userId), eq(papers.id, id), isNull(papers.deletedAt)))
+  return row ?? null
+}
+
+/** "Junior Marketing CV.pdf", with a plain fallback for clients that ignore `filename*`. */
+function attachment(title: string, ext: "pdf" | "docx", inline: boolean): string {
+  const safe = title
+    .split("")
+    .map((ch) => (ch < " " || ch === "\u007f" || ch === "/" || ch === "\\" ? " " : ch))
+  const name = `${safe.join("").trim() || "Paper"}.${ext}`
+  const ascii = name
+    .normalize("NFD")
+    .replace(/[^\x20-\x7e]/g, "")
+    .replaceAll('"', "'")
+  return `${inline ? "inline" : "attachment"}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(name)}`
+}
+
+const MIME = {
+  pdf: "application/pdf",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+} as const
+
+export function paperRoutes(deps: ApiDeps, renders?: RenderJobs): Hono {
   const api = new Hono()
   const person = async (c: Context) => deps.identify(c.req.raw)
   const paperId = (c: Context) => PaperId.safeParse(c.req.param("id"))
@@ -172,6 +206,37 @@ export function paperRoutes(deps: ApiDeps): Hono {
     return c.json(res.value, status[res.value.status])
   })
 
+  api.get("/paper/:id/fit", async (c) => {
+    const userId = await person(c)
+    if (!userId) return unauthenticated(c)
+    const id = paperId(c)
+    if (!id.success) return notFound(c)
+    if (!renders) return unavailable(c)
+    const tx = userRead(deps.db, userId)
+    const verdict = await renders.verdict(id.data, () => readPrintable(tx, id.data))
+    return verdict ? c.json(verdict) : notFound(c)
+  })
+
+  api.get("/paper/:id/:file{(pdf|docx)}", async (c) => {
+    const userId = await person(c)
+    if (!userId) return unauthenticated(c)
+    const id = paperId(c)
+    const ext = c.req.param("file") === "docx" ? "docx" : "pdf"
+    const paper = id.success ? await readPrintable(userRead(deps.db, userId), id.data) : null
+    if (!paper) return notFound(c)
+    if (ext === "pdf" && !renders) return unavailable(c)
+    const bytes =
+      ext === "pdf" && renders
+        ? await renders.pdf(paper)
+        : await paperDocx(paper.kind, paper.doc, paper.title)
+    return c.body(bytes as Uint8Array<ArrayBuffer>, 200, {
+      "content-type": MIME[ext],
+      "content-disposition": attachment(paper.title, ext, c.req.query("inline") === "1"),
+      "cache-control": "no-store",
+      "x-doc-version": String(paper.docVersion),
+    })
+  })
+
   return api
 }
 
@@ -180,6 +245,7 @@ const stepsLimit = bodyLimit({
   onError: (c) => c.json({ code: "too_large" }, 413),
 })
 
+const unavailable = (c: Context) => c.json({ code: "unavailable" }, 503)
 const unauthenticated = (c: Context) => c.json({ code: "unauthenticated" }, 401)
 const notFound = (c: Context) => c.json({ code: "not_found" }, 404)
 const seqReused = (c: Context) =>
