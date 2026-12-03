@@ -57,13 +57,13 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-04 [#2354](https://github.com/Rickvu309/opencv/pull/2354) | `oc-04-auth` | `oc-03-commands` | `5a909af1` | **clean** at 5a909af1. Review gate posted in chat |
 | OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `a82e9d86` | **clean** at a82e9d86. Review gate posted in chat |
 | OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a411770b` | **clean** at a411770b |
-| OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `92dae885` | fix round done (invented stories deleted, every built asset scanned, gzip). Single verifier running |
+| OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `92dae885` | **clean** at 92dae885. Review gate posted |
 | OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `5487e5e0` | **clean** at 5487e5e0. Review gate posted |
 | OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-13-coach` | `e20b056b` | on OC-13, CI green. Rebase onto OC-13's fix, then a single verifier with the keystroke reading |
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | **clean** at 817b4621. Review gate posted |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | **clean** at 3bc91ddf. Review gate posted |
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
-| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `3014d45f` | fix round done (unpdf page count, streamed upload limit, fixture delay). Single verifier queued |
+| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `3014d45f` | fix round done. Single verifier running |
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `6ccacc95` | CI green, inline dates. Rebase onto OC-13's fix, then full swarm |
 | OC-14 | `oc-14-coach-papers` | `oc-12-export` | building | owner running |
 
@@ -272,3 +272,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T01:10:00Z | fix | OC-13 at 3014d45ff: crafted PDF upload 238 ms (was 8.9 s) with `/health` at most 9 ms meanwhile; 150 MB chunked upload gets 413 with memory +29 MiB (was +854); perf gap p95 36.1 ms in both runs with the fake's first-event delay at 0 (was 352 and 361). `unpdf` 2.2.3 pinned. 428 unit, e2e 19/19, CI 8/8. New tests fail on the old code | | ~/tmp/oc13-fix-report.md | single verifier queued |
 | 2026-12-04T01:10:00Z | flake | `tests/e2e/apply.spec.ts:182` (Apply, not touched by the OC-13 fix) failed once in CI and passed on rerun. Recorded; a second failure makes it a bug to chase in the PR that owns it | a flaky test can hide a race | OC-13 fix CI | watching |
 | 2026-12-04T01:10:00Z | spawn | rebase OC-11 and OC-12 onto OC-13 3014d45ff | | delegate_task, ~/tmp/restack6-report.md | running |
+| 2026-12-04T01:40:00Z | verdict | OC-18 clean at 92dae885b (patch-id 35c4b335): 0 invented Story terms in 73 built files, 46 crawled responses and 92 raw fetches; `/stories` is 404; a re-inserted name fails the build; 236.5 KB on the wire against 334, FCP 98 ms, security headers on gzip responses, Terms, Privacy and claims unchanged; lanes 10/10 | single verifier | ~/tmp/oc18-verify2-report.md | clean |
+| 2026-12-04T01:40:00Z | followups | OC-18: an accent-stripped spelling of a withheld name passes the gate. The content is deleted, so this is defense in depth; OC-17 makes the gate match through `src/domain/text.ts` folding | | verify2 report | routed to OC-17 |
+| 2026-12-04T01:40:00Z | spawn | started the OC-13 single verifier at 3014d45ff | slot freed | delegate_task, ~/tmp/oc13-verify2-report.md | running |

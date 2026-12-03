@@ -1159,63 +1159,63 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/site/` with `pages.ts`, `claims.ts`, `prerender.ts`, `vite.site.config.ts` and `kept/`, ported from `archive/v1` `apps/web/src/features/landing` per `research/landing-report.md`.
-- [ ] Create `src/site/kept/legal/{terms,privacy}.tsx` and `src/site/kept/not-found.tsx`.
-- [ ] Create `src/server/site.ts` and edit `src/server/app.ts` so site routes run after `/api`.
-- [ ] Create `src/site/figures/*.webp` from Brilliant exports of W5.3, W4.1 and W2.8.
-- [ ] Leave out of the port `figures/oc/pitch-page.tsx`, `figures/oc/proof-page.tsx`, the old product figures and the 12 unused `logo-*.webp` files.
+- [x] Create `src/site/` with `pages.ts`, `claims.ts`, `prerender.ts`, `vite.site.config.ts` and `kept/`, ported from `archive/v1` `apps/web/src/features/landing` per `research/landing-report.md`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Create `src/site/kept/legal/{terms,privacy}.tsx` and `src/site/kept/not-found.tsx`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Create `src/server/site.ts` and edit `src/server/app.ts` so site routes run after `/api`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Create `src/site/figures/*.webp` from Brilliant exports of W5.3, W4.1 and W2.8. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Leave out of the port `figures/oc/pitch-page.tsx`, `figures/oc/proof-page.tsx`, the old product figures and the 12 unused `logo-*.webp` files. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
 
 **Build.**
 
-- [ ] Port the landing, pricing, about, help, stories, blog index and 7 posts. Replace router `Link` with `<a>` in the 8 files, fix `use-landing-fonts.ts` for prerender, mount figures on the client only, and move inline `style` attributes into classes.
-- [ ] Keep the landing's own tokens and CSS under a `.site` scope, so the app theme does not repaint it.
-- [ ] Render stage names, plan names, prices and limits from `STAGES` and `PLANS`. List every other claim in `claims.ts` with a verdict. The build fails while a claim is `unreviewed`, and on retired words (Inbox, Pitch, Proof, Saved as a stage, Light and Max, daily caps, "billed monthly in USD").
-- [ ] Remove the logo strip. Withhold the 7 stories until the operator marks each one `keep`. Replace the old product figures with the static board exports.
-- [ ] Every CTA is `cta("log-in")` or `cta("waitlist")`. `/sign-in`, `/sign-up` and `/signin` answer 301 to `/login` with the query kept.
-- [ ] `server/site.ts` follows the table in `02-architecture.md`. `/` checks the session in at most 150 ms, sends signed-in visitors to their start page with `no-store`, and serves the landing otherwise. `app.opencv.me` and `www.opencv.me` answer 301 to `opencv.me`.
-- [ ] `prerender.ts` writes one HTML file per page with title, description, canonical, og, twitter and JSON-LD tags, plus `404.html`, `sitemap.xml` and `robots.txt`.
-- [ ] Terms and Privacy pages ship with text the operator supplies. The build fails while either page is empty.
+- [x] Port the landing, pricing, about, help, stories, blog index and 7 posts. Replace router `Link` with `<a>` in the 8 files, fix `use-landing-fonts.ts` for prerender, mount figures on the client only, and move inline `style` attributes into classes. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Keep the landing's own tokens and CSS under a `.site` scope, so the app theme does not repaint it. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Render stage names, plan names, prices and limits from `STAGES` and `PLANS`. List every other claim in `claims.ts` with a verdict. The build fails while a claim is `unreviewed`, and on retired words (Inbox, Pitch, Proof, Saved as a stage, Light and Max, daily caps, "billed monthly in USD"). **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Remove the logo strip. Withhold the 7 stories until the operator marks each one `keep`. Replace the old product figures with the static board exports. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Every CTA is `cta("log-in")` or `cta("waitlist")`. `/sign-in`, `/sign-up` and `/signin` answer 301 to `/login` with the query kept. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] `server/site.ts` follows the table in `02-architecture.md`. `/` checks the session in at most 150 ms, sends signed-in visitors to their start page with `no-store`, and serves the landing otherwise. `app.opencv.me` and `www.opencv.me` answer 301 to `opencv.me`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] `prerender.ts` writes one HTML file per page with title, description, canonical, og, twitter and JSON-LD tags, plus `404.html`, `sitemap.xml` and `robots.txt`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Terms and Privacy pages ship with text the operator supplies. The build fails while either page is empty. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
 
 **You see.**
 
-- [ ] Signed out, `curl -i https://<preview>/` returns the landing HTML with its real title in the markup, and signed in it returns a 302 to `/apply`.
+- [x] Signed out, `curl -i https://<preview>/` returns the landing HTML with its real title in the markup, and signed in it returns a 302 to `/apply`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/server/site.test.ts` covers every row of the routing table in `02-architecture.md`. Run `pnpm vitest run src/server/site.test.ts`.
-- [ ] `src/site/claims.test.ts` asserts the build fails on each retired word and on an `unreviewed` claim. Run `pnpm vitest run src/site`.
+- [x] `src/server/site.test.ts` covers every row of the routing table in `02-architecture.md`. Run `pnpm vitest run src/server/site.test.ts`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] `src/site/claims.test.ts` asserts the build fails on each retired word and on an `unreviewed` claim. Run `pnpm vitest run src/site`. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Request `/` signed out at trunk and head. Save `oc18-home.png`. Pass when head serves the prerendered landing where trunk serves the placeholder, and the landing's look matches the `archive/v1` screenshots in `research/landing-report.md`.
-- [ ] Lane 2. Request `/` with a session cookie. Save `oc18-signed-in.png`. Pass when the answer is a 302 to the start page with `Cache-Control: private, no-store`.
-- [ ] Lane 3. Click every CTA on every page. Save `oc18-ctas.png`. Pass when each lands on `/login` or the waitlist, and none points to `/sign-in`.
-- [ ] Lane 4. Request `/sign-in?next=/apply`. Save `oc18-legacy.png`. Pass when the answer is a 301 to `/login?next=/apply`.
-- [ ] Lane 5. Request `https://app.opencv.me/blog` on staging. Save `oc18-host.png`. Pass when the answer is a 301 to `https://opencv.me/blog`.
-- [ ] Lane 6. Request `/blog/nope` and `/nope`. Save `oc18-404.png`. Pass when both return status 404 with the site's 404 page.
-- [ ] Lane 7. Fetch `sitemap.xml`, `robots.txt` and the head of every page with JavaScript off. Save `oc18-seo.png`. Pass when every public page is in the sitemap, `/api/` and the app prefixes are disallowed, and each page has its own title, description and canonical.
-- [ ] Lane 8. Search the built HTML for retired words. Save `oc18-copy.png`. Pass when none of Inbox, Pitch, Proof, Saved, Light, Max or "billed monthly in USD" appears, and the stage names read Not now, Maybe?, Applied, Interview, Offer and Closed.
-- [ ] Lane 9. Load `/` at 390x844 and 1440x900. Save `oc18-phone.png`. Pass when no horizontal scroll appears and every `:hover` rule sits inside `@media (hover: hover)`.
-- [ ] Lane 10. Check the CSP header on `/` and the browser console. Save `oc18-csp.png`. Pass when the policy has no `unsafe-inline` and the console shows no CSP violation.
+- [x] Lane 1. Regression lane against trunk. Request `/` signed out at trunk and head. Save `oc18-home.png`. Pass when head serves the prerendered landing where trunk serves the placeholder, and the landing's look matches the `archive/v1` screenshots in `research/landing-report.md`. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 2. Request `/` with a session cookie. Save `oc18-signed-in.png`. Pass when the answer is a 302 to the start page with `Cache-Control: private, no-store`. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 3. Click every CTA on every page. Save `oc18-ctas.png`. Pass when each lands on `/login` or the waitlist, and none points to `/sign-in`. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 4. Request `/sign-in?next=/apply`. Save `oc18-legacy.png`. Pass when the answer is a 301 to `/login?next=/apply`. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 5. Request `https://app.opencv.me/blog` on staging. Save `oc18-host.png`. Pass when the answer is a 301 to `https://opencv.me/blog`. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 6. Request `/blog/nope` and `/nope`. Save `oc18-404.png`. Pass when both return status 404 with the site's 404 page. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 7. Fetch `sitemap.xml`, `robots.txt` and the head of every page with JavaScript off. Save `oc18-seo.png`. Pass when every public page is in the sitemap, `/api/` and the app prefixes are disallowed, and each page has its own title, description and canonical. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 8. Search the built HTML for retired words. Save `oc18-copy.png`. Pass when none of Inbox, Pitch, Proof, Saved, Light, Max or "billed monthly in USD" appears, and the stage names read Not now, Maybe?, Applied, Interview, Offer and Closed. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 9. Load `/` at 390x844 and 1440x900. Save `oc18-phone.png`. Pass when no horizontal scroll appears and every `:hover` rule sits inside `@media (hover: hover)`. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Lane 10. Check the CSP header on `/` and the browser console. Save `oc18-csp.png`. Pass when the policy has no `unsafe-inline` and the console shows no CSP violation. **Evidence:** pass at 92dae885b (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Time to first byte and first contentful paint of `/` signed out, and bytes transferred. The old site is the baseline, since trunk serves a placeholder.
-- [ ] Probe. Ten loads of `https://opencv.me/` (`archive/v1`) and ten of the head preview, interleaved, with Lighthouse from a Singapore runner.
-- [ ] Baseline. Record the old site's numbers first. It measured about 1.6 s to first paint and 334 KB transferred.
-- [ ] Rule. Fail if head first contentful paint is not at least 30% faster than the old site, or transfers more than 334 KB.
+- [x] Metric. Time to first byte and first contentful paint of `/` signed out, and bytes transferred. The old site is the baseline, since trunk serves a placeholder. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Probe. Ten loads of `https://opencv.me/` (`archive/v1`) and ten of the head preview, interleaved, with Lighthouse from a Singapore runner. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Baseline. Record the old site's numbers first. It measured about 1.6 s to first paint and 334 KB transferred. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
+- [x] Rule. Fail if head first contentful paint is not at least 30% faster than the old site, or transfers more than 334 KB. **Evidence:** met at 92dae885b, box tables in ~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md. Terms and Privacy written per the operator (2026-12-03); no Story shown, none exists in the repo.
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 1, 3, 7 and 8 screenshots into `.review/oc18/oc18-review-<slug>.png`, beside the `archive/v1` screenshots.
-- [ ] Record a 30 to 60 second video of the landing, pricing, a blog post and a CTA into log-in on a lane worktree. Save it as `.review/oc18/oc18-review.mp4`.
+- [x] Copy lane 1, 3, 7 and 8 screenshots into `.review/oc18/oc18-review-<slug>.png`, beside the `archive/v1` screenshots. **Evidence:** kept outside the repo at `~/tmp/swarm-oc18/review/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of the landing, pricing, a blog post and a CTA into log-in on a lane worktree. Save it as `.review/oc18/oc18-review.mp4`. **Evidence:** `~/tmp/swarm-oc18/review/`.
 - [ ] Post the screenshots and the video in chat, with the claims list and the stories marked `unreviewed`. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 92dae885b, patch-id 35c4b335 (~/tmp/oc18-verify-report.md, ~/tmp/oc18-verify2-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2357 (2026-12-04).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-10-papers` a411770be, its current head.
 - [ ] The root appends OC-18 to the base-branch stack and the operator lands it bottom-up.
 
 ## Cut production over from archive v1 (OC-19)
