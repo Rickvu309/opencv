@@ -7,6 +7,7 @@ import {
   type ToolUseId,
   type UserId,
 } from "../ids.ts"
+import type { StepCopy } from "../coach/events.ts"
 import type { Refusal, Result } from "../result.ts"
 import type { Clock, Instant } from "../time.ts"
 
@@ -79,9 +80,9 @@ export type CoachExposure<In, A extends AggregateRow = AggregateRow> =
       readonly tool: "derive"
       readonly describe: string
       policy(input: In): "auto" | "confirm"
-      /** The Run step once an `auto` call is done, short and in the past tense. */
-      step?(input: In): string
-      propose?(input: In, rows: Slice<A>): string
+      /** The Run step once an `auto` call is done, as data for `web/i18n/coach.ts`. */
+      step?(input: In): StepCopy
+      propose?(input: In, rows: Slice<A>): StepCopy
     }
 
 /**

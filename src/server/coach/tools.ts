@@ -1,5 +1,5 @@
 import { z } from "zod"
-import type { QuestionOption, RunEvent } from "../../domain/coach/events.ts"
+import type { QuestionOption, RunEvent, StepCopy } from "../../domain/coach/events.ts"
 import type { AnyCommand } from "../../domain/change/index.ts"
 import {
   type RunId,
@@ -48,27 +48,23 @@ export type ToolContext = {
   readonly renders?: RenderJobs
 }
 
-export type StepLabel = { readonly label: string; readonly detail?: string }
-
 /** What a tool call produced. Content goes back to the model as the tool result. */
 export type ToolOutcome =
   | {
       readonly kind: "result"
       readonly content: string
       readonly isError?: true
-      readonly step?: StepLabel
+      readonly step?: StepCopy
       readonly events?: readonly RunEvent[]
       /** Nothing is left for the model to do after this tool, so the run can end without another call. */
       readonly final?: true
     }
   | { readonly kind: "question"; readonly question: Extract<RunEvent, { t: "question" }> }
-  | { readonly kind: "proposal"; readonly proposalId: string; readonly summary: string }
+  | { readonly kind: "proposal"; readonly proposalId: string; readonly copy: StepCopy }
 
 export type CatalogTool = {
   readonly definition: ToolDefinition
   readonly write: boolean
-  /** Shown as the active Run step while the tool runs, before its own label is known. */
-  readonly working: string
   /** Shows as its own event, a Question or Follow-ups, never as a Run step. */
   readonly quiet?: true
   run(ctx: ToolContext, input: unknown): Promise<ToolOutcome>
@@ -132,7 +128,6 @@ function commandTool(command: AnyCommand): CatalogTool | null {
   const name = toolName(command.name)
   return {
     write: true,
-    working: exposure.describe,
     definition: {
       name,
       description: exposure.describe,
@@ -167,7 +162,7 @@ function commandTool(command: AnyCommand): CatalogTool | null {
       return {
         kind: "result",
         content: stableStringify(res.value.response.result),
-        step: { label: exposure.step?.(parsed.data) ?? exposure.describe },
+        ...(exposure.step ? { step: exposure.step(parsed.data) } : {}),
       }
     },
   }
@@ -180,14 +175,12 @@ function invalid(error: z.ZodError): ToolOutcome {
 function readTool<S extends z.ZodType>(spec: {
   readonly name: string
   readonly description: string
-  readonly working: string
   readonly quiet?: true
   readonly input: S
   run(ctx: ToolContext, input: z.output<S>): Promise<ToolOutcome>
 }): CatalogTool {
   return {
     write: false,
-    working: spec.working,
     ...(spec.quiet ? { quiet: true } : {}),
     definition: {
       name: spec.name,
@@ -229,8 +222,6 @@ export function paperText(doc: PaperDocJson): { text: string; roles: number; bul
   return { text: lines.join("\n"), roles, bullets }
 }
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
-
 /** One line per block with an id, indented by depth: `listItem b7` or `paragraph b8: text`. */
 export function paperOutline(doc: PaperDocJson): string {
   const lines: string[] = []
@@ -252,30 +243,22 @@ export function paperOutline(doc: PaperDocJson): string {
   return lines.join("\n")
 }
 
-const OP_TOOLS: Record<CoachOpName, { description: string; working: string; done: string }> = {
+const OP_TOOLS: Record<CoachOpName, { description: string }> = {
   replace_text: {
     description:
       "Rewrite the text of one block as a change the person can keep or undo. `expect` must be the block's current text from read_paper. Never invent employers, dates, numbers or qualifications.",
-    working: "Editing your Paper",
-    done: "Rewrote a line",
   },
   insert_block: {
     description:
       "Add a paragraph or a bullet after a block, as a change the person can keep or undo. A listItem goes after a listItem; a paragraph goes after a paragraph, list or entry.",
-    working: "Editing your Paper",
-    done: "Added a line",
   },
   delete_block: {
     description:
       "Remove a bullet, paragraph, list, entry or section, as a change the person can keep or undo. `expect` is the block's text from read_paper, lines joined by newlines.",
-    working: "Editing your Paper",
-    done: "Removed a line",
   },
   move_block: {
     description:
       "Move a bullet, paragraph, entry or section to just after another block, as a change the person can keep or undo.",
-    working: "Editing your Paper",
-    done: "Moved a block",
   },
 }
 
@@ -285,7 +268,6 @@ function opTool(name: CoachOpName): CatalogTool {
   const input = COACH_OP_INPUTS[name]
   return {
     write: true,
-    working: spec.working,
     definition: {
       name,
       description: spec.description,
@@ -306,7 +288,7 @@ function opTool(name: CoachOpName): CatalogTool {
       return {
         kind: "result",
         content: stableStringify({ changeId: res.value.changeId, status: "pending" }),
-        step: { label: spec.done },
+        step: { kind: "op_done", op: name },
       }
     },
   }
@@ -317,7 +299,6 @@ const READ_TOOLS: readonly CatalogTool[] = [
     name: "read_paper",
     description:
       "Read one of the person's Papers as an outline, one block per line as `type id: text`. Without paperId, reads their most recently edited CV. Edit tools name blocks by these ids, and `expect` is the text shown here.",
-    working: "Reading your Paper",
     input: z.strictObject({ paperId: z.uuid().optional() }),
     async run(ctx, input) {
       const tx = userRead(ctx.db, ctx.userId)
@@ -334,11 +315,9 @@ const READ_TOOLS: readonly CatalogTool[] = [
           outline: paperOutline(kept),
         }),
         step: {
-          label: `Read ${paper.title}`,
-          detail:
-            paper.kind === "cv"
-              ? `${plural(roles, "role", "roles")}, ${plural(bullets, "bullet", "bullets")}`
-              : undefined,
+          kind: "read_paper",
+          title: paper.title,
+          ...(paper.kind === "cv" ? { cv: { roles, bullets } } : {}),
         },
       }
     },
@@ -347,7 +326,6 @@ const READ_TOOLS: readonly CatalogTool[] = [
     name: "read_board",
     description:
       "Read the person's Apply board: every job with its id, number, company, role, stage and deadline, in the order the board shows them. Job tools name a job by its id.",
-    working: "Reading your Apply board",
     input: z.strictObject({}),
     async run(ctx) {
       const board = await readBoard(ctx.db, ctx.userId)
@@ -363,7 +341,7 @@ const READ_TOOLS: readonly CatalogTool[] = [
       return {
         kind: "result",
         content: stableStringify({ jobs }),
-        step: { label: "Read your Apply board", detail: plural(jobs.length, "job", "jobs") },
+        step: { kind: "read_board", jobs: jobs.length },
       }
     },
   }),
@@ -371,7 +349,6 @@ const READ_TOOLS: readonly CatalogTool[] = [
     name: "read_job",
     description:
       "Read one job on the person's Apply board by its number, with its steps and notes.",
-    working: "Reading a job",
     input: z.strictObject({ jobNumber: z.number().int().positive() }),
     async run(ctx, input) {
       const job = await readJob(ctx.db, ctx.userId, input.jobNumber)
@@ -379,7 +356,11 @@ const READ_TOOLS: readonly CatalogTool[] = [
       return {
         kind: "result",
         content: stableStringify(job as unknown as Parameters<typeof stableStringify>[0]),
-        step: { label: `Read the ${job.job.company} job`, detail: job.job.role ?? undefined },
+        step: {
+          kind: "read_job",
+          company: job.job.company,
+          ...(job.job.role ? { role: job.job.role } : {}),
+        },
       }
     },
   }),
@@ -387,14 +368,13 @@ const READ_TOOLS: readonly CatalogTool[] = [
     name: "capture_job_post",
     description:
       "Read a job post from a link or pasted text and return its role, company and deadline, each quoting the text it came from. It adds nothing to the board.",
-    working: "Reading the job post",
     input: CaptureInput,
     async run(ctx, input) {
       const capture = await captureJob({ db: ctx.db, model: ctx.model }, ctx.userId, input)
       return {
         kind: "result",
         content: stableStringify(capture as unknown as Parameters<typeof stableStringify>[0]),
-        step: { label: "Read the job post" },
+        step: { kind: "read_post" },
       }
     },
   }),
@@ -402,7 +382,6 @@ const READ_TOOLS: readonly CatalogTool[] = [
     name: "check_fit",
     description:
       "Check whether a Paper still fits on one page after your changes, and show the person the Paper with its changes. Call it once after your last edit.",
-    working: "Checking it still fits one page",
     input: z.strictObject({ paperId: z.uuid() }),
     async run(ctx, input) {
       const tx = userRead(ctx.db, ctx.userId)
@@ -424,10 +403,7 @@ const READ_TOOLS: readonly CatalogTool[] = [
             ? { fits: verdict.fits, pages: verdict.pages, version: verdict.version }
             : { fits: null, note: "The fit check is not available right now." },
         ),
-        step: {
-          label: "Check it still fits one page",
-          ...(fits === null ? {} : { detail: fits ? "Fits one page" : `${verdict?.pages} pages` }),
-        },
+        step: { kind: "checked_fit", pages: verdict ? verdict.pages : null },
         events: [{ t: "artifact", paperId: input.paperId, title: paper.title, changes, fits }],
       }
     },
@@ -436,7 +412,6 @@ const READ_TOOLS: readonly CatalogTool[] = [
     name: "ask_question",
     description:
       "Ask the person one Question when you cannot go on without their choice. Offer jobs by their board number, or short text options. The run waits for the answer.",
-    working: "Asking you",
     quiet: true,
     input: z.strictObject({
       prompt: z.string().min(1).max(300),
@@ -459,7 +434,7 @@ const READ_TOOLS: readonly CatalogTool[] = [
             id: `job_${number}`,
             label: card.role ?? card.company,
             eyebrow: `${number}  |  ${card.company.toLocaleUpperCase("vi")}`,
-            ...(soon ? { detail: closesInText(closesIn), urgent: true } : {}),
+            ...(soon ? { closesIn, urgent: true } : {}),
           })
         }
       }
@@ -482,7 +457,6 @@ const READ_TOOLS: readonly CatalogTool[] = [
     name: "offer_follow_ups",
     description:
       "At the end of a reply, offer the person one or two short next requests they can send with one click, in their language.",
-    working: "Finishing up",
     quiet: true,
     input: z.strictObject({ prompts: z.array(z.string().min(1).max(80)).min(1).max(3) }),
     async run(_ctx, input) {
@@ -495,11 +469,6 @@ const READ_TOOLS: readonly CatalogTool[] = [
     },
   }),
 ]
-
-function closesInText(days: number): string {
-  if (days === 0) return "Closes today"
-  return `Closes in ${plural(days, "day", "days")}`
-}
 
 /**
  * The Coach's tools, built at boot: every command whose `coach` policy is not `never` and the

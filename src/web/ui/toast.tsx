@@ -1,4 +1,5 @@
 import { Check } from "lucide-react"
+import { t } from "@lingui/core/macro"
 import { Toaster as Sonner } from "sonner"
 
 export { toast } from "sonner"
@@ -7,6 +8,7 @@ export function Toaster() {
   return (
     <Sonner
       position="bottom-center"
+      containerAriaLabel={t`Notifications`}
       offset={24}
       icons={{ success: <Check aria-hidden className="size-4" strokeWidth={2} /> }}
       toastOptions={{

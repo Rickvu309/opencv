@@ -22,3 +22,30 @@ describe("the Coach send-rate wait message", () => {
     expect(sentences(vi ?? "")).toBe(1)
   })
 })
+
+describe("Run step and Proposal copy", () => {
+  it("comes from the catalog, so the Vietnamese panel shows no English", async () => {
+    const { i18n } = await import("@lingui/core")
+    const { stepLine, closesInLine } = await import("./coach.ts")
+    const { messages } = await import("./locales/vi/messages.po")
+    i18n.loadAndActivate({ locale: "vi", messages })
+    try {
+      expect(stepLine({ kind: "checked_fit", pages: 1 })).toEqual({
+        label: "Kiểm tra vẫn vừa một trang",
+        detail: "Vừa một trang",
+      })
+      expect(stepLine({ kind: "jobs_added", count: 3 }).label).toBe(
+        "Đã thêm 3 việc làm vào Có thể?",
+      )
+      expect(stepLine({ kind: "move_job", job: "Lumière", to: "applied" }).label).toMatch(
+        /^Chuyển Lumière sang /,
+      )
+      expect(stepLine({ kind: "working", tool: "read_board" }).label).toBe(
+        "Đang đọc bảng Apply của bạn",
+      )
+      expect(closesInLine(3)).toBe("Đóng sau 3 ngày")
+    } finally {
+      i18n.activate("en")
+    }
+  })
+})

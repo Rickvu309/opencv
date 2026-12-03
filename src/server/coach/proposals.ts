@@ -10,7 +10,7 @@ import {
 import type { Refusal } from "../../domain/result.ts"
 import type { Clock } from "../../domain/time.ts"
 import type { Db } from "../db/client.ts"
-import type { ProposalStatus } from "../../domain/coach/events.ts"
+import { type ProposalStatus, StepCopy } from "../../domain/coach/events.ts"
 import { coachProposals } from "../db/schema/coach.ts"
 import { userRead, withUserTx } from "../db/user-tx.ts"
 import { dispatchInTx } from "../registry/dispatch.ts"
@@ -35,7 +35,7 @@ export async function propose(
   cause: ProposalCause,
   command: AnyCommand,
   input: unknown,
-): Promise<{ readonly proposalId: string; readonly summary: string } | null> {
+): Promise<{ readonly proposalId: string; readonly copy: StepCopy } | null> {
   const exposure = command.coach
   if (exposure.tool === "never") return null
   const ids = command.locate(input)
@@ -55,14 +55,20 @@ export async function propose(
       command: command.name,
       input: input as object,
       expect,
-      summary: exposure.propose?.(input, rows) ?? exposure.describe,
+      // The words are the browser's; the row keeps what the card says as data.
+      summary: JSON.stringify(
+        exposure.propose?.(input, rows) ?? {
+          kind: "working",
+          tool: command.name.replaceAll(".", "_"),
+        },
+      ),
     })
     .onConflictDoNothing()
   const [stored] = await db
     .select({ summary: coachProposals.summary })
     .from(coachProposals)
     .where(eq(coachProposals.id, proposalId))
-  return stored ? { proposalId, summary: stored.summary } : null
+  return stored ? { proposalId, copy: StepCopy.parse(JSON.parse(stored.summary)) } : null
 }
 
 export type Decided = { readonly status: ProposalStatus; readonly refusal?: Refusal }

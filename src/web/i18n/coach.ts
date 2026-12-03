@@ -1,5 +1,7 @@
 import { plural, t } from "@lingui/core/macro"
+import type { StepCopy } from "../../domain/coach/events.ts"
 import { type Instant, type Zone, dateParts, daysBetween, localDateOf } from "../../domain/time.ts"
+import { STAGE_LABELS } from "./apply.ts"
 import { shortDate, weekdayName } from "./format.ts"
 
 // English copy for the Coach screens. OC-17 moves these into Lingui catalogs.
@@ -255,3 +257,85 @@ export function undoneLine(undone: number, kept: number): string {
 export function pendingLine(n: number): string {
   return plural(n, { one: "# change", other: "# changes" })
 }
+
+/** What each tool shows as the active Run step while it works. Built per call, like the locale. */
+const working = (): Record<string, string> => ({
+  read_paper: t`Reading your Paper`,
+  read_board: t`Reading your Apply board`,
+  read_job: t`Reading a job`,
+  capture_job_post: t`Reading the job post`,
+  check_fit: t`Checking it still fits one page`,
+  replace_text: t`Editing your Paper`,
+  insert_block: t`Editing your Paper`,
+  delete_block: t`Editing your Paper`,
+  move_block: t`Editing your Paper`,
+  job_add: t`Adding jobs to your board`,
+  job_linkCv: t`Linking a CV to a job`,
+  job_move: t`Moving a job`,
+  paper_duplicate: t`Making a Tailored copy`,
+})
+
+const opDone = (): Record<Extract<StepCopy, { kind: "op_done" }>["op"], string> => ({
+  replace_text: t`Rewrote a line`,
+  insert_block: t`Added a line`,
+  delete_block: t`Removed a line`,
+  move_block: t`Moved a block`,
+})
+
+/** W2.5: a Run step's words, from the data the server sends. */
+export function stepLine(copy: StepCopy): { readonly label: string; readonly detail?: string } {
+  switch (copy.kind) {
+    case "working":
+      return { label: working()[copy.tool] ?? t`Working` }
+    case "op_done":
+      return { label: opDone()[copy.op] }
+    case "read_paper": {
+      const label = t`Read ${copy.title}`
+      if (!copy.cv) return { label }
+      const roles = plural(copy.cv.roles, { one: "# role", other: "# roles" })
+      const bullets = plural(copy.cv.bullets, { one: "# bullet", other: "# bullets" })
+      return { label, detail: t`${roles}, ${bullets}` }
+    }
+    case "read_board":
+      return {
+        label: t`Read your Apply board`,
+        detail: plural(copy.jobs, { one: "# job", other: "# jobs" }),
+      }
+    case "read_job":
+      return { label: t`Read the ${copy.company} job`, ...(copy.role ? { detail: copy.role } : {}) }
+    case "read_post":
+      return { label: t`Read the job post` }
+    case "checked_fit": {
+      const label = t`Check it still fits one page`
+      if (copy.pages === null) return { label }
+      return {
+        label,
+        detail:
+          copy.pages <= 1
+            ? t`Fits one page`
+            : plural(copy.pages, { one: "# page", other: "# pages" }),
+      }
+    }
+    case "jobs_added":
+      return {
+        label: plural(copy.count, {
+          one: "Added a job to Maybe?",
+          other: "Added # jobs to Maybe?",
+        }),
+      }
+    case "cv_linked":
+      return { label: copy.linked ? t`Linked the CV to the job` : t`Unlinked the CV` }
+    case "job_moved":
+      return { label: t`Moved a job to ${STAGE_LABELS[copy.to]}` }
+    case "tailored_copy":
+      return { label: t`Made a Tailored copy` }
+    case "move_job": {
+      const stage = STAGE_LABELS[copy.to]
+      return { label: copy.job ? t`Move ${copy.job} to ${stage}` : t`Move this job to ${stage}` }
+    }
+  }
+}
+
+/** A Question card's deadline note: "Closes today", "Closes in 3 days". */
+export const closesInLine = (days: number) =>
+  days === 0 ? t`Closes today` : plural(days, { one: "Closes in # day", other: "Closes in # days" })

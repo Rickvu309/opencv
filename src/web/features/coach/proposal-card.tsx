@@ -1,7 +1,7 @@
 import { Check, SquareKanban, X } from "lucide-react"
 import { useState } from "react"
 import type { ProposalStatus, RunEvent } from "../../../domain/coach/events.ts"
-import { COACH } from "../../i18n/coach.ts"
+import { COACH, stepLine } from "../../i18n/coach.ts"
 import { Button } from "../../ui/button.tsx"
 import { toast } from "../../ui/toast.tsx"
 import { decideProposal } from "./api.ts"
@@ -53,7 +53,9 @@ export function ProposalCard({
         <SquareKanban aria-hidden size={15} strokeWidth={1.5} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-15 font-medium text-ink">{proposal.summary}</span>
+        <span className="truncate text-15 font-medium text-ink">
+          {stepLine(proposal.copy).label}
+        </span>
         <span aria-live="polite" className="truncate text-13 text-ink-muted">
           {open ? COACH.proposalWaiting : undone ? COACH.proposalUndone : DECIDED[status]}
         </span>

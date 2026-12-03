@@ -3,7 +3,7 @@ import { defineCommand } from "../../change/index.ts"
 import { err, ok } from "../../result.ts"
 import { JobId, jobAggregate } from "../job.ts"
 import { StageEntry, reduceMove } from "../reduce.ts"
-import { STAGE, type StageId, stageSpec } from "../stages.ts"
+import { STAGE, type StageId } from "../stages.ts"
 
 /** Moves to these stages wait for the person's approval when the Coach asks for them. */
 const CONFIRMED: ReadonlySet<StageId> = new Set([STAGE.applied, STAGE.closed])
@@ -18,11 +18,11 @@ export const jobMove = defineCommand({
     describe:
       "Move a job on the person's Apply board to another stage. A move to Applied or Closed waits for the person to approve it, so say you proposed it, not that you did it.",
     policy: (input) => (CONFIRMED.has(input.entry.to) ? "confirm" : "auto"),
-    step: (input) => `Moved a job to ${stageSpec(input.entry.to).name}`,
+    step: (input) => ({ kind: "job_moved", to: input.entry.to }),
     propose(input, rows) {
       const job = rows.get(input.jobId)
-      const what = job ? [job.company, job.role].filter(Boolean).join(" · ") : "this job"
-      return `Move ${what} to ${stageSpec(input.entry.to).name}`
+      const what = job ? [job.company, job.role].filter(Boolean).join(" · ") : null
+      return { kind: "move_job", job: what, to: input.entry.to }
     },
   },
   locate: (input) => [input.jobId],

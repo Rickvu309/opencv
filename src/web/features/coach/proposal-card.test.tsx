@@ -5,7 +5,11 @@ import { ProposalCard } from "./proposal-card.tsx"
 
 afterEach(cleanup)
 
-const proposal = { t: "proposal", proposalId: "p1", summary: "Move Lumière to Interview" } as const
+const proposal = {
+  t: "proposal",
+  proposalId: "p1",
+  copy: { kind: "move_job", job: "Lumière", to: "interview" },
+} as const
 
 describe("ProposalCard", () => {
   it("reads approved while the run's changes stand", () => {

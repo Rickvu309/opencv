@@ -99,10 +99,7 @@ export const jobAdd = defineCommand({
     describe:
       "Add jobs to the person's Apply board, in Maybe?. Put every job of a plan in one call, so one Undo removes them all. Only add jobs the person named or a post they shared.",
     policy: () => "auto",
-    step: (input) =>
-      input.jobs.length === 1
-        ? "Added a job to Maybe?"
-        : `Added ${input.jobs.length} jobs to Maybe?`,
+    step: (input) => ({ kind: "jobs_added", count: input.jobs.length }),
   },
   locate: () => [],
   run(_slice, input, ctx) {
