@@ -110,6 +110,8 @@ export function moveCard(
     url: null,
     sentPaperId: null,
     sentSnapshotId: null,
+    offerTerms: null,
+    offerStartsOn: null,
     notNowWhy: null,
     note: "",
     steps: [],

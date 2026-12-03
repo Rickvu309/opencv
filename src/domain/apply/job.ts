@@ -1,6 +1,7 @@
 import { z } from "zod"
 import { type AggregateRow, defineAggregate } from "../change/index.ts"
 import type { Instant, LocalDate } from "../time.ts"
+import type { JobActivity } from "./activity.ts"
 import type { CloseReason, NotNowWhy, StageId, StepTemplate } from "./stages.ts"
 
 export const JobId = z.uuid().brand<"JobId">()
@@ -20,6 +21,9 @@ export type InterviewRound = {
   readonly id: string
   readonly round: number
   readonly startsAt: Instant | null
+  readonly endsAt: Instant | null
+  readonly place: string | null
+  readonly with: string | null
 }
 
 /**
@@ -40,6 +44,9 @@ export type Job = AggregateRow & {
   readonly sentSnapshotId: string | null
   readonly followUpOn: LocalDate | null
   readonly replyBy: LocalDate | null
+  /** The offer as the person wrote it, such as "6 months · 8 million VND a month". */
+  readonly offerTerms: string | null
+  readonly offerStartsOn: LocalDate | null
   readonly closedOn: LocalDate | null
   readonly closeReason: CloseReason | null
   readonly notNowSince: LocalDate | null
@@ -97,3 +104,20 @@ export type Board = {
   readonly cards: readonly BoardCard[]
   readonly quietMoves: readonly QuietMove[]
 }
+
+/** The job page's CV row: a live linked Paper, or one that was deleted. */
+export type DetailCv =
+  | { readonly id: string; readonly title: string; readonly updatedAt: Instant }
+  | { readonly deleted: true }
+
+/** What `job.read` returns for the job page (W5.4, W5.12, W5.17). */
+export type JobDetail = {
+  readonly job: Job
+  readonly cv: DetailCv | null
+  /** The CV the person applied with, by the title its Paper has now. */
+  readonly sent: { readonly paperId: string; readonly title: string } | null
+  readonly activity: readonly JobActivity[]
+}
+
+/** A CV the W5.15 menu can link. */
+export type CvChoice = { readonly id: string; readonly title: string; readonly updatedAt: Instant }

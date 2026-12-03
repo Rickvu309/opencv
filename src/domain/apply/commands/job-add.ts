@@ -50,6 +50,8 @@ export function addedJob(
     sentSnapshotId: null,
     followUpOn: null,
     replyBy: null,
+    offerTerms: null,
+    offerStartsOn: null,
     closedOn: null,
     closeReason: null,
     notNowSince: null,

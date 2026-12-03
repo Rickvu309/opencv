@@ -127,9 +127,11 @@ if (data.jobs) {
     const { result } = await command("paper.create", { kind: "cv", title })
     cvIds.set(title, result.paperId)
   }
+  // A fixture job past Maybe? was sent with the CV it links.
   const resolved = resolveJobs(data, new Date().toISOString()).map(({ cv, ...job }) => ({
     ...job,
     cvPaperId: cv ? cvIds.get(cv) : null,
+    sentPaperId: cv && job.appliedOn ? cvIds.get(cv) : null,
   }))
   const { jobIds } = await call("/api/dev/jobs", { jobs: resolved })
   jobs = jobIds.length
