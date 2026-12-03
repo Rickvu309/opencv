@@ -58,8 +58,9 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `282971a1` | CI green (one auth e2e flake, rerun passed). Full swarm queued |
 | OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `f8753f54` | CI green. Full swarm queued |
 | OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `0927e829` | CI green. Full swarm queued |
-| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `dd385ae8` | CI green. Full swarm queued |
+| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `bedce16e` | stamps fixed to the boards, CI green. Restack onto OC-10, then full swarm |
 | OC-11 | `oc-11-editor` | `oc-10-papers` | building | owner running |
+| OC-07 | `oc-07-move` | `oc-06-board` | building | owner running |
 
 ## Decision log
 
@@ -184,3 +185,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T08:30:00Z | fix | OC-04 fix at 5a909af17: an allow-list guard returns 404 for unused Better Auth routes and code mail sends only after `/api/login/code` clears its limits (B1), the countdown ticks to zero (B2), `/api/dev/*` mounts only in local and preview and log mail is refused in staging and production unless `ALLOW_LOG_MAIL=true` (F1), `codeFor` waits for the screen and polls (F5, 5 clean repeats). CI 8/8, 177 unit tests, e2e 10/10 | owner finished | ~/tmp/oc04-fix-report.md | single verifier spawned |
 | 2026-12-03T08:30:00Z | deploy | set `ALLOW_LOG_MAIL=true` on `opencv-v2` staging (deploys skipped) | staging has no Resend key yet. With the fix, codes go only to Railway's private logs and no outbox route exists there, so this opens nothing | `railway variables --kv` | done |
 | 2026-12-03T09:00:00Z | verdict | OC-04 clean at 5a909af17: B1 gone (144 Better Auth routes probed, only callback, error and sign-out open, none sends mail or makes a session), 3-per-60 s limit holds, B2 gone, lanes 1-10 pass, F1 behaves, auth e2e 5 of 5 with no flake | single verifier after the fix round | ~/tmp/oc04-verify2-report.md | clean |
+| 2026-12-03T09:30:00Z | design | OC-06 stamps now match W5.3, W5.13, W5.16 and W5.17 at bedce16ef: Closed a grey tilted tag, Offer a green tilted tag, Reply in an orange ring (solid, as the board draws it), all tilted with a shadow. Region diff: Offer 44.3% to 4.6%, Reply in 36.1% to 11.5%. The root looked at the side-by-side | build what the boards draw | ~/tmp/oc06-stamps-report.md, ~/tmp/swarm-oc06s/after/stamps.region.png | done |
+| 2026-12-03T09:30:00Z | spawn | started the OC-07 owner on `oc-07-move` from `oc-06-board`: Pragmatic with an opacity overlay, the G2c replay test, the toast check icon | verifying OC-05 and up now would be redone after the running restack | delegate_task, ~/tmp/oc07-report.md | running |
