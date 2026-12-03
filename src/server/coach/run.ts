@@ -33,6 +33,8 @@ import {
   coachRuns,
   usageLedger,
 } from "../db/schema/coach.ts"
+import type { MessageContext } from "../db/schema/coach.ts"
+import { papers } from "../db/schema/paper.ts"
 import { pulseNotify } from "../pulse.ts"
 import type { ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
@@ -106,6 +108,7 @@ export type SendInput = {
   readonly messageId: string
   readonly text: string
   readonly fileIds: readonly string[]
+  readonly context?: MessageContext
 }
 
 export type SendResult =
@@ -146,14 +149,21 @@ export async function sendMessage(
   const outcome = await deps.db.transaction(async (tx) => {
     await tx
       .insert(coachChats)
-      .values({ id: chatId, userId, title: titleOf(text) })
+      .values({ id: chatId, userId, title: titleOf(text), paperId: input.context?.paperId ?? null })
       .onConflictDoNothing()
     const [chat] = await tx.select().from(coachChats).where(eq(coachChats.id, chatId))
     if (!chat || chat.userId !== userId) return "not_found" as const
     await tx.update(coachChats).set({ updatedAt: sql`now()` }).where(eq(coachChats.id, chatId))
     await tx
       .insert(coachMessages)
-      .values({ id: input.messageId, userId, chatId, text, fileIds: [...input.fileIds] })
+      .values({
+        id: input.messageId,
+        userId,
+        chatId,
+        text,
+        fileIds: [...input.fileIds],
+        context: input.context ?? null,
+      })
       .onConflictDoNothing()
     return "stored" as const
   })
@@ -187,6 +197,10 @@ async function createRun(
     earlier: await earlierExchanges(deps.db, message.chatId, message.createdAt),
     fileIds: message.fileIds,
     text: message.text,
+    paper: message.context?.paperId
+      ? await openPaper(deps.db, userId, message.context.paperId, message.context.selection)
+      : null,
+    jobNumbers: message.context?.jobNumbers ?? [],
   })
   try {
     await deps.db.transaction(async (tx) => {
@@ -581,7 +595,7 @@ async function toolPhase(
     const stepId = `step_${id}`
     if (!tool.quiet) {
       await append(deps.db, run, turn, [
-        { t: "run_step", id: stepId, label: tool.working, status: "active" },
+        { t: "run_step", id: stepId, label: tool.working, status: "active", ...writing(use.input) },
       ])
     }
     let outcome: ToolOutcome
@@ -663,6 +677,14 @@ async function toolPhase(
     leaseUntil: leaseFrom(nowOf(deps)),
   })
   return { kind: "continue", run: next, final }
+}
+
+/** The Paper block a Paper op names, so the editor can show the Coach writing there. */
+function writing(input: unknown): { paperId?: string; blockId?: string } {
+  if (!input || typeof input !== "object") return {}
+  const { paperId, blockId, target, after } = input as Record<string, unknown>
+  const block = [blockId, target, after].find((v) => typeof v === "string")
+  return typeof paperId === "string" && typeof block === "string" ? { paperId, blockId: block } : {}
 }
 
 /** Ends a run with its last event, then starts the next message waiting for this person. */
@@ -833,11 +855,22 @@ export async function readChat(db: Db, userId: UserId, chatId: string) {
   }
 }
 
-export async function listChats(db: Db, userId: UserId) {
+/** The Paper open in the editor when the message was sent, as the run's first message names it. */
+async function openPaper(db: Db, userId: UserId, paperId: string, selection?: string) {
+  const [paper] = await db
+    .select({ id: papers.id, title: papers.title, kind: papers.kind })
+    .from(papers)
+    .where(and(eq(papers.id, paperId), eq(papers.userId, userId)))
+  return paper ? { ...paper, ...(selection ? { selection } : {}) } : null
+}
+
+export async function listChats(db: Db, userId: UserId, paperId?: string) {
   const rows = await db
     .select({ id: coachChats.id, title: coachChats.title, updatedAt: coachChats.updatedAt })
     .from(coachChats)
-    .where(eq(coachChats.userId, userId))
+    .where(
+      and(eq(coachChats.userId, userId), ...(paperId ? [eq(coachChats.paperId, paperId)] : [])),
+    )
     .orderBy(desc(coachChats.updatedAt))
     .limit(50)
   return rows.map((r) => ({ ...r, updatedAt: r.updatedAt.toISOString() }))

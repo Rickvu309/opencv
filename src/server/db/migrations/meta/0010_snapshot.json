@@ -1,5 +1,5 @@
 {
-  "id": "48552ea4-908e-4f15-8339-dd2e12a9e214",
+  "id": "efc6d77f-b57b-4a9c-b475-72341493ba6d",
   "prevId": "4df700ab-7e19-4612-a6e1-8d2e49d73cec",
   "version": "7",
   "dialect": "postgresql",
@@ -1058,6 +1058,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "paper_id": {
+          "name": "paper_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -1085,6 +1091,27 @@
             },
             {
               "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "coach_chats_paper": {
+          "name": "coach_chats_paper",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "paper_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1137,6 +1164,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'[]'::jsonb"
+        },
+        "context": {
+          "name": "context",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
         },
         "run_id": {
           "name": "run_id",

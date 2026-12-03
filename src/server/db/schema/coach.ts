@@ -52,11 +52,22 @@ export const coachChats = pgTable(
     id: uuid("id").primaryKey(),
     userId: uuid("user_id").notNull(),
     title: text("title").notNull(),
+    /** The Paper the chat was started on, for "Chats on this CV" (W4.13). */
+    paperId: uuid("paper_id"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().default(sql`now()`),
   },
-  (t) => [index("coach_chats_user_updated").on(t.userId, t.updatedAt)],
+  (t) => [
+    index("coach_chats_user_updated").on(t.userId, t.updatedAt),
+    index("coach_chats_paper").on(t.userId, t.paperId),
+  ],
 )
+
+export type MessageContext = {
+  readonly paperId?: string
+  readonly selection?: string
+  readonly jobNumbers?: readonly number[]
+}
 
 /** What the person sent. `run_id` stays null while the message waits behind a working run. */
 export const coachMessages = pgTable(
@@ -67,6 +78,8 @@ export const coachMessages = pgTable(
     chatId: uuid("chat_id").notNull(),
     text: text("text").notNull(),
     fileIds: jsonb("file_ids").$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    /** The open Paper and the selected text when the message was sent from the editor (W4.12). */
+    context: jsonb("context").$type<MessageContext>(),
     runId: uuid("run_id"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
   },
