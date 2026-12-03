@@ -1,0 +1,133 @@
+{
+  "email": "linh@example.test",
+  "name": "Linh Nguyen",
+  "papers": [
+    {
+      "kind": "letter",
+      "title": "Startup cover letter",
+      "paragraphs": [
+        "Dear Hiring Team at Local startup,",
+        "Your product helps small shops sell online, and that is the problem I want to work on.",
+        "I shipped a saved-cart flow used by 40k buyers.",
+        "Best,",
+        "Linh"
+      ]
+    },
+    {
+      "kind": "letter",
+      "title": "Thank-you note",
+      "paragraphs": [
+        "Dear Hiring Team at Regional bank,",
+        "Thank you for talking with me on Tuesday about the Business Analyst role.",
+        "I enjoyed hearing how the team uses data to price loans.",
+        "Best,",
+        "Linh"
+      ]
+    },
+    {
+      "kind": "cv",
+      "title": "Business Analyst CV",
+      "name": "Linh Nguyen",
+      "contact": "Business Analyst  |  Ho Chi Minh City",
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "EXPERIENCE",
+          "entries": [
+            {
+              "title": "Data Intern, Regional bank",
+              "date": "2025",
+              "bullets": ["Built a loan dashboard that cut reporting from 6 hours to 1."]
+            },
+            {
+              "title": "Finance Club, Treasurer",
+              "date": "2024",
+              "bullets": ["Managed a 90M VND budget across 14 events."]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "EDUCATION",
+          "entries": [{ "title": "Foreign Trade University", "date": "2026" }]
+        }
+      ]
+    },
+    {
+      "kind": "letter",
+      "title": "Cover letter, Lumière",
+      "paragraphs": [
+        "linh.nguyen@gmail.com",
+        "October 24, 2026",
+        "Dear Hiring Team at Lumière,",
+        "I've followed Lumière's launches since your first skincare drop, and I'd love to help write the next one.",
+        "At my internship I ran 12 campaigns and grew followers by 38%.",
+        "Best,",
+        "Linh"
+      ]
+    },
+    {
+      "kind": "cv",
+      "title": "Product Intern CV",
+      "name": "Linh Nguyen",
+      "contact": "Product  |  Ho Chi Minh City",
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "EXPERIENCE",
+          "entries": [
+            {
+              "title": "Product Intern, Shopline",
+              "date": "2025",
+              "bullets": ["Shipped a saved-cart flow used by 40k buyers each week."]
+            },
+            {
+              "title": "UX Research Assistant",
+              "date": "2024",
+              "bullets": ["Ran 18 user interviews and built a feature map."]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "EDUCATION",
+          "entries": [{ "title": "University of Science", "date": "2026" }]
+        }
+      ]
+    },
+    {
+      "kind": "cv",
+      "title": "Junior Marketing CV",
+      "name": "Linh Nguyen",
+      "contact": "Marketing  |  Ho Chi Minh City",
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "EXPERIENCE",
+          "entries": [
+            {
+              "title": "Marketing Intern, Lumière",
+              "date": "2025",
+              "bullets": ["Ran 12 social campaigns and grew followers by 38% in four months."]
+            },
+            {
+              "title": "Content Lead, Business Club",
+              "date": "2024",
+              "bullets": ["Wrote a weekly newsletter for 1,200 students."]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "EDUCATION",
+          "entries": [{ "title": "University of Economics", "date": "2026" }]
+        },
+        {
+          "kind": "skills",
+          "title": "SKILLS",
+          "paragraphs": ["Figma, SQL, Google Analytics, Canva, Vietnamese, English"]
+        }
+      ]
+    }
+  ]
+}
