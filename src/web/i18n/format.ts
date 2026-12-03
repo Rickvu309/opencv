@@ -36,12 +36,3 @@ export function shortDate(d: Parts, withYear = false): string {
   const text = `${monthName(d.month)} ${d.day}`
   return withYear ? `${text}, ${d.year}` : text
 }
-
-/** "15.000.000 ₫" in Vietnamese, "₫15,000,000" in English. */
-export function money(vnd: number): string {
-  return new Intl.NumberFormat(intlTag(), {
-    style: "currency",
-    currency: "VND",
-    maximumFractionDigits: 0,
-  }).format(vnd)
-}
