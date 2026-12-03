@@ -4,6 +4,25 @@
   "papers": [
     {
       "kind": "cv",
+      "title": "PM CV",
+      "name": "Linh Nguyen",
+      "contact": "Product  |  Ho Chi Minh City",
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "EXPERIENCE",
+          "entries": [
+            {
+              "title": "Product Intern, Kite Studio",
+              "date": "2025",
+              "bullets": ["Ran a checkout study with 8 customers."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "cv",
       "title": "Junior Marketing CV",
       "name": "Linh Nguyen",
       "contact": "Marketing  |  Ho Chi Minh City",
@@ -44,28 +63,9 @@
           "paragraphs": ["Figma, SQL, Google Analytics, Canva, Vietnamese, English"]
         }
       ]
-    },
-    {
-      "kind": "cv",
-      "title": "PM CV",
-      "name": "Linh Nguyen",
-      "contact": "Product  |  Ho Chi Minh City",
-      "sections": [
-        {
-          "kind": "experience",
-          "title": "EXPERIENCE",
-          "entries": [
-            {
-              "title": "Product Intern, Kite Studio",
-              "date": "2025",
-              "bullets": ["Ran a checkout study with 8 customers."]
-            }
-          ]
-        }
-      ]
     }
   ],
-  "cvs": ["Junior Marketing CV", "PM CV"],
+  "cvs": ["PM CV", "Junior Marketing CV"],
   "jobs": [
     {
       "number": 3,

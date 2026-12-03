@@ -19,6 +19,7 @@ export const paperDuplicate = defineCommand({
     describe:
       "Make a Tailored copy of a Paper, so you edit the copy and the original stays as it is.",
     policy: () => "auto",
+    step: () => "Made a Tailored copy",
   },
   locate: (input) => [input.paperId],
   run(slice, input, ctx) {

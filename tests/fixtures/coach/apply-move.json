@@ -22,7 +22,7 @@
     {
       "script": [
         {
-          "text": "I proposed moving Lumière to Applied. Approve it above and the card moves; Deny leaves it in Maybe?."
+          "text": "I proposed moving Lumière to Applied. Approve it below to move the card, or Deny to leave it where it is."
         }
       ],
       "tools": []

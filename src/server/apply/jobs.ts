@@ -191,7 +191,11 @@ async function refuseDuplicate(tx: Tx, before: Slice<Job>, next: Slice<Job>) {
     const key = before.has(row.id) ? null : canonicalKeyOf(row.url)
     if (!key) continue
     if (added.has(key)) {
-      return { code: "schema", path: "input.jobs", message: "Two jobs in one add share a link." } as const
+      return {
+        code: "schema",
+        path: "input.jobs",
+        message: "Two jobs in one add share a link.",
+      } as const
     }
     added.add(key)
     const existing = await findByKey(tx, key)
