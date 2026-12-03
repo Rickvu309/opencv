@@ -40,7 +40,7 @@ import { pulseNotify } from "../pulse.ts"
 import type { CoachTurn, ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
 import type { RenderJobs } from "../jobs/render.ts"
-import { type Usage, meteredCall, usageFor } from "./ledger.ts"
+import { type Metered, type Usage, meteredCall, usageFor } from "./ledger.ts"
 import { proposalStatuses } from "./proposals.ts"
 import { SYSTEM_PROMPT, firstMessage } from "./prompt.ts"
 import { type Catalog, type ToolOutcome, toolDefinitions } from "./tools.ts"
@@ -446,6 +446,7 @@ const StoredTurn = z.object({
   reply: z.custom<CoachTurn>((v) => typeof v === "object" && v !== null && "ok" in v),
   events: z.array(z.custom<RunEvent>((v) => typeof v === "object" && v !== null && "t" in v)),
 })
+type StoredTurn = z.infer<typeof StoredTurn>
 
 /**
  * One model call is one turn. Text streams into one stored event per 200 ms. A tick checks the
@@ -503,12 +504,17 @@ async function modelPhase(
         ...rest,
       ]
     : rest
-  const callId = callIdFor(run, turn)
-  const call = await meteredCall(
-    deps.db,
-    { id: callId, userId: run.userId as UserId, purpose: "coach", now: nowOf(deps) },
-    async () => {
-      try {
+  let call: Metered<StoredTurn>
+  try {
+    call = await meteredCall(
+      deps.db,
+      {
+        id: callIdFor(run, turn),
+        userId: run.userId as UserId,
+        purpose: "coach",
+        now: nowOf(deps),
+      },
+      async () => {
         const reply = await deps.model.coachTurn({
           model: run.model,
           system: SYSTEM_PROMPT,
@@ -527,15 +533,13 @@ async function modelPhase(
         flush()
         await writes
         return { model: reply.model, usage: reply.usage, value: { reply, events: emitted } }
-      } finally {
-        clearInterval(flusher)
-        clearInterval(ticker)
-      }
-    },
-    (stored) => StoredTurn.safeParse(stored).data ?? null,
-  )
-  clearInterval(flusher)
-  clearInterval(ticker)
+      },
+      (stored) => StoredTurn.safeParse(stored).data ?? null,
+    )
+  } finally {
+    clearInterval(flusher)
+    clearInterval(ticker)
+  }
   if (call.kind === "limit_reached") return { kind: "limit" }
   // A turn replayed after a crash plays its stored events again; `turn_reset` dropped the first ones.
   if (call.kind === "replayed") await append(deps.db, run, turn, call.value.events)
