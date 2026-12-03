@@ -107,59 +107,59 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `vite.config.ts`, `biome.json`, `.oxlintrc.json`.
-- [ ] Create `src/server/app.ts`, `src/server/main.ts`, `src/web/main.tsx`, `src/web/routes/__root.tsx`, `src/web/routes/index.tsx`.
-- [ ] Create `src/server/db/client.ts`, `drizzle.config.ts`, `src/server/db/migrations/0000_init.sql`.
-- [ ] Create `Dockerfile`, `tests/e2e/compose.yml`, `tests/e2e/health.spec.ts`, `playwright.config.ts`, `vitest.config.ts`.
-- [ ] Create `.github/workflows/ci.yml`, `.env.example`, `README.md`, `AGENTS.md`.
-- [ ] Create `scripts/dev-login.mjs`, `scripts/seed.mjs`.
+- [x] Create `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `vite.config.ts`, `biome.json`, `.oxlintrc.json`. **Evidence:** PR #2351 at cc021698e, `git ls-files`, ~/tmp/oc01-verify-report.md Files table.
+- [x] Create `src/server/app.ts`, `src/server/main.ts`, `src/web/main.tsx`, `src/web/routes/__root.tsx`, `src/web/routes/index.tsx`. **Evidence:** PR #2351 at cc021698e.
+- [x] Create `src/server/db/client.ts`, `drizzle.config.ts`, `src/server/db/migrations/0000_init.sql`. **Evidence:** PR #2351 at cc021698e.
+- [x] Create `Dockerfile`, `tests/e2e/compose.yml`, `tests/e2e/health.spec.ts`, `playwright.config.ts`, `vitest.config.ts`. **Evidence:** PR #2351 at cc021698e.
+- [x] Create `.github/workflows/ci.yml`, `.env.example`, `README.md`, `AGENTS.md`. **Evidence:** PR #2351 at cc021698e, plus `release.yml` and `railway.json` (follow-up F3 deletes it).
+- [x] Create `scripts/dev-login.mjs`, `scripts/seed.mjs`. **Evidence:** stubs at cc021698e that exit 1 until OC-04 and OC-06 fill them.
 
 **Build.**
 
-- [ ] Pin every version in `01-tech-stack.md` exactly. Node 26 in `.nvmrc` and `engines`.
-- [ ] Hono serves `GET /health`, the SPA shell for the paths in `APP_PREFIXES` (`src/domain/routes.ts`) and a real 404 for every other path. `/` serves a placeholder until OC-18. `main.ts` runs migrations on boot behind a Postgres advisory lock.
-- [ ] `client.ts` picks PGlite when `DATABASE_URL` is unset and Neon otherwise.
-- [ ] The Dockerfile builds on slim Ubuntu and installs only the Playwright Chromium headless shell, so Chromium is present for OC-12. (Changed 2026-11-30: the Playwright base image is 3.92 GB, over the 1.6 GB budget.)
-- [ ] CI runs lint, typecheck, Vitest, `pnpm build`, the Docker build, and Playwright against the built image with a Postgres 17 service. Each step is a required check.
-- [ ] Railway in Singapore runs a staging service that deploys every merge to `main` and a production service that deploys from a `v*` tag only. Preview environments use a Neon branch and a mock OIDC provider per PR.
-- [ ] `AGENTS.md` states the four rules from `02-architecture.md` and the domain import rule, and nothing else.
+- [x] Pin every version in `01-tech-stack.md` exactly. Node 26 in `.nvmrc` and `engines`. **Evidence:** ~/tmp/oc01-verify-report.md Build table, every pin matches; `.nvmrc` 26.13.1.
+- [x] Hono serves `GET /health`, the SPA shell for the paths in `APP_PREFIXES` (`src/domain/routes.ts`) and a real 404 for every other path. `/` serves a placeholder until OC-18. `main.ts` runs migrations on boot behind a Postgres advisory lock. **Evidence:** `app.ts:24-38`, `client.ts:69-83`, lanes 4 and 5 pass.
+- [x] `client.ts` picks PGlite when `DATABASE_URL` is unset and Neon otherwise. **Evidence:** `client.ts:48-64`, lane 9 shows PGlite, lanes 3-5 Postgres. It uses `pg`, which takes Neon's or Railway's direct URL.
+- [x] The Dockerfile builds on slim Ubuntu and installs only the Playwright Chromium headless shell, so Chromium is present for OC-12. (Changed 2026-11-30: the Playwright base image is 3.92 GB, over the 1.6 GB budget.) **Evidence:** `Dockerfile` FROM ubuntu:noble, only `chromium_headless_shell-1255` in `/ms-playwright`, 0.99 GB.
+- [x] CI runs lint, typecheck, Vitest, `pnpm build`, the Docker build, and Playwright against the built image with a Postgres 17 service. Each step is a required check. **Evidence:** `ci.yml`, 9/9 green at cc021698e, and ruleset `main` (25725442) enabled with the seven job names required (trail 2026-11-30T04:10).
+- [ ] Railway in Singapore runs a staging service that deploys every merge to `main` and a production service that deploys from a `v*` tag only. Preview environments use a Neon branch and a mock OIDC provider per PR. **Progress 2026-12-03:** staging tracks `main` and PR environments run on Railway Postgres 17 (project `opencv-v2`). The production service and its `v*` tag deploy do not exist yet. They come with the OC-19 cutover, which only the operator runs.
+- [x] `AGENTS.md` states the four rules from `02-architecture.md` and the domain import rule, and nothing else. **Evidence:** `AGENTS.md` at cc021698e. It also carries the site and public-entry import rules from 02-architecture (F7, kept).
 
 **You see.**
 
-- [ ] `curl https://<preview>/health` prints `ok`, and `docker run` of the built image serves the SPA shell at `/apply` and a 404 at `/nope`.
+- [x] `curl https://<preview>/health` prints `ok`, and `docker run` of the built image serves the SPA shell at `/apply` and a 404 at `/nope`. **Evidence:** https://web-pr-2351.up.railway.app/health 200 `ok`; plain `docker run` gives `/apply` 200 and `/nope` 404 (`swarm-oc01/worker-5/youSee-and-n5.txt`).
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/server/app.test.ts` asserts `/health` returns 200 and an unknown `/api/*` returns 404 JSON. Run `pnpm vitest run src/server/app.test.ts`.
-- [ ] `src/server/db/client.test.ts` asserts migrations apply on PGlite and are idempotent when run twice. Run `pnpm vitest run src/server/db`.
+- [x] `src/server/app.test.ts` asserts `/health` returns 200 and an unknown `/api/*` returns 404 JSON. Run `pnpm vitest run src/server/app.test.ts`. **Evidence:** 4/4 pass, `swarm-oc01/worker-12/unit.txt`.
+- [x] `src/server/db/client.test.ts` asserts migrations apply on PGlite and are idempotent when run twice. Run `pnpm vitest run src/server/db`. **Evidence:** 1/1 pass, applied>0 then 0.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Trunk is an empty commit, so record that trunk has no app. Gate that the head image boots and serves `/` and `/health`. Save `oc01-boot.png`. Pass when `/` renders the root route and `/health` prints `ok`.
-- [ ] Lane 2. Load `/` in Chromium, WebKit and Firefox through `agent-browser`. Save `oc01-browsers.png`. Pass when all three render with no console error.
-- [ ] Lane 3. Restart the container twice. Save `oc01-restart.png`. Pass when migrations log "up to date" on the second boot and no error appears.
-- [ ] Lane 4. Start two replicas against one database at once. Save `oc01-two-replicas.png`. Pass when the advisory lock lets exactly one run migrations and both serve `/health`.
-- [ ] Lane 5. Request `/does-not-exist`, `/apply` and `/api/nope`. Save `oc01-404.png`. Pass when `/does-not-exist` returns status 404, `/apply` returns the SPA shell with status 200, and `/api/nope` returns 404 JSON.
-- [ ] Lane 6. Run the CI workflow on the PR. Save `oc01-ci.png`. Pass when every required check is green and the Playwright job ran against the built image, not `vite dev`.
-- [ ] Lane 7. Break a type on purpose in a scratch commit. Save `oc01-ci-red.png`. Pass when typecheck fails the build and the scratch commit is dropped.
-- [ ] Lane 8. Open the PR preview URL. Save `oc01-preview.png`. Pass when the preview serves `/health` on its own Neon branch.
-- [ ] Lane 9. Run `pnpm dev` with no env file. Save `oc01-dev.png`. Pass when the app starts on PGlite and `/health` prints `ok`.
-- [ ] Lane 10. Check response headers on `/`. Save `oc01-headers.png`. Pass when `content-security-policy`, `strict-transport-security` and `x-content-type-options` are set.
+- [x] Lane 1. Regression lane against trunk. Trunk is an empty commit, so record that trunk has no app. Gate that the head image boots and serves `/` and `/health`. Save `oc01-boot.png`. Pass when `/` renders the root route and `/health` prints `ok`. **Evidence:** pass, `swarm-oc01/worker-1/oc01-boot.png`.
+- [x] Lane 2. Load `/` in Chromium, WebKit and Firefox through `agent-browser`. Save `oc01-browsers.png`. Pass when all three render with no console error. **Evidence:** pass, `swarm-oc01/worker-2/oc01-browsers.png`. WebKit's CSP line comes from Playwright's screenshot caret style.
+- [x] Lane 3. Restart the container twice. Save `oc01-restart.png`. Pass when migrations log "up to date" on the second boot and no error appears. **Evidence:** pass, `swarm-oc01/worker-3/oc01-restart.png`.
+- [x] Lane 4. Start two replicas against one database at once. Save `oc01-two-replicas.png`. Pass when the advisory lock lets exactly one run migrations and both serve `/health`. **Evidence:** pass, one `applied 1` and one `up to date`, `swarm-oc01/worker-4/`.
+- [x] Lane 5. Request `/does-not-exist`, `/apply` and `/api/nope`. Save `oc01-404.png`. Pass when `/does-not-exist` returns status 404, `/apply` returns the SPA shell with status 200, and `/api/nope` returns 404 JSON. **Evidence:** pass, `swarm-oc01/worker-5/oc01-404.png`.
+- [x] Lane 6. Run the CI workflow on the PR. Save `oc01-ci.png`. Pass when every required check is green and the Playwright job ran against the built image, not `vite dev`. **Evidence:** pass, run 46292185013, Playwright ran against the built image.
+- [x] Lane 7. Break a type on purpose in a scratch commit. Save `oc01-ci-red.png`. Pass when typecheck fails the build and the scratch commit is dropped. **Evidence:** pass, scratch 5e7bcc726 failed typecheck with TS2769 and was dropped.
+- [x] Lane 8. Open the PR preview URL. Save `oc01-preview.png`. Pass when the preview serves `/health` on its own Neon branch. **Evidence:** pass on Railway Postgres per PR environment, which replaces the Neon branch by the operator's call (trail 2026-11-30T01:45 and 04:10). `swarm-oc01/worker-8/oc01-preview.png`.
+- [x] Lane 9. Run `pnpm dev` with no env file. Save `oc01-dev.png`. Pass when the app starts on PGlite and `/health` prints `ok`. **Evidence:** pass on Node 26.13.1, `database: pglite`, `/health` ok.
+- [x] Lane 10. Check response headers on `/`. Save `oc01-headers.png`. Pass when `content-security-policy`, `strict-transport-security` and `x-content-type-options` are set. **Evidence:** pass, `swarm-oc01/worker-10/oc01-headers.png`.
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Cold boot time from `docker run` to `/health` 200, and image size. Trunk has no image, so these are absolute budgets.
-- [ ] Probe. `time` five cold boots of the built image, interleaved with five boots of a bare `node -e` HTTP server in the same base image as the floor.
-- [ ] Baseline. Record the bare-server boot time first.
-- [ ] Rule. Fail if median boot exceeds the bare server by more than 3 s, or the image exceeds 1.6 GB.
+- [x] Metric. Cold boot time from `docker run` to `/health` 200, and image size. Trunk has no image, so these are absolute budgets. **Evidence:** `scripts/boot-probe.mjs`.
+- [x] Probe. `time` five cold boots of the built image, interleaved with five boots of a bare `node -e` HTTP server in the same base image as the floor. **Evidence:** five interleaved runs each, `swarm-oc01/worker-11/boot-probe.txt`.
+- [x] Baseline. Record the bare-server boot time first. **Evidence:** bare median 534 ms.
+- [x] Rule. Fail if median boot exceeds the bare server by more than 3 s, or the image exceeds 1.6 GB. **Evidence:** pass, app median 1734 ms, gap 1200 ms, image 0.99 GB unpacked.
 
 **Review gate.** None. OC-01 is not review-gated.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at cc021698e, trail 2026-11-30T04:10.
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2351 (`gh api .../pulls/2351/comments` is 0, checked 2026-12-03).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** merge base equals origin/main 651a32360 on 2026-12-03, so no rebase was needed and the patch-id is unchanged.
 - [ ] The root appends OC-01 to the base-branch stack and the operator lands it bottom-up.
 
 ## Build design tokens, UI primitives and the parity lever (OC-02)
