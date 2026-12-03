@@ -293,7 +293,7 @@ There is no stored position in v1. Each column sorts by what needs the person ne
 One query loads the board as `{ version, cards }`. Commands run in one TanStack mutation scope, in order. Each one updates the cache optimistically with the same pure `run` the server uses. Each acknowledgement carries `{ version, prev, cards }`.
 
 `decideSnapshot(state, snapshot)` is pure and shared with the G2c test harness:
-- A snapshot from a refetch, a window focus or a pulse is applied only if its version is at least the last acknowledged version and no command is pending. Otherwise it is dropped and refetched after the queue drains.
+- The client keeps a floor: the highest board version it has applied, from an acknowledgement or a snapshot. A snapshot from a refetch, a window focus or a pulse is applied only if its version is at least the floor and no command is pending, and applying it raises the floor. Otherwise it is dropped and refetched after the queue drains. G2c showed why: with a floor that only acknowledgements raise, two refetches that cross in flight moved a card back in 103 of 1,000 sequences.
 - If an acknowledgement's `prev` is not the version the client last knew, another writer slipped in between, for example the Coach. The client refetches when idle.
 
 A pending Applied move is a draft overlay until the W5.18 dialog confirms. Other devices and the Coach reach the board through the pulse, not a BroadcastChannel.
