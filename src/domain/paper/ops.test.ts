@@ -296,6 +296,18 @@ describe("the op schemas", () => {
 })
 
 describe("diffWords", () => {
+  it("reads a rewritten phrase as one deletion and one insertion", () => {
+    expect(
+      diffWords(
+        "Helped with the club newsletter every week.",
+        "Wrote the club's weekly newsletter for 1,200 students.",
+      ),
+    ).toEqual([
+      { from: 0, to: 20, text: "Wrote the club's weekly" },
+      { from: 32, to: 43, text: "for 1,200 students." },
+    ])
+  })
+
   it("keeps the spaces and replaces only the changed word", () => {
     expect(diffWords("Wrote three videos", "Wrote 3 videos")).toEqual([
       { from: 6, to: 11, text: "3" },

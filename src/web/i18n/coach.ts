@@ -189,7 +189,7 @@ export function undoneLine(undone: number, kept: number): string {
   return `${base} ${kept === 1 ? "1 was" : `${kept} were`} already kept or undone.`
 }
 
-/** "Changed three to 3": a pending change under the Coach's reply (W4.1). */
+/** The pending changes on the Paper, over the Coach panel. */
 export function pendingLine(n: number): string {
-  return n === 1 ? "1 change to keep or undo" : `${n} changes to keep or undo`
+  return n === 1 ? "1 change" : `${n} changes`
 }

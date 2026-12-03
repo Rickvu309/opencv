@@ -188,8 +188,10 @@ function toolResults(messages: readonly TranscriptEntry[]): unknown[] {
 /**
  * Fills `$paper.id`, `$paper.title` and `$answer` from the tool results the run already has,
  * so a scenario can point at the seeded Paper and the person's answer without knowing ids.
+ * `$open.paperId` is the Paper open in the editor, and drops its key when there is none.
  */
-function fill(value: unknown, results: readonly unknown[]): unknown {
+function fill(value: unknown, results: readonly unknown[], openPaper: string | null): unknown {
+  if (value === "$open.paperId") return openPaper ?? undefined
   const paper = results.findLast(
     (r): r is { paper: { id: string; title: string } } =>
       typeof r === "object" && r !== null && "paper" in r,
@@ -208,9 +210,13 @@ function fill(value: unknown, results: readonly unknown[]): unknown {
       .replaceAll("$paper.title", paper?.title ?? "")
       .replaceAll("$answer", answer ?? "")
   if (typeof value === "string") return swap(value)
-  if (Array.isArray(value)) return value.map((v) => fill(v, results))
+  if (Array.isArray(value)) return value.map((v) => fill(v, results, openPaper))
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v, results)]))
+    return Object.fromEntries(
+      Object.entries(value)
+        .map(([k, v]) => [k, fill(v, results, openPaper)])
+        .filter(([, v]) => v !== undefined),
+    )
   }
   return value
 }
@@ -262,13 +268,17 @@ async function playTurn(
   const index = call.messages.filter((m) => m.role === "assistant").length
   const turn = scenario.turns[index] ?? { script: [], tools: [] }
   const results = toolResults(call.messages)
+  const openPaper =
+    blocks(call.messages[0])
+      .find((b) => b.type === "text")
+      ?.text?.match(/\(paperId ([0-9a-f-]{36})\)/u)?.[1] ?? null
   let text = ""
   if (index === 0 && !(await sleep(scenario.firstEventMs * speed, call.signal))) return aborted()
   for (const cue of turn.script) {
     if (!(await sleep(cue.waitMs * speed, call.signal))) return aborted()
-    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results)))
+    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results, openPaper)))
     if (cue.text === undefined) continue
-    const said = toNfc(String(fill(cue.text, results)))
+    const said = toNfc(String(fill(cue.text, results, openPaper)))
     for (const word of said.split(/(?<=\s)/u)) {
       call.onText(word)
       text += word
@@ -278,7 +288,7 @@ async function playTurn(
   const toolUses = turn.tools.map((tool, i) => ({
     id: `toolu_fake_${index}_${i}`,
     name: tool.name,
-    input: fill(tool.input, results),
+    input: fill(tool.input, results, openPaper),
   }))
   return {
     ok: true,

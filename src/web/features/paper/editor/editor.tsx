@@ -407,26 +407,30 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
             onDownload={download}
             onPrint={() => printPaper(paper.id)}
           />
-          <Toolbar
-            editor={editor}
-            zoom={zoom}
-            onZoom={setZoom}
-            spellcheck={spellcheck}
-            onSpellcheck={setSpellcheck}
-            onPrint={() => printPaper(paper.id)}
-          />
         </>
       )}
       <div className="flex min-h-0 flex-1">
-        <main data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
-          <div className="mx-auto w-fit">
-            <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
-              {editor && <FitMeter store={fit} />}
-            </Sheet>
-          </div>
-        </main>
+        <div className="flex min-w-0 flex-1 flex-col">
+          {editor && (
+            <Toolbar
+              editor={editor}
+              zoom={zoom}
+              onZoom={setZoom}
+              spellcheck={spellcheck}
+              onSpellcheck={setSpellcheck}
+              onPrint={() => printPaper(paper.id)}
+            />
+          )}
+          <main data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
+            <div className="mx-auto w-fit">
+              <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
+                {editor && <FitMeter store={fit} />}
+              </Sheet>
+            </div>
+          </main>
+        </div>
         {editor && coachOpen && (
-          <div className="shrink-0 pt-0 pr-4 pb-4">
+          <div className="shrink-0 pr-4 pb-4">
             <EditorCoachPanel
               editor={editor}
               paper={{ id: paper.id, title: paper.title, kind: paper.kind }}

@@ -196,3 +196,7 @@
   background: color-mix(in srgb, #111114 6%, transparent);
   transition: background-color 280ms cubic-bezier(0.32, 0.72, 0, 1);
 }
+
+.paper-sheet del[data-change-id] + ins[data-change-id] {
+  margin-inline-start: 0.3em;
+}

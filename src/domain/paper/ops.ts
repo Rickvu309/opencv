@@ -277,7 +277,27 @@ export function diffWords(a: string, b: string): Hunk[] {
     }
   }
   if (current) hunks.push(current)
-  return hunks
+  return mergeAcrossSpaces(a, hunks)
+}
+
+/**
+ * Joins two hunks when only spaces kept apart, so a rewritten phrase reads as one struck phrase
+ * and one new phrase instead of alternating words.
+ */
+function mergeAcrossSpaces(a: string, hunks: Hunk[]): Hunk[] {
+  const merged: Hunk[] = []
+  for (const hunk of hunks) {
+    const last = merged.at(-1)
+    const gap = last ? a.slice(last.to, hunk.from) : ""
+    if (last && gap.length > 0 && /^\s+$/u.test(gap)) {
+      merged[merged.length - 1] = {
+        from: last.from,
+        to: hunk.to,
+        text: last.text + gap + hunk.text,
+      }
+    } else merged.push({ ...hunk })
+  }
+  return merged
 }
 
 const refuse = (refusal: OpRefusal) => err(refusal)

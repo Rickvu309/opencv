@@ -11,7 +11,9 @@
       "tools": [
         {
           "name": "read_paper",
-          "input": {}
+          "input": {
+            "paperId": "$open.paperId"
+          }
         }
       ]
     },
@@ -88,7 +90,7 @@
       "script": [
         {
           "waitMs": 600,
-          "text": "Done. I changed three things: digits for counts, a clearer newsletter line, and your TikTok result moved up. Keep or undo each one on the page."
+          "text": "\n\nDone. I changed three things: digits for counts, a clearer newsletter line, and your TikTok result moved up. Keep or undo each one on the page."
         }
       ],
       "tools": [

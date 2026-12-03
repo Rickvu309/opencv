@@ -95,8 +95,8 @@ export function PendingChanges({ editor, paperId }: { editor: Editor; paperId: s
   const changes = usePendingChanges(editor)
   if (changes.length === 0) return null
   return (
-    <div className="flex items-center gap-1 border-line border-b px-4 py-2 text-13 text-ink-secondary">
-      <span className="mr-auto">{pendingLine(changes.length)}</span>
+    <div className="flex items-center gap-0.5 border-line border-b px-3 py-1.5 text-13 whitespace-nowrap text-ink-secondary">
+      <span className="mr-auto truncate pl-1">{pendingLine(changes.length)}</span>
       <button type="button" onClick={() => void resolve(paperId, "keep")} className={action}>
         <Check aria-hidden size={14} strokeWidth={1.75} />
         {COACH.keepAll}
