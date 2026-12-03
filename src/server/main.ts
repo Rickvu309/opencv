@@ -90,7 +90,12 @@ const app = createApp({
   web,
   renders,
   auth: auth.routes,
-  api: { db: database.db, pulses, identify: auth.identify, track: observability.track },
+  api: {
+    db: database.db,
+    pulses,
+    identify: auth.identify,
+    track: (userId, event, properties) => observability.track(userId, event, properties),
+  },
   model,
   coach: { catalog, store, renders },
   account: { better: auth.better, mailer, store },

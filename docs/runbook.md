@@ -6,29 +6,29 @@ How opencv is deployed, rolled back, backed up and restored. The app runs on Rai
 
 Railway ignores `railway.json`, so these live in each app service's settings.
 
-| Setting | Value |
-|---|---|
-| Builder | Dockerfile, path `Dockerfile` |
-| Healthcheck path | `/health` |
-| Healthcheck timeout | 60 s |
-| Restart policy | On failure, 5 retries |
-| Replicas | 2 |
+| Setting             | Value                         |
+| ------------------- | ----------------------------- |
+| Builder             | Dockerfile, path `Dockerfile` |
+| Healthcheck path    | `/health`                     |
+| Healthcheck timeout | 60 s                          |
+| Restart policy      | On failure, 5 retries         |
+| Replicas            | 2                             |
 
 Variables each app service needs, besides `PORT` (Railway sets it):
 
-| Variable | Staging | Production |
-|---|---|---|
-| `DEPLOY_ENV` | `staging` | `production` |
-| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (private, non-pooled) | same |
-| `APP_URL` | the staging origin | `https://opencv.me` |
-| `AUTH_SECRET` | 32+ random bytes | different 32+ random bytes |
-| `TRUST_PROXY` | `railway`, or `cloudflare` when Cloudflare fronts it | same |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | the Google OAuth client | its own client |
-| `MAIL_TRANSPORT` | `log` with `ALLOW_LOG_MAIL=true`, or `resend` | `resend` |
-| `RESEND_API_KEY`, `MAIL_FROM` | when `resend` | required |
-| `ANTHROPIC_API_KEY` | the key, or `COACH_RUNTIME=fake` | required |
-| `R2_*` | four values, or unset for local files | required |
-| `SENTRY_DSN`, `POSTHOG_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` | optional | optional |
+| Variable                                                                  | Staging                                              | Production                 |
+| ------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------- |
+| `DEPLOY_ENV`                                                              | `staging`                                            | `production`               |
+| `DATABASE_URL`                                                            | `${{Postgres.DATABASE_URL}}` (private, non-pooled)   | same                       |
+| `APP_URL`                                                                 | the staging origin                                   | `https://opencv.me`        |
+| `AUTH_SECRET`                                                             | 32+ random bytes                                     | different 32+ random bytes |
+| `TRUST_PROXY`                                                             | `railway`, or `cloudflare` when Cloudflare fronts it | same                       |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                | the Google OAuth client                              | its own client             |
+| `MAIL_TRANSPORT`                                                          | `log` with `ALLOW_LOG_MAIL=true`, or `resend`        | `resend`                   |
+| `RESEND_API_KEY`, `MAIL_FROM`                                             | when `resend`                                        | required                   |
+| `ANTHROPIC_API_KEY`                                                       | the key, or `COACH_RUNTIME=fake`                     | required                   |
+| `R2_*`                                                                    | four values, or unset for local files                | required                   |
+| `SENTRY_DSN`, `POSTHOG_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` | optional                                             | optional                   |
 
 Never set `VITE_DEV_KIT` or `MOCK_OIDC` on Railway. The image build fails if `VITE_DEV_KIT` reaches it there, and the server refuses to start with `MOCK_OIDC` on staging or production.
 
@@ -91,6 +91,6 @@ Adapted from the plan's "Neon point-in-time restore": the database is Railway Po
 
 ## Drill log
 
-| Date | Where | Result |
-|---|---|---|
+| Date       | Where                                                                 | Result                                                                                                                                              |
+| ---------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-03 | Local Postgres 17 containers, adapted: no Railway project was touched | 6.1 MB custom dump restored into a fresh container; all 24 tables matched (papers 4200, jobs 3000, job_steps 12000, receipts 7200, user_clock 1200) |

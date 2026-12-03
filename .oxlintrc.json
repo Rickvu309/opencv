@@ -1,10 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "import"
-  ],
+  "plugins": ["typescript", "react", "import"],
   "categories": {
     "correctness": "error"
   },
@@ -17,10 +13,7 @@
         "paths": [
           {
             "name": "@tanstack/react-query",
-            "allowImportNames": [
-              "useMutation",
-              "QueryClientProvider"
-            ],
+            "allowImportNames": ["useMutation", "QueryClientProvider"],
             "message": "Per-person data goes through src/web/lib/person-query.ts (usePersonQuery, usePersonCache), which keys every entry by the person. Public data that no person owns joins the allow-list in .oxlintrc.json overrides."
           },
           {
@@ -33,10 +26,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "src/web/features/**/*.ts",
-        "src/web/features/**/*.tsx"
-      ],
+      "files": ["src/web/features/**/*.ts", "src/web/features/**/*.tsx"],
       "rules": {
         "no-restricted-globals": [
           "error",
@@ -51,10 +41,7 @@
             "paths": [
               {
                 "name": "@tanstack/react-query",
-                "allowImportNames": [
-                  "useMutation",
-                  "QueryClientProvider"
-                ],
+                "allowImportNames": ["useMutation", "QueryClientProvider"],
                 "message": "Per-person data goes through src/web/lib/person-query.ts (usePersonQuery, usePersonCache), which keys every entry by the person. Public data that no person owns joins the allow-list in .oxlintrc.json overrides."
               },
               {
@@ -64,12 +51,8 @@
             ],
             "patterns": [
               {
-                "group": [
-                  "**/lib/session.ts"
-                ],
-                "importNames": [
-                  "apiFetch"
-                ],
+                "group": ["**/lib/session.ts"],
+                "importNames": ["apiFetch"],
                 "message": "Per-person API reads go through personFetch, which drops a reply that arrives after the person changed."
               }
             ]
@@ -78,28 +61,17 @@
       }
     },
     {
-      "files": [
-        "src/web/features/auth/**"
-      ],
+      "files": ["src/web/features/auth/**"],
       "rules": {
         "no-restricted-globals": "off"
       }
     },
     {
-      "files": [
-        "src/web/lib/person-query.ts",
-        "src/**/*.test.ts",
-        "src/**/*.test.tsx"
-      ],
+      "files": ["src/web/lib/person-query.ts", "src/**/*.test.ts", "src/**/*.test.tsx"],
       "rules": {
         "no-restricted-imports": "off"
       }
     }
   ],
-  "ignorePatterns": [
-    "dist",
-    "src/web/routeTree.gen.ts",
-    "src/server/db/migrations",
-    ".data"
-  ]
+  "ignorePatterns": ["dist", "src/web/routeTree.gen.ts", "src/server/db/migrations", ".data"]
 }
