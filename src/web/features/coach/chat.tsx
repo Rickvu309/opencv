@@ -1,4 +1,3 @@
-import { X } from "lucide-react"
 import {
   type ComponentType,
   Fragment,
@@ -8,15 +7,13 @@ import {
   useRef,
   useState,
 } from "react"
-import type { UserId } from "../../../domain/ids.ts"
 import { type RunView, isFinished } from "../../../domain/coach/events.ts"
 import { systemClock } from "../../../domain/time.ts"
 import { COACH, backLine, browserZone, chatStamp } from "../../i18n/coach.ts"
-import { usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
+import { usePersonCache } from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { cx } from "../../ui/cx.ts"
 import { toast } from "../../ui/toast.tsx"
-import { usePapers } from "../paper/library.tsx"
 import {
   type ChatItem,
   answerQuestion,
@@ -29,14 +26,9 @@ import {
   useSendMessage,
   useUsage,
 } from "./api.ts"
+import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
-import {
-  type AttachJob,
-  type AttachPaper,
-  Composer,
-  type ComposerMode,
-  type ComposerSubmit,
-} from "./composer.tsx"
+import { Composer, type ComposerMode, type ComposerSubmit } from "./composer.tsx"
 import { FollowUps } from "./follow-ups.tsx"
 import { ChatSwitcher } from "./history-popover.tsx"
 import { PersonMessage, RunReply } from "./message.tsx"
@@ -83,10 +75,6 @@ export type ChatThreadProps = {
   empty?: ComponentType<{ onSend: (text: string) => void; disabled: boolean }>
 }
 
-type Attached =
-  | { readonly kind: "paper"; readonly paper: AttachPaper }
-  | { readonly kind: "job"; readonly job: AttachJob }
-
 /** One chat's messages, replies and composer, in the Coach page or a panel. */
 export function ChatThread({
   chatId,
@@ -106,11 +94,9 @@ export function ChatThread({
   const [text, setText] = useState("")
   const [pending, setPending] = useState<Pending[]>([])
   const [answered, setAnswered] = useState<string | null>(null)
-  const [attached, setAttached] = useState<Attached[]>([])
+  const attachments = useAttachments()
   const ownInput = useRef<HTMLTextAreaElement>(null)
   const input = inputRef ?? ownInput
-  const papers = usePapers(me.id as UserId)
-  const jobs = useJobs()
   const scroller = useRef<HTMLDivElement>(null)
   const stick = useRef(true)
 
@@ -151,20 +137,10 @@ export function ChatThread({
     stick.current = true
     setPending((all) => [...all, { id: messageId, text: body }])
     const drop = () => setPending((all) => all.filter((p) => p.id !== messageId))
-    const addedPaper = attached.find((a) => a.kind === "paper")
-    const jobNumbers = attached.flatMap((a) => (a.kind === "job" ? [a.job.number] : []))
-    const paperId = addedPaper?.kind === "paper" ? addedPaper.paper.id : paper?.id
-    const context =
-      paperId || selection || jobNumbers.length > 0
-        ? {
-            ...(paperId ? { paperId } : {}),
-            ...(selection ? { selection } : {}),
-            ...(jobNumbers.length > 0 ? { jobNumbers } : {}),
-          }
-        : undefined
+    const context = attachments.context({ paperId: paper?.id, selection })
     try {
       const result = await send(chatId, { messageId, text: body, fileIds, context })
-      setAttached([])
+      attachments.clear()
       onSelectionUsed?.()
       if (result.kind === "limit_reached") {
         drop()
@@ -215,19 +191,7 @@ export function ChatThread({
           },
         ]
       : []),
-    ...attached.map((a) =>
-      a.kind === "paper"
-        ? {
-            key: a.paper.id,
-            label: a.paper.title,
-            remove: () => setAttached((all) => all.filter((x) => x !== a)),
-          }
-        : {
-            key: `job-${a.job.number}`,
-            label: a.job.label,
-            remove: () => setAttached((all) => all.filter((x) => x !== a)),
-          },
-    ),
+    ...attachments.chips,
   ]
   return (
     <div className="flex h-full flex-col">
@@ -309,43 +273,8 @@ export function ChatThread({
             notice={
               limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
             }
-            chips={
-              chips.length > 0 && (
-                <ul className="flex flex-wrap gap-1.5" aria-label="Context">
-                  {chips.map((chip) => (
-                    <li key={chip.key}>
-                      <span className="inline-flex h-7 max-w-64 items-center gap-1 rounded-full border border-line bg-field pr-1 pl-2.5 text-13 text-ink-secondary">
-                        <span className="truncate">{chip.label}</span>
-                        <button
-                          type="button"
-                          aria-label={COACH.removeContext(chip.label)}
-                          onClick={chip.remove}
-                          className="flex size-5 items-center justify-center rounded-full text-ink-muted hover:bg-chip hover:text-ink"
-                        >
-                          <X aria-hidden size={12} strokeWidth={1.75} />
-                        </button>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )
-            }
-            attach={{
-              papers: papers.data ?? [],
-              jobs: jobs.data ?? [],
-              chosen: attached.flatMap((a) => (a.kind === "paper" ? [a.paper.id] : [])),
-              onPaper: (p) =>
-                setAttached((all) => [
-                  ...all.filter((a) => a.kind !== "paper"),
-                  { kind: "paper", paper: p },
-                ]),
-              onJob: (job) =>
-                setAttached((all) =>
-                  all.some((a) => a.kind === "job" && a.job.number === job.number)
-                    ? all
-                    : [...all, { kind: "job", job }],
-                ),
-            }}
+            chips={<ContextChips chips={chips} />}
+            attach={attachments.menu}
           />
         </div>
       </div>
@@ -354,24 +283,3 @@ export function ChatThread({
 }
 
 const clip = (text: string) => (text.length > 40 ? `${text.slice(0, 39).trimEnd()}…` : text)
-
-type BoardJobs = { cards: { number: number; company: string; role: string | null }[] }
-
-/** The person's jobs for "Add a job from Apply", by board number. */
-function useJobs() {
-  const me = useMe()
-  return usePersonQuery(
-    me.id,
-    ["coach", "jobs"],
-    async (request): Promise<AttachJob[]> => {
-      const res = await request("/api/reads/board.read", { method: "POST", body: "{}" })
-      if (!res.ok) return []
-      const board = (await res.json()) as BoardJobs
-      return board.cards.map((c) => ({
-        number: c.number,
-        label: `${c.number}  ${c.role ? `${c.role}, ` : ""}${c.company}`,
-      }))
-    },
-    { staleTime: 30_000 },
-  )
-}

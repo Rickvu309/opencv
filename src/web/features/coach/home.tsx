@@ -20,6 +20,7 @@ import { MainPanel } from "../../shell/main-panel.tsx"
 import { cx } from "../../ui/cx.ts"
 import { toast } from "../../ui/toast.tsx"
 import { useSendMessage, useUsage } from "./api.ts"
+import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
 import { Composer, type ComposerSubmit } from "./composer.tsx"
 import { ChatSwitcher } from "./history-popover.tsx"
@@ -47,6 +48,7 @@ export function CoachHome() {
   const navigate = useNavigate()
   const send = useSendMessage()
   const usage = useUsage()
+  const attachments = useAttachments()
   const [text, setText] = useState("")
   const [more, setMore] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
@@ -59,9 +61,11 @@ export function CoachHome() {
     ids.current ??= { chatId: crypto.randomUUID(), messageId: crypto.randomUUID() }
     const { chatId, messageId } = ids.current
     try {
-      const result = await send(chatId, { messageId, text: body, fileIds })
+      const context = attachments.context()
+      const result = await send(chatId, { messageId, text: body, fileIds, context })
       if (result.kind === "limit_reached") return false
       ids.current = null
+      attachments.clear()
       setText("")
       void navigate({ to: "/coach/$chatId", params: { chatId } })
       return true
@@ -103,6 +107,8 @@ export function CoachHome() {
             notice={
               limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
             }
+            chips={<ContextChips chips={attachments.chips} />}
+            attach={attachments.menu}
           />
           <div
             ref={row}

@@ -187,13 +187,16 @@ function toolResults(messages: readonly TranscriptEntry[]): unknown[] {
     })
 }
 
+type Open = { readonly paperId: string | null; readonly jobs: string }
+
 /**
  * Fills `$paper.id`, `$paper.title` and `$answer` from the tool results the run already has,
  * so a scenario can point at the seeded Paper and the person's answer without knowing ids.
- * `$open.paperId` is the Paper open in the editor, and drops its key when there is none.
+ * `$open.paperId` is the Paper the message carries, and drops its key when there is none.
+ * `$open.jobs` is the jobs the message carries, as "#12, #14".
  */
-function fill(value: unknown, results: readonly unknown[], openPaper: string | null): unknown {
-  if (value === "$open.paperId") return openPaper ?? undefined
+function fill(value: unknown, results: readonly unknown[], open: Open): unknown {
+  if (value === "$open.paperId") return open.paperId ?? undefined
   const paper = results.findLast(
     (r): r is { paper: { id: string; title: string } } =>
       typeof r === "object" && r !== null && "paper" in r,
@@ -211,12 +214,13 @@ function fill(value: unknown, results: readonly unknown[], openPaper: string | n
       .replaceAll("$paper.id", paper?.id ?? "")
       .replaceAll("$paper.title", paper?.title ?? "")
       .replaceAll("$answer", answer ?? "")
+      .replaceAll("$open.jobs", open.jobs)
   if (typeof value === "string") return swap(value)
-  if (Array.isArray(value)) return value.map((v) => fill(v, results, openPaper))
+  if (Array.isArray(value)) return value.map((v) => fill(v, results, open))
   if (value && typeof value === "object") {
     return Object.fromEntries(
       Object.entries(value)
-        .map(([k, v]) => [k, fill(v, results, openPaper)])
+        .map(([k, v]) => [k, fill(v, results, open)])
         .filter(([, v]) => v !== undefined),
     )
   }
@@ -270,17 +274,18 @@ async function playTurn(
   const index = call.messages.filter((m) => m.role === "assistant").length
   const turn = scenario.turns[index] ?? { script: [], tools: [] }
   const results = toolResults(call.messages)
-  const openPaper =
-    blocks(call.messages[0])
-      .find((b) => b.type === "text")
-      ?.text?.match(/\(paperId ([0-9a-f-]{36})\)/u)?.[1] ?? null
+  const prompt = blocks(call.messages[0]).find((b) => b.type === "text")?.text ?? ""
+  const open: Open = {
+    paperId: prompt.match(/\(paperId ([0-9a-f-]{36})\)/u)?.[1] ?? null,
+    jobs: prompt.match(/They attached these jobs from Apply: (.+)\.$/mu)?.[1] ?? "",
+  }
   let text = ""
   if (index === 0 && !(await sleep(scenario.firstEventMs * speed, call.signal))) return aborted()
   for (const cue of turn.script) {
     if (!(await sleep(cue.waitMs * speed, call.signal))) return aborted()
-    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results, openPaper)))
+    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results, open)))
     if (cue.text === undefined) continue
-    const said = toNfc(String(fill(cue.text, results, openPaper)))
+    const said = toNfc(String(fill(cue.text, results, open)))
     for (const word of said.split(/(?<=\s)/u)) {
       call.onText(word)
       text += word
@@ -290,7 +295,7 @@ async function playTurn(
   const toolUses = turn.tools.map((tool, i) => ({
     id: `toolu_fake_${index}_${i}`,
     name: tool.name,
-    input: fill(tool.input, results, openPaper),
+    input: fill(tool.input, results, open),
   }))
   return {
     ok: true,
