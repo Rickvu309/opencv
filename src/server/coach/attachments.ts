@@ -106,51 +106,71 @@ function hmac(key: string | Buffer, data: string): Buffer {
 }
 
 const PDF_WORKER = new URL("./pdf-pages-worker.ts", import.meta.url)
-const PDF_TIMEOUT_MS = 5_000
-const PDF_WORKERS = 2
-let pdfBusy = 0
-const pdfQueue: (() => void)[] = []
+const PARSE_TIMEOUT_MS = 5_000
+const PARSE_WORKERS = 2
+let parsing = 0
+const parseQueue: (() => void)[] = []
 
 /**
- * Pages in a PDF, read by `unpdf` in a worker thread so a crafted file can't block the event
- * loop. A file over the size limit, a parse error, a parse over the time limit or a worker
- * over its heap limit all read as null.
+ * Runs one parse of an uploaded file in a worker thread, so a crafted file can't block the
+ * event loop. At most two run at once and the rest queue. A file over the size limit, a parse
+ * error, a parse over the time limit or a worker over its heap limit all read as null.
  */
-export async function pdfPages(
+export async function parseInWorker<T>(
+  worker: URL,
+  data: unknown,
   bytes: Uint8Array,
-  options: { readonly timeoutMs?: number } = {},
-): Promise<number | null> {
+  accept: (message: unknown) => T | null,
+  timeoutMs = PARSE_TIMEOUT_MS,
+): Promise<T | null> {
   if (bytes.byteLength === 0 || bytes.byteLength > MAX_FILE_BYTES) return null
-  if (pdfBusy >= PDF_WORKERS) await new Promise<void>((resolve) => pdfQueue.push(resolve))
-  pdfBusy++
+  if (parsing >= PARSE_WORKERS) await new Promise<void>((resolve) => parseQueue.push(resolve))
+  parsing++
   try {
-    return await countInWorker(bytes, options.timeoutMs ?? PDF_TIMEOUT_MS)
+    return await runWorker(worker, data, accept, timeoutMs)
   } finally {
-    pdfBusy--
-    pdfQueue.shift()?.()
+    parsing--
+    parseQueue.shift()?.()
   }
 }
 
-function countInWorker(bytes: Uint8Array, timeoutMs: number): Promise<number | null> {
+/** Pages in a PDF, read by `unpdf` in a worker thread. */
+export function pdfPages(
+  bytes: Uint8Array,
+  options: { readonly timeoutMs?: number } = {},
+): Promise<number | null> {
+  return parseInWorker(
+    PDF_WORKER,
+    bytes,
+    bytes,
+    (n) => (typeof n === "number" && Number.isInteger(n) && n > 0 ? n : null),
+    options.timeoutMs,
+  )
+}
+
+function runWorker<T>(
+  url: URL,
+  data: unknown,
+  accept: (message: unknown) => T | null,
+  timeoutMs: number,
+): Promise<T | null> {
   return new Promise((resolve) => {
-    const worker = new Worker(PDF_WORKER, {
-      workerData: bytes,
+    const worker = new Worker(url, {
+      workerData: data,
       resourceLimits: { maxOldGenerationSizeMb: 256 },
       stdout: true,
       stderr: true,
     })
-    const finish = (pages: number | null) => {
+    const finish = (value: T | null) => {
       clearTimeout(timer)
       worker.removeAllListeners()
       // A worker that dies after we stop listening (out of heap mid-terminate) must not crash the replica.
       worker.on("error", () => {})
       void worker.terminate()
-      resolve(pages)
+      resolve(value)
     }
     const timer = setTimeout(() => finish(null), timeoutMs)
-    worker.once("message", (n: unknown) =>
-      finish(typeof n === "number" && Number.isInteger(n) && n > 0 ? n : null),
-    )
+    worker.once("message", (message: unknown) => finish(accept(message)))
     worker.once("error", () => finish(null))
     worker.once("exit", () => finish(null))
   })

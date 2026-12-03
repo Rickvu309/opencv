@@ -21,6 +21,8 @@ export type StructuredCall = {
   readonly instruction: string
   readonly schema: Record<string, unknown>
   readonly maxTokens: number
+  /** Overrides the client's 20-second limit for a call with a long answer, such as an import. */
+  readonly timeoutMs?: number
 }
 
 export type StructuredReply =
@@ -90,24 +92,27 @@ export function anthropicClient(apiKey: string): ModelClient {
     async structured(call) {
       let message: Anthropic.Message
       try {
-        message = await client.messages.create({
-          model: call.model,
-          max_tokens: call.maxTokens,
-          system: call.system,
-          messages: [
-            {
-              role: "user",
-              content: [
-                {
-                  type: "document",
-                  source: { type: "text", media_type: "text/plain", data: call.document },
-                },
-                { type: "text", text: call.instruction },
-              ],
-            },
-          ],
-          output_config: { effort: "low", format: { type: "json_schema", schema: call.schema } },
-        })
+        message = await client.messages.create(
+          {
+            model: call.model,
+            max_tokens: call.maxTokens,
+            system: call.system,
+            messages: [
+              {
+                role: "user",
+                content: [
+                  {
+                    type: "document",
+                    source: { type: "text", media_type: "text/plain", data: call.document },
+                  },
+                  { type: "text", text: call.instruction },
+                ],
+              },
+            ],
+            output_config: { effort: "low", format: { type: "json_schema", schema: call.schema } },
+          },
+          call.timeoutMs ? { timeout: call.timeoutMs } : undefined,
+        )
       } catch (error) {
         if (error instanceof Anthropic.APIError) {
           console.error(`model call failed: ${error.name} ${error.status ?? ""}`)

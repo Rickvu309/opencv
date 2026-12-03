@@ -3,6 +3,7 @@ import { z } from "zod"
 import { RunEvent } from "../../domain/coach/events.ts"
 import { toNfc } from "../../domain/text.ts"
 import type { TranscriptEntry, UsagePurpose } from "../db/schema/coach.ts"
+import { fakeImport } from "../paper/import-fake.ts"
 import type {
   CoachTurn,
   CoachTurnCall,
@@ -102,6 +103,7 @@ export function fakeCapture(call: StructuredCall): {
 
 const FAKE_SCRIPTS: Partial<Record<UsagePurpose, (call: StructuredCall) => unknown>> = {
   capture: fakeCapture,
+  import: fakeImport,
 }
 
 const Cue = z.strictObject({
