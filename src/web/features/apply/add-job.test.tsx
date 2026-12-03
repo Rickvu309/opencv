@@ -13,7 +13,7 @@ beforeEach(() => {
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
       if (url === "/api/apply/capture") {
-        captures.push(JSON.parse(String(init?.body)))
+        captures.push(JSON.parse(init?.body as string))
         return new Response(JSON.stringify(reply), {
           headers: { "content-type": "application/json" },
         })
