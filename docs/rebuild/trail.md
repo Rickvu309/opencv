@@ -65,7 +65,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `3014d45f` | fix round done. Single verifier running |
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `1766fd24` | on OC-11 537de937, CI green, patch-id unchanged. Full swarm queued |
-| OC-14 | `oc-14-coach-papers` | `oc-12-export` | building | owner running |
+| OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `8f7ef5c0` | CI green. Import (a Build box) being added, then full swarm |
 
 ## Decision log
 
@@ -277,3 +277,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T01:40:00Z | spawn | started the OC-13 single verifier at 3014d45ff | slot freed | delegate_task, ~/tmp/oc13-verify2-report.md | running |
 | 2026-12-04T02:00:00Z | restack | OC-11 537de9373 and OC-12 1766fd24d on OC-13 3014d45ff: clean, no conflicts, patch-ids unchanged, CI 8/8, OC-11 e2e 35 pass and 1 skipped (the perf-gated probe), lockfile unchanged | | ~/tmp/restack6-report.md | done |
 | 2026-12-04T02:00:00Z | spawn | started the OC-11 single verifier at 537de9373 with at least 7 interleaved keystroke rounds and the decision written first | the root countersigns the keystroke reading only on these numbers | delegate_task, ~/tmp/oc11-verify2-report.md | running |
+| 2026-12-04T02:30:00Z | pr | OC-14 open as #2365 at 8f7ef5c05 on `oc-12-export` 1766fd24d, CI 8/8. Locally "three" shows struck with "3" inserted, Ctrl+Z undoes only the person's typing, Undo changes reverts 3 changes and keeps the person's edit | owner finished | ~/tmp/oc14-report.md | open |
+| 2026-12-04T02:30:00Z | design | accept in-house text change marks instead of `@handlewithcare/prosemirror-suggest-changes`: the library's `id`, `modification` mark and `EditorState` model fight the product schema's `changeId` and `runId`, the server needs only keep and revert (about 30 lines), and G1b's 1,000-run property test passes on the in-house code. 01-tech-stack.md updated | Laziness Protocol: drop a dependency that fights the schema when the gate's own test passes without it | oc14 report deviation 1 | accepted |
+| 2026-12-04T02:30:00Z | scope | Import (G1f) is an OC-14 Build box and lane 9, so it is built in OC-14 by a second owner round, not a follow-up PR: `unpdf` and `mammoth`, structured mapping with every line placed or unplaced, a guard that moves any text not in the source to unplaced, `usage_ledger` purpose `import`, the review screen | a deferred Build box leaves a lane failing and a box unchecked | | owner spawned |

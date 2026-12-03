@@ -31,7 +31,7 @@ Evidence for every pick lives in `research/`. Each claim below names its source 
 | Auth | Better Auth, `emailOTP` plugin and Google | 1.7.29 | Clerk |
 | Email | Resend, Tokyo region | n/a | Amazon SES Singapore |
 | Editor | ProseMirror through Tiptap 3 MIT core | `@tiptap/core` 3.35.1, `prosemirror-view` 1.44.0 | Structured fields with a rendered page |
-| Change marks | `@handlewithcare/prosemirror-suggest-changes` | 0.1.8 | In-house marks |
+| Change marks | In-house `insertion` and `deletion` marks (changed 2026-12-03) | n/a | `@handlewithcare/prosemirror-suggest-changes` 0.1.8 |
 | Collab protocol | `prosemirror-collab` | 1.3.1 | none |
 | PDF | Playwright Chromium `page.pdf()` | 1.65.1 | Cloudflare Browser Rendering |
 | Word export | `docx` | 9.16.2 | none |
@@ -112,7 +112,7 @@ What was rejected, and why:
 | Canvas engines and hidden-input engines | Rebuilds the old fifth engine and loses native IME and spellcheck |
 | Yjs | Gave the old app two state models and aborts compositions on remote changes (tiptap#8817) |
 
-**Change marks.** Coach changes land as `insertion` and `deletion` marks tagged with a change id and a run id. That matches W4.1, where the old word "three" is struck through in red next to an underlined green "3". `@handlewithcare/prosemirror-suggest-changes` 0.1.8 provides the marks and the apply and revert commands. It is 0.x with a small user base, and its last release was 2025-11-18, more than a year ago. Gate G1b tests it under concurrent typing. If it fails, we write the two marks ourselves. Block-level changes (inserted, deleted and moved blocks) are in-house in either case, because inline marks can't wrap a block boundary, so budget several days, not one.
+**Change marks.** Coach changes land as `insertion` and `deletion` marks tagged with a change id and a run id. That matches W4.1, where the old word "three" is struck through in red next to an underlined green "3". `@handlewithcare/prosemirror-suggest-changes` 0.1.8 provides the marks and the apply and revert commands. It is 0.x with a small user base, and its last release was 2025-11-18, more than a year ago. Gate G1b tests it under concurrent typing. If it fails, we write the two marks ourselves. **Changed 2026-12-03:** OC-14 writes the two marks in-house. The library keys on `id`, needs its own `modification` mark and works on an `EditorState`, while the product schema already carries `changeId` and `runId` and the server needs only keep and revert, about 30 lines. G1b's 1,000-run property test passes on the in-house code. Block-level changes (inserted, deleted and moved blocks) are in-house in either case, because inline marks can't wrap a block boundary, so budget several days, not one.
 
 **`prosemirror-collab` for sync.** The server keeps one ordered step log per Paper, so the Coach can edit while the tab is closed. This part of the old fifth engine worked and caused none of the rewrites (`editor-research.md` section 8.6).
 
