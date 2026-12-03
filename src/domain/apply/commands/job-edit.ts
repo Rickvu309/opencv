@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { type CommandContext, defineCommand } from "../../change/index.ts"
+import { type CoachExposure, type CommandContext, defineCommand } from "../../change/index.ts"
 import { type Refusal, type Result, err, ok } from "../../result.ts"
 import { toNfc } from "../../text.ts"
 import { LocalDate } from "../../time.ts"
@@ -18,13 +18,14 @@ export function defineJobEdit<
 >(spec: {
   readonly name: Name
   readonly input: z.ZodType<In>
+  readonly coach?: CoachExposure<In, Job>
   edit(job: Job, input: In, ctx: CommandContext): Result<Job, Refusal>
 }) {
   return defineCommand({
     name: spec.name,
     aggregate: jobAggregate,
     input: spec.input,
-    coach: { tool: "never" },
+    coach: spec.coach ?? { tool: "never" },
     locate: (input) => [input.jobId],
     run(slice, input, ctx) {
       const job = slice.get(input.jobId)

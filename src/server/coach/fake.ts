@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs"
 import { z } from "zod"
+import { STAGE } from "../../domain/apply/stages.ts"
 import { RunEvent } from "../../domain/coach/events.ts"
 import { toNfc } from "../../domain/text.ts"
 import type { TranscriptEntry, UsagePurpose } from "../db/schema/coach.ts"
@@ -116,6 +117,8 @@ const Scenario = z.strictObject({
   name: z.string(),
   /** Messages that pick this scenario, compared after NFC, trimming and lower-casing. */
   match: z.array(z.string()),
+  /** Message openings that pick this scenario, for messages that name a job. */
+  startsWith: z.array(z.string()).default([]),
   /**
    * Scripted think time before the first model reply plays. The perf probe times the server,
    * so the fixtures keep it at 0 and script later waits instead.
@@ -150,10 +153,12 @@ export function loadScenarios(dir: URL = SCENARIO_DIR): Scenario[] {
 const normalize = (text: string) => toNfc(text).trim().toLowerCase()
 const VIETNAMESE = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/iu
 
-/** The scenario for the person's message: an exact match, else the Vietnamese or English default. */
+/** The scenario for the person's message: an exact match, an opening, else the Vietnamese or English default. */
 export function pickScenario(scenarios: readonly Scenario[], message: string): Scenario {
   const key = normalize(message)
-  const exact = scenarios.find((s) => s.match.some((m) => normalize(m) === key))
+  const exact =
+    scenarios.find((s) => s.match.some((m) => normalize(m) === key)) ??
+    scenarios.find((s) => s.startsWith.some((m) => key.startsWith(normalize(m))))
   if (exact) return exact
   const fallback = VIETNAMESE.test(message) ? "default-vi" : "default-en"
   const found = scenarios.find((s) => s.name === fallback)
@@ -187,26 +192,80 @@ function toolResults(messages: readonly TranscriptEntry[]): unknown[] {
     })
 }
 
-type Open = { readonly paperId: string | null; readonly jobs: string }
+type BoardJob = { id: string; number: number; stage: string; company: string; role: string | null }
+type ReadJob = {
+  id: string
+  company: string
+  role: string | null
+  offerTerms: string | null
+  replyBy: string | null
+  interviews: { startsAt: string | null }[]
+}
+
+type Seen = { readonly results: readonly unknown[]; readonly first: string }
+
+const latest = <K extends string>(results: readonly unknown[], key: K) =>
+  results.findLast(
+    (r): r is Record<K, unknown> => typeof r === "object" && r !== null && key in r,
+  )?.[key]
+
+/** A job's next interview as the person reads it, in their zone: "Thu, Dec 3 at 10:00". */
+function interviewAt(job: ReadJob | undefined, zone: string): string {
+  const at = job?.interviews.findLast((r) => r.startsAt)?.startsAt
+  if (!at) return ""
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en-US", { timeZone: zone, ...options }).format(new Date(at))
+  return `${part({ weekday: "short", month: "short", day: "numeric" })} at ${part({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`
+}
+
+/**
+ * Whole values a scenario names by what the run has read: `$maybe.numbers` (the Maybe? jobs
+ * on the board), `$jobId:<number>`, `$answer.jobId` (the job the person picked),
+ * `$result.paperId` (the last Paper a tool made), `$attached.jobNumber` and `$today`.
+ */
+function wholeValue(value: string, seen: Seen): unknown {
+  const board = (latest(seen.results, "jobs") ?? []) as BoardJob[]
+  const idOf = (number: unknown) => board.find((j) => j.number === number)?.id ?? ""
+  if (value === "$maybe.numbers")
+    return board.filter((j) => j.stage === STAGE.maybe).map((j) => j.number)
+  if (value === "$answer.jobId") return idOf(latest(seen.results, "jobNumber"))
+  if (value === "$result.paperId") return latest(seen.results, "paperId") ?? ""
+  if (value === "$attached.jobNumber")
+    return Number(seen.first.match(/attached these jobs from Apply: #(\d+)/u)?.[1] ?? 0)
+  if (value === "$today") return seen.first.match(/Today is (\d{4}-\d{2}-\d{2})/u)?.[1] ?? ""
+  const number = value.match(/^\$jobId:(\d+)$/u)?.[1]
+  if (number) return idOf(Number(number))
+  return undefined
+}
 
 /**
  * Fills `$paper.id`, `$paper.title` and `$answer` from the tool results the run already has,
  * so a scenario can point at the seeded Paper and the person's answer without knowing ids.
- * `$open.paperId` is the Paper the message carries, and drops its key when there is none.
- * `$open.jobs` is the jobs the message carries, as "#12, #14".
+ * `$job.*` are the facts of the job `read_job` read last. `$open.paperId` is the Paper the
+ * message carries, and drops its key when there is none. `$open.jobs` is the jobs it carries,
+ * as "#12, #14".
  */
-function fill(value: unknown, results: readonly unknown[], open: Open): unknown {
-  if (value === "$open.paperId") return open.paperId ?? undefined
+function fill(
+  value: unknown,
+  results: readonly unknown[],
+  openPaper: string | null,
+  first = "",
+): unknown {
+  if (value === "$open.paperId") return openPaper ?? undefined
+  const seen = { results, first }
+  if (typeof value === "string") {
+    const whole = wholeValue(value, seen)
+    if (whole !== undefined) return whole
+  }
   const paper = results.findLast(
     (r): r is { paper: { id: string; title: string } } =>
       typeof r === "object" && r !== null && "paper" in r,
   )?.paper
-  const answer = results.findLast(
-    (r): r is { answer: string } => typeof r === "object" && r !== null && "answer" in r,
-  )?.answer
-  const outline = results.findLast(
-    (r): r is { outline: string } => typeof r === "object" && r !== null && "outline" in r,
-  )?.outline
+  const answer = latest(results, "answer") as string | undefined
+  const outline = latest(results, "outline") as string | undefined
+  const job = latest(results, "job") as ReadJob | undefined
+  const zone = first.match(/Today is \S+ in (\S+)\./u)?.[1] ?? "UTC"
+  const attachedJobs = first.match(/They attached these jobs from Apply: (.+)\.$/mu)?.[1] ?? ""
   const block = outlineRef(outline ?? "", value)
   if (block !== null) return block
   const swap = (text: string) =>
@@ -214,13 +273,18 @@ function fill(value: unknown, results: readonly unknown[], open: Open): unknown 
       .replaceAll("$paper.id", paper?.id ?? "")
       .replaceAll("$paper.title", paper?.title ?? "")
       .replaceAll("$answer", answer ?? "")
-      .replaceAll("$open.jobs", open.jobs)
+      .replaceAll("$job.company", job?.company ?? "")
+      .replaceAll("$job.role", job?.role ?? "")
+      .replaceAll("$job.interview", interviewAt(job, zone))
+      .replaceAll("$job.offerTerms", job?.offerTerms ?? "")
+      .replaceAll("$job.replyBy", job?.replyBy ?? "")
+      .replaceAll("$open.jobs", attachedJobs)
   if (typeof value === "string") return swap(value)
-  if (Array.isArray(value)) return value.map((v) => fill(v, results, open))
+  if (Array.isArray(value)) return value.map((v) => fill(v, results, openPaper, first))
   if (value && typeof value === "object") {
     return Object.fromEntries(
       Object.entries(value)
-        .map(([k, v]) => [k, fill(v, results, open)])
+        .map(([k, v]) => [k, fill(v, results, openPaper, first)])
         .filter(([, v]) => v !== undefined),
     )
   }
@@ -274,18 +338,16 @@ async function playTurn(
   const index = call.messages.filter((m) => m.role === "assistant").length
   const turn = scenario.turns[index] ?? { script: [], tools: [] }
   const results = toolResults(call.messages)
-  const prompt = blocks(call.messages[0]).find((b) => b.type === "text")?.text ?? ""
-  const open: Open = {
-    paperId: prompt.match(/\(paperId ([0-9a-f-]{36})\)/u)?.[1] ?? null,
-    jobs: prompt.match(/They attached these jobs from Apply: (.+)\.$/mu)?.[1] ?? "",
-  }
+  const first = blocks(call.messages[0]).find((b) => b.type === "text")?.text ?? ""
+  const openPaper = first.match(/\(paperId ([0-9a-f-]{36})\)/u)?.[1] ?? null
   let text = ""
   if (index === 0 && !(await sleep(scenario.firstEventMs * speed, call.signal))) return aborted()
   for (const cue of turn.script) {
     if (!(await sleep(cue.waitMs * speed, call.signal))) return aborted()
-    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results, open)))
+    if (cue.event !== undefined)
+      call.onEvent?.(RunEvent.parse(fill(cue.event, results, openPaper, first)))
     if (cue.text === undefined) continue
-    const said = toNfc(String(fill(cue.text, results, open)))
+    const said = toNfc(String(fill(cue.text, results, openPaper, first)))
     for (const word of said.split(/(?<=\s)/u)) {
       call.onText(word)
       text += word
@@ -295,7 +357,7 @@ async function playTurn(
   const toolUses = turn.tools.map((tool, i) => ({
     id: `toolu_fake_${index}_${i}`,
     name: tool.name,
-    input: fill(tool.input, results, open),
+    input: fill(tool.input, results, openPaper, first),
   }))
   return {
     ok: true,

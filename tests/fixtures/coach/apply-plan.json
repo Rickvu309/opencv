@@ -1,0 +1,111 @@
+{
+  "name": "apply-plan",
+  "match": [
+    "Lên kế hoạch apply 10 chỗ thực tập trong tháng 11",
+    "Plan 10 internship applications for November."
+  ],
+  "firstEventMs": 0,
+  "turns": [
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "read_board",
+          "input": {}
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 6000
+        }
+      ],
+      "tools": [
+        {
+          "name": "job_add",
+          "input": {
+            "jobs": [
+              {
+                "role": "Marketing intern",
+                "company": "Lumière",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Growth analyst intern",
+                "company": "Nami Labs",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Content marketing intern",
+                "company": "Kite Studio",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Product intern",
+                "company": "Orchard Pay",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Digital marketing intern",
+                "company": "Lotus Bank",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Brand intern",
+                "company": "Lumière",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Data analyst intern",
+                "company": "Nami Labs",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Social media intern",
+                "company": "Kite Studio",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Business analyst intern",
+                "company": "Orchard Pay",
+                "deadline": null,
+                "url": null
+              },
+              {
+                "role": "Customer insight intern",
+                "company": "Lotus Bank",
+                "deadline": null,
+                "url": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 1000,
+          "text": "Đây là kế hoạch 4 tuần: tuần 1 chốt CV, tuần 2 apply 4 chỗ ưu tiên, tuần 3 apply 4 chỗ tiếp, tuần 4 follow up và luyện phỏng vấn. Mình đã thêm 10 cơ hội vào cột Maybe? của Apply để bạn duyệt."
+        }
+      ],
+      "tools": [
+        {
+          "name": "offer_follow_ups",
+          "input": {
+            "prompts": ["Which 4 should I apply to first?", "Draft follow-up emails for week 4"]
+          }
+        }
+      ]
+    }
+  ]
+}

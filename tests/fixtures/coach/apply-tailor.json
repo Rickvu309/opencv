@@ -1,0 +1,70 @@
+{
+  "name": "apply-tailor",
+  "match": [],
+  "startsWith": ["Tailor this copy for the"],
+  "firstEventMs": 0,
+  "turns": [
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "read_paper",
+          "input": {
+            "paperId": "$open.paperId"
+          }
+        },
+        {
+          "name": "read_job",
+          "input": {
+            "jobNumber": "$attached.jobNumber"
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 1500,
+          "text": "$job.company asks for numbers you can count, so I'll use digits on the copy. "
+        }
+      ],
+      "tools": [
+        {
+          "name": "replace_text",
+          "input": {
+            "paperId": "$paper.id",
+            "blockId": "$blockId:Wrote three short videos",
+            "expect": "Wrote three short videos a week for TikTok.",
+            "replace": "Wrote 3 short videos a week for TikTok."
+          }
+        }
+      ]
+    },
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "check_fit",
+          "input": {
+            "paperId": "$paper.id"
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "text": "Done. Keep or undo the change on the copy. Your original CV is unchanged."
+        }
+      ],
+      "tools": [
+        {
+          "name": "offer_follow_ups",
+          "input": {
+            "prompts": ["Write a cover letter for $job.company"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "apply-move",
+  "match": ["Mark the Lumière job as applied."],
+  "firstEventMs": 0,
+  "turns": [
+    { "script": [], "tools": [{ "name": "read_board", "input": {} }] },
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "job_move",
+          "input": {
+            "jobId": "$jobId:12",
+            "entry": {
+              "to": "applied",
+              "application": { "appliedOn": "$today", "sentPaperId": null }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "text": "I proposed moving Lumière to Applied. Approve it above and the card moves; Deny leaves it in Maybe?."
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

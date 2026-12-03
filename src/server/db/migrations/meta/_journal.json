@@ -78,6 +78,13 @@
       "when": 1796301611067,
       "tag": "0010_coach_papers",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796305172048,
+      "tag": "0011_coach_board",
+      "breakpoints": true
     }
   ]
 }

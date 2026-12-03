@@ -1,0 +1,35 @@
+{
+  "name": "apply-reply",
+  "match": [],
+  "startsWith": ["Draft a reply to the offer"],
+  "firstEventMs": 0,
+  "turns": [
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "read_job",
+          "input": {
+            "jobNumber": "$attached.jobNumber"
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 1200,
+          "text": "Here's a draft to $job.company:\n\nThank you for the offer for the $job.role role ($job.offerTerms). I'm glad to accept, and I'd like to confirm the start date. I'll reply in full by $job.replyBy.\n\nChange anything that isn't right before you send it."
+        }
+      ],
+      "tools": [
+        {
+          "name": "offer_follow_ups",
+          "input": {
+            "prompts": ["Make it more formal"]
+          }
+        }
+      ]
+    }
+  ]
+}

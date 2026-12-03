@@ -9,6 +9,7 @@ import { systemClock } from "../../domain/time.ts"
 import { usageLedger } from "../db/schema/coach.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import { MAX_FILE_BYTES, fileChips, isMediaType, saveFile } from "./attachments.ts"
+import { decideProposal } from "./proposals.ts"
 import {
   type CoachDeps,
   answerQuestion,
@@ -20,6 +21,7 @@ import {
   stopRun,
   usageFor,
 } from "./run.ts"
+import { personClock, tailorForJob } from "./tailor.ts"
 
 const SendBody = z.strictObject({
   messageId: z.uuid(),
@@ -36,6 +38,13 @@ const SendBody = z.strictObject({
 const AnswerBody = z.strictObject({
   questionId: z.string().min(1),
   text: z.string().trim().min(1).max(2_000),
+  optionId: z.string().max(40).optional(),
+})
+const TailorBody = z.strictObject({
+  messageId: z.uuid(),
+  chatId: z.uuid(),
+  jobId: z.uuid(),
+  paperId: z.uuid(),
 })
 const ChatId = z.uuid()
 const TICK_MS = 15_000
@@ -106,6 +115,34 @@ export function coachRoutes(
     if (!body.success) return c.json({ code: "schema" }, 400)
     const answered = await answerQuestion(deps, userId, c.req.param("runId"), body.data)
     return answered ? c.json({ ok: true }) : c.json({ code: "out_of_date" }, 409)
+  })
+
+  api.post("/coach/proposals/:proposalId/:decision{approve|deny}", async (c) => {
+    const userId = await deps.identify(c.req.raw)
+    if (!userId) return unauthenticated(c)
+    const proposalId = z.uuid().safeParse(c.req.param("proposalId"))
+    if (!proposalId.success) return c.json({ code: "not_found" }, 404)
+    const decided = await decideProposal(
+      deps.db,
+      userId,
+      proposalId.data,
+      c.req.param("decision") as "approve" | "deny",
+      await personClock(deps.db, userId),
+    )
+    if (!decided) return c.json({ code: "not_found" }, 404)
+    return c.json(decided, decided.status === "stale" ? 409 : decided.refusal ? 422 : 200)
+  })
+
+  api.post("/coach/tailor", json, async (c) => {
+    const userId = await deps.identify(c.req.raw)
+    if (!userId) return unauthenticated(c)
+    const body = TailorBody.safeParse(await c.req.json().catch(() => null))
+    if (!body.success) return c.json({ code: "schema" }, 400)
+    const res = await tailorForJob(deps, userId, body.data)
+    if (res.kind === "refused") return c.json(res.refusal, 422)
+    if (res.kind === "limit_reached") return c.json(res, 429)
+    if (res.kind === "not_found") return c.json({ code: "not_found" }, 404)
+    return c.json(res)
   })
 
   /**

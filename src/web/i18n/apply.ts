@@ -4,6 +4,7 @@ import {
   QUIET_MOVE_DAYS,
   QUIET_STAMP_DAYS,
   STAGE,
+  STAGES,
   type CloseReason,
   type StageId,
   type StepTemplate,
@@ -24,14 +25,10 @@ import type { StampTone } from "../ui/stamp.tsx"
 // English copy for the Apply board. The Record types make the compiler ask for a label
 // whenever a stage or a reason is added; OC-17 moves these into Lingui catalogs.
 
-export const STAGE_LABELS: Record<StageId, string> = {
-  not_now: "Not now",
-  maybe: "Maybe?",
-  applied: "Applied",
-  interview: "Interview",
-  offer: "Offer",
-  closed: "Closed",
-}
+export const STAGE_LABELS = Object.fromEntries(STAGES.map((s) => [s.id, s.name])) as Record<
+  StageId,
+  string
+>
 
 export const CLOSE_REASON_LABELS: Record<CloseReason, string> = {
   missed_deadline: "Missed the deadline",
@@ -255,6 +252,11 @@ export const JOB_PAGE = {
   tailor: "Tailor a copy with Coach",
   prepWithCoach: "Prep with Coach",
   draftReply: "Draft a reply",
+  prepMessage: (job: Pick<Job, "role" | "company">) =>
+    `Help me prep for my interview for the ${job.role} role at ${job.company}.`,
+  replyMessage: (job: Pick<Job, "role" | "company">) =>
+    `Draft a reply to the offer for the ${job.role} role at ${job.company}.`,
+  coachFailed: "Couldn't start Coach. Try again.",
   addTime: "Add the interview time",
   editTime: "Edit the interview",
   addOffer: "Add the offer",

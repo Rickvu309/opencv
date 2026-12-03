@@ -3,15 +3,18 @@
   "match": ["Tailor my CV for my next application."],
   "firstEventMs": 0,
   "turns": [
-    { "script": [], "tools": [{ "name": "read_board", "input": {} }] },
+    {
+      "script": [],
+      "tools": [{ "name": "read_board", "input": {} }, { "name": "read_paper", "input": {} }]
+    },
     {
       "script": [{ "waitMs": 1800 }],
       "tools": [
         {
           "name": "ask_question",
           "input": {
-            "prompt": "Which job should I tailor it for? You have three in Maybe.",
-            "jobNumbers": [12, 14, 9],
+            "prompt": "Which job in Maybe? should I tailor it for?",
+            "jobNumbers": "$maybe.numbers",
             "allowOther": true
           }
         }
@@ -19,10 +22,52 @@
     },
     {
       "script": [
-        { "waitMs": 1000, "text": "Got it: $answer. I'll tailor your CV for that job next." }
+        {
+          "waitMs": 1000,
+          "text": "Got it: $answer. I'll tailor a copy, so your CV stays as it is. "
+        }
+      ],
+      "tools": [{ "name": "paper_duplicate", "input": { "paperId": "$paper.id" } }]
+    },
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "job_linkCv",
+          "input": { "jobId": "$answer.jobId", "paperId": "$result.paperId" }
+        },
+        { "name": "read_paper", "input": { "paperId": "$result.paperId" } }
+      ]
+    },
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "replace_text",
+          "input": {
+            "paperId": "$paper.id",
+            "blockId": "$blockId:Wrote three short videos",
+            "expect": "Wrote three short videos a week for TikTok.",
+            "replace": "Wrote 3 short videos a week for TikTok."
+          }
+        }
+      ]
+    },
+    {
+      "script": [],
+      "tools": [{ "name": "check_fit", "input": { "paperId": "$paper.id" } }]
+    },
+    {
+      "script": [
+        {
+          "text": "I made a Tailored copy for that job, linked it on Apply and used digits for your counts. Keep or undo the change on the copy."
+        }
       ],
       "tools": [
-        { "name": "offer_follow_ups", "input": { "prompts": ["Show me what you would change"] } }
+        {
+          "name": "offer_follow_ups",
+          "input": { "prompts": ["Show me what else you would change"] }
+        }
       ]
     }
   ]

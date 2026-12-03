@@ -69,10 +69,20 @@ export type Slice<A> = ReadonlyMap<string, A>
 
 export type Outcome<A> = { readonly next: Slice<A>; readonly result: Json }
 
-/** `never` generates no Coach tool. `policy` may depend on the input. */
-export type CoachExposure<In> =
+/**
+ * `never` generates no Coach tool. `policy` may depend on the input. A `confirm` call becomes a
+ * Proposal, and `propose` writes its line from the rows it would change.
+ */
+export type CoachExposure<In, A extends AggregateRow = AggregateRow> =
   | { readonly tool: "never" }
-  | { readonly tool: "derive"; readonly describe: string; policy(input: In): "auto" | "confirm" }
+  | {
+      readonly tool: "derive"
+      readonly describe: string
+      policy(input: In): "auto" | "confirm"
+      /** The Run step once an `auto` call is done, short and in the past tense. */
+      step?(input: In): string
+      propose?(input: In, rows: Slice<A>): string
+    }
 
 /**
  * One object per command. `run` is pure: the browser runs it for the optimistic update and
@@ -82,7 +92,7 @@ export interface CommandSpec<Name extends string, A extends AggregateRow, In> {
   readonly name: Name
   readonly aggregate: AggregateKind<A>
   readonly input: z.ZodType<In>
-  readonly coach: CoachExposure<In>
+  readonly coach: CoachExposure<In, A>
   locate(input: In): readonly string[]
   run(slice: Slice<A>, input: In, ctx: CommandContext): Result<Outcome<A>, Refusal>
 }

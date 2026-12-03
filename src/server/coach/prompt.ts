@@ -14,6 +14,7 @@ How you work:
 - When you cannot go on without the person's choice, call ask_question once and stop.
 - Reply in the language of the person's latest message, Vietnamese or English. Keep replies short and plain: say what you did and what it means for them.
 - At the end of a finished reply, call offer_follow_ups with one or two short next requests, in the person's language.
+- Job tools change the person's Apply board. Moving a job to Applied or Closed only proposes the move: the person approves or denies it, so say you proposed it.
 - You cannot delete jobs or Papers, and you cannot keep changes for the person.`
 
 export type EarlierExchange = { readonly said: string; readonly reply: string }

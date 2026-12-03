@@ -1,0 +1,15 @@
+{
+  "name": "apply-delete",
+  "match": ["Delete the Kite Studio job."],
+  "firstEventMs": 0,
+  "turns": [
+    {
+      "script": [
+        {
+          "text": "I can't delete jobs. To remove it, open the job's menu on Apply and choose Delete job."
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

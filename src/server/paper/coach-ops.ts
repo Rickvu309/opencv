@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { and, desc, eq, inArray, isNull } from "drizzle-orm"
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Step } from "prosemirror-transform"
 import { z } from "zod"
@@ -371,7 +371,14 @@ export async function undoRun(
         })
         .from(receipts)
         .where(and(eq(receipts.userId, userId), eq(receipts.runId, runId)))
-        .orderBy(desc(receipts.createdAt), desc(receipts.id))
+        // A row write bumps the board version and a Paper change keeps it, so at one version
+        // the Paper changes came after the row write.
+        .orderBy(
+          desc(receipts.boardVersion),
+          sql`${receipts.handle} is null`,
+          desc(receipts.createdAt),
+          desc(receipts.id),
+        )
       const ids = rows.map((r) => r.id)
       const undoneAlready = new Set(
         ids.length === 0
@@ -386,15 +393,34 @@ export async function undoRun(
       let undone = 0
       let skipped = 0
       const person: Actor = { kind: "person", userId }
-      const changesByPaper = new Map<string, string[]>()
+      // Newest first, so a change on a Tailored copy reverts before the copy itself is retired.
+      // Neighbouring changes on one Paper resolve together, as one batch of steps.
+      const batch: { paperId: string; changeIds: string[] }[] = []
+      const flush = async () => {
+        const open = batch.pop()
+        if (!open) return
+        const { paperId, changeIds } = open
+        const res = await resolveOnPaper(tx, paperId, changeIds, "undo", now)
+        if (!res.ok) {
+          if (res.error === "not_found") {
+            skipped += changeIds.length
+            return
+          }
+          throw new Rollback({ code: res.error })
+        }
+        undone += res.value.resolved.length
+        skipped += res.value.alreadyResolved.length
+      }
       for (const row of rows) {
         if (row.undoes || undoneAlready.has(row.id)) continue
         if (row.handle) {
-          const list = changesByPaper.get(row.handle.paperId) ?? []
-          list.push(row.handle.changeId)
-          changesByPaper.set(row.handle.paperId, list)
+          if (batch[0]?.paperId !== row.handle.paperId) await flush()
+          const open = batch[0] ?? { paperId: row.handle.paperId, changeIds: [] }
+          if (batch.length === 0) batch.push(open)
+          open.changeIds.push(row.handle.changeId)
           continue
         }
+        await flush()
         const res = await dispatchInTx(
           tx,
           "receipt.undo",
@@ -408,18 +434,7 @@ export async function undoRun(
         if (!res.ok) throw new Rollback(res.error)
         undone += 1
       }
-      for (const [paperId, changeIds] of changesByPaper) {
-        const res = await resolveOnPaper(tx, paperId, changeIds, "undo", now)
-        if (!res.ok) {
-          if (res.error === "not_found") {
-            skipped += changeIds.length
-            continue
-          }
-          throw new Rollback({ code: res.error })
-        }
-        undone += res.value.resolved.length
-        skipped += res.value.alreadyResolved.length
-      }
+      await flush()
       const result: RunUndone = { undone, alreadyResolved: skipped }
       const receiptId = receiptIdFor(userId, commandId)
       await tx.db.insert(receipts).values({

@@ -12,7 +12,7 @@ const exposed = (name: string, input: z.ZodType = z.strictObject({ id: z.string(
   }) as unknown as AnyCommand
 
 describe("the Coach tool catalog", () => {
-  it("turns on the Paper ops and Tailored copy as strict write tools, with no delete or Keep tool", () => {
+  it("turns on the Paper ops, Tailored copy and job tools as strict write tools, with no delete or Keep tool", () => {
     const catalog = buildCatalog()
     expect([...catalog.keys()].sort()).toEqual([
       "ask_question",
@@ -20,6 +20,9 @@ describe("the Coach tool catalog", () => {
       "check_fit",
       "delete_block",
       "insert_block",
+      "job_add",
+      "job_linkCv",
+      "job_move",
       "move_block",
       "offer_follow_ups",
       "paper_duplicate",
@@ -32,6 +35,9 @@ describe("the Coach tool catalog", () => {
     expect(strict.map((t) => t.definition.name).sort()).toEqual([
       "delete_block",
       "insert_block",
+      "job_add",
+      "job_linkCv",
+      "job_move",
       "move_block",
       "paper_duplicate",
       "replace_text",
