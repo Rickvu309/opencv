@@ -141,7 +141,7 @@ function prepare(
       }
       const outcome = command.run(slice, input.data, {
         clock,
-        ids: idSourceFor(commandId),
+        ids: idSourceFor(actor.userId, commandId),
         actor,
       })
       if (!outcome.ok) return outcome

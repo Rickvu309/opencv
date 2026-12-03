@@ -55,14 +55,14 @@ export function startCache(board: Board): BoardCache {
 function runOp(board: Board, op: BoardOp, clock: Clock, actor: Actor): Board {
   switch (op.kind) {
     case "move": {
-      const ctx = { clock, ids: idSourceFor(op.commandId), actor }
+      const ctx = { clock, ids: idSourceFor(actor.userId, op.commandId), actor }
       return withCard(board, op.jobId, (card) => {
         const moved = moveCard(card, op.entry, ctx)
         return moved.ok ? moved.value : card
       })
     }
     case "add": {
-      const added = addedJobs(op.input, { clock, ids: idSourceFor(op.commandId) })
+      const added = addedJobs(op.input, { clock, ids: idSourceFor(actor.userId, op.commandId) })
       if ("missingRole" in added) return board
       const fresh = added.jobs.filter((job) => !board.cards.some((c) => c.id === job.id))
       // The server numbers the jobs; until the next fetch the cards show the likely numbers.

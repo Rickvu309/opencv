@@ -90,7 +90,7 @@ function useSendJob(number: number, clock: Clock): SendJob {
     const input = { ...fields, jobId: current.job.id as JobId }
     const ran = commandByName(name)?.run(new Map([[current.job.id, current.job]]), input, {
       clock,
-      ids: idSourceFor(commandId),
+      ids: idSourceFor(me.id as UserId, commandId),
       actor: { kind: "person", userId: me.id as UserId },
     })
     const job = ran?.ok ? (ran.value.next.get(current.job.id) as Job | undefined) : undefined

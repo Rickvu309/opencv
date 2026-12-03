@@ -17,6 +17,7 @@ let n = 0
 const ctx = (): CommandContext => ({
   clock,
   ids: idSourceFor(
+    userId,
     `6f7a8b9c-0d1e-4f2a-8b3c-4d5e6f7a8b${String(n++).padStart(2, "0")}` as CommandId,
   ),
   actor: { kind: "person", userId },

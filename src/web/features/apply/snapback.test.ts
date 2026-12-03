@@ -147,7 +147,7 @@ class Server {
   move(jobId: string, entry: StageEntry, actor: Actor, commandId: string): Ack | null {
     const job = this.jobs.get(jobId)
     if (!job) return null
-    const ctx = { clock, ids: idSourceFor(commandId as CommandId), actor }
+    const ctx = { clock, ids: idSourceFor(actor.userId, commandId as CommandId), actor }
     const res = jobMove.run(new Map([[jobId, job]]), { jobId: jobId as never, entry }, ctx)
     if (!res.ok) return null
     const prev = this.version
