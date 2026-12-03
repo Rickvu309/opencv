@@ -529,6 +529,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
                           id === STAGE.maybe && !filtering ? (
                             <div data-add-job>
                               <AddJob
+                                personId={actor.userId}
                                 open={adding}
                                 onOpen={openAdd}
                                 onClose={closeAdd}

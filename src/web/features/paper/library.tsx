@@ -91,7 +91,7 @@ export function PaperLibrary({
     },
     duplicate: (id) => void commands.duplicate(id),
     askDelete: setDeleting,
-    download: (card) => void downloadPaper(card.id, card.title, "pdf"),
+    download: (card) => void downloadPaper(userId, card.id, card.title, "pdf"),
   }
 
   const searching = text.trim() !== ""

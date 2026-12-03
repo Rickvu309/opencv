@@ -197,7 +197,7 @@ function writeAt(node: Json, segments: readonly Segment[], value: Json | Absent)
   return obj
 }
 
-function isObject(value: Json | Absent | undefined): value is JsonObject {
+function isObject(value: Json | Absent): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }
 

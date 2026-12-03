@@ -3,7 +3,7 @@ import { useRef, useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
 import { SETTINGS } from "../../i18n/settings.ts"
 import { usePersonCache } from "../../lib/person-query.ts"
-import { apiFetch, forgetLogin, postJson } from "../../lib/session.ts"
+import { forgetLogin, personFetch, postJson } from "../../lib/session.ts"
 import { Button } from "../../ui/button.tsx"
 import { Input } from "../../ui/input.tsx"
 import { toast } from "../../ui/toast.tsx"
@@ -35,7 +35,7 @@ export function AccountSettings({ userId }: { userId: UserId }) {
             <EmailRow userId={userId} email={data.email} />
           </Group>
           <Group label={COPY.data}>
-            <ExportRow />
+            <ExportRow userId={userId} />
             <LogOutRow />
             <Row title={COPY.deleteAccount} hint={COPY.deleteHint}>
               <Button variant="outline" size="sm" onClick={() => setDeleting(true)}>
@@ -60,7 +60,7 @@ function Profile({ userId, account }: { userId: UserId; account: Account }) {
     setBusy(true)
     const form = new FormData()
     form.set("file", picked)
-    const res = await apiFetch("/api/account/photo", { method: "POST", body: form }).catch(
+    const res = await personFetch(userId, "/api/account/photo", { method: "POST", body: form }).catch(
       () => null,
     )
     setBusy(false)
@@ -248,12 +248,12 @@ function EmailRow({ userId, email }: { userId: UserId; email: string }) {
   )
 }
 
-function ExportRow() {
+function ExportRow({ userId }: { userId: UserId }) {
   const [busy, setBusy] = useState(false)
 
   async function download() {
     setBusy(true)
-    const res = await apiFetch("/api/account/export").catch(() => null)
+    const res = await personFetch(userId, "/api/account/export").catch(() => null)
     if (!res?.ok) {
       setBusy(false)
       return void toast(COPY.exportFailed)

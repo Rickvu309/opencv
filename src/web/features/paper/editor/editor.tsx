@@ -9,7 +9,7 @@ import type { PaperDocJson } from "../../../../domain/paper/json.ts"
 import type { PaperId } from "../../../../domain/paper/ids.ts"
 import { DEFAULT_DESIGN, Design, type PaperKind } from "../../../../domain/paper/templates.ts"
 import { type DataKey, usePersonCache } from "../../../lib/person-query.ts"
-import { apiFetch, postJson } from "../../../lib/session.ts"
+import { personFetch, postJson } from "../../../lib/session.ts"
 import { AskCoachPill } from "./ask-coach-pill.tsx"
 import { ChangePopover } from "./changes.tsx"
 import { EditorCoachPanel } from "./coach-panel.tsx"
@@ -59,7 +59,7 @@ function typingIds(editor: Editor | null): string[] {
   return ids
 }
 
-function transportFor(paperId: string, typing: () => string[]): Transport {
+function transportFor(personId: string, paperId: string, typing: () => string[]): Transport {
   const path = `/api/paper/${encodeURIComponent(paperId)}/steps`
   return {
     async post(batch) {
@@ -75,7 +75,7 @@ function transportFor(paperId: string, typing: () => string[]): Transport {
       return answer as AppendAnswer
     },
     async since(version) {
-      const res = await apiFetch(`${path}?since=${version}`)
+      const res = await personFetch(personId, `${path}?since=${version}`)
       if (!res.ok) throw new Error(`steps ${res.status}`)
       return (await res.json()) as StepsSince
     },
@@ -134,7 +134,7 @@ const SHEET_ONLY_EVENTS = [
 ] as const
 
 /** Builds the editor and its sync for one Paper, and tears both down on leave. */
-function usePaperEditor(current: EditablePaper, fit: FitStore) {
+function usePaperEditor(userId: UserId, current: EditablePaper, fit: FitStore) {
   const mount = useRef<HTMLDivElement>(null)
   // The editor owns the text once open, so a refetch after a rename never rebuilds it.
   // The route keys this component by Paper id, so another Paper mounts a fresh one.
@@ -181,7 +181,7 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
         },
         paperId: paper.id,
         clientId,
-        transport: transportFor(paper.id, () => typingIds(created)),
+        transport: transportFor(userId, paper.id, () => typingIds(created)),
         store,
         gate,
         doc: created.schema.nodeFromJSON(record?.doc ?? paper.doc),
@@ -226,7 +226,7 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
       setEditor(null)
       setSync(null)
     }
-  }, [opened, fit])
+  }, [userId, opened, fit])
 
   return { mount, editor, sync }
 }
@@ -241,6 +241,7 @@ const FIT_DEBOUNCE_MS = 1200
 function useServerFit(
   editor: Editor | null,
   sync: PaperSync | null,
+  userId: UserId,
   paperId: string,
   fit: FitStore,
 ) {
@@ -253,7 +254,7 @@ function useServerFit(
         timer = setTimeout(() => void ask(), FIT_DEBOUNCE_MS)
         return
       }
-      const res = await apiFetch(`/api/paper/${paperId}/fit`).catch(() => null)
+      const res = await personFetch(userId, `/api/paper/${paperId}/fit`).catch(() => null)
       if (stopped || !res?.ok) return
       const verdict = (await res.json()) as FitVerdict
       if (verdict.version === getVersion(editor.state) && sync.settled) fit.setServer(verdict)
@@ -270,7 +271,7 @@ function useServerFit(
       clearTimeout(timer)
       editor.off("transaction", onChange)
     }
-  }, [editor, sync, paperId, fit])
+  }, [editor, sync, userId, paperId, fit])
 }
 
 /** Waits up to about five seconds for this tab's steps to reach the server. */
@@ -311,8 +312,8 @@ function useSpellcheck(editor: Editor | null): [boolean, (on: boolean) => void] 
 /** W4.1 to W4.10 with the Coach panel closed (W4.3): header, toolbar and the sheet. */
 export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: UserId }) {
   const [fit] = useState(() => new FitStore())
-  const { mount, editor, sync } = usePaperEditor(paper, fit)
-  useServerFit(editor, sync, paper.id, fit)
+  const { mount, editor, sync } = usePaperEditor(userId, paper, fit)
+  useServerFit(editor, sync, userId, paper.id, fit)
   const design = useDesign(editor, paper)
   const [zoom, setZoom] = useZoom()
   const [spellcheck, setSpellcheck] = useSpellcheck(editor)
@@ -351,7 +352,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
     const go = async () => {
       if (!(await saved(sync)))
         toast("Couldn't save your latest changes, so the file leaves them out.")
-      await downloadPaper(paper.id, paper.title, file)
+      await downloadPaper(userId, paper.id, paper.title, file)
     }
     if (editor && hasPendingChanges(editor.state.doc)) {
       toast("Coach changes are still pending. The file leaves them out.", {

@@ -36,6 +36,7 @@ function setup(outcome: AddOutcome = { kind: "added" }) {
   const onOpenJob = vi.fn()
   render(
     <AddJob
+      personId="1f2e3d4c-5b6a-4987-8a6b-5c4d3e2f1a0b"
       open
       onOpen={() => {}}
       onClose={onClose}
