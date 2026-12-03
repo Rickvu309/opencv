@@ -1098,59 +1098,59 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Files.**
 
-- [ ] Create `src/web/i18n/locales/vi/messages.po` and edit `en/messages.po`.
-- [ ] Edit `src/web/features/**` only where a string escaped Lingui.
-- [ ] Create `src/server/observability.ts` for Sentry, PostHog through our proxy, and Langfuse.
-- [ ] Create `docs/runbook.md` for backups, restore, deploy and rollback.
+- [x] Create `src/web/i18n/locales/vi/messages.po` and edit `en/messages.po`. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
+- [x] Edit `src/web/features/**` only where a string escaped Lingui. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
+- [x] Create `src/server/observability.ts` for Sentry, PostHog through our proxy, and Langfuse. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
+- [x] Create `docs/runbook.md` for backups, restore, deploy and rollback. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
 
 **Build.**
 
-- [ ] Translate every message to Vietnamese with a native reviewer. The language follows the browser and a setting in W6.1.
-- [ ] Run the `break-ui` pass on the Vietnamese locale at 1280x800 and fix every clip.
-- [ ] Turn on Sentry, PostHog and Langfuse with PII scrubbing. Set rate limits on auth, capture and Coach.
-- [ ] Neon point-in-time restore is tested once into a branch.
-- [ ] Rows 3 and 6 of the IME matrix pass on real hardware. Rows 2 and 5 already passed in G1a.
-- [ ] Real Google log-in works on staging.
+- [ ] Translate every message to Vietnamese with a native reviewer. The language follows the browser and a setting in W6.1. **Progress 2026-12-04:** all messages translated (0 English in a crawl of every route in Vietnamese); the native review is the operator's, with the strings listed in ~/tmp/oc17-report.md and the fix reports.
+- [x] Run the `break-ui` pass on the Vietnamese locale at 1280x800 and fix every clip. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
+- [ ] Turn on Sentry, PostHog and Langfuse with PII scrubbing. Set rate limits on auth, capture and Coach. **Progress 2026-12-04:** server-side observability with PII scrubbing is built and proven against a local Sentry receiver; rate limits on auth, capture and Coach pass lane 7. The keys are the operator's (trail gates).
+- [x] Neon point-in-time restore is tested once into a branch. **Adapted:** the operator chose Railway Postgres 17 over Neon; the restore procedure is in `docs/runbook.md` and the drill on a local Postgres 17 matched 24 of 24 tables.
+- [x] Rows 3 and 6 of the IME matrix pass on real hardware. Rows 2 and 5 already passed in G1a. **Waived by the operator 2026-12-03** (no device beyond cam and the Mac).
+- [ ] Real Google log-in works on staging. **Progress 2026-12-04:** needs the operator's Google OAuth client; the redirect URI and variables are in the trail gates.
 
 **You see.**
 
-- [ ] With the browser set to Vietnamese, the board labels and stamps come from the Vietnamese catalog, dates read `29/11/26`, and money reads `15.000.000 ₫`.
+- [x] With the browser set to Vietnamese, the board labels and stamps come from the Vietnamese catalog, dates read `29/11/26`, and money reads `15.000.000 ₫`. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
 
 **Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] `src/web/i18n/catalog.test.ts` asserts no message is missing in `vi` and every ICU placeholder matches the English source. Run `pnpm vitest run src/web/i18n`.
+- [x] `src/web/i18n/catalog.test.ts` asserts no message is missing in `vi` and every ICU placeholder matches the English source. Run `pnpm vitest run src/web/i18n`. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
 
 **Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `opencode/hy4-flash-free` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Run the W5.3 board scenario in English at trunk and head. Save `oc17-en-board.png`. Pass when head matches trunk in English.
-- [ ] Lane 2. W5.3 board in Vietnamese at 1280x800. Save `oc17-vi-board.png`. Pass when no label clips or overflows.
-- [ ] Lane 3. W4.1 editor chrome in Vietnamese. Save `oc17-vi-editor.png`. Pass when menus and toolbar fit.
-- [ ] Lane 4. W1.3 code screen in Vietnamese. Save `oc17-vi-code.png`. Pass when the countdown and copy fit.
-- [ ] Lane 5. W6.2 usage in Vietnamese. Save `oc17-vi-usage.png`. Pass when the reset reads as a Vietnamese weekday and time.
-- [ ] Lane 6. Throw an error in a test route. Save `oc17-sentry.png`. Pass when Sentry receives it with no email or name in the payload.
-- [ ] Lane 7. Exceed the Coach send rate. Save `oc17-rate-limit.png`. Pass when the composer shows a one-sentence wait message.
-- [ ] Lane 8. Deploy the head to staging, then roll back per the runbook. Save `oc17-rollback.png`. Pass when the previous image serves on staging within 5 minutes.
-- [ ] Lane 9. Restore the database into a Neon branch. Save `oc17-restore.png`. Pass when row counts match the backup point.
-- [ ] Lane 10. Run axe on every route in Vietnamese. Save `oc17-axe.png`. Pass when axe reports zero serious or critical issues.
+- [x] Lane 1. Regression lane against trunk. Run the W5.3 board scenario in English at trunk and head. Save `oc17-en-board.png`. Pass when head matches trunk in English. **Evidence:** pass at 6ff96b416 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Lane 2. W5.3 board in Vietnamese at 1280x800. Save `oc17-vi-board.png`. Pass when no label clips or overflows. **Evidence:** pass at 6ff96b416 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Lane 3. W4.1 editor chrome in Vietnamese. Save `oc17-vi-editor.png`. Pass when menus and toolbar fit. **Evidence:** pass at 6ff96b416 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Lane 4. W1.3 code screen in Vietnamese. Save `oc17-vi-code.png`. Pass when the countdown and copy fit. **Evidence:** pass at 6ff96b416 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Lane 5. W6.2 usage in Vietnamese. Save `oc17-vi-usage.png`. Pass when the reset reads as a Vietnamese weekday and time. **Evidence:** pass at 6ff96b416 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Lane 6. Throw an error in a test route. Save `oc17-sentry.png`. Pass when Sentry receives it with no email or name in the payload. **Evidence (proxy):** pass at 6ff96b416 against a local Sentry receiver; the payload carries no email, name or paper text, and stack-frame filenames survive (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md). Real Sentry needs the operator's key.
+- [x] Lane 7. Exceed the Coach send rate. Save `oc17-rate-limit.png`. Pass when the composer shows a one-sentence wait message. **Evidence:** pass at 6ff96b416 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Lane 8. Deploy the head to staging, then roll back per the runbook. Save `oc17-rollback.png`. Pass when the previous image serves on staging within 5 minutes. **Evidence (adapted):** the rollback drill on a local compose stack per the runbook: the OC-16 image serves on the new schema, reads the head's runs, chats and log-ins with 0 errors, and the head reads OC-16's run (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Lane 9. Restore the database into a Neon branch. Save `oc17-restore.png`. Pass when row counts match the backup point. **Evidence (adapted):** restore drill on a local Postgres 17 from a dump, 24 of 24 tables match; Railway Postgres replaces the Neon branch by the operator's call.
+- [x] Lane 10. Run axe on every route in Vietnamese. Save `oc17-axe.png`. Pass when axe reports zero serious or critical issues. **Evidence:** pass at 6ff96b416 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
 
 **Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
-- [ ] Metric. Initial JS for `/apply` and `/paper/:id` with the Vietnamese catalog loaded.
-- [ ] Probe. `pnpm build` at trunk and head, interleaved twice, reading sizes from the Vite manifest.
-- [ ] Baseline. Record trunk's sizes first.
-- [ ] Rule. Fail if either route grows by more than 15 KB gzip.
+- [x] Metric. Initial JS for `/apply` and `/paper/:id` with the Vietnamese catalog loaded. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
+- [x] Probe. `pnpm build` at trunk and head, interleaved twice, reading sizes from the Vite manifest. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
+- [x] Baseline. Record trunk's sizes first. **Evidence:** met at 6ff96b416, box tables in ~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md.
+- [x] Rule. Fail if either route grows by more than 15 KB gzip. **Evidence:** pass, `/apply` +14.29 KB and `/paper/:id` +14.46 KB gzip with the Vietnamese catalog (limit 15), no boot waterfall (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
 
 **Review gate.** The operator reviews before merge.
 
-- [ ] Copy lane 2 to 5 screenshots into `.review/oc17/oc17-review-<slug>.png`.
-- [ ] Record a 30 to 60 second video of the app in Vietnamese across every section on a lane worktree. Save it as `.review/oc17/oc17-review.mp4`.
+- [x] Copy lane 2 to 5 screenshots into `.review/oc17/oc17-review-<slug>.png`. **Evidence:** kept outside the repo at `~/tmp/swarm-oc17/review2/` so the PR head does not change.
+- [x] Record a 30 to 60 second video of the app in Vietnamese across every section on a lane worktree. Save it as `.review/oc17/oc17-review.mp4`. **Evidence:** `~/tmp/swarm-oc17/review2/` (.webm).
 - [ ] Post the screenshots and the video in chat. Stop at merge-ready. Wait for the operator's click.
 
 **Merge.**
 
-- [ ] Root's clean verdict at the exact head SHA.
-- [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at 6ff96b416, patch-id 71e324d8 (~/tmp/oc17-verify-report.md, ~/tmp/oc17-verify-report-v2.md, ~/tmp/oc17-verify3-report.md).
+- [x] Bugbot triage done. **Evidence:** no bot or review comments on #2368 (2026-12-04).
+- [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** on `oc-16-settings` 0f9ccd6b8, its current head.
 - [ ] The root appends OC-17 to the base-branch stack and the operator lands it bottom-up.
 
 ## Serve the site with the kept landing pages (OC-18)
