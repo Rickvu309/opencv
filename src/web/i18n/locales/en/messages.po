@@ -1414,6 +1414,10 @@ msgstr "Stopped"
 msgid "Right"
 msgstr "Right"
 
+#: src/web/i18n/coach.ts
+msgid "You're sending quickly, so wait a few seconds before you send again."
+msgstr "You're sending quickly, so wait a few seconds before you send again."
+
 #: src/web/i18n/apply.ts
 msgid "Quiet for"
 msgstr "Quiet for"
@@ -1948,10 +1952,6 @@ msgstr "More for {0}"
 #: src/web/features/paper/editor/align.tsx
 msgid "Right align"
 msgstr "Right align"
-
-#: src/web/i18n/coach.ts
-msgid "You're sending quickly. Wait a few seconds, then send again."
-msgstr "You're sending quickly. Wait a few seconds, then send again."
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Center"
