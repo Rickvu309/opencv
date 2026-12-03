@@ -91,7 +91,7 @@ function listItems(list: PaperDocJson, budget: Budget): string {
   for (const [i, item] of items.entries()) {
     if (budget.left <= 0) break
     const checked = style === "check" ? ` data-checked="${item.attrs?.checked === true}"` : ""
-    const fill = budget.print ? `<span class="p-fill">${"\u00a0".repeat(12)}</span>` : ""
+    const fill = budget.print ? `<span class="p-fill">${" ".repeat(12)}</span>` : ""
     out += `<div class="p-item" data-indent="${indentOf(item)}"${checked}><span class="p-marker">${markers[i]}${fill}</span><div>${children(item, budget)}</div></div>`
   }
   return out
