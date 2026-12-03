@@ -243,6 +243,45 @@ describe("a Coach run", () => {
       expect(run?.costMicros).toBe(2_000 + 59_040)
     })
 
+    it("ends at the Weekly limit without calling when the room can't pay for one turn", async () => {
+      // 93% spent and a reply streaming in another tab leave 35,000 µ$, under a turn's 51,200.
+      const userId = person()
+      await database.db.insert(usageLedger).values({
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "coach",
+        model: "fake",
+        inputTokens: 0,
+        outputTokens: 0,
+        costMicros: 465_000,
+      })
+      await database.db.insert(userClock).values({
+        userId,
+        limitHolds: { streaming: { micros: 150_000, until: "2999-01-01T00:00:00.000Z" } },
+      })
+      const { deps: d, asked } = sentenceModel("max_tokens")
+      const res = await send(d, userId, "Write me a long plan.")
+      if (res.kind !== "started") throw new Error(res.kind)
+      expect(await until(res.runId, isFinished)).toBe("limit_reached")
+      expect(asked).toEqual([])
+      expect((await view(res.runId)).end).toMatchObject({ kind: "done", reason: "limit" })
+    })
+
+    it("asks only for the tokens one ceiling pays for, and ends at the cap when it uses them", async () => {
+      const userId = person()
+      const { deps: d, asked } = sentenceModel("max_tokens")
+      const res = await send(d, userId, "Write me a long plan.")
+      if (res.kind !== "started") throw new Error(res.kind)
+      expect(await until(res.runId, isFinished)).toBe("limit_reached")
+      // 150,000 µ$ less 40,960 for the prompt pays for 10,904 tokens, not the 16,000 asked.
+      expect(asked).toEqual([10_904])
+      const shown = await view(res.runId)
+      expect(shown.text).toBe("Here is the first part. ")
+      expect(shown.end).toMatchObject({ kind: "done", reason: "limit" })
+      const [run] = await database.db.select().from(coachRuns).where(eq(coachRuns.id, res.runId))
+      expect(run?.costMicros).toBeLessThanOrEqual(150_000)
+    })
+
     it("makes the hold the run's ceiling when the reply fits", async () => {
       const userId = await nearLimit()
       const { deps: d } = sentenceModel("end_turn")

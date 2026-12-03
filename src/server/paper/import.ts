@@ -264,7 +264,7 @@ export type ImportResult =
       readonly paperId: string
       readonly unplaced: readonly UnplacedLine[]
     }
-  | { readonly kind: "limit_reached"; readonly resetsAt: string }
+  | { readonly kind: "limit_reached"; readonly resetsAt: string; readonly reached: boolean }
   | { readonly kind: "unreadable" | "no_text" | "too_long" | "failed" }
 
 export type ImportFile = {
@@ -333,7 +333,10 @@ export async function importCv(
     },
     (stored) => StoredOutput.safeParse(stored).data ?? null,
   )
-  if (call.kind === "limit_reached") return { kind: "limit_reached", resetsAt: call.resetsAt }
+  if (call.kind === "limit_reached") {
+    return { kind: "limit_reached", resetsAt: call.resetsAt, reached: call.reached }
+  }
+  if (call.kind === "too_large") return { kind: "too_long" }
   const output = ImportOutput.safeParse(call.value.output)
   if (!output.success) return { kind: "failed" }
   const { doc, unplaced } = guardImport(output.data, lines)

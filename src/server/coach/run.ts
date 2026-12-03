@@ -551,7 +551,7 @@ async function modelPhase(
     clearInterval(flusher)
     clearInterval(ticker)
   }
-  if (call.kind === "limit_reached") {
+  if (call.kind === "limit_reached" || call.kind === "too_large") {
     // A turn its cut hold stopped keeps its streamed text and records what it spent.
     await recordCost(deps.db, run, turn)
     return { kind: "limit" }
@@ -567,6 +567,14 @@ async function modelPhase(
   if (reply.usage) run = await recordCost(deps.db, run, turn)
   if (!reply.ok) {
     if (reply.reason === "aborted") return { kind: "stopped" }
+    // The hold let this turn write fewer tokens than asked, and it used them all: the run's cap.
+    if (
+      reply.reason === "max_tokens" &&
+      call.kind === "called" &&
+      call.grant.maxTokens < MAX_TOKENS
+    ) {
+      return { kind: "limit" }
+    }
     return { kind: "failed" }
   }
   const next = await save(deps.db, run, {

@@ -45,7 +45,7 @@ export type Capture =
       }
     }
   /** Reading the post needs the model, and the person is at their Weekly limit. */
-  | { readonly status: "limit_reached"; readonly resetsAt: Instant }
+  | { readonly status: "limit_reached"; readonly resetsAt: Instant; readonly reached: boolean }
   /** The page cannot be read from the server, so "Paste the job text" opens. */
   | { readonly status: "needs_text"; readonly link: string | null; readonly reason: NeedsText }
   | {
@@ -143,7 +143,11 @@ async function fromText(
     },
     (stored) => StoredFields.safeParse(stored).data ?? null,
   )
-  if (call.kind === "limit_reached") return { status: "limit_reached", resetsAt: call.resetsAt }
+  if (call.kind === "limit_reached") {
+    return { status: "limit_reached", resetsAt: call.resetsAt, reached: call.reached }
+  }
+  // A post too long for one per-run ceiling fills nothing, like one the model can't read.
+  if (call.kind === "too_large") return { status: "filled", link, source: "model", fields: NONE }
   return { status: "filled", link, source: "model", fields: call.value }
 }
 
@@ -182,11 +186,15 @@ export function captureRoutes(deps: ApiDeps & { readonly model: ModelClient }): 
       }
       const resetsAt = limited(userId, Date.now())
       if (resetsAt) {
-        return c.json({ code: "limit_reached", resetsAt: new Date(resetsAt).toISOString() }, 429)
+        // Too many captures in a short time, not the Weekly limit.
+        return c.json({ code: "rate_limited", retryAt: new Date(resetsAt).toISOString() }, 429)
       }
       const captured = await captureJob(deps, userId, body.data)
       if (captured.status === "limit_reached") {
-        return c.json({ code: "limit_reached", resetsAt: captured.resetsAt }, 429)
+        return c.json(
+          { code: "limit_reached", resetsAt: captured.resetsAt, reached: captured.reached },
+          429,
+        )
       }
       return c.json(captured)
     },

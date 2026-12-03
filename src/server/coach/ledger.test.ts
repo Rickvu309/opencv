@@ -214,6 +214,17 @@ async function holdsOf(userId: UserId) {
   return clock?.holds ?? {}
 }
 
+/**
+ * What a model that spends its whole grant bills: the prompt allowance and every input byte at the
+ * cache-write price, plus every output token it was allowed.
+ */
+const greedyUsage = (input: string, maxTokens: number): ModelUsage => ({
+  inputTokens: 0,
+  outputTokens: maxTokens,
+  cacheReadTokens: 0,
+  cacheWriteTokens: new TextEncoder().encode(input).length + 16 * 1024,
+})
+
 /** Spends `usage`, writing no more output tokens than the call allows. */
 const within = (usage: ModelUsage, maxTokens: number): ModelUsage => ({
   ...usage,
@@ -351,6 +362,73 @@ describe("the Weekly limit holds when many calls start at once", () => {
       expect(result.calls).toBe(1)
     }, 60_000)
   })
+
+  describe.each([30, 100])(
+    "%i parallel calls at 99% by a model that spends its whole grant",
+    (n) => {
+      const greedy = (name: string) => {
+        const counted = countingModel((call) => ({
+          ok: false,
+          model: name,
+          reason: "max_tokens",
+          usage: greedyUsage(call.document, call.maxTokens),
+        }))
+        const model: ModelClient = {
+          ...counted.model,
+          async structured(call) {
+            await sleep(5)
+            return counted.model.structured(call)
+          },
+        }
+        return { model, calls: counted.calls }
+      }
+
+      it("coach: turns stay within the limit plus one per-run ceiling", async () => {
+        let calls = 0
+        const turn = (userId: UserId) =>
+          meteredCall(
+            database.db,
+            {
+              id: crypto.randomUUID(),
+              userId,
+              purpose: "coach",
+              now: systemClock().now,
+              cost: COACH_COST,
+            },
+            async (grant) => {
+              calls++
+              await sleep(5)
+              const usage = greedyUsage("", grant.maxTokens)
+              return { model: "claude-sonnet-5-5", usage, value: null, stoppedAtMaxTokens: true }
+            },
+            () => null,
+          )
+        await race(n, turn, () => calls)
+      }, 60_000)
+
+      it("capture: captures stay within the limit plus one per-run ceiling", async () => {
+        const { model, calls } = greedy("claude-haiku-5-5")
+        await race(
+          n,
+          (userId) =>
+            captureJob({ db: database.db, model }, userId, {
+              captureId: crypto.randomUUID(),
+              text: POST,
+            }),
+          () => calls.length,
+        )
+      }, 60_000)
+
+      it("import: imports stay within the limit plus one per-run ceiling", async () => {
+        const { model, calls } = greedy("claude-sonnet-5-5")
+        await race(
+          n,
+          (userId) => importCv({ db: database.db, model }, userId, oldCv()),
+          () => calls.length,
+        )
+      }, 60_000)
+    },
+  )
 
   it("a call that fails or spends nothing gives its hold back", async () => {
     const userId = newPerson()
@@ -498,7 +576,68 @@ describe("a call started with a small hold stops at that hold", () => {
     expect(minHoldMicros("capture", "claude-haiku-5-5")).toBe(2_176)
     expect(minHoldMicros("import", "claude-sonnet-5-5")).toBe(80_960)
     expect(minHoldMicros("coach", "claude-sonnet-5-5")).toBe(51_200)
-    expect(minHoldMicros("coach", "claude-opus-5-5")).toBe(102_400)
+    // Opus 5.5 is sized at the dearer Opus 4.8 a server-side fallback may answer with.
+    expect(minHoldMicros("coach", "claude-opus-5-5")).toBe(128_000)
+  })
+
+  it("a turn a dearer fallback model answers costs no more than its hold", async () => {
+    const userId = await nearlyFull(140_000)
+    const turn = await meteredCall(
+      database.db,
+      {
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "coach",
+        now: systemClock().now,
+        cost: { model: "claude-opus-5-5", input: "", maxTokens: 16_000 },
+      },
+      async (grant) => ({
+        model: "claude-opus-4-8",
+        usage: greedyUsage("", grant.maxTokens),
+        value: null,
+        stoppedAtMaxTokens: true,
+      }),
+      () => null,
+    )
+    expect(turn.kind).toBe("limit_reached")
+    expect((await spent(userId)) - LIMIT * 0.99).toBeLessThanOrEqual(140_000)
+  })
+
+  it("a call with room to spare still asks only for what one per-run ceiling pays for", async () => {
+    const asked: number[] = []
+    await meteredCall(
+      database.db,
+      {
+        id: crypto.randomUUID(),
+        userId: newPerson(),
+        purpose: "coach",
+        now: systemClock().now,
+        cost: COACH_COST,
+      },
+      async (grant) => {
+        asked.push(grant.maxTokens)
+        return { model: "claude-sonnet-5-5", usage: USAGE, value: null }
+      },
+      () => null,
+    )
+    // 150,000 µ$ less 40,960 for the prompt pays for 10,904 of the 16,000 tokens asked.
+    expect(asked).toEqual([10_904])
+  })
+
+  it("an import too long for one per-run ceiling is too long, not the Weekly limit", async () => {
+    const turn = await meteredCall(
+      database.db,
+      {
+        id: crypto.randomUUID(),
+        userId: newPerson(),
+        purpose: "import",
+        now: systemClock().now,
+        cost: { model: "claude-sonnet-5-5", input: "x".repeat(60_000), maxTokens: 16_000 },
+      },
+      async () => ({ model: "claude-sonnet-5-5", usage: USAGE, value: null }),
+      () => null,
+    )
+    expect(turn.kind).toBe("too_large")
   })
 
   /** At 99%, the room is 155,000 less the hold left by a killed call. */
@@ -647,7 +786,11 @@ describe("a time-zone change takes effect at the next week boundary", () => {
 
     const late = await usageFor(database.db, userId, sundayNight)
     expect(late).toMatchObject({ usedMicros: LIMIT, reached: true, resetsAt: mondayHcm })
-    expect(await call(userId, sundayNight)).toEqual({ kind: "limit_reached", resetsAt: mondayHcm })
+    expect(await call(userId, sundayNight)).toEqual({
+      kind: "limit_reached",
+      resetsAt: mondayHcm,
+      reached: true,
+    })
 
     // At the old boundary the new zone takes over, up to the first Monday 07:00 in Kiritimati at
     // least seven days later.
@@ -666,7 +809,11 @@ describe("a time-zone change takes effect at the next week boundary", () => {
     const userId = await person()
     await spend(userId, LIMIT, new Date(wednesday))
     expect((await moveTo(userId, kiritimati, sundayNight)).ok).toBe(true)
-    expect(await call(userId, sundayNight)).toEqual({ kind: "limit_reached", resetsAt: mondayHcm })
+    expect(await call(userId, sundayNight)).toEqual({
+      kind: "limit_reached",
+      resetsAt: mondayHcm,
+      reached: true,
+    })
   })
 
   it("gives no second fresh limit fifteen hours later when a person moves west", async () => {
@@ -688,6 +835,7 @@ describe("a time-zone change takes effect at the next week boundary", () => {
     expect(await call(userId, laMonday)).toEqual({
       kind: "limit_reached",
       resetsAt: "2026-12-14T15:00:00.000Z",
+      reached: true,
     })
   })
 })
