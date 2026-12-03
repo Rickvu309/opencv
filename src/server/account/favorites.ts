@@ -30,8 +30,8 @@ export const favoriteRepository: Repository<Favorite> = {
       .where(and(eq(favorites.userId, tx.userId), inArray(favorites.targetId, [...ids])))
     return new Map(rows.map((r) => [r.targetId, toRow(r)]))
   },
-  async save(tx, _before, next) {
-    for (const row of next.values()) {
+  writes(tx, _before, next) {
+    return [...next.values()].map((row) => {
       const values = {
         kind: row.kind,
         title: row.title,
@@ -40,14 +40,14 @@ export const favoriteRepository: Repository<Favorite> = {
         updatedAt: sql`now()`,
       }
       // A retired favorite is not in the command's live slice, so turning it back on upserts it.
-      await tx.db
+      return tx.db
         .insert(favorites)
         .values({ userId: tx.userId, targetId: row.id, version: 1, ...values })
         .onConflictDoUpdate({
           target: [favorites.userId, favorites.targetId],
           set: { ...values, version: sql`${favorites.version} + 1` },
         })
-    }
+    })
   },
 }
 
