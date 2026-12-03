@@ -59,7 +59,7 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `48873812` | CI green on OC-05 1cd83d00 (patch-id unchanged). Full swarm queued |
 | OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `e52fff7c` | CI green on OC-10 48873812. Full swarm queued |
 | OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `309d27d1` | stamps fixed, rebased onto OC-10 48873812 by the root (lint, typecheck, format, 234 tests pass). Full swarm queued |
-| OC-11 | `oc-11-editor` | `oc-10-papers` | building | owner running |
+| OC-11 [#2359](https://github.com/Rickvu309/opencv/pull/2359) | `oc-11-editor` | `oc-10-papers` | `e89d0f59` | CI green, scripts A to D pass. Keystroke probe fails, perf fix owner running |
 | OC-07 | `oc-07-move` | `oc-06-board` | building | owner running |
 
 ## Decision log
@@ -190,3 +190,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-03T10:00:00Z | restack | OC-05 1cd83d00e, OC-10 488738127, OC-18 e52fff7c2 on OC-04 5a909af17, all clean rebases, CI green first run. OC-05 and OC-10 patch-ids unchanged, OC-18 changed only in context lines | OC-04's fix round | ~/tmp/restack2-report.md | done |
 | 2026-12-03T10:00:00Z | restack | the root rebased OC-06 onto OC-10 488738127: clean, patch-id 8a70d430 to 0c6eee47 from context, lint, typecheck, format and 234 tests pass locally, migrations 0000 to 0005 in order, pushed 309d27d1c with lease on bedce16ef | one small rebase, no conflicts | git log origin/oc-06-board | done |
 | 2026-12-03T10:00:00Z | spawn | started the OC-05 full swarm at 1cd83d00e | lowest unverified PR | delegate_task, ~/tmp/oc05-verify-report.md | running |
+| 2026-12-03T10:30:00Z | pr | OC-11 open as #2359 at e89d0f593 on `oc-10-papers` 488738127, CI 8/8. Vietnamese scripts A to D pass for both input styles. `steps.ts` (OC-10's file) now checks NFC on each batch's result, per spike rule 6, because Unikey's composed words failed per step. Fonts without a Vietnamese subset are swapped (Playpen Sans, Noto Sans, Patrick Hand) | owner finished | ~/tmp/oc11-report.md | open |
+| 2026-12-03T10:30:00Z | perf | OC-11's keystroke probe fails on cam: editor p95 27.6 and 41.6 ms, bare 11.9 and 17.1 ms. Cam's bare floor alone breaks the 16 ms clause (about 3x the Mac's), so that clause cannot be judged here. The 15 to 25 ms gap to bare is still real editor work. A perf fix owner first interleaves bare, the spike sheet and the editor on cam, then profiles a keystroke and moves non-ProseMirror work off the input frame | Explain the Number: separate machine cost from editor cost before fixing. The decision rule is written in its brief | delegate_task, ~/tmp/oc11-perf-report.md | running |
