@@ -53,6 +53,19 @@ const caches = new WeakMap<QueryClient, BoardCache>()
 const cacheOf = (client: QueryClient) => caches.get(client) ?? null
 const keepCache = (client: QueryClient, cache: BoardCache) => caches.set(client, cache)
 
+/** The person's last receipt from this board, which `Z` undoes, and what to say each way. */
+type LastReceipt = {
+  readonly receiptId: ReceiptId
+  readonly undone: string
+  readonly redone: string
+}
+const lastReceipts = new WeakMap<QueryClient, LastReceipt>()
+const receiptOf = (receiptId: ReceiptId, what: "Move" | "Delete"): LastReceipt => ({
+  receiptId,
+  undone: `${what} undone.`,
+  redone: `${what} redone.`,
+})
+
 const zoneOf = (board: Board | null | undefined) =>
   (board?.zone as Zone | undefined) ?? DEFAULT_ZONE
 
@@ -201,6 +214,7 @@ function storeColumns(stages: readonly StageId[]) {
 export function ApplyBoard() {
   const { me } = appRoute.useRouteContext()
   const actor = useMemo<Actor>(() => ({ kind: "person", userId: me.id as UserId }), [me.id])
+  const client = useQueryClient()
   const board = useBoard(actor)
   const send = useBoardCommands(actor)
   usePulse()
@@ -232,10 +246,20 @@ export function ApplyBoard() {
 
   const land = (jobId: string) => setLanding((l) => ({ jobId, n: (l?.n ?? 0) + 1 }))
 
-  const undo = async (receiptId: ReceiptId) => {
+  const remember = (receiptId: ReceiptId, what: "Move" | "Delete") =>
+    lastReceipts.set(client, receiptOf(receiptId, what))
+
+  /** The toast's Undo and `Z` both send the generic receipt undo. */
+  const undo = async ({ receiptId, undone, redone }: LastReceipt) => {
     const res = await send({ kind: "undo", commandId: newCommandId(), receiptId })
-    if (res.ok) announce("Move undone.")
-    else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
+    if (res.ok) {
+      lastReceipts.set(client, {
+        receiptId: res.response.receiptId,
+        undone: redone,
+        redone: undone,
+      })
+      announce(undone)
+    } else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
       toast("This job changed since. Undo skipped.")
     else toast("Couldn't undo. Try again.")
   }
@@ -252,17 +276,23 @@ export function ApplyBoard() {
         action: {
           label: "Undo",
           onClick: () =>
-            void done.then((res) => (res.ok ? undo(res.response.receiptId) : undefined)),
+            void done.then((res) =>
+              res.ok ? undo(receiptOf(res.response.receiptId, "Move")) : undefined,
+            ),
         },
       })
     }
     const res = await done
+    if (res.ok) remember(res.response.receiptId, "Move")
     if (res.ok || res.error.message === "unauthenticated") return
+    const retry = { action: { label: "Retry", onClick: () => void run(card, entry) } }
+    if (card.stage === entry.to) {
+      toast(`Couldn't add the close reason to ${card.role}.`, retry)
+      return
+    }
     land(card.id)
     announce(`${card.role} couldn't move. It's back in ${STAGE_LABELS[card.stage]}.`)
-    toast(`Couldn't move ${card.role}.`, {
-      action: { label: "Retry", onClick: () => void run(card, entry) },
-    })
+    toast(`Couldn't move ${card.role}.`, retry)
   }
 
   const actions: BoardActions = {
@@ -291,7 +321,9 @@ export function ApplyBoard() {
     },
   }
 
-  const confirmApplied = (card: BoardCard, application: Application) => {
+  const confirmApplied = (draftCard: BoardCard, application: Application) => {
+    // The dialog shows the draft, already in Applied. The move runs from the stage it left.
+    const card = board.data?.cards.find((c) => c.id === draftCard.id) ?? draftCard
     setDraft(null)
     void run(card, { to: STAGE.applied, application })
     refocus(card.id, STAGE.applied)
@@ -299,8 +331,10 @@ export function ApplyBoard() {
 
   const confirmDelete = async (card: BoardCard) => {
     const res = await send({ kind: "delete", commandId: newCommandId(), jobId: card.id })
-    if (res.ok) announce(`${card.role} deleted.`)
-    else toast(`Couldn't delete ${card.role}.`)
+    if (res.ok) {
+      remember(res.response.receiptId, "Delete")
+      announce(`${card.role} deleted.`)
+    } else toast(`Couldn't delete ${card.role}.`)
   }
 
   // A card dropped on a folded stage opens it, so the person sees where it landed.
@@ -317,6 +351,15 @@ export function ApplyBoard() {
     if (!(focused instanceof HTMLElement) || !focused.dataset.jobId) return
     event.preventDefault()
     focused.dispatchEvent(new Event(OPEN_MOVE_TO))
+  })
+
+  // `Z` undoes the person's last receipt, as the toast's Undo does. Text fields keep their `z`.
+  useHotkeys("z", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    const last = lastReceipts.get(client)
+    if (!last) return
+    event.preventDefault()
+    void undo(last)
   })
 
   const draftCard = draft ? (cards.find((c) => c.id === draft.jobId) ?? null) : null
