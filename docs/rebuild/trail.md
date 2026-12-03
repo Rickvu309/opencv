@@ -46,18 +46,20 @@ The operator's "stop all" of 2026-11-30 ended the last root thread. This thread 
 
 ## Stack
 
-The operator lands bottom-up. Nothing here is merged by the root or an owner.
+The operator lands bottom-up. Nothing here is merged by the root or an owner. OC-06 and OC-18 are siblings on OC-10, and OC-11 is a third child of OC-10.
 
 | PR | Branch | Base | Head | Verdict |
 |---|---|---|---|---|
 | docs | `docs/rebuild-plan` | `main` | see the PR | docs only, no verdict needed |
-| OC-01 [#2351](https://github.com/Rickvu309/opencv/pull/2351) | `oc-01-scaffold` | `main` | `cc021698` | **clean** at cc021698e (lanes 1-7, 9, 10, perf, unit). Lane 8 on Railway Postgres. 9 follow-ups, F1 folded into the OC-03 fix |
-| OC-02 [#2353](https://github.com/Rickvu309/opencv/pull/2353) | `oc-02-design-kit` | `oc-01-scaffold` | `e627dba2` | **clean** at e627dba28 (patch-id 4fa952d5). Lane 8 and board diffs wait on the Brilliant export. Review gate: posted in chat |
-| OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-02-design-kit` | `33eb9109` | fix head: C1, C2, S2, F1 fixed, CI 8/8, 157 tests. Perf gap +27 ms at 10 connections (limit 15), +4.4 at 1. Full re-verify and perf premise test running |
-| OC-04 [#2354](https://github.com/Rickvu309/opencv/pull/2354) | `oc-04-auth` | `oc-03-commands` | `91fcd4e5` | CI green, owner done. Rebase onto the OC-03 fix, then verification |
-| OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `dc3efb77` | CI green at 185fdafc, root fix dc3efb77 (Search hidden). Verification next |
-| OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `a2758159` | CI green 8/8, owner done. Verification next |
-| OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` (moving from `oc-05-shell`) | `81bd003d` | CI green 8/8, owner done. Verification after the restack |
+| OC-01 [#2351](https://github.com/Rickvu309/opencv/pull/2351) | `oc-01-scaffold` | `main` | `cc021698` | **clean** at cc021698e |
+| OC-02 [#2353](https://github.com/Rickvu309/opencv/pull/2353) | `oc-02-design-kit` | `oc-01-scaffold` | `6636ef34` | clean at e627dba2, review approved. Export-script fix folded in, patch changed: single verifier for lane 8 and the board diffs |
+| OC-03 [#2352](https://github.com/Rickvu309/opencv/pull/2352) | `oc-03-commands` | `oc-02-design-kit` | `c58014d5` | fix at 33eb9109 (patch-id unchanged by the restack). Perf fails the rule as written; full re-verify and premise test running |
+| OC-04 [#2354](https://github.com/Rickvu309/opencv/pull/2354) | `oc-04-auth` | `oc-03-commands` | `7cbb10d4` | full swarm running |
+| OC-05 [#2355](https://github.com/Rickvu309/opencv/pull/2355) | `oc-05-shell` | `oc-04-auth` | `282971a1` | CI green (one auth e2e flake, rerun passed). Full swarm queued |
+| OC-10 [#2356](https://github.com/Rickvu309/opencv/pull/2356) | `oc-10-papers` | `oc-05-shell` | `f8753f54` | CI green. Full swarm queued |
+| OC-18 [#2357](https://github.com/Rickvu309/opencv/pull/2357) | `oc-18-site` | `oc-10-papers` | `0927e829` | CI green. Full swarm queued |
+| OC-06 [#2358](https://github.com/Rickvu309/opencv/pull/2358) | `oc-06-board` | `oc-10-papers` | `dd385ae8` | CI green. Full swarm queued |
+| OC-11 | `oc-11-editor` | `oc-10-papers` | building | owner running |
 
 ## Decision log
 
@@ -166,3 +168,8 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner.
 | 2026-12-03T06:00:00Z | pr | OC-18 open as #2357 at 81bd003d7, CI 8/8. Terms and Privacy written by the owner, citing Law 91/2025/QH15, which replaced Decree 13/2023 on 2026-01-01 (checked against several legal sources). No story shown | owner finished | ~/tmp/oc18-report.md | open |
 | 2026-12-03T06:00:00Z | followups | `hi@opencv.me` is the contact on Terms and Privacy, as in archive/v1 (5 uses). Whether that mailbox receives mail is the operator's to check, non-blocking. The waitlist link `/settings/billing?waitlist=1` opens W6.7 once OC-16 builds it | not blocking OC-18 | oc18 report | recorded |
 | 2026-12-03T06:00:00Z | spawn | one restack agent: fold the export-script fix 66d7d6925 into OC-02, rebase OC-03, 04, 05 and 10 in order, move OC-18 onto OC-10, record patch-ids before and after | one pass so in-flight owners see one base move, not five | delegate_task, ~/tmp/restack-report.md | running |
+| 2026-12-03T06:40:00Z | pr | OC-06 open as #2358 at dd385ae8e on `oc-10-papers` f8753f545, CI 8/8. `job.move` lands here because the quiet sweep needs it, plus a dev-only `/api/dev/jobs` seed route | owner finished | ~/tmp/oc06-report.md | open |
+| 2026-12-03T06:40:00Z | restack | heads now 02 6636ef346, 03 c58014d52, 04 7cbb10d44, 05 282971a1b, 10 f8753f545, 18 0927e8295, all CI green. OC-03's patch-id is unchanged, so its results carry. 02, 04, 05, 10 and 18 changed. OC-18 now targets `oc-10-papers` | one restack pass | ~/tmp/restack-report.md | done |
+| 2026-12-03T06:40:00Z | stack | OC-06, OC-18 and OC-11 are siblings on OC-10, not one chain | OC-18 needs only OC-04 and OC-11 needs only OC-10, so a chain would make each wait on unrelated work | plan dependency graph | decided |
+| 2026-12-03T06:40:00Z | flake | OC-05's first CI run after the restack failed an auth e2e test the rebase did not touch, and a rerun passed. The OC-04 and OC-05 verifiers chase it | a flaky log-in test can hide a real race | restack report | open |
+| 2026-12-03T06:40:00Z | spawn | started the OC-11 owner (`oc-11-editor` from `oc-10-papers`) and the OC-04 full swarm at 7cbb10d44 | slots freed by OC-06 and the restack | delegate_task, ~/tmp/oc11-report.md, ~/tmp/oc04-verify-report.md | running |
