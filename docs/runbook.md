@@ -97,6 +97,7 @@ Adapted from the plan's "Neon point-in-time restore": the database is Railway Po
 
 ## Drill log
 
-| Date       | Where                                                                 | Result                                                                                                                                              |
-| ---------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Local Postgres 17 containers, adapted: no Railway project was touched | 6.1 MB custom dump restored into a fresh container; all 24 tables matched (papers 4200, jobs 3000, job_steps 12000, receipts 7200, user_clock 1200) |
+| Date       | Where                                                                  | Result                                                                                                                                                                |
+| ---------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Local Postgres 17 containers, adapted: no Railway project was touched  | 6.1 MB custom dump restored into a fresh container; all 24 tables matched (papers 4200, jobs 3000, job_steps 12000, receipts 7200, user_clock 1200)                   |
+| 2026-12-04 | Rollback, local compose stack, adapted: no Railway project was touched | The OC-16 image on the database OC-17 migrated (14 migrations): `/health` in 3.3 s, log-in code send, verify and `/api/me` all 200; roll forward in 3.9 s, log-in 200 |
