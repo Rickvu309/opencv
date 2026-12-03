@@ -21,7 +21,7 @@ export async function downloadPaper(
     link.download = name
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 60_000)
-    toast(`${name} downloaded`)
+    toast(t`${name} downloaded`)
   } catch {
     toast(t`Couldn't download ${name}. Try again.`)
   }

@@ -272,6 +272,10 @@ export const JOB_PAGE = {
   interviewEnd: t`Ends`,
   interviewPlace: t`Place`,
   interviewWith: t`With`,
+  /** The interview band's title: the round, or just "Interview" for the first. */
+  roundName: (round: number) => (round > 1 ? t`Round ${round}` : t`Interview`),
+  /** Who the interview is with, after the place. */
+  withPerson: (name: string) => t`with ${name}`,
   replyBy: t`Reply by`,
   offerTerms: t`Terms`,
   offerTermsPlaceholder: t`6 months · 8 million VND a month`,

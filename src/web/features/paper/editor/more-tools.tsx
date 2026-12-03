@@ -50,7 +50,7 @@ function LinkTool({ editor, state }: { editor: Editor; state: ToolbarState }) {
         disabled={state.empty}
         render={
           <ToolButton
-            label="Insert link"
+            label={t`Insert link`}
             active={state.marks.link}
             icon={<Link {...iconProps} />}
           />
@@ -89,7 +89,7 @@ function SpacingMenu({ editor, current }: { editor: Editor; current: Spacing }) 
   return (
     <Menu>
       <MenuTrigger
-        render={<ToolButton label="Line spacing" icon={<ArrowUpDown {...iconProps} />} />}
+        render={<ToolButton label={t`Line spacing`} icon={<ArrowUpDown {...iconProps} />} />}
       />
       <MenuPopup finalFocus={toEditor} className="min-w-36">
         {SPACINGS.map((spacing) => (
@@ -146,7 +146,7 @@ export function MoreToolsButton({ editor, state }: { editor: Editor; state: Tool
   return (
     <Popover>
       <PopoverTrigger
-        render={<ToolButton label="More tools" icon={<EllipsisVertical {...iconProps} />} />}
+        render={<ToolButton label={t`More tools`} icon={<EllipsisVertical {...iconProps} />} />}
       />
       <PopoverPopup
         finalFocus={toEditor}

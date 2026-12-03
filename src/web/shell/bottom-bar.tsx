@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
 import { Link, useRouterState } from "@tanstack/react-router"
 import { History, MessageCircle } from "lucide-react"
@@ -52,7 +53,7 @@ export function BottomBar() {
       <HistoryPopover
         side="top"
         align="end"
-        trigger={<IconButton label="Chats" icon={<History size={16} strokeWidth={1.5} />} />}
+        trigger={<IconButton label={t`Chats`} icon={<History size={16} strokeWidth={1.5} />} />}
       />
     </footer>
   )

@@ -365,8 +365,13 @@ msgid "Coach changes are still pending. The file leaves them out."
 msgstr "Coach changes are still pending. The file leaves them out."
 
 #: src/web/i18n/coach.ts
+#: src/web/shell/bottom-bar.tsx
 msgid "Chats"
 msgstr "Chats"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "More tools"
+msgstr "More tools"
 
 #: src/web/features/paper/editor/align.tsx
 msgid "Center align"
@@ -386,6 +391,7 @@ msgstr "Deadline soon"
 msgid "Offer"
 msgstr "Offer"
 
+#: src/web/features/paper/editor/align.tsx
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Align"
 msgstr "Align"
@@ -551,6 +557,10 @@ msgstr "passed"
 msgid "Years"
 msgstr "Years"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "This Paper changed in another tab. Reloading it."
+msgstr "This Paper changed in another tab. Reloading it."
+
 #: src/web/features/auth/code.tsx
 msgid "Verifying"
 msgstr "Verifying"
@@ -582,6 +592,7 @@ msgstr "Reply by"
 msgid "or"
 msgstr "or"
 
+#: src/web/features/paper/editor/editor.tsx
 #: src/web/i18n/coach.ts
 msgid "Discard"
 msgstr "Discard"
@@ -700,6 +711,10 @@ msgstr "Saved {0}"
 msgid "Cancel"
 msgstr "Cancel"
 
+#: src/web/features/apply/card-menu.tsx
+msgid "Couldn't copy the link."
+msgstr "Couldn't copy the link."
+
 #: src/web/i18n/coach.ts
 msgid "Coach is working. You can keep typing."
 msgstr "Coach is working. You can keep typing."
@@ -761,6 +776,10 @@ msgstr "Increase indent"
 #: src/web/i18n/coach.ts
 msgid "Today"
 msgstr "Today"
+
+#: src/web/features/apply/card-menu.tsx
+msgid "Link copied"
+msgstr "Link copied"
 
 #. placeholder {0}: wallTimeOf(event.startsAt, clock.zone)
 #: src/web/i18n/apply.ts
@@ -1268,6 +1287,10 @@ msgstr "Heading 1"
 msgid "Numbered list"
 msgstr "Numbered list"
 
+#: src/web/features/coach/attachments.tsx
+msgid "Context"
+msgstr "Context"
+
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Text color"
 msgstr "Text color"
@@ -1476,6 +1499,10 @@ msgstr "Continue with Google"
 msgid "Stronger Coach model"
 msgstr "Stronger Coach model"
 
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Insert link"
+msgstr "Insert link"
+
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Decrease font size"
 msgstr "Decrease font size"
@@ -1514,6 +1541,10 @@ msgstr "Send code"
 #: src/web/i18n/settings.ts
 msgid "Join waitlist"
 msgstr "Join waitlist"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Line spacing"
+msgstr "Line spacing"
 
 #: src/web/features/paper/editor/list-styles.tsx
 msgid "Numbered {numbering}"
@@ -1650,6 +1681,10 @@ msgstr "Changes undone"
 msgid "With"
 msgstr "With"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "Couldn't make a new Paper. Try again."
+msgstr "Couldn't make a new Paper. Try again."
+
 #: src/web/ui/select.tsx
 msgid "Select"
 msgstr "Select"
@@ -1670,6 +1705,10 @@ msgstr "$9 a month. A higher Weekly limit and the stronger Coach model."
 #: src/web/i18n/coach.ts
 msgid "Upload a file"
 msgstr "Upload a file"
+
+#: src/web/features/paper/download.ts
+msgid "{name} downloaded"
+msgstr "{name} downloaded"
 
 #: src/web/i18n/apply.ts
 msgid "yesterday"
@@ -1897,6 +1936,11 @@ msgstr "Delete this paper?"
 msgid "Couldn't save that. Try again."
 msgstr "Couldn't save that. Try again."
 
+#. placeholder {0}: card.title
+#: src/web/features/paper/paper-card.tsx
+msgid "More for {0}"
+msgstr "More for {0}"
+
 #: src/web/features/paper/editor/align.tsx
 msgid "Right align"
 msgstr "Right align"
@@ -2100,6 +2144,10 @@ msgstr "Tailor a copy with Coach"
 msgid "This week"
 msgstr "This week"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "Couldn't save your changes. They're kept in this browser."
+msgstr "Couldn't save your changes. They're kept in this browser."
+
 #. placeholder {0}: last.email
 #: src/web/features/auth/session-expired.tsx
 msgid "Continue as {0}"
@@ -2120,6 +2168,10 @@ msgstr "Your papers didn't load. Reload the page to try again."
 #: src/web/features/auth/code.tsx
 msgid "This code was sent to another browser. Send a new code here."
 msgstr "This code was sent to another browser. Send a new code here."
+
+#: src/web/i18n/apply.ts
+msgid "Round {round}"
+msgstr "Round {round}"
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
@@ -2183,6 +2235,10 @@ msgstr "{kept, plural, one {# was already kept or undone.} other {# were already
 #: src/web/i18n/coach.ts
 msgid "Nothing undone."
 msgstr "Nothing undone."
+
+#: src/web/i18n/apply.ts
+msgid "with {name}"
+msgstr "with {name}"
 
 #: src/web/features/auth/code.tsx
 msgid "Didn't get it? "

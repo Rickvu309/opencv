@@ -109,7 +109,7 @@ export function PaperCard({
         <MenuTrigger
           render={
             <IconButton
-              label={`More for ${card.title}`}
+              label={t`More for ${card.title}`}
               icon={icon(Ellipsis)}
               className={cx(
                 "absolute top-2 right-2 bg-card shadow-card opacity-0 transition-opacity duration-150 ease-micro",

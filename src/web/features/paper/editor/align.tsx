@@ -34,7 +34,7 @@ export function AlignTool({ editor, current }: { editor: Editor; current: AlignV
       <PopoverTrigger
         render={
           <ToolButton
-            label="Align"
+            label={t`Align`}
             icon={
               <>
                 {icon}

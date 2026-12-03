@@ -189,8 +189,8 @@ export function CardMenu({
               onClick={() => {
                 const url = new URL(jobPath(card), window.location.origin).href
                 navigator.clipboard.writeText(url).then(
-                  () => toast.success("Link copied"),
-                  () => toast("Couldn't copy the link."),
+                  () => toast.success(t`Link copied`),
+                  () => toast(t`Couldn't copy the link.`),
                 )
               }}
             >

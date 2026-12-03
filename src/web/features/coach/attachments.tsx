@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { X } from "lucide-react"
 import { useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
@@ -68,7 +69,7 @@ export function useAttachments() {
 export function ContextChips({ chips }: { chips: readonly ContextChip[] }) {
   if (chips.length === 0) return null
   return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Context">
+    <ul className="flex flex-wrap gap-1.5" aria-label={t`Context`}>
       {chips.map((chip) => (
         <li key={chip.key}>
           <span className="inline-flex h-7 max-w-64 items-center gap-1 rounded-full border border-line bg-field pr-1 pl-2.5 text-13 text-ink-secondary">

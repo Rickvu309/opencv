@@ -365,8 +365,13 @@ msgid "Coach changes are still pending. The file leaves them out."
 msgstr "Các thay đổi của Coach vẫn đang chờ. Tệp sẽ không có chúng."
 
 #: src/web/i18n/coach.ts
+#: src/web/shell/bottom-bar.tsx
 msgid "Chats"
 msgstr "Đoạn chat"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "More tools"
+msgstr "Công cụ khác"
 
 #: src/web/features/paper/editor/align.tsx
 msgid "Center align"
@@ -386,6 +391,7 @@ msgstr "Sắp hết hạn"
 msgid "Offer"
 msgstr "Offer"
 
+#: src/web/features/paper/editor/align.tsx
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Align"
 msgstr "Căn lề"
@@ -551,6 +557,10 @@ msgstr "đã qua"
 msgid "Years"
 msgstr "Năm học"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "This Paper changed in another tab. Reloading it."
+msgstr "Paper này đã thay đổi ở một thẻ khác. Đang tải lại."
+
 #: src/web/features/auth/code.tsx
 msgid "Verifying"
 msgstr "Đang kiểm tra"
@@ -582,6 +592,7 @@ msgstr "Trả lời trước"
 msgid "or"
 msgstr "hoặc"
 
+#: src/web/features/paper/editor/editor.tsx
 #: src/web/i18n/coach.ts
 msgid "Discard"
 msgstr "Bỏ"
@@ -700,6 +711,10 @@ msgstr "Đã lưu {0}"
 msgid "Cancel"
 msgstr "Hủy"
 
+#: src/web/features/apply/card-menu.tsx
+msgid "Couldn't copy the link."
+msgstr "Không sao chép được liên kết."
+
 #: src/web/i18n/coach.ts
 msgid "Coach is working. You can keep typing."
 msgstr "Coach đang làm. Bạn cứ tiếp tục gõ."
@@ -761,6 +776,10 @@ msgstr "Tăng thụt lề"
 #: src/web/i18n/coach.ts
 msgid "Today"
 msgstr "Hôm nay"
+
+#: src/web/features/apply/card-menu.tsx
+msgid "Link copied"
+msgstr "Đã sao chép liên kết"
 
 #. placeholder {0}: wallTimeOf(event.startsAt, clock.zone)
 #: src/web/i18n/apply.ts
@@ -1268,6 +1287,10 @@ msgstr "Tiêu đề 1"
 msgid "Numbered list"
 msgstr "Danh sách đánh số"
 
+#: src/web/features/coach/attachments.tsx
+msgid "Context"
+msgstr "Ngữ cảnh"
+
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Text color"
 msgstr "Màu chữ"
@@ -1476,6 +1499,10 @@ msgstr "Tiếp tục với Google"
 msgid "Stronger Coach model"
 msgstr "Mô hình Coach mạnh hơn"
 
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Insert link"
+msgstr "Chèn liên kết"
+
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Decrease font size"
 msgstr "Giảm cỡ chữ"
@@ -1514,6 +1541,10 @@ msgstr "Gửi mã"
 #: src/web/i18n/settings.ts
 msgid "Join waitlist"
 msgstr "Vào danh sách chờ"
+
+#: src/web/features/paper/editor/more-tools.tsx
+msgid "Line spacing"
+msgstr "Giãn dòng"
 
 #: src/web/features/paper/editor/list-styles.tsx
 msgid "Numbered {numbering}"
@@ -1650,6 +1681,10 @@ msgstr "Đã hoàn tác thay đổi"
 msgid "With"
 msgstr "Với"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "Couldn't make a new Paper. Try again."
+msgstr "Không tạo được Paper mới. Hãy thử lại."
+
 #: src/web/ui/select.tsx
 msgid "Select"
 msgstr "Chọn"
@@ -1670,6 +1705,10 @@ msgstr "9 $ mỗi tháng. Hạn mức tuần cao hơn và mô hình Coach mạnh
 #: src/web/i18n/coach.ts
 msgid "Upload a file"
 msgstr "Tải tệp lên"
+
+#: src/web/features/paper/download.ts
+msgid "{name} downloaded"
+msgstr "Đã tải xuống {name}"
 
 #: src/web/i18n/apply.ts
 msgid "yesterday"
@@ -1897,6 +1936,11 @@ msgstr "Xóa Paper này?"
 msgid "Couldn't save that. Try again."
 msgstr "Không lưu được. Hãy thử lại."
 
+#. placeholder {0}: card.title
+#: src/web/features/paper/paper-card.tsx
+msgid "More for {0}"
+msgstr "Tùy chọn khác cho {0}"
+
 #: src/web/features/paper/editor/align.tsx
 msgid "Right align"
 msgstr "Căn phải"
@@ -2100,6 +2144,10 @@ msgstr "Chỉnh một bản cho việc làm này cùng Coach"
 msgid "This week"
 msgstr "Tuần này"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "Couldn't save your changes. They're kept in this browser."
+msgstr "Không lưu được thay đổi của bạn. Chúng vẫn được giữ trong trình duyệt này."
+
 #. placeholder {0}: last.email
 #: src/web/features/auth/session-expired.tsx
 msgid "Continue as {0}"
@@ -2120,6 +2168,10 @@ msgstr "Chưa tải được Paper của bạn. Hãy tải lại trang để th�
 #: src/web/features/auth/code.tsx
 msgid "This code was sent to another browser. Send a new code here."
 msgstr "Mã này đã được gửi đến trình duyệt khác. Hãy gửi mã mới tại đây."
+
+#: src/web/i18n/apply.ts
+msgid "Round {round}"
+msgstr "Vòng {round}"
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
@@ -2183,6 +2235,10 @@ msgstr "{kept, plural, other {# thay đổi đã được giữ hoặc hoàn tá
 #: src/web/i18n/coach.ts
 msgid "Nothing undone."
 msgstr "Chưa hoàn tác gì."
+
+#: src/web/i18n/apply.ts
+msgid "with {name}"
+msgstr "với {name}"
 
 #: src/web/features/auth/code.tsx
 msgid "Didn't get it? "

@@ -189,15 +189,15 @@ function usePaperEditor(userId: UserId, current: EditablePaper, fit: FitStore) {
         confirmed: record?.confirmed ?? 0,
         ...(record?.refused !== undefined && { refused: record.refused }),
         lastInput: () => lastInput,
-        onGap: () => reloadSoon("This Paper changed in another tab. Reloading it."),
+        onGap: () => reloadSoon(t`This Paper changed in another tab. Reloading it.`),
         onRefused: () => showRefused(),
       })
       const showRefused = () =>
-        toast("Couldn't save your changes. They're kept in this browser.", {
+        toast(t`Couldn't save your changes. They're kept in this browser.`, {
           id: `paper-unsaved-${paper.id}`,
           duration: Number.POSITIVE_INFINITY,
           action: {
-            label: "Discard",
+            label: t`Discard`,
             onClick: () => void sync.discard().finally(() => window.location.reload()),
           },
         })
@@ -402,7 +402,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
                   const { paperId } = res.result as { paperId: string }
                   void navigate({ to: "/paper/$id", params: { id: paperId } })
                 })
-                .catch(() => toast("Couldn't make a new paper. Try again."))
+                .catch(() => toast(t`Couldn't make a new Paper. Try again.`))
             }
             onZoom={setZoom}
             onSpellcheck={setSpellcheck}
