@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test"
+import { Node } from "prosemirror-model"
+import { type ListShape, listMarkers } from "../../src/domain/paper/lists.ts"
+import { cvSchema } from "../../src/domain/paper/schema.ts"
 import { caretIn, longCv, openNewCv, storedPaper, storedText, writeDoc } from "./paper-editor.ts"
 
 test("a new CV shows its placeholders until typed into", async ({ page, baseURL }) => {
@@ -103,6 +106,81 @@ test("two tabs of one Paper converge", async ({ page, baseURL }) => {
   }
 })
 
+test("every list item shows the marker the page and PDF use", async ({ page, baseURL }) => {
+  const id = await openNewCv(page, baseURL!)
+  const lists: ListShape[] = [
+    { style: "bullet", numbering: null, items: [0, 1, 2, 3, 4, 1, 0].map(item(null)) },
+    { style: "check", numbering: null, items: [true, false, null].map((c) => item(c)(0)) },
+    { style: "numbered", numbering: "1.1.", items: [0, 1, 1, 2, 0].map(item(null)) },
+  ]
+  let n = 0
+  await writeDoc(page.request, baseURL!, id, (doc) =>
+    Node.fromJSON(cvSchema, {
+      type: "doc",
+      attrs: doc.attrs,
+      content: [
+        doc.child(0).toJSON(),
+        {
+          type: "section",
+          attrs: { id: `s${n++}`, kind: "skills" },
+          content: [
+            {
+              type: "sectionTitle",
+              attrs: { id: `s${n++}` },
+              content: [{ type: "text", text: "Skills" }],
+            },
+            ...lists.map((list) => ({
+              type: "list",
+              attrs: { id: `s${n++}`, style: list.style, numbering: list.numbering },
+              content: list.items.map((i) => ({
+                type: "listItem",
+                attrs: { id: `s${n++}`, indent: i.indent, checked: i.checked },
+                content: [
+                  {
+                    type: "paragraph",
+                    attrs: { id: `s${n++}` },
+                    content: [{ type: "text", text: "Figma" }],
+                  },
+                ],
+              })),
+            })),
+          ],
+        },
+      ],
+    }),
+  )
+  await page.reload()
+  await page.locator(".p-item").first().waitFor()
+  const shown = await page
+    .locator(".p-list")
+    .evaluateAll((els) =>
+      els.map((list) =>
+        [...list.children].map(
+          (el) => JSON.parse(getComputedStyle(el, "::before").content) as string,
+        ),
+      ),
+    )
+  expect(shown).toEqual(lists.map(listMarkers))
+})
+
+test("typing in a bullet below the fold scrolls the sheet to the caret", async ({
+  page,
+  baseURL,
+}) => {
+  const id = await openNewCv(page, baseURL!)
+  await writeDoc(page.request, baseURL!, id, (doc) => longCv(doc, 90))
+  await page.reload()
+  const last = page.locator(".p-item").last()
+  await last.waitFor()
+  await caretIn(page, ".p-item:last-child .p-para", "end")
+  const scroller = page.locator("[data-paper-scroller]")
+  await scroller.evaluate((el) => el.scrollTo(0, 0))
+  await expect(last).not.toBeInViewport()
+  await page.keyboard.type(" Canva")
+  await expect(last).toBeInViewport()
+  await expect(last).toContainText("Canva")
+})
+
 test("a batch the server refuses keeps the text and offers Discard", async ({ page, baseURL }) => {
   await openNewCv(page, baseURL!)
   await page.route("**/api/paper/*/steps", (route) =>
@@ -153,4 +231,8 @@ for (const keys of [1100, 5000]) {
     expect((await storedPaper(page.request, id)).docVersion).toBeGreaterThanOrEqual(keys)
     expect(refused).toEqual([])
   })
+}
+
+function item(checked: boolean | null) {
+  return (indent: number): ListShape["items"][number] => ({ indent, checked })
 }
