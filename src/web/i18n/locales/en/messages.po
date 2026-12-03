@@ -50,6 +50,14 @@ msgid "All plans"
 msgstr "All plans"
 
 #: src/web/i18n/coach.ts
+msgid "Denied. Nothing changed."
+msgstr "Denied. Nothing changed."
+
+#: src/web/i18n/apply.ts
+msgid "Couldn't start Coach. Try again."
+msgstr "Couldn't start Coach. Try again."
+
+#: src/web/i18n/coach.ts
 msgid "Keep all"
 msgstr "Keep all"
 
@@ -364,6 +372,12 @@ msgstr "Chats"
 msgid "Center align"
 msgstr "Center align"
 
+#. placeholder {0}: job.role
+#. placeholder {1}: job.company
+#: src/web/i18n/apply.ts
+msgid "Help me prep for my interview for the {0} role at {1}."
+msgstr "Help me prep for my interview for the {0} role at {1}."
+
 #: src/web/i18n/apply.ts
 msgid "Deadline soon"
 msgstr "Deadline soon"
@@ -491,7 +505,7 @@ msgstr "We couldn't finish setting up. Reload the page to try again."
 msgid "Mark as applied"
 msgstr "Mark as applied"
 
-#. placeholder {0}: input.role
+#. placeholder {0}: draft.role
 #. placeholder {1}: STAGE_LABELS[STAGE.maybe]
 #: src/web/features/apply/board.tsx
 msgid "{0} added to {1}."
@@ -529,6 +543,10 @@ msgstr "Pick one, or ask anything below."
 msgid "Add job"
 msgstr "Add job"
 
+#: src/web/i18n/apply.ts
+msgid "passed"
+msgstr "passed"
+
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Years"
 msgstr "Years"
@@ -540,6 +558,12 @@ msgstr "Verifying"
 #: src/web/features/auth/name.tsx
 msgid "What's your name?"
 msgstr "What's your name?"
+
+#. placeholder {0}: job.role
+#. placeholder {1}: job.company
+#: src/web/i18n/apply.ts
+msgid "Draft a reply to the offer for the {0} role at {1}."
+msgstr "Draft a reply to the offer for the {0} role at {1}."
 
 #: src/web/features/auth/session-expired.tsx
 msgid "Email me a code"
@@ -582,6 +606,10 @@ msgstr "Paste a link"
 #: src/web/i18n/coach.ts
 msgid "Recent"
 msgstr "Recent"
+
+#: src/web/i18n/coach.ts
+msgid "Deny"
+msgstr "Deny"
 
 #: src/web/features/paper/editor/chat-list.tsx
 msgid "Now"
@@ -1199,6 +1227,10 @@ msgstr "Turn my LinkedIn into a CV"
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
+#: src/web/i18n/coach.ts
+msgid "Couldn't reach Coach. Try again."
+msgstr "Couldn't reach Coach. Try again."
+
 #: src/web/features/coach/step-list.tsx
 msgid ", next"
 msgstr ", next"
@@ -1692,6 +1724,10 @@ msgstr "Heading 3"
 msgid "Setting up your space."
 msgstr "Setting up your space."
 
+#: src/web/i18n/coach.ts
+msgid "Waiting for you. Nothing changes until you approve."
+msgstr "Waiting for you. Nothing changes until you approve."
+
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Role, company"
 msgstr "Role, company"
@@ -1829,6 +1865,10 @@ msgstr "Start your CV with Coach"
 msgid "Round {0}, {1}"
 msgstr "Round {0}, {1}"
 
+#: src/web/i18n/coach.ts
+msgid "This job changed since. Ask Coach again."
+msgstr "This job changed since. Ask Coach again."
+
 #: src/web/i18n/settings.ts
 msgid "Profile"
 msgstr "Profile"
@@ -1945,6 +1985,10 @@ msgstr "Reply to the offer"
 #: src/web/shell/sidebar.tsx
 msgid "Favorites"
 msgstr "Favorites"
+
+#: src/web/i18n/coach.ts
+msgid "Approved. The job moved."
+msgstr "Approved. The job moved."
 
 #: src/web/i18n/apply.ts
 msgid "This job didn't load. Reload the page to try again."
@@ -2103,6 +2147,10 @@ msgstr "Link"
 #: src/web/i18n/apply.ts
 msgid "Ask about the start date"
 msgstr "Ask about the start date"
+
+#: src/web/i18n/coach.ts
+msgid "Approve"
+msgstr "Approve"
 
 #: src/web/i18n/settings.ts
 msgid "Paper and Apply as files"

@@ -50,6 +50,14 @@ msgid "All plans"
 msgstr "Mọi gói"
 
 #: src/web/i18n/coach.ts
+msgid "Denied. Nothing changed."
+msgstr "Đã từ chối. Không có gì thay đổi."
+
+#: src/web/i18n/apply.ts
+msgid "Couldn't start Coach. Try again."
+msgstr "Chưa khởi động được Coach. Hãy thử lại."
+
+#: src/web/i18n/coach.ts
 msgid "Keep all"
 msgstr "Giữ tất cả"
 
@@ -364,6 +372,12 @@ msgstr "Đoạn chat"
 msgid "Center align"
 msgstr "Căn giữa"
 
+#. placeholder {0}: job.role
+#. placeholder {1}: job.company
+#: src/web/i18n/apply.ts
+msgid "Help me prep for my interview for the {0} role at {1}."
+msgstr "Giúp mình chuẩn bị phỏng vấn cho vị trí {0} tại {1}."
+
 #: src/web/i18n/apply.ts
 msgid "Deadline soon"
 msgstr "Sắp hết hạn"
@@ -491,7 +505,7 @@ msgstr "Chưa thiết lập xong. Hãy tải lại trang để thử lại."
 msgid "Mark as applied"
 msgstr "Đánh dấu đã ứng tuyển"
 
-#. placeholder {0}: input.role
+#. placeholder {0}: draft.role
 #. placeholder {1}: STAGE_LABELS[STAGE.maybe]
 #: src/web/features/apply/board.tsx
 msgid "{0} added to {1}."
@@ -529,6 +543,10 @@ msgstr "Chọn một gợi ý, hoặc hỏi bất cứ điều gì bên dưới.
 msgid "Add job"
 msgstr "Thêm việc làm"
 
+#: src/web/i18n/apply.ts
+msgid "passed"
+msgstr "đã qua"
+
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Years"
 msgstr "Năm học"
@@ -540,6 +558,12 @@ msgstr "Đang kiểm tra"
 #: src/web/features/auth/name.tsx
 msgid "What's your name?"
 msgstr "Bạn tên là gì?"
+
+#. placeholder {0}: job.role
+#. placeholder {1}: job.company
+#: src/web/i18n/apply.ts
+msgid "Draft a reply to the offer for the {0} role at {1}."
+msgstr "Soạn thư trả lời offer cho vị trí {0} tại {1}."
 
 #: src/web/features/auth/session-expired.tsx
 msgid "Email me a code"
@@ -582,6 +606,10 @@ msgstr "Dán liên kết"
 #: src/web/i18n/coach.ts
 msgid "Recent"
 msgstr "Gần đây"
+
+#: src/web/i18n/coach.ts
+msgid "Deny"
+msgstr "Từ chối"
 
 #: src/web/features/paper/editor/chat-list.tsx
 msgid "Now"
@@ -1199,6 +1227,10 @@ msgstr "Chuyển LinkedIn của tôi thành CV"
 msgid "Privacy Policy"
 msgstr "Chính sách quyền riêng tư"
 
+#: src/web/i18n/coach.ts
+msgid "Couldn't reach Coach. Try again."
+msgstr "Chưa kết nối được với Coach. Hãy thử lại."
+
 #: src/web/features/coach/step-list.tsx
 msgid ", next"
 msgstr ", tiếp theo"
@@ -1692,6 +1724,10 @@ msgstr "Tiêu đề 3"
 msgid "Setting up your space."
 msgstr "Đang thiết lập không gian của bạn."
 
+#: src/web/i18n/coach.ts
+msgid "Waiting for you. Nothing changes until you approve."
+msgstr "Đang chờ bạn. Chưa có gì thay đổi cho đến khi bạn đồng ý."
+
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Role, company"
 msgstr "Vị trí, công ty"
@@ -1829,6 +1865,10 @@ msgstr "Bắt đầu CV cùng Coach"
 msgid "Round {0}, {1}"
 msgstr "Vòng {0}, {1}"
 
+#: src/web/i18n/coach.ts
+msgid "This job changed since. Ask Coach again."
+msgstr "Việc làm này đã thay đổi sau đó. Hãy hỏi lại Coach."
+
 #: src/web/i18n/settings.ts
 msgid "Profile"
 msgstr "Hồ sơ"
@@ -1945,6 +1985,10 @@ msgstr "Trả lời offer"
 #: src/web/shell/sidebar.tsx
 msgid "Favorites"
 msgstr "Yêu thích"
+
+#: src/web/i18n/coach.ts
+msgid "Approved. The job moved."
+msgstr "Đã đồng ý. Việc làm đã được chuyển."
 
 #: src/web/i18n/apply.ts
 msgid "This job didn't load. Reload the page to try again."
@@ -2103,6 +2147,10 @@ msgstr "Liên kết"
 #: src/web/i18n/apply.ts
 msgid "Ask about the start date"
 msgstr "Hỏi về ngày bắt đầu"
+
+#: src/web/i18n/coach.ts
+msgid "Approve"
+msgstr "Đồng ý"
 
 #: src/web/i18n/settings.ts
 msgid "Paper and Apply as files"
