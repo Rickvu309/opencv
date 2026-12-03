@@ -54,7 +54,7 @@ export function ProposalCard({
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-15 font-medium text-ink">
-          {stepLine(proposal.copy).label}
+          {proposal.copy ? stepLine(proposal.copy).label : proposal.summary}
         </span>
         <span aria-live="polite" className="truncate text-13 text-ink-muted">
           {open ? COACH.proposalWaiting : undone ? COACH.proposalUndone : DECIDED[status]}

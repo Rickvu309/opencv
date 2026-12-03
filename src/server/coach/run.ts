@@ -46,6 +46,7 @@ import { undoneRuns } from "../paper/coach-ops.ts"
 import { pulseNotify } from "../pulse.ts"
 import type { CoachTurn, ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
+import { withLegacyText } from "./legacy-copy.ts"
 import type { RenderJobs } from "../jobs/render.ts"
 import { type Metered, type Usage, meteredCall, usageFor } from "./ledger.ts"
 import { proposalStatuses } from "./proposals.ts"
@@ -253,9 +254,14 @@ async function append(
       .returning({ next: coachRuns.nextSeq })
     if (!row) return
     const first = row.next - events.length
-    await tx
-      .insert(coachRunEvents)
-      .values(events.map((event, i) => ({ runId: run.id, seq: first + i, turn, event })))
+    await tx.insert(coachRunEvents).values(
+      events.map((event, i) => ({
+        runId: run.id,
+        seq: first + i,
+        turn,
+        event: withLegacyText(event),
+      })),
+    )
     await tx.execute(
       pulseNotify(run.userId as UserId, { kind: "run", runId: run.id, seq: row.next - 1 }),
     )

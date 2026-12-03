@@ -95,7 +95,10 @@ export const RunEvent = z.discriminatedUnion("t", [
   z.strictObject({
     t: z.literal("run_step"),
     id: z.string(),
-    /** The real runtime sends `copy`; a fake-runtime script writes its own `label`. */
+    /**
+     * Readers prefer `copy`. The server also writes `label` in English, which the image before
+     * `copy` reads; a fake-runtime script writes only its own `label`.
+     */
     copy: StepCopy.optional(),
     label: z.string().optional(),
     detail: z.string().optional(),
@@ -120,7 +123,13 @@ export const RunEvent = z.discriminatedUnion("t", [
     allowOther: z.boolean(),
   }),
   z.strictObject({ t: z.literal("answer"), questionId: z.string(), text: z.string() }),
-  z.strictObject({ t: z.literal("proposal"), proposalId: z.string(), copy: StepCopy }),
+  z.strictObject({
+    t: z.literal("proposal"),
+    proposalId: z.string(),
+    copy: StepCopy.optional(),
+    /** English for the image before `copy`, which reads only this. Readers prefer `copy`. */
+    summary: z.string().optional(),
+  }),
   z.strictObject({ t: z.literal("follow_ups"), prompts: z.array(z.string()) }),
   z.strictObject({ t: z.literal("turn_reset"), turn: z.number().int().nonnegative() }),
   z.strictObject({ t: z.literal("usage"), costMicros: z.number().int().nonnegative() }),

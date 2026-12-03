@@ -10,11 +10,12 @@ import {
 import type { Refusal } from "../../domain/result.ts"
 import type { Clock } from "../../domain/time.ts"
 import type { Db } from "../db/client.ts"
-import { type ProposalStatus, StepCopy } from "../../domain/coach/events.ts"
+import type { ProposalStatus, StepCopy } from "../../domain/coach/events.ts"
 import { coachProposals } from "../db/schema/coach.ts"
 import { userRead, withUserTx } from "../db/user-tx.ts"
 import { dispatchInTx } from "../registry/dispatch.ts"
 import { repositoryFor } from "../registry/repositories.ts"
+import { legacyStep } from "./legacy-copy.ts"
 
 export type ProposalCause = {
   readonly userId: UserId
@@ -47,6 +48,10 @@ export async function propose(
     expect.push({ id, version: row.version })
   }
   const proposalId = proposalIdFor(cause)
+  const copy: StepCopy = exposure.propose?.(input, rows) ?? {
+    kind: "working",
+    tool: command.name.replaceAll(".", "_"),
+  }
   await db
     .insert(coachProposals)
     .values({
@@ -55,20 +60,15 @@ export async function propose(
       command: command.name,
       input: input as object,
       expect,
-      // The words are the browser's; the row keeps what the card says as data.
-      summary: JSON.stringify(
-        exposure.propose?.(input, rows) ?? {
-          kind: "working",
-          tool: command.name.replaceAll(".", "_"),
-        },
-      ),
+      // English for the image before typed copy, which shows this column as it is.
+      summary: legacyStep(copy).label,
     })
     .onConflictDoNothing()
   const [stored] = await db
-    .select({ summary: coachProposals.summary })
+    .select({ id: coachProposals.id })
     .from(coachProposals)
     .where(eq(coachProposals.id, proposalId))
-  return stored ? { proposalId, copy: StepCopy.parse(JSON.parse(stored.summary)) } : null
+  return stored ? { proposalId, copy } : null
 }
 
 export type Decided = { readonly status: ProposalStatus; readonly refusal?: Refusal }
