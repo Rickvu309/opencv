@@ -3,8 +3,10 @@ import type { MiddlewareHandler } from "hono"
 import { HTTPException } from "hono/http-exception"
 import { APP_PREFIXES } from "../domain/routes.ts"
 import { favoritesRoutes } from "./account/favorites.ts"
+import { captureRoutes } from "./apply/capture/capture.ts"
 import { devJobRoutes } from "./apply/jobs.ts"
 import { boardRoutes } from "./apply/read.ts"
+import type { ModelClient } from "./coach/anthropic.ts"
 import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
@@ -20,6 +22,8 @@ export type AppOptions = {
   /** Log-in, session and first-run routes, mounted under /api. */
   auth?: Hono
   dev?: boolean
+  /** The model behind job capture and the Coach, real or fake. */
+  model?: ModelClient
   /** Mounts the fixture routes `pnpm seed` writes through. Never in staging or production. */
   seedRoutes?: boolean
 }
@@ -27,7 +31,14 @@ export type AppOptions = {
 const NOT_FOUND_HTML =
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not found</title></head><body><h1>Not found</h1></body></html>'
 
-export function createApp({ web, api, auth, dev = false, seedRoutes = false }: AppOptions): Hono {
+export function createApp({
+  web,
+  api,
+  auth,
+  model,
+  dev = false,
+  seedRoutes = false,
+}: AppOptions): Hono {
   const app = new Hono()
 
   app.use(securityHeaders({ dev }))
@@ -39,6 +50,7 @@ export function createApp({ web, api, auth, dev = false, seedRoutes = false }: A
   if (api) app.route("/api", registryRoutes(api))
   if (api) app.route("/api", favoritesRoutes(api))
   if (api) app.route("/api", paperRoutes(api))
+  if (api && model) app.route("/api", captureRoutes({ ...api, model }))
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 
   app.get("/", async (c) => c.html(await web.shell(c.req.url)))
