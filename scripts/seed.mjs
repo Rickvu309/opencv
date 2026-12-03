@@ -106,11 +106,14 @@ const size = (json) =>
 
 const papers = data.papers ?? []
 const count = Number(flag("count") ?? papers.length)
+// A fixture's `cvs` link to a written Paper of the same title instead of an empty one.
+const cvIds = new Map()
 for (let i = 0; i < count; i++) {
   const paper = papers[i % papers.length]
   const round = Math.floor(i / papers.length)
   const title = round === 0 ? paper.title : `${paper.title} ${round + 1}`
   const { result } = await command("paper.create", { kind: paper.kind, title })
+  if (paper.kind === "cv" && !cvIds.has(title)) cvIds.set(title, result.paperId)
   const current = await call(`/api/paper/${result.paperId}`)
   const to = (current.doc.content ?? []).reduce((n, c) => n + size(c), 0)
   const step = { stepType: "replace", from: 0, to, slice: { content: body(paper) } }
@@ -122,8 +125,8 @@ for (let i = 0; i < count; i++) {
 }
 let jobs = 0
 if (data.jobs) {
-  const cvIds = new Map()
   for (const title of data.cvs ?? []) {
+    if (cvIds.has(title)) continue
     const { result } = await command("paper.create", { kind: "cv", title })
     cvIds.set(title, result.paperId)
   }
