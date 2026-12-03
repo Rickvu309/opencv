@@ -67,11 +67,11 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | **clean** at 3bc91ddf. Review gate posted |
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
 | OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `ca8f64ac` | **clean** at ca8f64ac. Review gate posted |
-| OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `777aaa72` | on OC-11 7927c2e5, one root Toaster, PDF bullets kept. Full swarm queued |
+| OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `777aaa72` | on OC-11 7927c2e5, one root Toaster, PDF bullets kept. Full swarm running |
 | OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `7e18e50d` | on OC-12 777aaa72, CI green. Full swarm queued |
-| OC-15 [#2367](https://github.com/Rickvu309/opencv/pull/2367) | `oc-15-coach-board` | `oc-14-coach-papers` | `31d039e2` | CI green, 8 strict tools. Restack onto the new OC-14, then full swarm |
+| OC-15 [#2367](https://github.com/Rickvu309/opencv/pull/2367) | `oc-15-coach-board` | `oc-14-coach-papers` | `fdd61b77` | on OC-14 7e18e50d, patch-id unchanged, CI green. Full swarm queued |
 | OC-17 | `oc-17-launch` | `oc-16-settings` | building | owner running |
-| OC-16 [#2366](https://github.com/Rickvu309/opencv/pull/2366) | `oc-16-settings` | `oc-14-coach-papers` (moves onto OC-15) | `a372a560` | CI green. Restack, then full swarm |
+| OC-16 [#2366](https://github.com/Rickvu309/opencv/pull/2366) | `oc-16-settings` | `oc-15-coach-board` | `aa649f28` | on OC-15, CI green. Full swarm queued |
 
 ## Decision log
 
@@ -305,3 +305,5 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T06:00:00Z | spawn | started the OC-17 owner on `oc-17-launch` from `oc-16-settings` with the 18 routed follow-ups in ~/tmp/oc17-followups.md. Neon restore becomes a Railway Postgres drill on a local container, since the operator chose Railway Postgres. The native review, the Google client and the observability keys are the operator's, so OC-17 ends with checklists for them | last PR before the cutover | delegate_task, ~/tmp/oc17-report.md | running |
 | 2026-12-04T06:30:00Z | restack | OC-12 777aaa72d (its root Toaster hunk dropped, one remains in OC-11's `__root.tsx`; the rest of the patch-id unchanged), OC-14 7e18e50d9 (an `editor.tsx` conflict kept `data-paper-scroller` on OC-14's rewrapped `<main>`), OC-16 ef6ee451d (patch-id unchanged). PDF bullets: the print path writes each marker as a character and never loads `editor.css`; 6 of 6 sample PDFs keep every bullet in the text layer. CI 8/8 on all three | | ~/tmp/restack7-report.md | done |
 | 2026-12-04T06:30:00Z | spawn | restack agent moves OC-15 onto OC-14 7e18e50d9 and OC-16 onto OC-15 (base changed to `oc-15-coach-board`), recounting strict tools | the stack becomes one line through OC-17 | delegate_task, ~/tmp/restack8-report.md | running |
+| 2026-12-04T07:00:00Z | restack | OC-15 fdd61b77f on OC-14 7e18e50d9 (patch-id 11c42467 unchanged), OC-16 aa649f285 on OC-15 with its PR base changed to `oc-15-coach-board` (patch-id changed: migration renumbered to 0012_settings with the same SQL, `usageFor` now imported from `ledger.ts`). Strict tools 8 of 15. CI 8/8 on both, fresh-stack e2e 41 pass | the stack is one line from OC-01 to OC-16; OC-17's migration must follow 0012 | ~/tmp/restack8-report.md | done |
+| 2026-12-04T07:00:00Z | spawn | started the OC-12 full swarm at 777aaa72d | lowest unchecked PR | delegate_task, ~/tmp/oc12-verify-report.md | running |
