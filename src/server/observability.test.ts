@@ -81,13 +81,29 @@ describe("observability", () => {
     expect(
       scrub({
         name: "Linh",
+        user_name: "Linh",
+        ipAddress: "203.0.113.9",
+        "e-mail": "a@b.vn",
         nested: [{ text: "CV body" }],
         note: "mail a@b.vn or +84 912 345 678",
       }),
     ).toEqual({
       name: "[scrubbed]",
+      user_name: "[scrubbed]",
+      ipAddress: "[scrubbed]",
+      "e-mail": "[scrubbed]",
       nested: [{ text: "[scrubbed]" }],
       note: "mail [email] or [phone]",
+    })
+  })
+
+  it("keeps stack frame file names, which only look like a name field", () => {
+    const frame = { function: "checkCode", filename: "/app/src/server/auth.ts", lineno: 292 }
+    expect(scrub({ frames: [frame], type: "Error", event_id: "e1", platform: "node" })).toEqual({
+      frames: [frame],
+      type: "Error",
+      event_id: "e1",
+      platform: "node",
     })
   })
 })

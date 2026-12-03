@@ -28,14 +28,27 @@ export type Observability = {
   flush(): Promise<void>
 }
 
-const SECRET_KEYS =
-  /e-?mail|name|phone|address|ip$|^ip|cookie|authorization|token|secret|password|code|otp|text|content|body|prompt|message|title|query/i
+/**
+ * Words that mark a personal or secret field. A key matches by whole words, split at camelCase,
+ * `_` and `-`, so `user_name` and `ipAddress` are scrubbed but a stack frame's `filename` is not.
+ */
+const SECRET_WORDS = new Set(
+  "email mail name username firstname lastname fullname displayname phone address ip cookie authorization token secret password code otp text content body prompt message title query".split(
+    " ",
+  ),
+)
+const keyWords = (key: string) =>
+  key
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+const isSecretKey = (key: string) => keyWords(key).some((word) => SECRET_WORDS.has(word))
 const EMAIL = /[^\s@<>()"']+@[^\s@<>()"']+\.[a-z]{2,}/gi
 const PHONE = /(?<!\d)(?:\+?84|0)(?:[\s.-]?\d){8,10}(?!\d)/g
 
 /** A copy with every personal field redacted and every email or Vietnamese phone masked. */
 export function scrub(value: unknown, key = ""): unknown {
-  if (key && SECRET_KEYS.test(key) && !/^(type|event_id|level|platform|environment)$/.test(key)) {
+  if (key && isSecretKey(key)) {
     return value === null || value === undefined ? value : "[scrubbed]"
   }
   if (typeof value === "string") return value.replace(EMAIL, "[email]").replace(PHONE, "[phone]")
