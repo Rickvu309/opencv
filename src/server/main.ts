@@ -13,10 +13,15 @@ import { parseEnv, servesDevRoutes } from "./env.ts"
 import { logMailer, resendMailer } from "./mail.ts"
 import { startCoachRecovery } from "./jobs/coach.ts"
 import { startPurge } from "./jobs/purge.ts"
+import { createObservability } from "./observability.ts"
 import { startPulseHub } from "./pulse.ts"
 import { devWeb, prodWeb } from "./web.ts"
 
 const env = parseEnv(process.env)
+const observability = createObservability({
+  ...env,
+  RELEASE: env.RAILWAY_GIT_COMMIT_SHA,
+})
 const production = env.NODE_ENV === "production"
 
 const database = openDatabase({
@@ -50,10 +55,11 @@ const auth = createAuth({
   trustProxy: env.TRUST_PROXY,
 })
 
-const model =
+const model = observability.observeModel(
   env.COACH_RUNTIME === "anthropic" && env.ANTHROPIC_API_KEY
     ? anthropicClient(env.ANTHROPIC_API_KEY)
-    : fakeClient()
+    : fakeClient(),
+)
 console.log(`model runtime: ${model.runtime}`)
 
 const catalog = buildCatalog()
@@ -84,12 +90,13 @@ const app = createApp({
   web,
   renders,
   auth: auth.routes,
-  api: { db: database.db, pulses, identify: auth.identify },
+  api: { db: database.db, pulses, identify: auth.identify, track: observability.track },
   model,
   coach: { catalog, store, renders },
   account: { better: auth.better, mailer, store },
   dev: !production,
   seedRoutes: env.DEPLOY_ENV === "local" || env.DEPLOY_ENV === "preview",
+  observability,
 })
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {

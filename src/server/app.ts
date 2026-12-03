@@ -16,6 +16,7 @@ import { importRoutes } from "./paper/import.ts"
 import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
+import type { Observability } from "./observability.ts"
 
 export type WebHost = {
   shell(url: string): Promise<string>
@@ -38,6 +39,7 @@ export type AppOptions = {
   account?: Omit<AccountDeps, keyof ApiDeps | "renders">
   /** Mounts the fixture routes `pnpm seed` writes through. Never in staging or production. */
   seedRoutes?: boolean
+  observability?: Observability
 }
 
 const NOT_FOUND_HTML =
@@ -53,6 +55,7 @@ export function createApp({
   account,
   dev = false,
   seedRoutes = false,
+  observability,
 }: AppOptions): Hono {
   const app = new Hono()
 
@@ -72,6 +75,13 @@ export function createApp({
   if (api && model && coach) {
     app.route("/api", coachRoutes({ ...api, ...coach, model }, { devRoutes: seedRoutes }))
   }
+  observability?.proxy(app)
+  if (seedRoutes) {
+    // Lane 6 throws here to prove an error reaches Sentry with no email or name in it.
+    app.post("/api/dev/throw", () => {
+      throw new Error("lane probe for linh.nguyen@example.test, Nguyễn Thị Linh, 0912 345 678")
+    })
+  }
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 
   app.get("/", async (c) => c.html(await web.shell(c.req.url)))
@@ -89,6 +99,7 @@ export function createApp({
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse()
     console.error(`${c.req.method} ${c.req.path} failed: ${errorLabel(error)}`)
+    observability?.captureException(error, { method: c.req.method, route: c.req.routePath })
     return c.json({ error: "internal" }, 500)
   })
 

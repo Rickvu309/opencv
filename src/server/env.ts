@@ -42,6 +42,15 @@ const schema = z.object({
   R2_ACCESS_KEY_ID: optional,
   R2_SECRET_ACCESS_KEY: optional,
   R2_BUCKET: optional,
+  /** Each one is optional: without its keys, that sink sends nothing. */
+  SENTRY_DSN: optional,
+  POSTHOG_KEY: optional,
+  POSTHOG_HOST: optional,
+  LANGFUSE_PUBLIC_KEY: optional,
+  LANGFUSE_SECRET_KEY: optional,
+  LANGFUSE_HOST: optional,
+  /** Railway sets it on every deploy. Sentry groups errors by it. */
+  RAILWAY_GIT_COMMIT_SHA: optional,
 })
 
 export type Env = z.infer<typeof schema> & { DEPLOY_ENV: DeployEnv; COACH_RUNTIME: CoachRuntime }
