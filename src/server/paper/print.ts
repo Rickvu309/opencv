@@ -18,11 +18,17 @@ const FACE_SHEETS = [{ css: "ui/fonts/faces.css", base: "ui/fonts/" }] as const
 /**
  * The editable's own text rules (editor.css), so lines break where they break in the editor.
  * `.p-nb` keeps a hyphenated word whole. The sheet grows past one page: Chromium paginates it.
+ * `.p-fill` fills the sheet's 8px gap after a marker with no-break spaces, ending where the item's
+ * text starts. Without it pdfminer reads a narrow face's bullets as their own column (G1d). The
+ * marker keeps its width: max(10px, marker) + 8px.
  */
 const PRINT_CSS = `html,body{margin:0;padding:0;background:#fff}
 .paper-sheet{white-space:break-spaces;font-variant-ligatures:none;font-feature-settings:"liga" 0}
 .paper-sheet a.p-link{color:inherit}
-.paper-sheet .p-nb{white-space:nowrap}`
+.paper-sheet .p-nb{white-space:nowrap}
+.paper-sheet .p-item{gap:0}
+.paper-sheet .p-marker{display:flex;min-width:18px}
+.paper-sheet .p-fill{flex:1 0 auto;width:8px;overflow:hidden;white-space:pre;direction:rtl}`
 
 const faceCache = new Map<string, string>()
 
