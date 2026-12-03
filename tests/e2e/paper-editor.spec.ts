@@ -102,3 +102,33 @@ test("two tabs of one Paper converge", async ({ page, baseURL }) => {
     await expect(tab.locator(".p-contact")).toHaveText("linh@example.test", { timeout: 8000 })
   }
 })
+
+for (const keys of [1100, 5000]) {
+  test(`${keys} keys typed offline save when the connection returns`, async ({ page, baseURL }) => {
+    test.setTimeout(240_000)
+    const id = await openNewCv(page, baseURL!)
+    const skills = '.p-section[data-section="skills"] .p-para'
+    const refused: number[] = []
+    page.on("response", (res) => {
+      if (res.url().endsWith("/steps") && res.status() >= 400) refused.push(res.status())
+    })
+    let typed = ""
+    while (typed.length < keys) typed += "Nguyễn Thị Linh thực tập sinh marketing "
+    typed = typed.slice(0, keys)
+
+    await caretIn(page, skills, 0)
+    await page.context().setOffline(true)
+    await page.keyboard.type(typed)
+    await expect(page.locator(skills).first()).toHaveText(typed)
+    await page.context().setOffline(false)
+
+    const stored = async () => {
+      const text = await storedText(page.request, id)
+      return text.slice(text.indexOf("Skills\n") + "Skills\n".length)
+    }
+    await expect.poll(stored, { timeout: 60_000 }).toBe(typed)
+    expect(await stored()).toBe(typed.normalize("NFC"))
+    expect((await storedPaper(page.request, id)).docVersion).toBeGreaterThanOrEqual(keys)
+    expect(refused).toEqual([])
+  })
+}

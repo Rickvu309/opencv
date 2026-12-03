@@ -45,6 +45,10 @@ function transportFor(paperId: string): Transport {
     async post(batch) {
       const res = await postJson(path, batch)
       if (res.status === 401) throw new Error("unauthenticated")
+      if (res.status === 400 || res.status === 413) {
+        const body = (await res.json().catch(() => ({}))) as { code?: string }
+        return { status: "rejected", code: body.code ?? `steps ${res.status}` }
+      }
       if (![200, 409, 422].includes(res.status)) throw new Error(`steps ${res.status}`)
       const answer = (await res.json()) as AppendAnswer | { code: string }
       if ("code" in answer && answer.code === "seq_reused") return { status: "seq_reused" }
@@ -164,8 +168,16 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
         lastInput: () => lastInput,
         onGap: () => reloadSoon("This Paper changed in another tab. Reloading it."),
         onRefused: () => {
-          void store.remove(paper.id, clientId)
-          reloadSoon("Couldn't save your last change. Reloading this Paper.")
+          toast("Couldn't save your changes. They're kept in this browser.", {
+            id: `paper-unsaved-${paper.id}`,
+            duration: Number.POSITIVE_INFINITY,
+            action: {
+              label: "Discard",
+              onClick: () => {
+                void store.remove(paper.id, clientId).finally(() => window.location.reload())
+              },
+            },
+          })
         },
       })
       const timer = setInterval(() => void sync.tick(), TICK_MS)

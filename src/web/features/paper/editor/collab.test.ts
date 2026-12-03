@@ -6,7 +6,15 @@ import { collab, getVersion } from "prosemirror-collab"
 import { describe, expect, it } from "vitest"
 import { blankPaperJson } from "../../../../domain/paper/json.ts"
 import { cvSchema, isNfcDoc } from "../../../../domain/paper/schema.ts"
-import { type AppendAnswer, PaperSync, type StoredStep, type Transport } from "./collab.ts"
+import { MAX_STEPS_PER_BATCH, MAX_STEP_BATCH_BYTES } from "../../../../domain/paper/step-limits.ts"
+import {
+  type AppendAnswer,
+  PaperSync,
+  SEND_LIMITS,
+  type StoredStep,
+  type Transport,
+  nextBatch,
+} from "./collab.ts"
 import { IncomingGate } from "./incoming-gate.ts"
 import { paperSchema } from "./nodes.ts"
 import { memoryStore } from "./pending-store.ts"
@@ -57,6 +65,10 @@ class Authority {
     this.doc = cvSchema.nodeFromJSON(doc.toJSON())
   }
   append(clientId: string, version: number, steps: { seq: number; step: unknown }[]): AppendAnswer {
+    // As the route does: a batch past its step count or body limit is refused before it is read.
+    const bytes = new TextEncoder().encode(JSON.stringify({ version, clientId, steps })).length
+    if (steps.length > MAX_STEPS_PER_BATCH) return { status: "rejected", code: "schema" }
+    if (bytes > MAX_STEP_BATCH_BYTES) return { status: "rejected", code: "too_large" }
     // As the server does: a batch under held seqs replays its first answer when every step
     // matches, and is refused as `seq_reused` otherwise.
     const held = steps.map((s) => this.log.find((l) => l.clientId === clientId && l.seq === s.seq))
@@ -351,6 +363,100 @@ describe("the Paper collab client", () => {
     typeWord(tab, rng)
     await settle([tab], auth)
     expect(tab.state.doc.toJSON()).toEqual(auth.doc.toJSON())
+  })
+
+  it("saves thousands of steps typed offline in batches the server takes, in seq order", async () => {
+    for (const keys of [1100, 5000]) {
+      let n = 0
+      const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+      const { tab, store } = openTab(auth, "tab-a")
+      const sync = tab.sync as unknown as { o: { transport: { post: Transport["post"] } } }
+      const { post } = sync.o.transport
+      const sent: { count: number; firstSeq: number }[] = []
+      sync.o.transport.post = async () => {
+        throw new Error("offline")
+      }
+      let at = 0
+      tab.state.doc.descendants((node, pos) => {
+        if (!at && node.type.name === "contact") at = pos + 1
+      })
+      const letters = "Nguyễn Thị Linh thực tập sinh "
+      let typed = ""
+      for (let i = 0; i < keys; i++) {
+        const ch = letters[i % letters.length]!
+        tab.state = tab.state.apply(tab.state.tr.insertText(ch, at + typed.length))
+        typed += ch
+      }
+      await tab.sync.tick()
+      expect((await store.list("p1"))[0]?.steps).toHaveLength(keys)
+
+      sync.o.transport.post = (batch) => {
+        sent.push({ count: batch.steps.length, firstSeq: batch.steps[0]!.seq })
+        return post(batch)
+      }
+      for (let i = 0; i < 10 && !tab.sync.settled; i++) await tab.sync.tick()
+      expect(tab.sync.settled).toBe(true)
+      expect(auth.log).toHaveLength(keys)
+      expect(sent.every((b) => b.count <= MAX_STEPS_PER_BATCH)).toBe(true)
+      expect(sent.map((b) => b.firstSeq)).toEqual(sent.map((_, i) => i * MAX_STEPS_PER_BATCH))
+      expect(auth.log.map((l) => l.seq)).toEqual(auth.log.map((_, i) => i))
+      expect(auth.doc.toJSON()).toEqual(tab.state.doc.toJSON())
+      expect(auth.doc.textContent).toContain(typed)
+      expect(await store.list("p1")).toEqual([])
+    }
+  })
+
+  it("stops and keeps the steps when the server rejects a batch it cannot take", async () => {
+    let n = 0
+    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const { tab, store } = openTab(auth, "tab-a")
+    const sync = tab.sync as unknown as {
+      o: { transport: { post: Transport["post"] }; onRefused: (code: string) => void }
+    }
+    const codes: string[] = []
+    let posts = 0
+    sync.o.onRefused = (code) => codes.push(code)
+    sync.o.transport.post = async () => {
+      posts++
+      return { status: "rejected", code: "too_large" }
+    }
+    typeWord(tab, mulberry32(3))
+    await tab.sync.tick()
+    await tab.sync.tick()
+    expect(codes).toEqual(["too_large"])
+    expect(posts).toBe(1)
+    expect((await store.list("p1"))[0]?.steps).toHaveLength(1)
+  })
+
+  it("cuts a batch at the byte limit and never between a letter and its tone mark", () => {
+    const base = cvSchema.nodeFromJSON(blankPaperJson("cv", () => "b"))
+    let at = 0
+    base.descendants((node, pos) => {
+      if (!at && node.type.name === "contact") at = pos + 1
+    })
+    const typedSteps = (chars: string[]) => {
+      const steps: Step[] = []
+      let offset = 0
+      for (const ch of chars) {
+        const slice = new Slice(Fragment.from(cvSchema.text(ch)), 0, 0)
+        steps.push(new ReplaceStep(at + offset, at + offset, slice))
+        offset += ch.length
+      }
+      return steps
+    }
+
+    const many = typedSteps(Array.from({ length: 50 }, () => "ễ"))
+    const size = (step: Step, seq: number) =>
+      new TextEncoder().encode(JSON.stringify({ seq, step: step.toJSON() })).length + 1
+    const tenSteps = many.slice(0, 10).reduce((sum, step, i) => sum + size(step, 7 + i), 0)
+    const byBytes = nextBatch(base, many, 7, { steps: 1000, bytes: tenSteps })
+    expect(byBytes).toHaveLength(10)
+    expect(byBytes.map((b) => b.seq)).toEqual(Array.from({ length: 10 }, (_, i) => 7 + i))
+
+    const split = typedSteps(["x", "a", "\u0300", "y"])
+    expect(nextBatch(base, split, 0, { steps: 3, bytes: SEND_LIMITS.bytes })).toHaveLength(2)
+    expect(nextBatch(base, split, 0, { steps: 2, bytes: SEND_LIMITS.bytes })).toHaveLength(2)
+    expect(nextBatch(base, split, 0)).toHaveLength(4)
   })
 
   it("folds a typed NFD word to NFC before sending it", async () => {

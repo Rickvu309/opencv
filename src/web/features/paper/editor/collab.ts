@@ -3,6 +3,7 @@ import type { EditorState, Transaction } from "@tiptap/pm/state"
 import { Step } from "@tiptap/pm/transform"
 import { getVersion, receiveTransaction, sendableSteps } from "prosemirror-collab"
 import type { PaperDocJson } from "../../../../domain/paper/json.ts"
+import { MAX_STEPS_PER_BATCH, MAX_STEP_BATCH_BYTES } from "../../../../domain/paper/step-limits.ts"
 import type { IncomingGate } from "./incoming-gate.ts"
 import { docIsNfc, foldToNfc } from "./nfc.ts"
 import type { PendingStore } from "./pending-store.ts"
@@ -29,6 +30,8 @@ export type AppendAnswer =
   | { readonly status: "refused"; readonly version: number; readonly code: string }
   /** The route's 409 `seq_reused`: some of the batch's seqs are held under other steps. */
   | { readonly status: "seq_reused" }
+  /** The route's 400 or 413: the batch itself is malformed or too large, so a resend fails too. */
+  | { readonly status: "rejected"; readonly code: string }
 
 export type StepsSince =
   | { readonly status: "steps"; readonly version: number; readonly steps: StoredStep[] }
@@ -61,7 +64,55 @@ export type SyncOptions = {
   readonly now?: () => number
   /** The server no longer holds the steps this tab needs. The tab must reload. */
   readonly onGap: () => void
+  /** The server will not take these steps. Sending stops and the pending store keeps them. */
   readonly onRefused: (code: string) => void
+}
+
+export type BatchLimits = { readonly steps: number; readonly bytes: number }
+
+/** Half the body limit goes to steps; the rest is room for the whole text on a `gap` resend. */
+export const SEND_LIMITS: BatchLimits = {
+  steps: MAX_STEPS_PER_BATCH,
+  bytes: MAX_STEP_BATCH_BYTES / 2,
+}
+
+const utf8 = new TextEncoder()
+
+/**
+ * The first unsaved steps that fit in one POST, numbered from `firstSeq`. Taking a prefix keeps
+ * `(clientId, seq)` in order, so the next tick sends the rest and a lost answer's resend is the
+ * same batch. The server checks NFC on each batch's result, so a cut that would leave a base
+ * letter apart from its tone mark moves back to where the text is NFC.
+ */
+export function nextBatch(
+  base: Node,
+  steps: readonly Step[],
+  firstSeq: number,
+  limits: BatchLimits = SEND_LIMITS,
+): { seq: number; step: unknown }[] {
+  const batch: { seq: number; step: unknown }[] = []
+  let bytes = 0
+  for (const step of steps) {
+    if (batch.length === limits.steps) break
+    const json = step.toJSON()
+    const size = utf8.encode(JSON.stringify({ seq: firstSeq + batch.length, step: json })).length
+    if (batch.length > 0 && bytes + size > limits.bytes) break
+    batch.push({ seq: firstSeq + batch.length, step: json })
+    bytes += size + 1
+  }
+  if (batch.length === steps.length) return batch
+
+  const docs: Node[] = []
+  let doc = base
+  for (const step of steps.slice(0, batch.length)) {
+    const next = step.apply(doc).doc
+    if (!next) return batch
+    docs.push((doc = next))
+  }
+  for (let size = batch.length; size > 0; size--) {
+    if (docIsNfc(docs[size - 1]!)) return batch.slice(0, size)
+  }
+  return batch
 }
 
 /** Typing settles this long before a fold may rewrite a word. */
@@ -123,11 +174,8 @@ export class PaperSync {
         return
       }
       if (!docIsNfc(this.o.host.state().doc)) return
-      const steps = sendable.steps.map((step, i) => ({
-        seq: this.confirmed + i,
-        step: step.toJSON(),
-      }))
-      await this.save(steps.map((s) => s.step))
+      await this.save(sendable.steps.map((s) => s.toJSON()))
+      const steps = nextBatch(this.confirmedDoc, sendable.steps, this.confirmed)
       const answer = await this.o.transport.post({
         version: sendable.version,
         clientId: this.o.clientId,
@@ -165,6 +213,7 @@ export class PaperSync {
         this.o.onGap()
         return
       case "refused":
+      case "rejected":
         this.stop()
         this.o.onRefused(answer.code)
         return

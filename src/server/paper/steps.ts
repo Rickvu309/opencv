@@ -12,6 +12,7 @@ import { z } from "zod"
 import type { UserId } from "../../domain/ids.ts"
 import type { PaperId } from "../../domain/paper/ids.ts"
 import type { PaperDocJson } from "../../domain/paper/json.ts"
+import { MAX_STEPS_PER_BATCH } from "../../domain/paper/step-limits.ts"
 import { CHANGE_MARKS, isNfcDoc, parsePaperDoc, schemaFor } from "../../domain/paper/schema.ts"
 import { type Result, err, ok } from "../../domain/result.ts"
 import type { Db } from "../db/client.ts"
@@ -29,7 +30,7 @@ export const StepBatch = z.strictObject({
   steps: z
     .array(z.strictObject({ seq: Int4, step: z.unknown() }))
     .min(1)
-    .max(1000)
+    .max(MAX_STEPS_PER_BATCH)
     .refine((steps) => new Set(steps.map((s) => s.seq)).size === steps.length, {
       message: "Each step needs its own seq.",
     }),

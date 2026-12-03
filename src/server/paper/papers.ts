@@ -4,6 +4,7 @@ import type { Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { PaperId } from "../../domain/paper/ids.ts"
 import { type Paper, paperAggregate } from "../../domain/paper/paper.ts"
+import { MAX_STEP_BATCH_BYTES } from "../../domain/paper/step-limits.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { papers } from "../db/schema/paper.ts"
 import { type Tx, userRead } from "../db/user-tx.ts"
@@ -174,12 +175,6 @@ export function paperRoutes(deps: ApiDeps): Hono {
   return api
 }
 
-/**
- * A step batch holds at most 1,000 steps plus the tab's whole text for a `gap` answer. A
- * two-page CV typed as 1,000 steps with its text stays under half of this (steps.test.ts),
- * which leaves room for a pasted CV without letting one request fill the step log.
- */
-export const MAX_STEP_BATCH_BYTES = 1024 * 1024
 const stepsLimit = bodyLimit({
   maxSize: MAX_STEP_BATCH_BYTES,
   onError: (c) => c.json({ code: "too_large" }, 413),
