@@ -1,4 +1,3 @@
-import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import type { Editor } from "@tiptap/core"
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
@@ -6,9 +5,10 @@ import type { UserId } from "../../../../domain/ids.ts"
 import type { PaperDocJson } from "../../../../domain/paper/json.ts"
 import type { PaperId } from "../../../../domain/paper/ids.ts"
 import { DEFAULT_DESIGN, Design, type PaperKind } from "../../../../domain/paper/templates.ts"
-import { apiFetch, personKey, postJson } from "../../../lib/session.ts"
+import { type DataKey, usePersonCache } from "../../../lib/person-query.ts"
+import { apiFetch, postJson } from "../../../lib/session.ts"
 import { useCommand } from "../../../lib/use-command.ts"
-import { favoritesKey, useFavorites } from "../../../shell/favorites.tsx"
+import { FAVORITES, useFavorites } from "../../../shell/favorites.tsx"
 import { toast } from "../../../ui/toast.tsx"
 import "../../../ui/fonts/faces.css"
 import "../templates/sheet.css"
@@ -16,7 +16,7 @@ import "../templates/classic.css"
 import "../templates/modern.css"
 import "../templates/compact.css"
 import "./editor.css"
-import { papersKey } from "../library.tsx"
+import { PAPERS } from "../library.tsx"
 import { type AppendAnswer, PaperSync, type StepsSince, type Transport } from "./collab.ts"
 
 import { FitMeter, FitStore, fitPlugin } from "./fit-meter.tsx"
@@ -228,7 +228,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
   const [zoom, setZoom] = useZoom()
   const [spellcheck, setSpellcheck] = useSpellcheck(editor)
   const navigate = useNavigate()
-  const client = useQueryClient()
+  const cache = usePersonCache(userId)
   const favorites = useFavorites(userId)
   const favorite = favorites.some((f) => f.kind === "paper" && f.targetId === paper.id)
   const toggleFavorite = useCommand("favorite.toggle", { userId })
@@ -246,13 +246,13 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
     return () => window.removeEventListener("keydown", onKey)
   }, [navigate])
 
-  const settled = async (sent: Promise<unknown>, keys: readonly (readonly unknown[])[]) => {
+  const settled = async (sent: Promise<unknown>, keys: readonly DataKey[]) => {
     try {
       await sent
     } catch {
       toast("Couldn't save that change. Try again.")
     }
-    await Promise.all(keys.map((queryKey) => client.invalidateQueries({ queryKey })))
+    await Promise.all(keys.map((key) => cache.invalidate(key)))
   }
 
   return (
@@ -267,14 +267,14 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
             spellcheck={spellcheck}
             onRename={(title) =>
               void settled(rename.send({ paperId: paper.id as PaperId, title }), [
-                personKey(userId, "paper", paper.id),
-                papersKey(userId),
-                favoritesKey(userId),
+                ["paper", paper.id],
+                PAPERS,
+                FAVORITES,
               ])
             }
             onFavorite={(on) =>
               void settled(toggleFavorite.send({ kind: "paper", targetId: paper.id, on }), [
-                favoritesKey(userId),
+                FAVORITES,
               ])
             }
             onNew={() =>
