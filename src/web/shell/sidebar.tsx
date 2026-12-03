@@ -19,8 +19,10 @@ type SectionId = "work" | "favorites"
 
 function readCollapsed(): SectionId[] {
   try {
-    const raw = localStorage.getItem(COLLAPSED_KEY)
-    return raw ? (JSON.parse(raw) as SectionId[]) : []
+    const parsed: unknown = JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? "[]")
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is SectionId => id === "work" || id === "favorites")
+      : []
   } catch {
     return []
   }
