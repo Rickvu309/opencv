@@ -179,7 +179,7 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 - [x] Token values come from `research/design-spec.md` section 4. Darken the tertiary greys `#969799` and `#A0A0A2` until 12 px text passes 4.5:1, and record the new values in the theme file. **Evidence:** `theme.css`, `contrast.test.ts`; merged grey `#6C6C6F` (trail 2026-11-30T02:30).
 - [x] Wrap Base UI for Menu, Dialog, Select, Popover, Tooltip and Switch. Button has the accent, dark, outline, text, icon and disabled variants from `design-spec.md` section 5. **Evidence:** lanes 2, 3, 4 pass.
 - [x] One dialog spec (radius 14, pill buttons, dark confirm) replaces the four drawn variants. **Evidence:** lane 4, radius 14, pill buttons, dark confirm.
-- [ ] `export-boards.mjs` exports every board listed in `boards.json` from Brilliant as PNG at 1440x900. `diff.mjs` screenshots a route with a fixture and writes a pixelmatch diff image. These two scripts are the lever every later lane uses. **Progress 2026-12-03:** `diff.mjs` writes `kit.diff.png` (0 px against itself, 34,395 px against trunk). The board export has not run: Brilliant was not open on the Mac (operator gate).
+- [x] `export-boards.mjs` exports every board listed in `boards.json` from Brilliant as PNG at 1440x900. `diff.mjs` screenshots a route with a fixture and writes a pixelmatch diff image. These two scripts are the lever every later lane uses. **Evidence:** the fixed script (66d7d6925, in OC-02 at 6636ef346) exported 71 of 71 boards on the Mac to `parity/boards` 91469e7c1; `diff.mjs` diffs in `~/tmp/swarm-oc02v2/parity/`.
 
 **You see.**
 
@@ -199,7 +199,7 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 - [x] Lane 5. Fire a toast with an action. Save `oc02-toast.png`. Pass when it matches W5.13's toast shape and the action is reachable by keyboard. **Evidence:** pass, board diff pending the export. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
 - [x] Lane 6. Render the stamp in urgent, quiet, closed and offer variants. Save `oc02-stamps.png`. Pass when each stamp shows its text label and color from `theme.css`, and the parity diff is attached for review. **Evidence:** pass, board diff pending the export. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
 - [x] Lane 7. Render Vietnamese text "Nguyễn Thị Thuỳ Linh, Đại học Bách khoa" in every type size. Save `oc02-vi-type.png`. Pass when no diacritic is clipped. **Evidence:** pass at 11 sizes, self-hosted Inter. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
-- [ ] Lane 8. Run `tests/parity/export-boards.mjs` for all 71 boards. Save `oc02-exports.png`. Pass when 71 PNGs exist at 1440x900, with W5.21 at 1280x800. **Progress 2026-12-03:** 71 of 71 exported at size on `parity/boards` 91469e7c1, with the script fix 66d7d6925 that still has to be folded into the PR head.
+- [x] Lane 8. Run `tests/parity/export-boards.mjs` for all 71 boards. Save `oc02-exports.png`. Pass when 71 PNGs exist at 1440x900, with W5.21 at 1280x800. **Evidence:** pass at 6636ef346, `--check` accepts 71 of 71, W5.21 at 1280x800 (~/tmp/oc02-verify2-report.md).
 - [x] Lane 9. View `/dev/kit` at 1280x800. Save `oc02-narrow.png`. Pass when nothing overflows horizontally. **Evidence:** pass, scrollWidth gap 0 at 1280, 1024, 768 and 390. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
 - [x] Lane 10. Run axe on `/dev/kit`. Save `oc02-axe.png`. Pass when axe reports zero serious or critical issues. **Evidence:** pass, axe-core 4.10.3, 0 violations. ~/tmp/oc02-verify-report.md, `~/tmp/swarm-oc02/`.
 
@@ -218,7 +218,7 @@ Each live lane runs in its own local git worktree at the PR head, since this har
 
 **Merge.**
 
-- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at e627dba28 (patch-id 4fa952d5), lane 8 pending the operator's board export.
+- [x] Root's clean verdict at the exact head SHA. **Evidence:** clean at e627dba28 (patch-id 4fa952d5), then a single verifier clean at 6636ef346 with lane 8 passing and the board diffs attached.
 - [x] Bugbot triage done. **Evidence:** no review or bot comments on #2353 (2026-12-03).
 - [x] Rebased onto current trunk after the verdict, patch-id unchanged. **Evidence:** base is `oc-01-scaffold` cc021698e, its current head.
 - [ ] The root appends OC-02 to the base-branch stack and the operator lands it bottom-up.
