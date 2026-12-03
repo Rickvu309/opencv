@@ -35,6 +35,24 @@
 .paper-editor .p-item[data-checked]::before {
   cursor: pointer;
 }
+/* Bullet and check markers, as `listMarkers` gives them; numbered ones come from data-marker. */
+.paper-editor .p-list[data-style="bullet"] > .p-item::before {
+  content: "•";
+}
+.paper-editor
+  .p-list[data-style="bullet"]
+  > .p-item:is([data-indent="1"], [data-indent="4"])::before {
+  content: "◦";
+}
+.paper-editor .p-list[data-style="bullet"] > .p-item[data-indent="2"]::before {
+  content: "▪";
+}
+.paper-editor .p-list[data-style="check"] > .p-item::before {
+  content: "☐";
+}
+.paper-editor .p-list[data-style="check"] > .p-item[data-checked="true"]::before {
+  content: "☑";
+}
 
 /* Placeholders (W4.2) are decorations; they float so the caret stays at the start. */
 .paper-editor [data-placeholder]::before {

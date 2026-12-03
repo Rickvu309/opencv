@@ -298,7 +298,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
           />
         </>
       )}
-      <main className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
+      <main data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
         <div className="mx-auto w-fit">
           <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
             {editor && <FitMeter store={fit} />}

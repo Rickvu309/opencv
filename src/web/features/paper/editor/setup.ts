@@ -89,6 +89,26 @@ export type PaperEditorOptions = {
   readonly plugins?: readonly Plugin[]
 }
 
+/** ProseMirror's own default margin when it scrolls the caret into view. */
+const SCROLL_MARGIN_PX = 5
+
+/**
+ * Scrolls only the sheet's scroller to the caret. ProseMirror's default measures every
+ * ancestor up to the window on each keystroke, and nothing above the scroller scrolls.
+ */
+function scrollCaretIntoView(view: EditorView): boolean {
+  const scroller = view.dom.closest<HTMLElement>("[data-paper-scroller]")
+  if (!scroller) return false
+  const caret = view.coordsAtPos(view.state.selection.head, 1)
+  const box = scroller.getBoundingClientRect()
+  const m = SCROLL_MARGIN_PX
+  if (caret.top < box.top + m) scroller.scrollTop -= box.top + m - caret.top
+  else if (caret.bottom > box.bottom - m) scroller.scrollTop += caret.bottom - box.bottom + m
+  if (caret.left < box.left + m) scroller.scrollLeft -= box.left + m - caret.left
+  else if (caret.right > box.right - m) scroller.scrollLeft += caret.right - box.right + m
+  return true
+}
+
 export function createPaperEditor(o: PaperEditorOptions): Editor {
   const inputPlugin = new Plugin({
     props: {
@@ -115,6 +135,7 @@ export function createPaperEditor(o: PaperEditorOptions): Editor {
         },
       },
       transformPasted: (slice, view) => cleanPastedSlice(slice, view.state.schema),
+      handleScrollToSelection: scrollCaretIntoView,
     },
   })
   const plugins = Extension.create({

@@ -7,10 +7,16 @@ import { toggleChecked } from "./commands.ts"
 
 const key = new PluginKey<DecorationSet>("listMarkers")
 
+/**
+ * Only numbered lists need a decoration per item: their markers count. Bullet and check
+ * markers follow each item's own indent or checked attribute, so editor.css draws them,
+ * and typing in a long list keeps ProseMirror's view update free of decorations.
+ */
 function build(doc: Node): DecorationSet {
   const decorations: Decoration[] = []
   doc.descendants((node, pos) => {
     if (node.type.name !== "list") return true
+    if (node.attrs.style !== "numbered") return false
     const items: ListShape["items"][number][] = []
     node.forEach((item) => items.push({ indent: item.attrs.indent, checked: item.attrs.checked }))
     const markers = listMarkers({
@@ -28,7 +34,7 @@ function build(doc: Node): DecorationSet {
 }
 
 /**
- * Each list item's marker, from the same `listMarkers` the page and PDF use, drawn by CSS
+ * Each numbered item's marker, from the same `listMarkers` the page and PDF use, drawn by CSS
  * from `data-marker`. A marker changes only when the list's shape does, so typing inside an
  * item leaves the attribute as it is and the DOM untouched. Clicking a check list's box
  * checks the item.
