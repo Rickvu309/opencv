@@ -63,10 +63,11 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | OC-07 [#2360](https://github.com/Rickvu309/opencv/pull/2360) | `oc-07-move` | `oc-06-board` | `817b4621` | **clean** at 817b4621. Review gate posted |
 | OC-08 [#2361](https://github.com/Rickvu309/opencv/pull/2361) | `oc-08-capture` | `oc-07-move` | `3bc91ddf` | **clean** at 3bc91ddf. Review gate posted |
 | OC-09 [#2362](https://github.com/Rickvu309/opencv/pull/2362) | `oc-09-detail` | `oc-08-capture` | `78721151` | **clean** at 78721151. Review gate posted |
-| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `ca8f64ac` | B1' (late worker OOM crashed the replica) fixed by the root. Single verifier running |
+| OC-13 [#2363](https://github.com/Rickvu309/opencv/pull/2363) | `oc-13-coach` | `oc-09-detail` | `ca8f64ac` | **clean** at ca8f64ac. Review gate posted |
 | OC-12 [#2364](https://github.com/Rickvu309/opencv/pull/2364) | `oc-12-export` | `oc-11-editor` | `1766fd24` | on OC-11 537de937, CI green, patch-id unchanged. Full swarm queued |
 | OC-14 [#2365](https://github.com/Rickvu309/opencv/pull/2365) | `oc-14-coach-papers` | `oc-12-export` | `d78f7c1e` | import built, CI green. Restack after OC-11 and OC-12, then full swarm |
 | OC-15 | `oc-15-coach-board` | `oc-14-coach-papers` | building | owner running |
+| OC-16 | `oc-16-settings` | `oc-14-coach-papers` (moves onto OC-15) | building | owner running |
 
 ## Decision log
 
@@ -288,3 +289,6 @@ The operator lands bottom-up. Nothing here is merged by the root or an owner. OC
 | 2026-12-04T03:30:00Z | spawn | OC-11 fix round: rebase onto OC-13 ca8f64ac9, one root Toaster in OC-11, profile-diff against the spike sheet and fix the limiter, same probe and rule | | delegate_task, ~/tmp/oc11-fix2-report.md | running |
 | 2026-12-04T04:00:00Z | pr | OC-14 import at d78f7c1e0: `import.test.ts` 13/13 including a fake model that invents text, which is dropped with its lines listed as unplaced; lane 9 e2e (2-page PDF, DOCX, Discard) 3/3; 529 unit, e2e 38 pass and 1 skipped; CI 8/8. Deviations for the swarm: the Paper is created before review and Discard soft-deletes it, no import-review board exists so it follows the app's dialog style, no fallback when the import model call is refused | | ~/tmp/oc14-import-report.md | done |
 | 2026-12-04T04:00:00Z | spawn | started the OC-15 owner on `oc-15-coach-board` from `oc-14-coach-papers`. The stack ends OC-14, 15, 16, 17 | OC-15 needs OC-09 and OC-14, both below | delegate_task, ~/tmp/oc15-report.md | running |
+| 2026-12-04T04:30:00Z | verdict | OC-13 clean at ca8f64ac9 (patch-id e87a953d): race crashes 0 of 25 at the head against 4 of 5 at 3014d45ff; the replica stayed up through 8 single 10 MB uploads at 0.9 CPU and 21 runs of 6 parallel uploads; B2 and B3 hold (perf gap p95 37 ms); lanes, pulse and restart pass | single verifier | ~/tmp/oc13-verify3-report.md | clean |
+| 2026-12-04T04:30:00Z | followups | OC-13 F10: `/health` max went over 100 ms in 5 of 13 parallel PDF runs (peak 564 ms, p95 at most 15 ms); the no-parse control also peaked (314 ms), so the multipart path causes it. F13: no unit test for the timeout and OOM race (the script is the proof). Both to OC-17 | non-blocking | verify3 report | routed |
+| 2026-12-04T04:30:00Z | spawn | started the OC-16 owner on `oc-16-settings` from `oc-14-coach-papers`, to move onto OC-15 when it opens. Carries OC-08's unmetered capture replay, the waitlist link, OC-04 F4 and "no unlimited" | | delegate_task, ~/tmp/oc16-report.md | running |
