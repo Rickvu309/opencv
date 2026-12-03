@@ -13,6 +13,16 @@ describe("slidingWindow", () => {
   })
 })
 
+describe("slidingWindow memory", () => {
+  it("drops keys with no event in the last window", () => {
+    const limited = slidingWindow({ max: 3, windowMs: 1_000 })
+    for (let i = 0; i < 1_000; i++) limited(`198.51.100.${i}`, 0)
+    expect(limited.keys()).toBe(1_000)
+    expect(limited("203.0.113.9", 1_000)).toBeNull()
+    expect(limited.keys()).toBe(1)
+  })
+})
+
 describe("concurrencyLimit", () => {
   it("runs at most the slots at once, queues the rest and refuses past the queue", async () => {
     let running = 0

@@ -1,12 +1,19 @@
 import type { MiddlewareHandler } from "hono"
 
 /**
- * At most `max` events per key in any `windowMs`, counted on this replica. Returns null when the
- * event is allowed and recorded, else the time it next would be.
+ * At most `max` events per key in any `windowMs`. Returns null when the event is allowed and
+ * recorded, else the time it next would be. Counts live in this replica's memory, so with N
+ * replicas a key can reach N times `max` (docs/runbook.md, Services). Keys with no event in the
+ * last window are dropped once per window, so one-off addresses don't pile up.
  */
 export function slidingWindow(rule: { readonly max: number; readonly windowMs: number }) {
   const seen = new Map<string, number[]>()
-  return (key: string, now: number): number | null => {
+  let swept = Number.NEGATIVE_INFINITY
+  const check = (key: string, now: number): number | null => {
+    if (now - swept >= rule.windowMs) {
+      for (const [k, times] of seen) if (now - (times.at(-1) ?? 0) >= rule.windowMs) seen.delete(k)
+      swept = now
+    }
     const recent = (seen.get(key) ?? []).filter((t) => now - t < rule.windowMs)
     if (recent.length >= rule.max) {
       seen.set(key, recent)
@@ -15,6 +22,7 @@ export function slidingWindow(rule: { readonly max: number; readonly windowMs: n
     seen.set(key, [...recent, now])
     return null
   }
+  return Object.assign(check, { keys: () => seen.size })
 }
 
 /** Login code checks per client address. Each code already locks after three wrong tries. */

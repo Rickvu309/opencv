@@ -14,6 +14,8 @@ Railway ignores `railway.json`, so these live in each app service's settings.
 | Restart policy      | On failure, 5 retries         |
 | Replicas            | 2                             |
 
+Rate limits (log-in codes, capture, Coach sends) are counted in each replica's memory, so with 2 replicas a person or address can reach up to twice each limit. A restart or deploy resets them.
+
 Variables each app service needs, besides `PORT` (Railway sets it):
 
 | Variable                                                                  | Staging                                            | Production                 |
