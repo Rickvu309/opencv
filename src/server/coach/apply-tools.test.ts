@@ -14,7 +14,7 @@ import { jobs } from "../db/schema/apply.ts"
 import { coachProposals, coachRuns } from "../db/schema/coach.ts"
 import { receipts } from "../db/schema/core.ts"
 import { papers } from "../db/schema/paper.ts"
-import { undoRun } from "../paper/coach-ops.ts"
+import { undoRun, undoneRuns } from "../paper/coach-ops.ts"
 import { dispatch } from "../registry/dispatch.ts"
 import { diskStore } from "./attachments.ts"
 import { fakeClient, loadScenarios } from "./fake.ts"
@@ -239,6 +239,104 @@ describe("the Coach's Apply tools", () => {
       .from(jobs)
       .where(and(eq(jobs.userId, userId), isNull(jobs.deletedAt)))
     expect(live).toHaveLength(0)
+  })
+
+  it("expires the run's waiting Proposal on Undo changes, so a late Approve moves nothing", async () => {
+    const userId = person()
+    const runId = crypto.randomUUID()
+    const [nami, lumiere] = await addJobs(userId, ["Content intern", "Marketing intern"])
+    await call(userId, runId, "tu_1", "job_move", { jobId: nami, ...moveTo(STAGE.not_now) })
+    const out = await call(userId, runId, "tu_2", "job_move", { jobId: lumiere, ...applied })
+    if (out.kind !== "proposal") throw new Error(out.kind)
+
+    expect(await undoRun(database.db, userId, runId as RunId, clock)).toEqual({
+      ok: true,
+      value: { undone: 1, alreadyResolved: 0 },
+    })
+    expect(await decideProposal(database.db, userId, out.proposalId, "approve", clock)).toEqual({
+      status: "expired",
+    })
+    expect((await job(lumiere!)).stage).toBe(STAGE.maybe)
+    expect((await job(nami!)).stage).toBe(STAGE.maybe)
+    expect(await undoneRuns(database.db, userId, [runId])).toEqual(new Set([runId]))
+  })
+
+  it("approves one Proposal before Undo changes and refuses the other after", async () => {
+    const userId = person()
+    const runId = crypto.randomUUID()
+    const [first, second] = await addJobs(userId, ["Sales intern", "Design intern"])
+    const one = await call(userId, runId, "tu_1", "job_move", { jobId: first, ...applied })
+    const two = await call(userId, runId, "tu_2", "job_move", { jobId: second, ...applied })
+    if (one.kind !== "proposal" || two.kind !== "proposal") throw new Error("no proposal")
+    await decideProposal(database.db, userId, one.proposalId, "approve", clock)
+    expect((await job(first!)).stage).toBe(STAGE.applied)
+
+    expect(await undoRun(database.db, userId, runId as RunId, clock)).toEqual({
+      ok: true,
+      value: { undone: 1, alreadyResolved: 0 },
+    })
+    expect((await job(first!)).stage).toBe(STAGE.maybe)
+    expect(await decideProposal(database.db, userId, two.proposalId, "approve", clock)).toEqual({
+      status: "expired",
+    })
+    expect(await decideProposal(database.db, userId, one.proposalId, "approve", clock)).toEqual({
+      status: "approved",
+    })
+    expect((await job(second!)).stage).toBe(STAGE.maybe)
+    const statuses = await database.db
+      .select({ id: coachProposals.id, status: coachProposals.status })
+      .from(coachProposals)
+      .where(eq(coachProposals.runId, runId))
+    expect(Object.fromEntries(statuses.map((r) => [r.id, r.status]))).toEqual({
+      [one.proposalId]: "approved",
+      [two.proposalId]: "expired",
+    })
+  })
+
+  it("replays a retried Undo changes, and runs a later one as its own undo", async () => {
+    const userId = person()
+    const runId = crypto.randomUUID()
+    const [first, second] = await addJobs(userId, ["Brand intern", "Events intern"])
+    await call(userId, runId, "tu_1", "job_move", { jobId: first, ...moveTo(STAGE.not_now) })
+    const undoOnce = { ok: true, value: { undone: 1, alreadyResolved: 0 } }
+    expect(await undoRun(database.db, userId, runId as RunId, clock)).toEqual(undoOnce)
+    expect(await undoRun(database.db, userId, runId as RunId, clock)).toEqual(undoOnce)
+    const undos = () =>
+      database.db
+        .select({ id: receipts.id })
+        .from(receipts)
+        .where(and(eq(receipts.userId, userId), eq(receipts.command, "receipt.undo")))
+    expect(await undos()).toHaveLength(1)
+
+    await call(userId, runId, "tu_2", "job_move", { jobId: second, ...moveTo(STAGE.not_now) })
+    expect(await undoneRuns(database.db, userId, [runId])).toEqual(new Set())
+    expect(await undoRun(database.db, userId, runId as RunId, clock)).toEqual(undoOnce)
+    expect((await job(second!)).stage).toBe(STAGE.maybe)
+    expect((await job(first!)).stage).toBe(STAGE.maybe)
+    expect(await undos()).toHaveLength(2)
+    expect(await undoneRuns(database.db, userId, [runId])).toEqual(new Set([runId]))
+  })
+
+  it("says nothing was undone when the run's change was already undone by hand", async () => {
+    const userId = person()
+    const runId = crypto.randomUUID()
+    const [jobId] = await addJobs(userId, ["Research intern"])
+    await call(userId, runId, "tu_1", "job_move", { jobId, ...moveTo(STAGE.not_now) })
+    const [moved] = await database.db
+      .select({ id: receipts.id })
+      .from(receipts)
+      .where(and(eq(receipts.userId, userId), eq(receipts.runId, runId)))
+    await dispatch(
+      database.db,
+      "receipt.undo",
+      { commandId: crypto.randomUUID(), input: { receiptId: moved!.id } },
+      { kind: "person", userId },
+      clock,
+    )
+    expect(await undoRun(database.db, userId, runId as RunId, clock)).toEqual({
+      ok: true,
+      value: { undone: 0, alreadyResolved: 0 },
+    })
   })
 
   it("undoes a Coach move after the person added a note, and keeps the note", async () => {

@@ -73,7 +73,8 @@ const STALE = new Set<Refusal["code"]>(["out_of_date", "not_found", "changed_sin
 /**
  * Approve or Deny. Approve dispatches the stored input with the stored versions as `expect`,
  * as the Coach's run, so "Undo changes" on the run reverts it. Deciding again returns the
- * first decision. Null when the person has no such Proposal.
+ * first decision, and a Proposal whose run was undone stays `expired`. Null when the person
+ * has no such Proposal.
  */
 export async function decideProposal(
   db: Db,

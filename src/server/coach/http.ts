@@ -130,7 +130,14 @@ export function coachRoutes(
       await personClock(deps.db, userId),
     )
     if (!decided) return c.json({ code: "not_found" }, 404)
-    return c.json(decided, decided.status === "stale" ? 409 : decided.refusal ? 422 : 200)
+    return c.json(
+      decided,
+      decided.status === "stale" || decided.status === "expired"
+        ? 409
+        : decided.refusal
+          ? 422
+          : 200,
+    )
   })
 
   api.post("/coach/tailor", json, async (c) => {

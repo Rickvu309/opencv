@@ -1312,7 +1312,7 @@
       "checkConstraints": {
         "coach_proposals_status": {
           "name": "coach_proposals_status",
-          "value": "status in ('open', 'approved', 'denied', 'stale')"
+          "value": "status in ('open', 'approved', 'denied', 'stale', 'expired')"
         }
       },
       "isRLSEnabled": false

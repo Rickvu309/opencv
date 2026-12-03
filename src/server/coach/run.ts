@@ -37,6 +37,7 @@ import {
 import type { MessageContext } from "../db/schema/coach.ts"
 import { receipts } from "../db/schema/core.ts"
 import { papers } from "../db/schema/paper.ts"
+import { undoneRuns } from "../paper/coach-ops.ts"
 import { pulseNotify } from "../pulse.ts"
 import type { ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
@@ -827,6 +828,8 @@ export type ChatItem = {
     readonly decisions: Record<string, ProposalStatus>
     /** The run wrote a job, a Paper or a change, so "Undo changes" has something to revert. */
     readonly changed: boolean
+    /** "Undo changes" already reverted everything the run wrote. */
+    readonly undone: boolean
   } | null
 }
 
@@ -864,6 +867,11 @@ export async function readChat(db: Db, userId: UserId, chatId: string) {
         ).map((r) => r.runId)
       : [],
   )
+  const undone = await undoneRuns(
+    db,
+    userId,
+    [...changed].flatMap((id) => (id ? [id] : [])),
+  )
   const items: ChatItem[] = []
   for (const m of messages) {
     const run = runs.find((r) => r.id === m.runId)
@@ -879,7 +887,14 @@ export async function readChat(db: Db, userId: UserId, chatId: string) {
     )
     items.push({
       message: messageOf(m),
-      run: { id: run.id, status: run.status, view, decisions, changed: changed.has(run.id) },
+      run: {
+        id: run.id,
+        status: run.status,
+        view,
+        decisions,
+        changed: changed.has(run.id),
+        undone: undone.has(run.id),
+      },
     })
   }
   return {
