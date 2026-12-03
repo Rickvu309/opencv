@@ -10,6 +10,9 @@ export const BUGS = [
 ] as const
 export type Bug = (typeof BUGS)[number]
 
+export const RULES = ["literal", "advance"] as const
+export type Rule = (typeof RULES)[number]
+
 export type SnapshotSource = "refetch" | "focus" | "pulse"
 
 export type Io = {
@@ -57,6 +60,7 @@ export class ClientModel {
     private io: Io,
     private onFrame: (f: Frame) => void,
     private bug: Bug | null = null,
+    private rule: Rule = "advance",
   ) {
     this.cache = initial.cards
     this.confirmed = initial.cards
@@ -130,7 +134,7 @@ export class ClientModel {
       this.cache = snap.cards
       this.confirmed = snap.cards
       this.lastKnown = snap.version
-      this.lastAcked = Math.max(this.lastAcked, snap.version)
+      if (this.rule === "advance") this.lastAcked = Math.max(this.lastAcked, snap.version)
       this.frame(`snapshot:${source}`)
     } else {
       if (v.pending > 0) this.stats.snapshotsDroppedPending++

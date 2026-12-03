@@ -1,0 +1,134 @@
+{
+  "chromium": "159.0.8154.6",
+  "dragMs": 4000,
+  "results": [
+    {
+      "round": 0,
+      "lib": "pragmatic",
+      "layout": "six",
+      "throttle": 4,
+      "rendered": 500,
+      "loadavg": [
+        7.43,
+        6.88,
+        5.18
+      ],
+      "meter": {
+        "lib": "pragmatic",
+        "layout": "six",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "durationMs": 10721,
+        "dragFrames": 508,
+        "refreshHzEstimate": 60,
+        "intervalMs": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "max": 33.4
+        },
+        "workMs": {
+          "p50": 10,
+          "p95": 44.9,
+          "p99": 56.2,
+          "max": 65.2
+        },
+        "framesOver16msInterval": 165,
+        "framesOver16msWork": 168,
+        "longAnimationFrames": 1,
+        "longestAnimationFrameMs": 65,
+        "dragEvents": 341
+      },
+      "trace": {
+        "slots": 644,
+        "busyPerSlotMs": {
+          "p50": 9.48,
+          "p95": 16.67,
+          "p99": 16.67,
+          "max": 16.67
+        },
+        "slotsOver16ms": 139
+      },
+      "drops": [
+        {
+          "card": "j001",
+          "to": "offer",
+          "landed": "offer",
+          "ok": true,
+          "target": "column"
+        },
+        {
+          "card": "j002",
+          "to": "not_now",
+          "landed": "not_now",
+          "ok": true,
+          "target": "column"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "lib": "pragmatic",
+      "layout": "pills",
+      "throttle": 4,
+      "rendered": 333,
+      "loadavg": [
+        7.84,
+        7,
+        5.25
+      ],
+      "meter": {
+        "lib": "pragmatic",
+        "layout": "pills",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "durationMs": 10497,
+        "dragFrames": 503,
+        "refreshHzEstimate": 60,
+        "intervalMs": {
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 33.3,
+          "max": 66.7
+        },
+        "workMs": {
+          "p50": 10.1,
+          "p95": 33.1,
+          "p99": 45.6,
+          "max": 68.4
+        },
+        "framesOver16msInterval": 124,
+        "framesOver16msWork": 146,
+        "longAnimationFrames": 2,
+        "longestAnimationFrameMs": 66,
+        "dragEvents": 414
+      },
+      "trace": {
+        "slots": 630,
+        "busyPerSlotMs": {
+          "p50": 9.51,
+          "p95": 16.63,
+          "p99": 16.67,
+          "max": 16.67
+        },
+        "slotsOver16ms": 73
+      },
+      "drops": [
+        {
+          "card": "j001",
+          "to": "closed",
+          "landed": "closed",
+          "ok": true,
+          "target": "pill"
+        },
+        {
+          "card": "j002",
+          "to": "not_now",
+          "landed": "not_now",
+          "ok": true,
+          "target": "pill"
+        }
+      ]
+    }
+  ]
+}

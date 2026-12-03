@@ -1,0 +1,26 @@
+G2B r0 pragmatic six   x1 load=7.16 work p95=8.7 interval p95=16.8 frames=498 over16work=4 loaf=0/0ms trace busy p95=9.44 slots>16=1/600 drops=ok,ok
+G2B r0 dndkit    six   x1 load=7.55 work p95=15.3 interval p95=16.7 frames=515 over16work=21 loaf=2/120ms trace busy p95=10.62 slots>16=19/621 drops=ok,ok
+G2B r0 pragmatic pills x1 load=7.38 work p95=8.4 interval p95=16.8 frames=498 over16work=2 loaf=0/0ms trace busy p95=7.37 slots>16=0/593 drops=ok,ok
+G2B r0 dndkit    pills x1 load=6.6 work p95=12.1 interval p95=16.7 frames=514 over16work=3 loaf=1/83ms trace busy p95=7.2 slots>16=9/612 drops=ok,ok
+G2B r0 pragmatic six   x4 load=6.92 work p95=47.6 interval p95=16.8 frames=512 over16work=188 loaf=1/58ms trace busy p95=16.67 slots>16=159/657 drops=ok,ok
+G2B r0 dndkit    six   x4 load=7.77 work p95=28.3 interval p95=16.8 frames=548 over16work=235 loaf=7/456ms trace busy p95=16.67 slots>16=166/709 drops=ok,ok
+G2B r0 pragmatic pills x4 load=7.32 work p95=36.6 interval p95=16.8 frames=512 over16work=129 loaf=0/0ms trace busy p95=16.64 slots>16=89/627 drops=ok,ok
+G2B r0 dndkit    pills x4 load=7.57 work p95=24.9 interval p95=16.8 frames=534 over16work=247 loaf=4/335ms trace busy p95=16.67 slots>16=100/672 drops=ok,ok
+G2B r1 dndkit    six   x1 load=7.48 work p95=16.2 interval p95=16.8 frames=515 over16work=27 loaf=2/112ms trace busy p95=8.45 slots>16=14/617 drops=ok,ok
+G2B r1 pragmatic six   x1 load=6.64 work p95=9.9 interval p95=16.7 frames=499 over16work=5 loaf=0/0ms trace busy p95=9.1 slots>16=0/595 drops=ok,ok
+G2B r1 dndkit    pills x1 load=6.41 work p95=13.7 interval p95=16.8 frames=515 over16work=16 loaf=1/84ms trace busy p95=9.63 slots>16=6/613 drops=ok,ok
+G2B r1 pragmatic pills x1 load=6.66 work p95=10.7 interval p95=16.7 frames=495 over16work=10 loaf=2/58ms trace busy p95=9.77 slots>16=1/607 drops=ok,ok
+G2B r1 dndkit    six   x4 load=7.81 work p95=29.6 interval p95=16.8 frames=535 over16work=234 loaf=6/479ms trace busy p95=16.67 slots>16=191/706 drops=ok,ok
+G2B r1 pragmatic six   x4 load=7.13 work p95=48.5 interval p95=16.8 frames=503 over16work=164 loaf=1/63ms trace busy p95=16.66 slots>16=129/641 drops=ok,ok
+G2B r1 dndkit    pills x4 load=7.65 work p95=30 interval p95=16.8 frames=545 over16work=230 loaf=4/344ms trace busy p95=16.67 slots>16=113/682 drops=ok,ok
+G2B r1 pragmatic pills x4 load=8.45 work p95=34.5 interval p95=16.7 frames=509 over16work=137 loaf=0/0ms trace busy p95=16.63 slots>16=74/632 drops=ok,ok
+chromium 159.0.8154.6, 2 rounds, drag 4000 ms per drag, 2 drags per run, 1440x900 @2x
+lib        layout throttle | work p95 (each round) | trace busy p95 (each round) | slots>16ms | interval p95 | long frames (max ms) | drops
+pragmatic  six    x1       | 8.7 / 9.9 | 9.44 / 9.1 | 1/600 0/595 | 16.8 / 16.7 | 0(0) 0(0) | 4/4
+dndkit     six    x1       | 15.3 / 16.2 | 10.62 / 8.45 | 19/621 14/617 | 16.7 / 16.8 | 2(120) 2(112) | 4/4
+pragmatic  pills  x1       | 8.4 / 10.7 | 7.37 / 9.77 | 0/593 1/607 | 16.8 / 16.7 | 0(0) 2(58) | 4/4
+dndkit     pills  x1       | 12.1 / 13.7 | 7.2 / 9.63 | 9/612 6/613 | 16.7 / 16.8 | 1(83) 1(84) | 4/4
+pragmatic  six    x4       | 47.6 / 48.5 | 16.67 / 16.66 | 159/657 129/641 | 16.8 / 16.8 | 1(58) 1(63) | 4/4
+dndkit     six    x4       | 28.3 / 29.6 | 16.67 / 16.67 | 166/709 191/706 | 16.8 / 16.8 | 7(456) 6(479) | 4/4
+pragmatic  pills  x4       | 36.6 / 34.5 | 16.64 / 16.63 | 89/627 74/632 | 16.8 / 16.7 | 0(0) 0(0) | 4/4
+dndkit     pills  x4       | 24.9 / 30 | 16.67 / 16.67 | 100/672 113/682 | 16.8 / 16.8 | 4(335) 4(344) | 4/4

@@ -1,13 +1,15 @@
 import { createHash } from "node:crypto"
 import pg from "pg"
-import { BUGS, type Bug, type ClientStats } from "./client.ts"
-import { DEFAULTS, runSequence, type Params, type SeqResult } from "./harness.ts"
+import { BUGS, RULES, type Bug, type ClientStats, type Rule } from "./client.ts"
+import { DEFAULTS, PROFILES, runSequence, type ProfileName, type Params, type SeqResult } from "./harness.ts"
 import { SCHEMA, startServer } from "./server.ts"
 
 export const DEFAULT_DB = "postgres://postgres:postgres@127.0.0.1:54330/postgres"
 
 export type Summary = {
   bug: Bug | null
+  rule: Rule
+  profile: ProfileName
   seed: number
   sequences: number
   realtime: boolean
@@ -39,6 +41,8 @@ export async function runMany(opts: {
   seed: number
   sequences: number
   bug: Bug | null
+  rule: Rule
+  profile?: ProfileName
   realtime?: boolean
   concurrency?: number
   tag?: string
@@ -49,6 +53,8 @@ export async function runMany(opts: {
       serverUrl,
       seed: opts.seed,
       bug: opts.bug,
+      rule: opts.rule,
+      profile: PROFILES[opts.profile ?? "busy"],
       realtime: Boolean(opts.realtime),
       tag: opts.tag ?? "run",
       ...DEFAULTS,
@@ -95,6 +101,8 @@ export async function runMany(opts: {
     const pgv = (await pool.query<{ version: string }>("SELECT version()")).rows[0].version
     return {
       bug: opts.bug,
+      rule: opts.rule,
+      profile: opts.profile ?? "busy",
       seed: opts.seed,
       sequences: opts.sequences,
       realtime: params.realtime,
@@ -116,4 +124,4 @@ export async function runMany(opts: {
   })
 }
 
-export { BUGS }
+export { BUGS, RULES }

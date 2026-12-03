@@ -1,0 +1,42 @@
+G2C rule=literal profile=idle bug=none seed=20261129 sequences=1000 frames=25115 violating_sequences=103 {"stale-regression":139} digest=08c76434eaf87aba 129675ms
+FIRST VIOLATION sequence=13: {"kind":"stale-regression","time":6930,"reason":"snapshot:refetch","cardId":"c03","shown":"offer","detail":"card c03 shown in offer; server never had it there at a version in [9, 9] (it did earlier, so the board went backwards)"}
+189ms intent u6 c01->closed
+387ms request u6
+604ms intent u5 c11->not_now
+842ms intent u4 c06->not_now
+883ms intent u1 c08->applied
+1169ms ack u6 v1
+1319ms request u5
+1701ms intent u2 c06->offer
+1837ms intent u3 c02->not_now
+1927ms focus
+2064ms ack u5 v2
+2209ms intent u0 c03->offer
+2365ms fetch(focus)
+2401ms snapshot:focus v2
+2788ms request u4
+3024ms ack u4 v3
+3515ms request u1
+4220ms coach c01->applied
+4237ms ack u1 v4
+4288ms request u2
+4607ms ack u2 v6
+4755ms snapshot:pulse v5
+4927ms request u3
+5593ms ack u3 v7
+5666ms request u0
+6465ms ack u0 v8
+6618ms fetch(refetch)
+6840ms focus
+6878ms coach c03->interview
+6907ms snapshot:pulse v9
+6930ms snapshot:refetch v8
+7018ms coach c06->closed
+7152ms fetch(focus)
+7218ms snapshot:pulse v10
+7503ms coach c00->applied
+7792ms snapshot:focus v10
+8036ms snapshot:pulse v11
+8687ms coach c10->applied
+8869ms snapshot:pulse v12
+11624ms coach c01->offer

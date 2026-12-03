@@ -1,0 +1,7 @@
+      Tests  2 passed (2)
+   Start at  01:14:23
+   Duration  679ms (tests 41%, transform 36%, import 15%, worker 7%)
+
+literal-busy                 expect=clean      exit=0 ok | G2C rule=literal profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 113031ms
+literal-idle                 expect=violations exit=0 ok | G2C rule=literal profile=idle bug=none seed=20261129 sequences=1000 frames=25115 violating_sequences=103 {"stale-regression":139} digest=08c76434eaf87aba 129675ms
+advance-busy                 expect=clean      exit=0 ok | G2C rule=advance profile=busy bug=none seed=20261129 sequences=1000 frames=21174 violating_sequences=0 {} digest=684acd5860eb3192 101126ms

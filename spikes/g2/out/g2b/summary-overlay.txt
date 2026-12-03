@@ -1,0 +1,10 @@
+chromium 159.0.8154.6, 1 rounds, drag 4000 ms per drag, 2 drags per run, 1440x900 @2x
+lib        layout throttle | work p95 (each round) | trace busy p95 (each round) | slots>16ms | interval p95 | long frames (max ms) | drops
+pragmatic  six    x4       | 25.2 | 16.63 | 66/640 | 16.7 | 1(59) | 2/2
+dndkit     six    x4       | 26.8 | 16.67 | 107/684 | 16.8 | 6(438) | 2/2
+pragmatic  pills  x4       | 26.3 | 16.63 | 72/647 | 16.8 | 2(79) | 2/2
+dndkit     pills  x4       | 30.5 | 16.67 | 126/682 | 16.8 | 5(360) | 2/2
+pragmatic  six    x1       | 13 | 9.31 | 9/632 | 16.8 | 7(143) | 2/2
+dndkit     six    x1       | 11.5 | 8.15 | 13/619 | 16.7 | 2(105) | 2/2
+pragmatic  pills  x1       | 5.7 | 6.37 | 1/595 | 16.7 | 0(0) | 2/2
+dndkit     pills  x1       | 13.6 | 8.91 | 7/625 | 16.7 | 4(91) | 2/2

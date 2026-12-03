@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { ClientModel, type Bug, type ClientStats } from "./client.ts"
+import { ClientModel, type Bug, type ClientStats, type Rule } from "./client.ts"
 import { STAGES, type Ack, type Card, type MoveCommand, type Snapshot, type Stage } from "./domain.ts"
 import { FrameChecker, History, type Violation } from "./invariant.ts"
 
@@ -7,12 +7,14 @@ export type Params = {
   serverUrl: string
   seed: number
   bug: Bug | null
+  rule: Rule
   realtime: boolean
   tag: string
   maxLatencyMs: number
   cards: number
   failureRate: number
   pulseLossRate: number
+  profile: Profile
 }
 
 export const DEFAULTS = {
@@ -21,6 +23,13 @@ export const DEFAULTS = {
   failureRate: 0.08,
   pulseLossRate: 0.2,
 }
+
+export const PROFILES = {
+  busy: { userWindowMs: 3000, coachWindowMs: 3500, focusWindowMs: 4000, maxCoach: 4, maxFocus: 5 },
+  idle: { userWindowMs: 3000, coachWindowMs: 15000, focusWindowMs: 15000, maxCoach: 8, maxFocus: 10 },
+} as const
+export type ProfileName = keyof typeof PROFILES
+export type Profile = (typeof PROFILES)[ProfileName]
 
 export function mulberry32(a: number) {
   return () => {
@@ -162,22 +171,23 @@ export async function runSequence(p: Params, index: number): Promise<SeqResult> 
       hash.update(`${sim.now}|${frame.reason}|${frame.cache.map((c) => STAGES.indexOf(c.stage)).join("")}\n`)
     },
     p.bug,
+    p.rule,
   )
 
   const userMoves = 6 + int(9)
   for (let i = 0; i < userMoves; i++) {
     const cmd: MoveCommand = { commandId: `u${i}`, cardId: pick(initial).id, to: pick(STAGES) as Stage }
     if (rng() < p.failureRate) failing.add(cmd.commandId)
-    sim.at(int(3001), `intent ${cmd.commandId} ${cmd.cardId}->${cmd.to}`, () => client.intent(cmd))
+    sim.at(int(p.profile.userWindowMs + 1), `intent ${cmd.commandId} ${cmd.cardId}->${cmd.to}`, () => client.intent(cmd))
   }
 
   let coachMoves = 0
-  const coachN = int(5)
+  const coachN = int(p.profile.maxCoach + 1)
   for (let i = 0; i < coachN; i++) {
     const cmd: MoveCommand = { commandId: `k${i}`, cardId: pick(initial).id, to: pick(STAGES) as Stage }
     const lost = rng() < p.pulseLossRate
     const pulseLat = lat()
-    sim.at(int(3501), `coach ${cmd.cardId}->${cmd.to}`, async () => {
+    sim.at(int(p.profile.coachWindowMs + 1), `coach ${cmd.cardId}->${cmd.to}`, async () => {
       const res = await post(`${p.serverUrl}/command`, { user, actor: "coach", ...cmd })
       const ack = res.body as Ack
       history.record(ack.version, cmd.cardId, cmd.to)
@@ -188,8 +198,8 @@ export async function runSequence(p: Params, index: number): Promise<SeqResult> 
     })
   }
 
-  const focusN = int(6)
-  for (let i = 0; i < focusN; i++) sim.at(int(4001), "focus", () => client.focus())
+  const focusN = int(p.profile.maxFocus + 1)
+  for (let i = 0; i < focusN; i++) sim.at(int(p.profile.focusWindowMs + 1), "focus", () => client.focus())
 
   await sim.drain(log)
 

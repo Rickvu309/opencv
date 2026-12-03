@@ -41,7 +41,7 @@ export class History {
 }
 
 export type Violation = {
-  kind: "unconfirmed-or-stale" | "overlay-lost" | "server-mismatch" | "silent-divergence"
+  kind: "unconfirmed" | "stale-regression" | "overlay-lost" | "server-mismatch" | "silent-divergence"
   time: number
   reason: string
   cardId?: string
@@ -87,13 +87,14 @@ export class FrameChecker {
         }
       }
       if (chosen === null) {
+        const everConfirmed = this.history.intervalsOf(card.id).some((iv) => iv.stage === card.stage && iv.lo <= V)
         out.push({
-          kind: "unconfirmed-or-stale",
+          kind: everConfirmed ? "stale-regression" : "unconfirmed",
           time,
           reason,
           cardId: card.id,
           shown: card.stage,
-          detail: `card ${card.id} shown in ${card.stage}; server never had it there at a version in [${L}, ${V}]`,
+          detail: `card ${card.id} shown in ${card.stage}; server never had it there at a version in [${L}, ${V}]${everConfirmed ? " (it did earlier, so the board went backwards)" : ""}`,
         })
       } else {
         this.floor.set(card.id, chosen)

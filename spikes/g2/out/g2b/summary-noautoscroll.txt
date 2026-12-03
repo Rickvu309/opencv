@@ -1,0 +1,4 @@
+chromium 159.0.8154.6, 1 rounds, drag 4000 ms per drag, 2 drags per run, 1440x900 @2x
+lib        layout throttle | work p95 (each round) | trace busy p95 (each round) | slots>16ms | interval p95 | long frames (max ms) | drops
+pragmatic  six    x4       | 44.9 | 16.67 | 139/644 | 16.8 | 1(65) | 2/2
+pragmatic  pills  x4       | 33.1 | 16.63 | 73/630 | 16.7 | 2(66) | 2/2
