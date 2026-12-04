@@ -1,0 +1,94 @@
+/*
+ * Write view (phones): the same editor and the same template classes, reflowed for a phone.
+ * No A4 frame and no page margins; the body sets at 16 px with room between lines, the measure
+ * is the screen up to 68 characters, and each entry's date sits at the end of its title line,
+ * dropping to its own line when the title is long. Every rule starts at
+ * `.paper-zoom > .paper-sheet.paper-write`, so it outranks the template rules it reflows.
+ */
+.paper-zoom > .paper-sheet.paper-write {
+  --paper-font-size: 1rem;
+  --paper-gap: 1.25;
+  width: auto;
+  max-width: 68ch;
+  height: auto;
+  min-height: 0;
+  margin-inline: auto;
+  padding: 20px 20px 48px;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1.6;
+}
+
+.paper-zoom > .paper-sheet.paper-write .p-name {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.paper-zoom > .paper-sheet.paper-write .p-contact {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.paper-zoom > .paper-sheet.paper-write .p-section {
+  margin-top: 28px;
+}
+.paper-zoom > .paper-sheet.paper-write .p-section-title {
+  padding-bottom: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+
+/* The title takes its line; the date follows at the end, or wraps below a long title. */
+.paper-zoom > .paper-sheet.paper-write .p-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  margin-top: 14px;
+}
+.paper-zoom > .paper-sheet.paper-write .p-entry > :not(.p-entry-title, .p-entry-date) {
+  flex-basis: 100%;
+}
+.paper-zoom > .paper-sheet.paper-write .p-entry-title {
+  line-height: 1.4;
+}
+.paper-zoom > .paper-sheet.paper-write .p-entry-date {
+  margin-left: auto;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.paper-zoom > .paper-sheet.paper-write .p-para {
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+.paper-zoom > .paper-sheet.paper-write .p-item {
+  gap: 10px;
+  margin-top: 6px;
+}
+.paper-zoom > .paper-sheet.paper-write [data-indent="1"] {
+  margin-left: 20px;
+}
+.paper-zoom > .paper-sheet.paper-write [data-indent="2"] {
+  margin-left: 40px;
+}
+.paper-zoom > .paper-sheet.paper-write [data-indent="3"] {
+  margin-left: 60px;
+}
+.paper-zoom > .paper-sheet.paper-write [data-indent="4"] {
+  margin-left: 80px;
+}
+
+/* The page's bottom margin means nothing without a page; Page view shows the fit. */
+.paper-zoom > .paper-sheet.paper-write .paper-fit {
+  display: none;
+}
+
+/* Page view on a phone: the fit check sits above the sheet, where it stays legible. */
+.paper-fit-outside .paper-fit-label {
+  display: none;
+}

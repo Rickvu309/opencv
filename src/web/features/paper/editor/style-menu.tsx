@@ -26,7 +26,7 @@ export const STYLE_LABELS: Record<ParagraphStyle, string> = {
 }
 
 /** W4.6: each row in its own size, as it renders on the sheet. */
-const ROW_CLASS: Record<ParagraphStyle, string> = {
+export const ROW_CLASS: Record<ParagraphStyle, string> = {
   normal: "text-[15px]",
   title: "text-[30px] leading-tight",
   subtitle: "text-[18px] text-ink-meta",

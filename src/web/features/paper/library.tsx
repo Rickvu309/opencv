@@ -125,11 +125,11 @@ export function PaperLibrary({
       ) : papers.isPending ? null : searching && cards.length === 0 ? (
         <NoResults query={text} onClear={() => search("")} />
       ) : (
-        <div className="flex flex-col gap-4 px-8 py-6">
+        <div className="flex flex-col gap-4 px-8 py-6 max-sm:px-4 max-sm:py-4">
           {searching && <ResultCount count={cards.length} query={text} />}
           <ul
             aria-label={t`Papers`}
-            className="grid grid-cols-[repeat(auto-fill,199px)] gap-x-6 gap-y-7"
+            className="grid grid-cols-[repeat(auto-fill,199px)] gap-x-6 gap-y-7 max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-6"
           >
             {!searching && (
               <NewPaperTile onCreate={() => void commands.create()} busy={commands.creating} />

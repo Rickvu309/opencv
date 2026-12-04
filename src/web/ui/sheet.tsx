@@ -20,16 +20,20 @@ export function SheetPopup({
   title,
   children,
   className,
+  finalFocus,
 }: {
   title: ReactNode
   children: ReactNode
   className?: string
+  /** Where focus goes on close, when not back to the trigger, such as a text editor. */
+  finalFocus?: ComponentProps<typeof Drawer.Popup>["finalFocus"]
 }) {
   return (
     <Drawer.Portal>
       <Drawer.Backdrop className="sheet-backdrop fixed inset-0 z-40 bg-scrim" />
       <Drawer.Viewport className="fixed inset-0 z-50 flex items-end">
         <Drawer.Popup
+          {...(finalFocus === undefined ? {} : { finalFocus })}
           className={cx(
             "sheet-popup flex max-h-[calc(100dvh-44px-env(safe-area-inset-top,0px))] w-full flex-col",
             "rounded-t-18 bg-card pb-[env(safe-area-inset-bottom,0px)] text-ink shadow-float outline-none",

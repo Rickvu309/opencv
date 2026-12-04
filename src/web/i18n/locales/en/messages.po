@@ -29,6 +29,7 @@ msgstr "This link can’t be read here. Paste the job text and the fields fill i
 msgid "{n, plural, one {day} other {days}}"
 msgstr "{n, plural, one {day} other {days}}"
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Text style"
 msgstr "Text style"
@@ -43,6 +44,7 @@ msgid "No {0}"
 msgstr "No {0}"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Template"
 msgstr "Template"
 
@@ -90,6 +92,11 @@ msgstr "Moved to {0}"
 msgid "Track every application."
 msgstr "Track every application."
 
+#. placeholder {0}: props.title
+#: src/web/features/paper/editor/phone.tsx
+msgid "Rename {0}"
+msgstr "Rename {0}"
+
 #: src/web/i18n/coach.ts
 msgid "Or type your answer"
 msgstr "Or type your answer"
@@ -132,6 +139,7 @@ msgid "Enter your email."
 msgstr "Enter your email."
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Classic"
 msgstr "Classic"
 
@@ -145,6 +153,7 @@ msgstr "Dismiss"
 
 #: src/web/features/apply/card-menu.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/paper-card.tsx
 #: src/web/i18n/coach.ts
 msgid "Open"
@@ -158,6 +167,10 @@ msgstr "Working, {0}"
 #: src/web/i18n/settings.ts
 msgid "Removes your Paper and Apply jobs"
 msgstr "Removes your Paper and Apply jobs"
+
+#: src/web/features/paper/editor/phone.tsx
+msgid "More"
+msgstr "More"
 
 #: src/web/i18n/coach.ts
 msgid "{n, plural, one {Uploading # file} other {Uploading # files}}"
@@ -336,6 +349,10 @@ msgstr "{0} at {1}, its steps and notes will be gone. Your CV stays in Paper."
 msgid "Copied"
 msgstr "Copied"
 
+#: src/web/features/paper/editor/phone.tsx
+msgid "Page"
+msgstr "Page"
+
 #: src/web/features/paper/editor/list-styles.tsx
 msgid "Strike checked items"
 msgstr "Strike checked items"
@@ -411,11 +428,13 @@ msgid "Write your CV with a coach."
 msgstr "Write your CV with a coach."
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Compact"
 msgstr "Compact"
 
 #: src/web/features/apply/board.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 #: src/web/i18n/coach.ts
 msgid "Undo"
@@ -508,6 +527,10 @@ msgstr "Wait a minute before asking for another code."
 #: src/web/i18n/coach.ts
 msgid "Improve my LinkedIn"
 msgstr "Improve my LinkedIn"
+
+#: src/web/features/paper/editor/phone.tsx
+msgid "Download Word"
+msgstr "Download Word"
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
@@ -646,6 +669,7 @@ msgid "Discard"
 msgstr "Discard"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Print"
 msgstr "Print"
@@ -869,6 +893,7 @@ msgid "Add a step"
 msgstr "Add a step"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Edit"
 msgstr "Edit"
 
@@ -973,6 +998,7 @@ msgstr "Couldn’t save that change. Try again."
 msgid "Nothing left to undo."
 msgstr "Nothing left to undo."
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Formatting"
 msgstr "Formatting"
@@ -988,6 +1014,7 @@ msgstr "Line {n}"
 #: src/web/features/paper/editor/coach-panel.tsx
 #: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/i18n/coach.ts
 #: src/web/i18n/settings.ts
 #: src/web/routes/_app/coach.$chatId.tsx
@@ -1030,6 +1057,7 @@ msgid "Applied {0}"
 msgstr "Applied {0}"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "If a form asks for .docx"
 msgstr "If a form asks for .docx"
 
@@ -1081,6 +1109,7 @@ msgid "Back to {label}"
 msgstr "Back to {label}"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Redo"
 msgstr "Redo"
@@ -1170,6 +1199,10 @@ msgstr "Paste"
 msgid "Used for menus, buttons and messages"
 msgstr "Used for menus, buttons and messages"
 
+#: src/web/features/paper/editor/phone.tsx
+msgid "Write"
+msgstr "Write"
+
 #: src/web/i18n/settings.ts
 #: src/web/ui/toast.tsx
 msgid "Notifications"
@@ -1208,11 +1241,13 @@ msgid "Prep with Coach"
 msgstr "Prep with Coach"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/library.tsx
 msgid "New"
 msgstr "New"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Modern"
 msgstr "Modern"
 
@@ -1226,6 +1261,7 @@ msgid "Ideas"
 msgstr "Ideas"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/i18n/coach.ts
 msgid "File"
 msgstr "File"
@@ -1260,6 +1296,7 @@ msgid "Read the job post"
 msgstr "Read the job post"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "View"
 msgstr "View"
 
@@ -1317,6 +1354,7 @@ msgstr "Offer {0}"
 msgid "Format"
 msgstr "Format"
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/paper-card.tsx
 msgid "Download PDF"
 msgstr "Download PDF"
@@ -1327,6 +1365,7 @@ msgid "Job"
 msgstr "Job"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Bold"
 msgstr "Bold"
@@ -1486,6 +1525,7 @@ msgid "Open email"
 msgstr "Open email"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Best for applying"
 msgstr "Best for applying"
 
@@ -1498,6 +1538,7 @@ msgstr "{0, plural, one {# bullet} other {# bullets}}"
 msgid "Removed a line"
 msgstr "Removed a line"
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/routes/paper.$id.tsx
 msgid "Back to Papers"
 msgstr "Back to Papers"
@@ -1764,6 +1805,7 @@ msgid "Keep"
 msgstr "Keep"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Italic"
 msgstr "Italic"
@@ -2220,6 +2262,7 @@ msgid "{hidden} more"
 msgstr "{hidden} more"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Select all"
 msgstr "Select all"
 
@@ -2412,6 +2455,7 @@ msgstr "Round {round}"
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Bulleted list"
 msgstr "Bulleted list"
 
@@ -2437,6 +2481,7 @@ msgid "No results for “{0}”"
 msgstr "No results for “{0}”"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Underline"
 msgstr "Underline"
@@ -2469,6 +2514,10 @@ msgstr "Delete account"
 #: src/web/i18n/coach.ts
 msgid "Checking it still fits one page"
 msgstr "Checking it still fits one page"
+
+#: src/web/features/paper/editor/fit-meter.tsx
+msgid "Fits on one page"
+msgstr "Fits on one page"
 
 #: src/web/i18n/apply.ts
 msgid "Starts on"
