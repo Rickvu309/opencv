@@ -8,6 +8,8 @@ import { jobMove } from "./apply/commands/job-move.ts"
 import { jobSetOffer } from "./apply/commands/job-offer.ts"
 import { stepAdd, stepRemove, stepToggle } from "./apply/commands/step.ts"
 import type { AnyCommand, AnyRead } from "./change/index.ts"
+import { prefsSet } from "./commands/prefs-set.ts"
+import { waitlistJoin } from "./commands/waitlist-join.ts"
 import { paperCreate } from "./paper/commands/paper-create.ts"
 import { paperDelete } from "./paper/commands/paper-delete.ts"
 import { paperDuplicate } from "./paper/commands/paper-duplicate.ts"
@@ -17,6 +19,8 @@ import { paperRename } from "./paper/commands/paper-rename.ts"
 /** The one list of commands. HTTP routing, the typed web client and the Coach tools derive from it. */
 export const ALL_COMMANDS = [
   favoriteToggle,
+  prefsSet,
+  waitlistJoin,
   paperCreate,
   paperRename,
   paperDuplicate,

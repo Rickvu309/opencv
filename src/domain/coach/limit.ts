@@ -10,20 +10,34 @@ export type WeeklyUsage = {
   readonly resetsAt: Instant
 }
 
+/** A stored limit week and the zone it ends in. */
+export type LimitAnchor = Week & { readonly zone: Zone }
+
+const WEEK_MS = 7 * 86_400_000
+
 /**
- * The week the limit counts. It starts Monday 07:00 in the zone the person had when the week
- * began, so a zone change takes effect at the next week boundary and never starts a week early.
+ * The week the limit counts. `anchor` is the week stored when it began, so a zone change takes
+ * effect only at that week's end. The week after a zone change starts at that end and runs to
+ * the first Monday 07:00 in the new zone at least seven days later, so no week is shorter than
+ * seven days and no spend counts in two weeks.
  */
-export function limitWeek(
-  now: Instant,
-  zone: Zone,
-  previous: { readonly at: Instant; readonly zone: Zone } | null,
-): Week {
-  if (previous) {
-    const week = weekOf(previous.at, previous.zone)
-    if (compareInstants(now, week.end) < 0) return week
+export function limitWeek(now: Instant, zone: Zone, anchor: LimitAnchor | null): Week {
+  if (anchor && compareInstants(now, anchor.start) >= 0 && compareInstants(now, anchor.end) < 0) {
+    return { start: anchor.start, end: anchor.end }
   }
-  return weekOf(now, zone)
+  const week = weekOf(now, zone)
+  if (!anchor || anchor.zone === zone || compareInstants(now, anchor.end) < 0) return week
+  const first = firstWeekIn(zone, anchor.end)
+  return compareInstants(now, first.end) < 0 ? first : week
+}
+
+function firstWeekIn(zone: Zone, start: Instant): Week {
+  const sevenDaysOn = new Date(Date.parse(start) + WEEK_MS).toISOString() as Instant
+  const containing = weekOf(sevenDaysOn, zone)
+  return {
+    start,
+    end: compareInstants(containing.start, sevenDaysOn) === 0 ? containing.start : containing.end,
+  }
 }
 
 export function weeklyUsage(plan: PlanId, usedMicros: number, week: Week): WeeklyUsage {

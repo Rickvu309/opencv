@@ -66,6 +66,8 @@ function codeMail(email: string, code: string) {
   }
 }
 
+export type BetterAuth = ReturnType<typeof makeBetterAuth>
+
 function makeBetterAuth(config: AuthConfig, secret: string) {
   const plugins = [
     emailOTP({

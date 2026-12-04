@@ -215,6 +215,18 @@ export function resetsLine(resetsAt: Instant, zone: Zone): string {
   return `Resets ${LONG_WEEKDAYS[weekday - 1]} at ${clockTime(resetsAt, zone)}.`
 }
 
+/**
+ * A Coach reply, a job capture or a CV import that stopped at the Weekly limit, in one sentence:
+ * "Stopped because your Weekly limit is nearly used; it resets Monday at 7:00."
+ */
+export function limitStopLine(resetsAt: Instant, zone: Zone, reached: boolean): string {
+  const { weekday } = dateParts(localDateOf(resetsAt, zone))
+  const when = `${LONG_WEEKDAYS[weekday - 1]} at ${clockTime(resetsAt, zone)}`
+  return reached
+    ? `Stopped because your Weekly limit is used up; it resets ${when}.`
+    : `Stopped because your Weekly limit is nearly used; it resets ${when}.`
+}
+
 /** W2.6's composer: "Coach is back Monday". */
 export function backLine(resetsAt: Instant, zone: Zone): string {
   const { weekday } = dateParts(localDateOf(resetsAt, zone))

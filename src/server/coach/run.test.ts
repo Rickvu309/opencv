@@ -12,7 +12,9 @@ import { cvSchema } from "../../domain/paper/schema.ts"
 import { systemClock } from "../../domain/time.ts"
 import { type Database, openDatabase, queryRows } from "../db/client.ts"
 import { coachRunEvents, coachRuns, usageLedger } from "../db/schema/coach.ts"
+import { userClock } from "../db/schema/core.ts"
 import { papers } from "../db/schema/paper.ts"
+import type { ModelClient } from "./anthropic.ts"
 import { undoRun } from "../paper/coach-ops.ts"
 import { diskStore } from "./attachments.ts"
 import { type ScenarioInput, fakeClient, loadScenarios } from "./fake.ts"
@@ -177,6 +179,119 @@ describe("a Coach run", () => {
     expect(res.kind).toBe("limit_reached")
     expect(await count("coach_runs", sql`user_id = ${userId}`)).toBe(0)
     expect(await count("coach_messages", sql`user_id = ${userId}`)).toBe(0)
+  })
+
+  describe("started with a small hold", () => {
+    /** At 80% with a killed Coach turn's hold live, 100,000 µ$ of room is left for this run. */
+    async function nearLimit() {
+      const userId = person()
+      await database.db.insert(usageLedger).values({
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "coach",
+        model: "fake",
+        inputTokens: 0,
+        outputTokens: 0,
+        costMicros: 400_000,
+      })
+      await database.db.insert(userClock).values({
+        userId,
+        limitHolds: { killed: { micros: 150_000, until: "2999-01-01T00:00:00.000Z" } },
+      })
+      return userId
+    }
+
+    /** A real-priced model that streams one sentence, then stops or finishes. */
+    function sentenceModel(stop: "max_tokens" | "end_turn"): { deps: CoachDeps; asked: number[] } {
+      const asked: number[] = []
+      const model: ModelClient = {
+        runtime: "fake",
+        async structured() {
+          return { ok: false, model: "fake", reason: "unavailable", usage: null }
+        },
+        async coachTurn(call) {
+          asked.push(call.maxTokens)
+          call.onText("Here is the first part. ")
+          const usage = {
+            inputTokens: 1_000,
+            outputTokens: stop === "max_tokens" ? call.maxTokens : 200,
+            cacheReadTokens: 0,
+            cacheWriteTokens: 0,
+          }
+          if (stop === "max_tokens") {
+            return { ok: false, model: "claude-sonnet-5-5", reason: "max_tokens", usage }
+          }
+          const content = [{ type: "text", text: "Here is the first part. " }]
+          return { ok: true, model: "claude-sonnet-5-5", content, toolUses: [], usage }
+        },
+      }
+      return { deps: { ...deps(), model }, asked }
+    }
+
+    it("stops at its hold with the Weekly limit and keeps the partial reply", async () => {
+      const userId = await nearLimit()
+      const { deps: d, asked } = sentenceModel("max_tokens")
+      const res = await send(d, userId, "Write me a long plan.")
+      if (res.kind !== "started") throw new Error(res.kind)
+      expect(await until(res.runId, isFinished)).toBe("limit_reached")
+      // 100,000 µ$ less 40,960 for the prompt pays for 5,904 tokens.
+      expect(asked).toEqual([5_904])
+      const shown = await view(res.runId)
+      expect(shown.text).toBe("Here is the first part. ")
+      expect(shown.end).toMatchObject({ kind: "done", reason: "limit" })
+      const [run] = await database.db.select().from(coachRuns).where(eq(coachRuns.id, res.runId))
+      expect(run?.costMicros).toBe(2_000 + 59_040)
+    })
+
+    it("ends at the Weekly limit without calling when the room can't pay for one turn", async () => {
+      // 93% spent and a reply streaming in another tab leave 35,000 µ$, under a turn's 51,200.
+      const userId = person()
+      await database.db.insert(usageLedger).values({
+        id: crypto.randomUUID(),
+        userId,
+        purpose: "coach",
+        model: "fake",
+        inputTokens: 0,
+        outputTokens: 0,
+        costMicros: 465_000,
+      })
+      await database.db.insert(userClock).values({
+        userId,
+        limitHolds: { streaming: { micros: 150_000, until: "2999-01-01T00:00:00.000Z" } },
+      })
+      const { deps: d, asked } = sentenceModel("max_tokens")
+      const res = await send(d, userId, "Write me a long plan.")
+      if (res.kind !== "started") throw new Error(res.kind)
+      expect(await until(res.runId, isFinished)).toBe("limit_reached")
+      expect(asked).toEqual([])
+      expect((await view(res.runId)).end).toMatchObject({ kind: "done", reason: "limit" })
+    })
+
+    it("asks only for the tokens one ceiling pays for, and ends at the cap when it uses them", async () => {
+      const userId = person()
+      const { deps: d, asked } = sentenceModel("max_tokens")
+      const res = await send(d, userId, "Write me a long plan.")
+      if (res.kind !== "started") throw new Error(res.kind)
+      expect(await until(res.runId, isFinished)).toBe("limit_reached")
+      // 150,000 µ$ less 40,960 for the prompt pays for 10,904 tokens, not the 16,000 asked.
+      expect(asked).toEqual([10_904])
+      const shown = await view(res.runId)
+      expect(shown.text).toBe("Here is the first part. ")
+      expect(shown.end).toMatchObject({ kind: "done", reason: "limit" })
+      const [run] = await database.db.select().from(coachRuns).where(eq(coachRuns.id, res.runId))
+      expect(run?.costMicros).toBeLessThanOrEqual(150_000)
+    })
+
+    it("makes the hold the run's ceiling when the reply fits", async () => {
+      const userId = await nearLimit()
+      const { deps: d } = sentenceModel("end_turn")
+      const res = await send(d, userId, "Write me a short plan.")
+      if (res.kind !== "started") throw new Error(res.kind)
+      expect(await until(res.runId, isFinished)).toBe("done")
+      const [run] = await database.db.select().from(coachRuns).where(eq(coachRuns.id, res.runId))
+      expect(run?.ceilingMicros).toBe(100_000)
+      expect((await view(res.runId)).end).toMatchObject({ kind: "done", reason: "finished" })
+    })
   })
 
   it("resumes after a worker restart without showing the lost turn's text twice", async () => {

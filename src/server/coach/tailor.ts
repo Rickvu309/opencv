@@ -6,7 +6,8 @@ import { zoneOf } from "../apply/sweep.ts"
 import type { Db } from "../db/client.ts"
 import { jobs } from "../db/schema/apply.ts"
 import { dispatch } from "../registry/dispatch.ts"
-import { type CoachDeps, type SendResult, sendMessage, usageFor } from "./run.ts"
+import { usageFor } from "./ledger.ts"
+import { type CoachDeps, type SendResult, sendMessage } from "./run.ts"
 
 export type TailorInput = {
   readonly messageId: string

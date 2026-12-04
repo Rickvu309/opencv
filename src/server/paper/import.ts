@@ -8,8 +8,7 @@ import { DEFAULT_DESIGN } from "../../domain/paper/templates.ts"
 import { systemClock } from "../../domain/time.ts"
 import { MAX_FILE_BYTES, parseInWorker } from "../coach/attachments.ts"
 import type { ModelClient } from "../coach/anthropic.ts"
-import { recordModelCall } from "../coach/ledger.ts"
-import { usageFor } from "../coach/run.ts"
+import { meteredCall } from "../coach/ledger.ts"
 import type { Db } from "../db/client.ts"
 import { priorReceipt, userRead } from "../db/user-tx.ts"
 import { dispatch } from "../registry/dispatch.ts"
@@ -18,6 +17,7 @@ import { MAX_CHARS, MAX_LINES, cleanLines, numberedText } from "./import-text.ts
 
 /** G1f: Sonnet keeps entry dates and bullet types right, at about 2 cents a CV. */
 export const IMPORT_MODEL = "claude-sonnet-5-5"
+const IMPORT_MAX_TOKENS = 16_000
 
 const IMPORT_TYPES = {
   "application/pdf": "pdf",
@@ -264,7 +264,7 @@ export type ImportResult =
       readonly paperId: string
       readonly unplaced: readonly UnplacedLine[]
     }
-  | { readonly kind: "limit_reached"; readonly resetsAt: string }
+  | { readonly kind: "limit_reached"; readonly resetsAt: string; readonly reached: boolean }
   | { readonly kind: "unreadable" | "no_text" | "too_long" | "failed" }
 
 export type ImportFile = {
@@ -273,6 +273,9 @@ export type ImportFile = {
   readonly mediaType: ImportMediaType
   readonly bytes: Uint8Array
 }
+
+/** A failed call is stored too, as `output: null`, so its replay fails without a second call. */
+const StoredOutput = z.object({ output: z.unknown().transform((v) => v ?? null) })
 
 const ImportedResult = z.object({ paperId: z.string(), unplaced: z.array(UnplacedLine) })
 
@@ -296,35 +299,45 @@ export async function importCv(
   }
 
   const clock = systemClock()
-  const usage = await usageFor(deps.db, userId, clock.now)
-  if (usage.reached) return { kind: "limit_reached", resetsAt: usage.resetsAt }
-
   const lines = await importLines(file.mediaType, file.bytes)
   if (!lines) return { kind: "unreadable" }
   if (lines.length === 0) return { kind: "no_text" }
   if (lines.length > MAX_LINES || lines.join("\n").length > MAX_CHARS) return { kind: "too_long" }
 
-  const reply = await deps.model.structured({
-    purpose: "import",
-    model: IMPORT_MODEL,
-    system: IMPORT_SYSTEM,
-    document: numberedText(lines),
-    instruction: INSTRUCTION,
-    schema: IMPORT_SCHEMA,
-    maxTokens: 16_000,
-    timeoutMs: 90_000,
-  })
-  if (reply.usage) {
-    await recordModelCall(deps.db, {
+  const call = await meteredCall(
+    deps.db,
+    {
       id: uuidV5(`usage:${userId}:import:${file.importId}`),
       userId,
       purpose: "import",
-      model: reply.model,
-      usage: reply.usage,
-    })
+      now: clock.now,
+      cost: { model: IMPORT_MODEL, input: numberedText(lines), maxTokens: IMPORT_MAX_TOKENS },
+    },
+    async (grant) => {
+      const reply = await deps.model.structured({
+        purpose: "import",
+        model: IMPORT_MODEL,
+        system: IMPORT_SYSTEM,
+        document: numberedText(lines),
+        instruction: INSTRUCTION,
+        schema: IMPORT_SCHEMA,
+        maxTokens: grant.maxTokens,
+        timeoutMs: 90_000,
+      })
+      return {
+        model: reply.model,
+        usage: reply.usage,
+        value: { output: reply.ok ? reply.output : null },
+        stoppedAtMaxTokens: !reply.ok && reply.reason === "max_tokens",
+      }
+    },
+    (stored) => StoredOutput.safeParse(stored).data ?? null,
+  )
+  if (call.kind === "limit_reached") {
+    return { kind: "limit_reached", resetsAt: call.resetsAt, reached: call.reached }
   }
-  if (!reply.ok) return { kind: "failed" }
-  const output = ImportOutput.safeParse(reply.output)
+  if (call.kind === "too_large") return { kind: "too_long" }
+  const output = ImportOutput.safeParse(call.value.output)
   if (!output.success) return { kind: "failed" }
   const { doc, unplaced } = guardImport(output.data, lines)
 

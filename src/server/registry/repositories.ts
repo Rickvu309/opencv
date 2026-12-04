@@ -1,9 +1,11 @@
 import type { SQLWrapper } from "drizzle-orm"
 import type { AggregateKind, AggregateRow, Slice } from "../../domain/change/index.ts"
 import type { Refusal } from "../../domain/result.ts"
+import type { Instant } from "../../domain/time.ts"
 import { favoriteRepository } from "../account/favorites.ts"
+import { prefsRepository, waitlistRepository } from "../account/repositories.ts"
 import { jobRepository } from "../apply/jobs.ts"
-import type { Tx } from "../db/user-tx.ts"
+import type { LockedTx, Tx } from "../db/user-tx.ts"
 import { paperRepository } from "../paper/papers.ts"
 
 /** How the dispatcher loads and saves one aggregate. Every query filters by `tx.userId`. */
@@ -20,12 +22,16 @@ export interface Repository<A extends AggregateRow> {
   refuse?(tx: Tx, command: string, input: unknown): Promise<Refusal | null>
   /** A rule that needs other rows, such as a unique link, checked inside the person's lock. */
   refuseNext?(tx: Tx, before: Slice<A>, next: Slice<A>): Promise<Refusal | null>
+  /** Work on another table that must happen inside the person's lock, before the row writes. */
+  beforeWrites?(tx: LockedTx, before: Slice<A>, next: Slice<A>, now: Instant): Promise<void>
 }
 
 export type AnyRepository = Repository<AggregateRow>
 
 const REPOSITORIES = [
   favoriteRepository,
+  prefsRepository,
+  waitlistRepository,
   paperRepository,
   jobRepository,
 ] as unknown as readonly AnyRepository[]

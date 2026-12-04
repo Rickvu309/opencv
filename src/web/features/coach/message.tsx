@@ -107,6 +107,7 @@ export function RunReply({
   undone = false,
   paperId,
   startedAt,
+  limitLine,
   children,
 }: {
   view: RunView
@@ -120,6 +121,8 @@ export function RunReply({
   /** The Paper open beside the chat: its own card would only point back at it. */
   paperId?: string
   startedAt: Instant
+  /** Why a Run that stopped at the Weekly limit stopped, and when the limit resets. */
+  limitLine?: string
   children?: ReactNode
 }) {
   const working = view.end.kind === "working"
@@ -153,6 +156,9 @@ export function RunReply({
         )}
         {view.end.kind === "done" && view.end.reason === "stopped" && (
           <p className="text-13 text-ink-muted">{COACH.stopped}</p>
+        )}
+        {view.end.kind === "done" && view.end.reason === "limit" && limitLine && (
+          <p className="text-13 text-ink-muted">{limitLine}</p>
         )}
         {view.end.kind === "error" && (
           <p className="flex items-center gap-2 text-14 text-error">

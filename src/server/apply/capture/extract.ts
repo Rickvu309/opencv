@@ -96,7 +96,14 @@ function writtenDate(q: ModelOutput["deadline"], text: string): LocalDate | null
 
 export type Extraction = { readonly fields: ExtractedFields; readonly reply: StructuredReply }
 
-export async function extractJobFields(model: ModelClient, text: string): Promise<Extraction> {
+/** The most a capture call may write. */
+export const CAPTURE_MAX_TOKENS = 2_000
+
+export async function extractJobFields(
+  model: ModelClient,
+  text: string,
+  maxTokens: number = CAPTURE_MAX_TOKENS,
+): Promise<Extraction> {
   const document = postText(text)
   const reply = await model.structured({
     purpose: "capture",
@@ -105,7 +112,7 @@ export async function extractJobFields(model: ModelClient, text: string): Promis
     document,
     instruction: INSTRUCTION,
     schema: EXTRACT_SCHEMA,
-    maxTokens: 2_000,
+    maxTokens,
   })
   if (!reply.ok) return { fields: EMPTY, reply }
   const output = ModelOutput.safeParse(reply.output)

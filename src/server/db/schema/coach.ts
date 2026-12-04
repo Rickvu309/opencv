@@ -23,7 +23,10 @@ import {
 export const USAGE_PURPOSES = ["coach", "capture", "import"] as const
 export type UsagePurpose = (typeof USAGE_PURPOSES)[number]
 
-/** One row per model call, written only by `recordModelCall`. The id comes from what caused the call. */
+/**
+ * One row per model call, written only by `meteredCall`. The id comes from what caused the call,
+ * and `result` holds what the call produced, so a replay answers from it without calling again.
+ */
 export const usageLedger = pgTable(
   "usage_ledger",
   {
@@ -37,6 +40,7 @@ export const usageLedger = pgTable(
     cacheWriteTokens: integer("cache_write_tokens").notNull().default(0),
     /** Millionths of a US dollar at the day's prices. */
     costMicros: integer("cost_micros").notNull(),
+    result: jsonb("result"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
   },
   (t) => [

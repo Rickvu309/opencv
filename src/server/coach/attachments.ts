@@ -1,5 +1,5 @@
 import { createHash, createHmac } from "node:crypto"
-import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { Worker } from "node:worker_threads"
 import { and, eq, inArray } from "drizzle-orm"
@@ -26,6 +26,8 @@ export interface FileStore {
   readonly kind: "r2" | "disk"
   put(key: string, bytes: Uint8Array, mediaType: string): Promise<void>
   get(key: string): Promise<Uint8Array>
+  /** Removes one object. A missing key is not an error, so deleting twice is safe. */
+  delete(key: string): Promise<void>
 }
 
 export function diskStore(root: string): FileStore {
@@ -37,6 +39,7 @@ export function diskStore(root: string): FileStore {
       await writeFile(path, bytes)
     },
     get: async (key) => new Uint8Array(await readFile(join(root, key))),
+    delete: (key) => rm(join(root, key), { force: true }),
   }
 }
 
@@ -50,7 +53,12 @@ export type R2Config = {
 /** R2 through its S3 API, signed with AWS Signature Version 4 (region `auto`). */
 export function r2Store(config: R2Config): FileStore {
   const host = `${config.accountId}.r2.cloudflarestorage.com`
-  const send = async (method: "PUT" | "GET", key: string, body?: Uint8Array, type?: string) => {
+  const send = async (
+    method: "PUT" | "GET" | "DELETE",
+    key: string,
+    body?: Uint8Array,
+    type?: string,
+  ) => {
     const path = `/${config.bucket}/${key.split("/").map(encodeURIComponent).join("/")}`
     const amzDate = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")
     const day = amzDate.slice(0, 8)
@@ -94,6 +102,9 @@ export function r2Store(config: R2Config): FileStore {
       await send("PUT", key, bytes, mediaType)
     },
     get: async (key) => new Uint8Array(await (await send("GET", key)).arrayBuffer()),
+    async delete(key) {
+      await send("DELETE", key)
+    },
   }
 }
 

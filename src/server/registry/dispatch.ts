@@ -147,6 +147,7 @@ function prepare(
       if (!outcome.ok) return outcome
       const refused = await repo.refuseNext?.(tx, slice, outcome.value.next)
       if (refused) return err(refused)
+      await repo.beforeWrites?.(tx, slice, outcome.value.next, clock.now)
       return ok({
         changes: [{ repo, before: slice, next: outcome.value.next }],
         result: outcome.value.result,

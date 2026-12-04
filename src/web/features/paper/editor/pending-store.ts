@@ -104,3 +104,8 @@ export function memoryStore(): PendingStore & { records: Map<string, PendingReco
     },
   }
 }
+
+/** Drops every unsent step on this device, for Delete account: the Papers they edit are gone. */
+export async function clearPending(): Promise<void> {
+  await request((await store("readwrite")).clear())
+}
