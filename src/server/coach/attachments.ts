@@ -182,7 +182,9 @@ function runWorker<T>(
     }
     const timer = setTimeout(() => finish(null), timeoutMs)
     worker.once("message", (message: unknown) => finish(accept(message)))
-    worker.once("error", () => finish(null))
+    // An uncaught error can arrive before a result the worker already posted. Node emits "exit"
+    // only after delivering posted messages, so the error waits for "exit" to settle.
+    worker.on("error", () => {})
     worker.once("exit", () => finish(null))
   })
 }
