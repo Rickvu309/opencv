@@ -20,10 +20,12 @@ export function FollowUps({
             type="button"
             disabled={disabled}
             onClick={() => onSend(prompt)}
-            className="-mx-2 inline-flex min-h-8 max-w-full items-center gap-2.5 rounded-6 px-2 text-left text-14 text-ink-secondary transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:text-ink-muted"
+            className="-mx-2 inline-flex min-h-8 max-w-full items-center max-sm:min-h-11 max-sm:py-2 gap-2.5 rounded-6 px-2 text-left text-14 text-ink-secondary transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:text-ink-muted"
           >
             <CornerDownRight aria-hidden size={14} strokeWidth={1.5} className="shrink-0" />
-            <span className="truncate">{prompt}</span>
+            <span className="truncate max-sm:whitespace-normal max-sm:wrap-break-word">
+              {prompt}
+            </span>
           </button>
         </li>
       ))}

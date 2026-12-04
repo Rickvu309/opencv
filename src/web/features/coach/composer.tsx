@@ -1,7 +1,18 @@
 import { t } from "@lingui/core/macro"
-import { ArrowUp, Briefcase, FileText, Link2, Mail, Paperclip, Plus, Square } from "lucide-react"
+import {
+  ArrowUp,
+  Briefcase,
+  Check,
+  FileText,
+  Link2,
+  Mail,
+  Paperclip,
+  Plus,
+  Square,
+} from "lucide-react"
 import { type ReactNode, type Ref, useEffect, useRef, useState } from "react"
 import { COACH, uploadingLine } from "../../i18n/coach.ts"
+import { useCompact } from "../../lib/compact.ts"
 import { cx } from "../../ui/cx.ts"
 import {
   Menu,
@@ -12,6 +23,7 @@ import {
   MenuSubmenuTrigger,
   MenuTrigger,
 } from "../../ui/menu.tsx"
+import { Sheet, SheetPopup, SheetTrigger } from "../../ui/sheet.tsx"
 import { toast } from "../../ui/toast.tsx"
 import { type FileChip, uploadFile } from "./api.ts"
 import { FileChipView } from "./file-chip.tsx"
@@ -176,8 +188,13 @@ export function Composer({
   return (
     <div className="w-full overflow-hidden rounded-18 border border-line bg-card shadow-composer">
       {notice}
+      {/* On phones the dock is one row, + then the text then send, with files and chips above. */}
       <form
-        className="flex flex-col gap-2 px-3.5 pt-3 pb-2.5"
+        className={cx(
+          "flex flex-col gap-2 px-3.5 pt-3 pb-2.5",
+          "max-sm:flex-row max-sm:flex-wrap max-sm:items-end max-sm:gap-x-1 max-sm:gap-y-2 max-sm:p-1.5",
+          "max-sm:[&>ul]:basis-full max-sm:[&>ul]:px-1.5 max-sm:[&>ul]:pt-1",
+        )}
         onSubmit={(e) => {
           e.preventDefault()
           void submit()
@@ -206,6 +223,7 @@ export function Composer({
           value={text}
           disabled={limit}
           autoFocus={autoFocus}
+          enterKeyHint="send"
           aria-label={limit ? backLine : COACH.placeholder}
           placeholder={shownPlaceholder}
           onChange={(e) => onText(e.target.value)}
@@ -215,9 +233,13 @@ export function Composer({
               void submit()
             }
           }}
-          className="field-sizing-content block max-h-60 min-h-12 w-full resize-none bg-transparent px-0.5 text-16 text-ink sm:text-15 outline-none placeholder:text-ink-muted disabled:cursor-not-allowed"
+          className={cx(
+            "field-sizing-content block max-h-60 min-h-12 w-full resize-none bg-transparent px-0.5 text-16 text-ink sm:text-15 outline-none placeholder:text-ink-muted disabled:cursor-not-allowed",
+            // About six lines on a phone, then it scrolls.
+            "max-sm:order-2 max-sm:max-h-[calc(6lh+1.25rem)] max-sm:min-h-11 max-sm:w-auto max-sm:min-w-0 max-sm:flex-1 max-sm:py-2.5",
+          )}
         />
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-sm:contents">
           {attachMenu ? (
             <AttachButton
               menu={attachMenu}
@@ -231,7 +253,7 @@ export function Composer({
               aria-label={COACH.attach}
               disabled={limit || mode === "answer"}
               onClick={() => picker.current?.click()}
-              className={plusButton}
+              className={cx(plusButton, phoneRound)}
             >
               <Plus aria-hidden size={14} strokeWidth={1.75} />
             </button>
@@ -247,7 +269,11 @@ export function Composer({
               e.target.value = ""
             }}
           />
-          <span role="status" aria-live="polite" className="ml-auto text-13 text-ink-muted">
+          <span
+            role="status"
+            aria-live="polite"
+            className="ml-auto text-13 text-ink-muted max-sm:order-4 max-sm:basis-full max-sm:px-2 max-sm:empty:-mt-2"
+          >
             {uploading > 0 && uploadingLine(uploading)}
           </span>
           {showStop ? (
@@ -255,7 +281,11 @@ export function Composer({
               type="button"
               aria-label={COACH.stop}
               onClick={onStop}
-              className="flex size-8 items-center justify-center rounded-full bg-action text-ink-on-dark transition-[background-color,transform] duration-150 ease-micro hover:bg-action-hover active:scale-[0.94] motion-reduce:active:scale-100"
+              className={cx(
+                "flex size-8 items-center justify-center rounded-full bg-action text-ink-on-dark transition-[background-color,transform] duration-150 ease-micro hover:bg-action-hover active:scale-[0.94] motion-reduce:active:scale-100",
+                phoneRound,
+                "max-sm:order-3",
+              )}
             >
               <Square aria-hidden size={11} fill="currentColor" strokeWidth={0} />
             </button>
@@ -266,6 +296,8 @@ export function Composer({
               disabled={!canSend}
               className={cx(
                 "flex size-8 items-center justify-center rounded-full transition-[background-color,transform,box-shadow] duration-150 ease-micro active:scale-[0.94] motion-reduce:active:scale-100",
+                phoneRound,
+                "max-sm:order-3",
                 "bg-linear-to-r from-accent-from via-accent-via to-accent-to text-action shadow-accent",
                 "disabled:bg-none disabled:bg-chip disabled:text-ink-muted disabled:shadow-none",
               )}
@@ -281,6 +313,10 @@ export function Composer({
 
 const plusButton =
   "flex size-[30px] items-center justify-center rounded-full border border-line-strong text-ink-secondary transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:text-ink-muted/60"
+
+/** A phone's round dock button: 40 px drawn, 48 px to the thumb, on the text's last line. */
+const phoneRound =
+  "max-sm:order-1 max-sm:relative max-sm:mb-0.5 max-sm:size-10 max-sm:shrink-0 max-sm:select-none max-sm:after:absolute max-sm:after:-inset-1 max-sm:after:content-['']"
 
 const ICON = { size: 15, strokeWidth: 1.5, "aria-hidden": true } as const
 
@@ -304,6 +340,18 @@ function AttachButton({
   }
   const paperIcon = (kind: string) =>
     kind === "letter" ? <Mail {...ICON} /> : <FileText {...ICON} />
+  const compact = useCompact()
+  if (compact) {
+    return (
+      <AttachSheet
+        menu={menu}
+        disabled={disabled}
+        onUpload={onUpload}
+        onPaste={() => void paste()}
+        paperIcon={paperIcon}
+      />
+    )
+  }
   return (
     <Menu>
       <MenuTrigger aria-label={COACH.attach} disabled={disabled} className={plusButton}>
@@ -360,6 +408,100 @@ function AttachButton({
         )}
       </MenuPopup>
     </Menu>
+  )
+}
+
+const sheetRow =
+  "flex min-h-11 w-full items-center gap-3 rounded-10 px-3 text-start text-15 text-ink select-none " +
+  "transition-[background-color] duration-(--duration-micro) ease-micro active:bg-pressed"
+
+/** W2.4 on a phone: the same choices as the menu, as a sheet with 44 px rows and no submenus. */
+function AttachSheet({
+  menu,
+  disabled,
+  onUpload,
+  onPaste,
+  paperIcon,
+}: {
+  menu: AttachMenu
+  disabled: boolean
+  onUpload: () => void
+  onPaste: () => void
+  paperIcon: (kind: string) => ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  // Each choice closes the sheet first, as a menu item closes its menu.
+  const pick = (act: () => void) => () => {
+    setOpen(false)
+    act()
+  }
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
+        aria-label={COACH.attach}
+        disabled={disabled}
+        className={cx(plusButton, phoneRound)}
+      >
+        <Plus aria-hidden size={16} strokeWidth={1.75} />
+      </SheetTrigger>
+      <SheetPopup title={COACH.addToChat}>
+        <ul>
+          <li>
+            <button type="button" className={sheetRow} onClick={pick(onUpload)}>
+              <Paperclip {...ICON} className="text-ink-secondary" />
+              {COACH.uploadAFile}
+            </button>
+          </li>
+          <li>
+            <button type="button" className={sheetRow} onClick={pick(onPaste)}>
+              <Link2 {...ICON} className="text-ink-secondary" />
+              {COACH.pasteJobLink}
+            </button>
+          </li>
+        </ul>
+        {menu.papers.length > 0 && (
+          <section aria-label={COACH.addFromPaper}>
+            <h3 className="px-3 pt-4 pb-1 text-13 font-medium text-ink-muted">
+              {COACH.addFromPaper}
+            </h3>
+            <ul>
+              {menu.papers.map((paper) => {
+                const chosen = menu.chosen.includes(paper.id)
+                return (
+                  <li key={paper.id}>
+                    <button
+                      type="button"
+                      aria-pressed={chosen}
+                      className={sheetRow}
+                      onClick={pick(() => menu.onPaper(paper))}
+                    >
+                      <span className="text-ink-secondary">{paperIcon(paper.kind)}</span>
+                      <span className="min-w-0 flex-1 truncate">{paper.title}</span>
+                      {chosen && <Check {...ICON} className="shrink-0 text-ink" />}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
+        {menu.jobs.length > 0 && (
+          <section aria-label={COACH.addJob}>
+            <h3 className="px-3 pt-4 pb-1 text-13 font-medium text-ink-muted">{COACH.addJob}</h3>
+            <ul>
+              {menu.jobs.map((job) => (
+                <li key={job.number}>
+                  <button type="button" className={sheetRow} onClick={pick(() => menu.onJob(job))}>
+                    <Briefcase {...ICON} className="shrink-0 text-ink-secondary" />
+                    <span className="min-w-0 flex-1 truncate">{job.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </SheetPopup>
+    </Sheet>
   )
 }
 

@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router"
 import { useEffect } from "react"
-import { useCompact } from "../lib/compact.ts"
+import { useCompact, useVisibleHeight } from "../lib/compact.ts"
 import { requireSetUp } from "../lib/require-set-up.ts"
 import { rememberAppPath } from "../lib/session.ts"
 import { BottomBar } from "../shell/bottom-bar.tsx"
@@ -23,6 +23,7 @@ function AppShell() {
   const favorites = useFavorites(me.id)
   const compact = useCompact()
   useCoachPanelAsTab(compact)
+  useVisibleHeight(compact)
 
   useEffect(() => {
     if (!inSettings) rememberAppPath(location.href)
@@ -34,7 +35,7 @@ function AppShell() {
     <div
       className={
         compact
-          ? "flex h-dvh flex-col overflow-hidden bg-panel pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
+          ? "flex h-(--app-height,100dvh) flex-col overflow-hidden bg-panel pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
           : "grid h-dvh grid-cols-[244px_minmax(0,1fr)] overflow-hidden bg-surface pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
       }
     >

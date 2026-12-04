@@ -985,6 +985,7 @@ msgstr "Đây đã là email của bạn."
 msgid "Line {n}"
 msgstr "Dòng {n}"
 
+#: src/web/features/coach/home.tsx
 #: src/web/features/paper/editor/coach-panel.tsx
 #: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/editor/menubar.tsx
@@ -1259,6 +1260,10 @@ msgstr "Gửi"
 msgid "Read the job post"
 msgstr "Đã đọc tin tuyển dụng"
 
+#: src/web/i18n/coach.ts
+msgid "Add to chat"
+msgstr "Thêm vào đoạn chat"
+
 #: src/web/features/paper/editor/menubar.tsx
 msgid "View"
 msgstr "Xem"
@@ -1279,6 +1284,10 @@ msgstr "Chào mừng bạn đến với"
 #: src/web/features/auth/welcome.tsx
 msgid "Getting your Coach ready"
 msgstr "Đang chuẩn bị Coach cho bạn"
+
+#: src/web/i18n/coach.ts
+msgid "Jump to latest"
+msgstr "Xuống tin mới nhất"
 
 #: src/web/features/auth/code.tsx
 msgid "Too many tries from this network. Wait a few minutes, then try again."

@@ -16,7 +16,9 @@ export function ArtifactCard({ artifact }: { artifact: Artifact }) {
         <FileText aria-hidden size={15} strokeWidth={1.5} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-15 font-medium text-ink">{artifact.title}</span>
+        <span className="truncate text-15 font-medium text-ink max-sm:whitespace-normal max-sm:wrap-break-word">
+          {artifact.title}
+        </span>
         <span className="truncate text-13 text-ink-muted">
           {changesLine(artifact.changes, artifact.fits)}
         </span>
@@ -25,7 +27,7 @@ export function ArtifactCard({ artifact }: { artifact: Artifact }) {
         to="/paper/$id"
         params={{ id: artifact.paperId }}
         aria-label={`${COACH.open} ${artifact.title}`}
-        className="inline-flex h-8 shrink-0 items-center rounded-full bg-action px-4 text-14 font-medium text-ink-on-dark transition-[background-color,transform] duration-150 ease-micro hover:bg-action-hover active:scale-[0.97] motion-reduce:active:scale-100"
+        className="inline-flex h-8 shrink-0 items-center rounded-full bg-action px-4 max-sm:h-10 text-14 font-medium text-ink-on-dark transition-[background-color,transform] duration-150 ease-micro hover:bg-action-hover active:scale-[0.97] motion-reduce:active:scale-100"
       >
         {COACH.open}
       </Link>
