@@ -8,7 +8,10 @@ import { routeTree } from "./routeTree.gen.ts"
 import "./ui/theme.css"
 
 const router = createRouter({ routeTree })
-const queryClient = new QueryClient()
+// The session watch refetches on focus once it has confirmed the tab's person.
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { refetchOnWindowFocus: false } },
+})
 onPersonChange(() => queryClient.clear())
 
 declare module "@tanstack/react-router" {

@@ -3,6 +3,7 @@ import type { MiddlewareHandler } from "hono"
 import { HTTPException } from "hono/http-exception"
 import { APP_PREFIXES } from "../domain/routes.ts"
 import { favoritesRoutes } from "./account/favorites.ts"
+import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
 
@@ -31,6 +32,7 @@ export function createApp({ web, api, auth, dev = false }: AppOptions): Hono {
   if (auth) app.route("/api", auth)
   if (api) app.route("/api", registryRoutes(api))
   if (api) app.route("/api", favoritesRoutes(api))
+  if (api) app.route("/api", paperRoutes(api))
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 
   app.get("/", async (c) => c.html(await web.shell(c.req.url)))

@@ -1,16 +1,19 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
+import { useQueryClient } from "@tanstack/react-query"
 import { useRouterState, useRouter } from "@tanstack/react-router"
 import { Clock3 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Button } from "../../ui/button.tsx"
 import {
   type GoogleProvider,
+  LAST_LOGIN,
   clearExpired,
+  confirmPerson,
   forgetLogin,
   googleProvider,
   lastLogin,
+  knownMe,
   postJson,
-  reportUnauthorized,
   sendCode,
   startGoogle,
   useSessionExpired,
@@ -20,22 +23,45 @@ import { GoogleG } from "./layout.tsx"
 const CHECK_MS = 30_000
 const isAuthPath = (path: string) => path.startsWith("/login") || path.startsWith("/welcome")
 
-/** Notices a session that ended while the screen sat idle: on focus and every 30 seconds. */
+/**
+ * Notices a session that ended or changed hands while the screen sat idle: on focus, when
+ * another tab logs in, and every 30 seconds. Queries don't refetch on focus by themselves
+ * (main.tsx), so nothing is fetched for the old person before the check answers. A new person
+ * gets the shell again from their start page.
+ */
 function useSessionWatch(active: boolean) {
+  const router = useRouter()
+  const client = useQueryClient()
   useEffect(() => {
     if (!active) return
-    const check = () => {
-      void fetch("/api/me").then((res) => {
-        if (res.status === 401) reportUnauthorized()
-      })
+    const check = async (refetch: boolean) => {
+      const person = await confirmPerson()
+      if (person === "changed") {
+        const me = await knownMe()
+        if (me) await router.navigate({ href: me.startPath, replace: true })
+        await router.invalidate()
+      } else if (person === "same" && refetch) {
+        await client.invalidateQueries()
+      }
     }
-    const timer = setInterval(check, CHECK_MS)
-    window.addEventListener("focus", check)
+    const onFocus = () => void check(true)
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void check(true)
+    }
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === LAST_LOGIN || event.key === null) void check(true)
+    }
+    const timer = setInterval(() => void check(false), CHECK_MS)
+    window.addEventListener("focus", onFocus)
+    document.addEventListener("visibilitychange", onVisible)
+    window.addEventListener("storage", onStorage)
     return () => {
       clearInterval(timer)
-      window.removeEventListener("focus", check)
+      window.removeEventListener("focus", onFocus)
+      document.removeEventListener("visibilitychange", onVisible)
+      window.removeEventListener("storage", onStorage)
     }
-  }, [active])
+  }, [active, client, router])
 }
 
 /** W6.6, over whatever screen got the 401. */

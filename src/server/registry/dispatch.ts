@@ -85,6 +85,8 @@ export async function dispatch(
 
   return inUserTx(db, actor, clock, { name, commandId, input: input.data }, async (tx) => {
     const repo = repositoryFor(command.aggregate.name)
+    const refusal = await repo.refuse?.(tx, command.name, input.data)
+    if (refusal) return err(refusal)
     const slice = live(await repo.load(tx, command.locate(input.data)))
     for (const e of expect) {
       const row = slice.get(e.id)

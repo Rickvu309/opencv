@@ -1,36 +1,49 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { type CommandId, UserId } from "../../domain/ids.ts"
-import { systemClock } from "../../domain/time.ts"
-import { type Database, openDatabase } from "../db/client.ts"
+import { sql } from "drizzle-orm"
+import { DEFAULT_ZONE, type Instant, clockAt, systemClock } from "../../domain/time.ts"
+import { type Database, openDatabase, queryRows } from "../db/client.ts"
 import { userRead } from "../db/user-tx.ts"
 import { dispatch } from "../registry/dispatch.ts"
-import { listFavorites } from "./favorites.ts"
+import { FAVORITES_SHOWN, listFavorites } from "./favorites.ts"
 
 let database: Database
 const linh = UserId.parse("3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f")
 const other = UserId.parse("4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a")
-const cv = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
+let cv: string
 const job = "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c"
 
 beforeAll(async () => {
   database = openDatabase()
   await database.migrate()
+  const created = await dispatch(
+    database.db,
+    "paper.create",
+    {
+      commandId: crypto.randomUUID() as CommandId,
+      input: { kind: "cv", title: "Junior Marketing CV" },
+    },
+    { kind: "person", userId: linh },
+    systemClock(),
+  )
+  if (!created.ok) throw new Error(created.error.code)
+  cv = (created.value.response.result as { paperId: string }).paperId
 })
 afterAll(() => database.close())
 
-const toggle = (input: object, userId = linh) =>
+const toggle = (input: object, userId = linh, clock = systemClock()) =>
   dispatch(
     database.db,
     "favorite.toggle",
     { commandId: crypto.randomUUID() as CommandId, input },
     { kind: "person", userId },
-    systemClock(),
+    clock,
   )
 const list = (userId = linh) => listFavorites(userRead(database.db, userId))
 
 describe("favorite.toggle", () => {
   it("adds papers and jobs, oldest first, for this person only", async () => {
-    await toggle({ kind: "paper", targetId: cv, title: "Junior Marketing CV", on: true })
+    await toggle({ kind: "paper", targetId: cv, on: true })
     await toggle({ kind: "job", targetId: job, title: "Lumière application", on: true })
     expect(await list()).toEqual([
       { targetId: cv, kind: "paper", title: "Junior Marketing CV" },
@@ -40,12 +53,7 @@ describe("favorite.toggle", () => {
   })
 
   it("changes nothing when the favorite is already in the asked state", async () => {
-    const again = await toggle({
-      kind: "paper",
-      targetId: cv,
-      title: "Junior Marketing CV",
-      on: true,
-    })
+    const again = await toggle({ kind: "paper", targetId: cv, on: true })
     expect(again.ok && again.value.response.board.version).toBe(
       again.ok && again.value.response.board.prev,
     )
@@ -86,5 +94,60 @@ describe("favorite.toggle", () => {
       on: true,
     })
     expect(refused.ok).toBe(false)
+  })
+
+  it("refuses a paper that is missing, another person's or deleted, and stores nothing", async () => {
+    const theirs = await dispatch(
+      database.db,
+      "paper.create",
+      { commandId: crypto.randomUUID() as CommandId, input: { kind: "cv" } },
+      { kind: "person", userId: other },
+      systemClock(),
+    )
+    if (!theirs.ok) throw new Error(theirs.error.code)
+    const theirCv = (theirs.value.response.result as { paperId: string }).paperId
+    const mine = await dispatch(
+      database.db,
+      "paper.create",
+      { commandId: crypto.randomUUID() as CommandId, input: { kind: "cv" } },
+      { kind: "person", userId: linh },
+      systemClock(),
+    )
+    if (!mine.ok) throw new Error(mine.error.code)
+    const deleted = (mine.value.response.result as { paperId: string }).paperId
+    await dispatch(
+      database.db,
+      "paper.delete",
+      { commandId: crypto.randomUUID() as CommandId, input: { paperId: deleted } },
+      { kind: "person", userId: linh },
+      systemClock(),
+    )
+
+    for (const targetId of [crypto.randomUUID(), theirCv, deleted]) {
+      const refused = await toggle({ kind: "paper", targetId, on: true })
+      expect(refused).toEqual({ ok: false, error: { code: "not_found" } })
+      const [row] = await queryRows<{ n: number }>(
+        database.db,
+        sql`select count(*)::int as n from favorites where target_id = ${targetId}`,
+      )
+      expect(row?.n).toBe(0)
+    }
+  })
+
+  it("lists the newest favorites the sidebar can show, oldest first", async () => {
+    const many = UserId.parse("5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b")
+    const ids: string[] = []
+    for (let i = 0; i < FAVORITES_SHOWN + 5; i++) {
+      const at = new Date(Date.UTC(2026, 0, 1, 0, i)).toISOString() as Instant
+      const targetId = crypto.randomUUID()
+      ids.push(targetId)
+      await toggle(
+        { kind: "job", targetId, title: `Job ${i}`, on: true },
+        many,
+        clockAt(at, DEFAULT_ZONE),
+      )
+    }
+    expect(FAVORITES_SHOWN).toBe(20)
+    expect((await list(many)).map((f) => f.targetId)).toEqual(ids.slice(5))
   })
 })

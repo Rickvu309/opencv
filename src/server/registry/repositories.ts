@@ -1,8 +1,10 @@
 import type { SQLWrapper } from "drizzle-orm"
 import type { AggregateKind, AggregateRow, Slice } from "../../domain/change/index.ts"
+import type { Refusal } from "../../domain/result.ts"
 import { favoriteRepository } from "../account/favorites.ts"
 import type { Tx } from "../db/user-tx.ts"
 import { noteRepository } from "../demo/note.ts"
+import { paperRepository } from "../paper/papers.ts"
 
 /** How the dispatcher loads and saves one aggregate. Every query filters by `tx.userId`. */
 export interface Repository<A extends AggregateRow> {
@@ -14,11 +16,17 @@ export interface Repository<A extends AggregateRow> {
    * `version`. The dispatcher sends them with the receipt as one statement.
    */
   writes(tx: Tx, before: Slice<A>, next: Slice<A>): SQLWrapper[]
+  /** Refuses a parsed input that points at a row of another aggregate the person can't use. */
+  refuse?(tx: Tx, command: string, input: unknown): Promise<Refusal | null>
 }
 
 export type AnyRepository = Repository<AggregateRow>
 
-const REPOSITORIES = [noteRepository, favoriteRepository] as unknown as readonly AnyRepository[]
+const REPOSITORIES = [
+  noteRepository,
+  favoriteRepository,
+  paperRepository,
+] as unknown as readonly AnyRepository[]
 
 export function repositoryFor(aggregate: string): AnyRepository {
   const repo = REPOSITORIES.find((r) => r.kind.name === aggregate)

@@ -98,6 +98,38 @@ export async function fetchMe(): Promise<Me | null> {
   return me
 }
 
+export type PersonCheck = "same" | "changed" | "out" | "unknown"
+
+/**
+ * Asks the server who the session cookie belongs to now. Another tab can log in as someone
+ * else, so a tab that comes back confirms its person before it shows or refetches anything.
+ * On a change `fetchMe` has already dropped the last person's caches.
+ */
+export async function confirmPerson(): Promise<PersonCheck> {
+  const before = known?.id
+  const me = await fetchMe().catch(() => undefined)
+  if (me === undefined) return "unknown"
+  if (me === null) {
+    reportUnauthorized()
+    return "out"
+  }
+  return before !== undefined && before !== me.id ? "changed" : "same"
+}
+
+/** Query keys for one person's data, so one person's cache entry never answers for another. */
+export const personKey = (personId: string, ...parts: readonly string[]) =>
+  ["person", personId, ...parts] as const
+
+export class PersonChanged extends Error {}
+
+/** `apiFetch` for a per-person query. An answer that arrives after the tab's person changed is dropped. */
+export async function personFetch(personId: string, path: string): Promise<Response> {
+  if (known && known.id !== personId) throw new PersonChanged()
+  const res = await apiFetch(path)
+  if (known && known.id !== personId) throw new PersonChanged()
+  return res
+}
+
 /** The app shell's person, fetched once. Every fetchMe refreshes it and logging out clears it. */
 export async function knownMe(): Promise<Me | null> {
   return known ?? fetchMe()
@@ -127,7 +159,7 @@ export async function startGoogle(next: string | null, loginHint?: string) {
   if (body.url) window.location.assign(body.url)
 }
 
-const LAST_LOGIN = "opencv.lastLogin"
+export const LAST_LOGIN = "opencv.lastLogin"
 
 export type LastLogin = { email: string; google: boolean }
 

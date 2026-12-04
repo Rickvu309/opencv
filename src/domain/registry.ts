@@ -1,9 +1,20 @@
 import { favoriteToggle } from "./account/favorites.ts"
 import type { AnyCommand, AnyRead } from "./change/index.ts"
 import { noteGet, noteSet } from "./demo/note.ts"
+import { paperCreate } from "./paper/commands/paper-create.ts"
+import { paperDelete } from "./paper/commands/paper-delete.ts"
+import { paperDuplicate } from "./paper/commands/paper-duplicate.ts"
+import { paperRename } from "./paper/commands/paper-rename.ts"
 
 /** The one list of commands. HTTP routing, the typed web client and the Coach tools derive from it. */
-export const ALL_COMMANDS = [noteSet, favoriteToggle] as const
+export const ALL_COMMANDS = [
+  noteSet,
+  favoriteToggle,
+  paperCreate,
+  paperRename,
+  paperDuplicate,
+  paperDelete,
+] as const
 export const ALL_READS = [noteGet] as const
 
 export type Command = (typeof ALL_COMMANDS)[number]
