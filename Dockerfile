@@ -62,6 +62,8 @@ COPY --from=prod-deps --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/dist ./dist
 COPY --chown=app:app src/domain ./src/domain
 COPY --chown=app:app src/server ./src/server
+COPY --chown=app:app tests/fixtures/coach ./tests/fixtures/coach
+RUN mkdir -p /app/.data && chown app:app /app/.data
 USER app
 EXPOSE 8080
 HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=10 \

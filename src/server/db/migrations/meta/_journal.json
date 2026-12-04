@@ -64,6 +64,13 @@
       "when": 1796292144772,
       "tag": "0008_job_detail",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796294274070,
+      "tag": "0009_coach",
+      "breakpoints": true
     }
   ]
 }

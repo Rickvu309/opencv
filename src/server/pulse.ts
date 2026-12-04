@@ -5,7 +5,9 @@ import type { Database } from "./db/client.ts"
 export const PULSE_CHANNEL = "opencv_pulse"
 
 /** A pointer, never data: a subscriber re-reads Postgres when it hears one. */
-export type Pulse = { readonly kind: "clock"; readonly version: number }
+export type Pulse =
+  | { readonly kind: "clock"; readonly version: number }
+  | { readonly kind: "run"; readonly runId: string; readonly seq: number }
 
 /**
  * The statement that sends a pulse. Run inside the writer's transaction, it reaches every
@@ -47,10 +49,22 @@ export async function startPulseHub(database: Pick<Database, "listen">): Promise
 
 function parse(payload: string): { userId: UserId; pulse: Pulse } | null {
   try {
-    const value = JSON.parse(payload) as { userId?: unknown; kind?: unknown; version?: unknown }
+    const value = JSON.parse(payload) as {
+      userId?: unknown
+      kind?: unknown
+      version?: unknown
+      runId?: unknown
+      seq?: unknown
+    }
     const userId = UserId.safeParse(value.userId)
-    if (!userId.success || value.kind !== "clock" || typeof value.version !== "number") return null
-    return { userId: userId.data, pulse: { kind: "clock", version: value.version } }
+    if (!userId.success) return null
+    if (value.kind === "clock" && typeof value.version === "number") {
+      return { userId: userId.data, pulse: { kind: "clock", version: value.version } }
+    }
+    if (value.kind === "run" && typeof value.runId === "string" && typeof value.seq === "number") {
+      return { userId: userId.data, pulse: { kind: "run", runId: value.runId, seq: value.seq } }
+    }
+    return null
   } catch {
     return null
   }

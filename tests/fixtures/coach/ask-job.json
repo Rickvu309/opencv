@@ -1,0 +1,29 @@
+{
+  "name": "ask-job",
+  "match": ["Tailor my CV for my next application."],
+  "firstEventMs": 0,
+  "turns": [
+    { "script": [], "tools": [{ "name": "read_board", "input": {} }] },
+    {
+      "script": [{ "waitMs": 1800 }],
+      "tools": [
+        {
+          "name": "ask_question",
+          "input": {
+            "prompt": "Which job should I tailor it for? You have three in Maybe.",
+            "jobNumbers": [12, 14, 9],
+            "allowOther": true
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        { "waitMs": 1000, "text": "Got it: $answer. I'll tailor your CV for that job next." }
+      ],
+      "tools": [
+        { "name": "offer_follow_ups", "input": { "prompts": ["Show me what you would change"] } }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import { captureRoutes } from "./apply/capture/capture.ts"
 import { devJobRoutes } from "./apply/jobs.ts"
 import { boardRoutes } from "./apply/read.ts"
 import type { ModelClient } from "./coach/anthropic.ts"
+import { coachRoutes } from "./coach/http.ts"
+import type { CoachDeps } from "./coach/run.ts"
 import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
@@ -24,6 +26,8 @@ export type AppOptions = {
   dev?: boolean
   /** The model behind job capture and the Coach, real or fake. */
   model?: ModelClient
+  /** The Coach's tools and file store. Mounted with `api` and `model`. */
+  coach?: Omit<CoachDeps, "db" | "model">
   /** Mounts the fixture routes `pnpm seed` writes through. Never in staging or production. */
   seedRoutes?: boolean
 }
@@ -36,6 +40,7 @@ export function createApp({
   api,
   auth,
   model,
+  coach,
   dev = false,
   seedRoutes = false,
 }: AppOptions): Hono {
@@ -51,6 +56,9 @@ export function createApp({
   if (api) app.route("/api", favoritesRoutes(api))
   if (api) app.route("/api", paperRoutes(api))
   if (api && model) app.route("/api", captureRoutes({ ...api, model }))
+  if (api && model && coach) {
+    app.route("/api", coachRoutes({ ...api, ...coach, model }, { devRoutes: seedRoutes }))
+  }
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 
   app.get("/", async (c) => c.html(await web.shell(c.req.url)))

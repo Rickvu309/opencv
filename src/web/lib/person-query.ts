@@ -19,8 +19,15 @@ const keyOf = (personId: string, key: DataKey) => ["person", personId, ...key] a
 /** `fetch` for one person's read. An answer that arrives after the tab's person changed is dropped. */
 export type PersonRequest = (path: string, init?: RequestInit) => Promise<Response>
 
-/** A read waits while `enabled` is false, and its answer counts as fresh for `staleTime` ms. */
-export type PersonQueryOptions = { readonly enabled?: boolean; readonly staleTime?: number }
+/**
+ * A read waits while `enabled` is false, and its answer counts as fresh for `staleTime` ms.
+ * `refetchInterval` reads again after that many ms, or never when it gives `false`.
+ */
+export type PersonQueryOptions<T = unknown> = {
+  readonly enabled?: boolean
+  readonly staleTime?: number
+  readonly refetchInterval?: (data: T | undefined) => number | false
+}
 
 const requestFor =
   (personId: string): PersonRequest =>
@@ -31,10 +38,13 @@ export function usePersonQuery<T>(
   personId: string,
   key: DataKey,
   read: (request: PersonRequest) => Promise<T>,
-  options: PersonQueryOptions = {},
+  { refetchInterval, ...options }: PersonQueryOptions<T> = {},
 ) {
-  return useQuery({
+  return useQuery<T>({
     ...options,
+    ...(refetchInterval && {
+      refetchInterval: (query) => refetchInterval(query.state.data),
+    }),
     queryKey: keyOf(personId, key),
     queryFn: () => read(requestFor(personId)),
   })

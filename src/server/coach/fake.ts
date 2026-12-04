@@ -1,5 +1,15 @@
-import type { UsagePurpose } from "../db/schema/coach.ts"
-import type { ModelClient, StructuredCall, StructuredReply } from "./anthropic.ts"
+import { readFileSync, readdirSync } from "node:fs"
+import { z } from "zod"
+import { RunEvent } from "../../domain/coach/events.ts"
+import { toNfc } from "../../domain/text.ts"
+import type { TranscriptEntry, UsagePurpose } from "../db/schema/coach.ts"
+import type {
+  CoachTurn,
+  CoachTurnCall,
+  ModelClient,
+  StructuredCall,
+  StructuredReply,
+} from "./anthropic.ts"
 
 /**
  * `COACH_RUNTIME=fake`: scripted answers with the real reply shape, so tests and lanes run
@@ -7,9 +17,13 @@ import type { ModelClient, StructuredCall, StructuredReply } from "./anthropic.t
  */
 export function fakeClient(
   scripts: Partial<Record<UsagePurpose, (call: StructuredCall) => unknown>> = FAKE_SCRIPTS,
+  coach: FakeCoachOptions = {},
 ): ModelClient {
+  const scenarios = coach.scenarios?.map((s) => Scenario.parse(s)) ?? loadScenarios()
+  const speed = coach.speed ?? 1
   return {
     runtime: "fake",
+    coachTurn: (call) => playTurn(scenarios, speed, call),
     async structured(call): Promise<StructuredReply> {
       const script = scripts[call.purpose]
       if (!script) return { ok: false, model: "fake", reason: "unavailable", usage: null }
@@ -88,4 +102,176 @@ export function fakeCapture(call: StructuredCall): {
 
 const FAKE_SCRIPTS: Partial<Record<UsagePurpose, (call: StructuredCall) => unknown>> = {
   capture: fakeCapture,
+}
+
+const Cue = z.strictObject({
+  waitMs: z.number().int().nonnegative().default(0),
+  text: z.string().optional(),
+  event: z.unknown().optional(),
+})
+
+const Scenario = z.strictObject({
+  name: z.string(),
+  /** Messages that pick this scenario, compared after NFC, trimming and lower-casing. */
+  match: z.array(z.string()),
+  /**
+   * Scripted think time before the first model reply plays. The perf probe times the server,
+   * so the fixtures keep it at 0 and script later waits instead.
+   */
+  firstEventMs: z.number().int().nonnegative().default(0),
+  /** One entry per model reply: cues played in order over real time, then the tool calls. */
+  turns: z.array(
+    z.strictObject({
+      script: z.array(Cue).default([]),
+      tools: z.array(z.strictObject({ name: z.string(), input: z.unknown() })).default([]),
+    }),
+  ),
+})
+export type Scenario = z.infer<typeof Scenario>
+export type ScenarioInput = z.input<typeof Scenario>
+
+export type FakeCoachOptions = {
+  readonly scenarios?: readonly ScenarioInput[]
+  /** Multiplies every scripted delay. Tests pass 0. */
+  readonly speed?: number
+}
+
+const SCENARIO_DIR = new URL("../../../tests/fixtures/coach/", import.meta.url)
+
+export function loadScenarios(dir: URL = SCENARIO_DIR): Scenario[] {
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => Scenario.parse(JSON.parse(readFileSync(new URL(name, dir), "utf8"))))
+}
+
+const normalize = (text: string) => toNfc(text).trim().toLowerCase()
+const VIETNAMESE = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/iu
+
+/** The scenario for the person's message: an exact match, else the Vietnamese or English default. */
+export function pickScenario(scenarios: readonly Scenario[], message: string): Scenario {
+  const key = normalize(message)
+  const exact = scenarios.find((s) => s.match.some((m) => normalize(m) === key))
+  if (exact) return exact
+  const fallback = VIETNAMESE.test(message) ? "default-vi" : "default-en"
+  const found = scenarios.find((s) => s.name === fallback)
+  if (!found) throw new Error(`no fake scenario named ${fallback}`)
+  return found
+}
+
+type Block = { type?: string; text?: string; tool_use_id?: string; content?: unknown }
+
+function blocks(entry: TranscriptEntry | undefined): Block[] {
+  return (entry?.content ?? []) as Block[]
+}
+
+/** The person's message is the last text block of the run's first entry. */
+function personMessage(messages: readonly TranscriptEntry[]): string {
+  return blocks(messages[0]).findLast((b) => b.type === "text")?.text ?? ""
+}
+
+/** Every tool result so far, newest last, parsed as JSON when it is JSON. */
+function toolResults(messages: readonly TranscriptEntry[]): unknown[] {
+  return messages
+    .filter((m) => m.role === "user")
+    .flatMap((m) => blocks(m).filter((b) => b.type === "tool_result"))
+    .map((b) => {
+      const raw = typeof b.content === "string" ? b.content : ""
+      try {
+        return JSON.parse(raw) as unknown
+      } catch {
+        return raw
+      }
+    })
+}
+
+/**
+ * Fills `$paper.id`, `$paper.title` and `$answer` from the tool results the run already has,
+ * so a scenario can point at the seeded Paper and the person's answer without knowing ids.
+ */
+function fill(value: unknown, results: readonly unknown[]): unknown {
+  const paper = results.findLast(
+    (r): r is { paper: { id: string; title: string } } =>
+      typeof r === "object" && r !== null && "paper" in r,
+  )?.paper
+  const answer = results.findLast(
+    (r): r is { answer: string } => typeof r === "object" && r !== null && "answer" in r,
+  )?.answer
+  const swap = (text: string) =>
+    text
+      .replaceAll("$paper.id", paper?.id ?? "")
+      .replaceAll("$paper.title", paper?.title ?? "")
+      .replaceAll("$answer", answer ?? "")
+  if (typeof value === "string") return swap(value)
+  if (Array.isArray(value)) return value.map((v) => fill(v, results))
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v, results)]))
+  }
+  return value
+}
+
+function sleep(ms: number, signal: AbortSignal): Promise<boolean> {
+  if (ms <= 0) return Promise.resolve(!signal.aborted)
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort)
+      resolve(true)
+    }, ms)
+    const onAbort = () => {
+      clearTimeout(timer)
+      resolve(false)
+    }
+    signal.addEventListener("abort", onAbort, { once: true })
+  })
+}
+
+const NO_USAGE = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 }
+
+/**
+ * Plays the scenario turn whose index is the number of model replies in the conversation, so a
+ * resumed run picks up at the same turn. Tool use ids derive from that index, like a replay.
+ */
+async function playTurn(
+  scenarios: readonly Scenario[],
+  speed: number,
+  call: CoachTurnCall,
+): Promise<CoachTurn> {
+  const scenario = pickScenario(scenarios, personMessage(call.messages))
+  const index = call.messages.filter((m) => m.role === "assistant").length
+  const turn = scenario.turns[index] ?? { script: [], tools: [] }
+  const results = toolResults(call.messages)
+  let text = ""
+  if (index === 0 && !(await sleep(scenario.firstEventMs * speed, call.signal))) return aborted()
+  for (const cue of turn.script) {
+    if (!(await sleep(cue.waitMs * speed, call.signal))) return aborted()
+    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results)))
+    if (cue.text === undefined) continue
+    const said = toNfc(String(fill(cue.text, results)))
+    for (const word of said.split(/(?<=\s)/u)) {
+      call.onText(word)
+      text += word
+      if (!(await sleep(WORD_MS * speed, call.signal))) return aborted()
+    }
+  }
+  const toolUses = turn.tools.map((tool, i) => ({
+    id: `toolu_fake_${index}_${i}`,
+    name: tool.name,
+    input: fill(tool.input, results),
+  }))
+  return {
+    ok: true,
+    model: "fake",
+    content: [
+      ...(text ? [{ type: "text", text }] : []),
+      ...toolUses.map((use) => ({ type: "tool_use", ...use })),
+    ],
+    toolUses,
+    usage: NO_USAGE,
+  }
+}
+
+const WORD_MS = 70
+
+function aborted(): CoachTurn {
+  return { ok: false, model: "fake", reason: "aborted", usage: null }
 }

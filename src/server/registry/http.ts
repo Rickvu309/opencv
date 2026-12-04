@@ -71,6 +71,7 @@ export function registryRoutes(deps: ApiDeps): Hono {
     if (!userId) return unauthenticated(c)
     return streamSSE(c, async (stream) => {
       const unsubscribe = deps.pulses.subscribe(userId, (pulse) => {
+        if (pulse.kind !== "clock") return
         void stream.writeSSE({ event: "pulse", data: JSON.stringify(pulse) })
       })
       stream.onAbort(unsubscribe)
