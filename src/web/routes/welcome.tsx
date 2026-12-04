@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { createFileRoute, redirect, useRouter } from "@tanstack/react-router"
 import { useCallback, useState } from "react"
 import { z } from "zod"
@@ -6,10 +7,12 @@ import { AuthLayout } from "../features/auth/layout.tsx"
 import { Name } from "../features/auth/name.tsx"
 import { Welcome } from "../features/auth/welcome.tsx"
 import { fetchMe } from "../lib/session.ts"
+import { titled } from "../lib/page-title.ts"
 
 const Search = z.object({ next: z.string().optional() })
 
 export const Route = createFileRoute("/welcome")({
+  head: titled(() => t`Welcome`),
   validateSearch: Search,
   beforeLoad: async ({ search }) => {
     const me = await fetchMe()

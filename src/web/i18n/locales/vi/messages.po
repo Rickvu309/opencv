@@ -330,6 +330,10 @@ msgstr "Thử lại"
 msgid "Add the interview time"
 msgstr "Thêm giờ phỏng vấn"
 
+#: src/web/routes/welcome.tsx
+msgid "Welcome"
+msgstr "Chào mừng"
+
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Favorite"
 msgstr "Yêu thích"
@@ -441,6 +445,10 @@ msgstr "6 tháng · 8 triệu đồng mỗi tháng"
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Increase font size"
 msgstr "Tăng cỡ chữ"
+
+#: src/web/shell/dead-end.tsx
+msgid "The link may be old, or the address has a typo."
+msgstr "Liên kết có thể đã cũ, hoặc địa chỉ bị gõ sai."
 
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Subtitle"
@@ -746,6 +754,7 @@ msgstr "Đang thêm việc làm vào bảng"
 #: src/web/features/apply/job-detail.tsx
 #: src/web/features/paper/editor/more-tools.tsx
 #: src/web/i18n/settings.ts
+#: src/web/routes/_app/apply.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Apply"
 msgstr "Ứng tuyển"
@@ -979,6 +988,8 @@ msgstr "Dòng {n}"
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/i18n/coach.ts
 #: src/web/i18n/settings.ts
+#: src/web/routes/_app/coach.$chatId.tsx
+#: src/web/routes/_app/coach.index.tsx
 #: src/web/shell/bottom-bar.tsx
 #: src/web/shell/coach-panel.tsx
 #: src/web/shell/sidebar.tsx
@@ -1059,6 +1070,8 @@ msgstr "{0, plural, other {Quá # dòng}}"
 #: src/web/features/paper/editor/setup.ts
 #: src/web/features/paper/library.tsx
 #: src/web/i18n/settings.ts
+#: src/web/routes/_app/paper.index.tsx
+#: src/web/routes/paper.$id.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Paper"
 msgstr "Paper"
@@ -1138,6 +1151,10 @@ msgstr "Đóng sau"
 msgid "We keep a copy of the CV you sent, so later edits don't change it."
 msgstr "Chúng tôi giữ một bản CV bạn đã gửi, nên những lần sửa sau không làm thay đổi nó."
 
+#: src/web/shell/dead-end.tsx
+msgid "Reload"
+msgstr "Tải lại"
+
 #: src/web/i18n/apply.ts
 msgid "No CVs yet. Make one in Paper."
 msgstr "Chưa có CV nào. Hãy tạo một CV trong Paper."
@@ -1189,6 +1206,10 @@ msgstr "vừa một trang"
 #: src/web/features/apply/delete-dialog.tsx
 msgid "Delete job"
 msgstr "Xóa việc làm"
+
+#: src/web/shell/dead-end.tsx
+msgid "Something broke on this page."
+msgstr "Trang này vừa gặp lỗi."
 
 #. placeholder {0}: wallTimeOf(endsAt, clock.zone)
 #: src/web/i18n/apply.ts
@@ -1327,10 +1348,6 @@ msgstr "Việc làm"
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Bold"
 msgstr "In đậm"
-
-#: src/web/routes/__root.tsx
-msgid "Not found"
-msgstr "Không tìm thấy"
 
 #. placeholder {0}: card.company
 #: src/web/features/apply/mark-applied-dialog.tsx
@@ -1538,6 +1555,10 @@ msgstr "Chỉnh CV cho phù hợp"
 msgid "This link can't be read here. Paste the job text and the fields fill in."
 msgstr "Không đọc được liên kết này. Hãy dán nội dung tin tuyển dụng để tự điền các ô."
 
+#: src/web/shell/dead-end.tsx
+msgid "Reload to try again."
+msgstr "Tải lại để thử lần nữa."
+
 #: src/web/i18n/coach.ts
 msgid "Stopped"
 msgstr "Đã dừng"
@@ -1557,6 +1578,10 @@ msgstr "Im ắng"
 #: src/web/features/auth/session-expired.tsx
 msgid "Log in again. Your work is saved."
 msgstr "Hãy đăng nhập lại. Công việc của bạn đã được lưu."
+
+#: src/web/shell/dead-end.tsx
+msgid "Go to Apply"
+msgstr "Đến Ứng tuyển"
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Menus"
@@ -1758,6 +1783,10 @@ msgstr "Đã di chuyển một khối"
 msgid "{name} isn't a PDF or Word file."
 msgstr "{name} không phải tệp PDF hay Word."
 
+#: src/web/shell/dead-end.tsx
+msgid "This page doesn’t exist"
+msgstr "Trang này không tồn tại"
+
 #. placeholder {0}: job.role
 #. placeholder {1}: job.company
 #: src/web/shell/bottom-bar.tsx
@@ -1933,6 +1962,10 @@ msgstr "Đang thiết lập không gian của bạn."
 msgid "Waiting for you. Nothing changes until you approve."
 msgstr "Đang chờ bạn. Chưa có gì thay đổi cho đến khi bạn đồng ý."
 
+#: src/web/routes/login.tsx
+msgid "Log in"
+msgstr "Đăng nhập"
+
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Role, company"
 msgstr "Vị trí, công ty"
@@ -2003,6 +2036,7 @@ msgstr "Thêm CV"
 msgid "Compare two offers"
 msgstr "So sánh hai offer"
 
+#: src/web/routes/_app/settings.$section.tsx
 #: src/web/shell/settings-nav.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Settings"

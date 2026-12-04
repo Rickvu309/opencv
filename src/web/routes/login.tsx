@@ -1,9 +1,11 @@
+import { t } from "@lingui/core/macro"
 import { Outlet, createFileRoute, redirect, useChildMatches } from "@tanstack/react-router"
 import { z } from "zod"
 import { safeNext } from "../../domain/routes.ts"
 import { AuthLayout } from "../features/auth/layout.tsx"
 import { Login } from "../features/auth/login.tsx"
 import { fetchMe } from "../lib/session.ts"
+import { titled } from "../lib/page-title.ts"
 
 const Search = z.object({
   next: z.string().optional(),
@@ -12,6 +14,7 @@ const Search = z.object({
 })
 
 export const Route = createFileRoute("/login")({
+  head: titled(() => t`Log in`),
   validateSearch: Search,
   beforeLoad: async ({ search }) => {
     const me = await fetchMe().catch(() => null)
