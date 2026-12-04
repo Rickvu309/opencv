@@ -1,0 +1,28 @@
+name: opencv-e2e
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: opencv
+      POSTGRES_PASSWORD: opencv
+      POSTGRES_DB: opencv
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opencv -d opencv"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: ../..
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: ${PORT:-8080}
+      DATABASE_URL: postgres://opencv:opencv@postgres:5432/opencv
+      COACH_RUNTIME: fake
+      MAIL_TRANSPORT: log
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
