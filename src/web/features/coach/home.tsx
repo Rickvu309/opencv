@@ -100,7 +100,7 @@ export function CoachHome() {
   return (
     <MainPanel title={<ChatSwitcher title={COACH.newChat} />}>
       <div className="flex min-h-full flex-col items-center justify-center px-6 pt-10 pb-24">
-        <div className="flex w-[680px] max-w-full flex-col items-center gap-6">
+        <div className="@container flex w-[680px] max-w-full flex-col items-center gap-6">
           <h2 className="text-26 font-semibold tracking-[-0.01em] text-ink">{COACH.greeting}</h2>
           <Composer
             text={text}
@@ -122,9 +122,15 @@ export function CoachHome() {
           />
           <div
             ref={row}
-            className="-mt-1 w-full overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none]"
+            className={cx(
+              "-mt-1 w-full overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none]",
+              "@min-[600px]:overflow-x-visible @min-[600px]:[mask-image:none]",
+            )}
           >
-            <ul className="flex w-max gap-2 pr-16" aria-label={t`Ideas`}>
+            <ul
+              className="flex w-max gap-2 pe-16 @min-[600px]:w-full @min-[600px]:flex-wrap @min-[600px]:justify-center @min-[600px]:pe-0"
+              aria-label={t`Ideas`}
+            >
               <li>
                 <button
                   type="button"
