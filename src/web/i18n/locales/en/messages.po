@@ -381,6 +381,10 @@ msgstr "Confirm"
 msgid "Coach couldn't get that message. Try again."
 msgstr "Coach couldn't get that message. Try again."
 
+#: src/web/shell/dead-end.tsx
+msgid "Page not found"
+msgstr "Page not found"
+
 #: src/web/features/paper/editor/editor.tsx
 msgid "Coach changes are still pending. The file leaves them out."
 msgstr "Coach changes are still pending. The file leaves them out."

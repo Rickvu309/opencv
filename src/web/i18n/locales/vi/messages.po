@@ -381,6 +381,10 @@ msgstr "Xác nhận"
 msgid "Coach couldn't get that message. Try again."
 msgstr "Coach chưa nhận được tin nhắn đó. Hãy thử lại."
 
+#: src/web/shell/dead-end.tsx
+msgid "Page not found"
+msgstr "Không tìm thấy trang"
+
 #: src/web/features/paper/editor/editor.tsx
 msgid "Coach changes are still pending. The file leaves them out."
 msgstr "Các thay đổi của Coach vẫn đang chờ. Tệp sẽ không có chúng."

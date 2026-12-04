@@ -53,6 +53,7 @@ describe("app router", () => {
     expect(await screen.findByRole("heading", { name: "This page doesn’t exist" })).toBeTruthy()
     expect(screen.getByText("The link may be old, or the address has a typo.")).toBeTruthy()
     expect(screen.getByRole("link", { name: "Go to Apply" }).getAttribute("href")).toBe("/apply")
+    await waitFor(() => expect(document.title).toBe("Page not found · opencv"))
   })
 
   it("names the page in the tab title", async () => {
