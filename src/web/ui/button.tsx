@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react"
 import { cx } from "./cx.ts"
 
-export type ButtonVariant = "accent" | "dark" | "outline" | "text"
+export type ButtonVariant = "accent" | "danger" | "dark" | "outline" | "text"
 export type ButtonSize = "lg" | "md" | "sm"
 
 const base =
@@ -16,6 +16,7 @@ const filledDisabled =
 const variants: Record<ButtonVariant, string> = {
   accent:
     "rounded-full bg-linear-to-r from-accent-from via-accent-via to-accent-to text-action shadow-accent hover:brightness-[0.98]",
+  danger: "rounded-full border border-error/40 bg-card text-error hover:bg-error/8",
   dark: "rounded-full bg-action text-ink-on-dark hover:bg-action-hover",
   outline: "rounded-full border border-line-strong bg-card text-ink hover:bg-chip",
   text: "rounded-6 text-ink-secondary hover:bg-chip hover:text-ink",

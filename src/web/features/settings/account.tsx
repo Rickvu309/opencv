@@ -40,7 +40,7 @@ export function AccountSettings({ userId }: { userId: UserId }) {
             <ExportRow userId={userId} />
             <LogOutRow />
             <Row title={COPY.deleteAccount} hint={COPY.deleteHint}>
-              <Button variant="outline" size="sm" onClick={() => setDeleting(true)}>
+              <Button variant="danger" size="sm" onClick={() => setDeleting(true)}>
                 {COPY.deleteAccount}
               </Button>
             </Row>
@@ -74,7 +74,7 @@ function Profile({ userId, account }: { userId: UserId; account: Account }) {
   }
 
   return (
-    <div className="flex items-center gap-4 px-5 py-4">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4">
       {account.image ? (
         <img src={account.image} alt="" className="size-12 shrink-0 rounded-full object-cover" />
       ) : (
@@ -85,7 +85,7 @@ function Profile({ userId, account }: { userId: UserId; account: Account }) {
           {initials(account.name)}
         </span>
       )}
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 grow basis-[10rem] flex-col gap-0.5">
         <p className="truncate text-14 font-medium text-ink">{account.name}</p>
         <p className="truncate text-13 text-ink-muted">{account.email}</p>
       </div>

@@ -106,8 +106,9 @@ export function PaperLibrary({
       actions={
         <>
           <PaperSearch value={text} onChange={search} />
+          {/* Outline, not accent: the New paper tile leads, but it scrolls away and hides while searching. */}
           <Button
-            variant="accent"
+            variant="outline"
             size="sm"
             onClick={() => void commands.create()}
             disabled={commands.creating}

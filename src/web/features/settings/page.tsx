@@ -48,7 +48,7 @@ export function SettingsPage({
         <header className="flex flex-col gap-1">
           <h1 className="text-24 font-semibold text-ink">{title}</h1>
           {(subtitle || aside) && (
-            <div className="flex items-center justify-between gap-4 text-14 text-ink-secondary">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-14 text-ink-secondary">
               <p>{subtitle}</p>
               {aside}
             </div>
@@ -85,13 +85,18 @@ export function Row({
   className?: string
 }) {
   return (
-    <div className={cx("flex min-h-[60px] items-center gap-3 px-5 py-3", className)}>
+    <div
+      className={cx(
+        "flex min-h-[60px] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3",
+        className,
+      )}
+    >
       {icon && (
         <span className="flex size-8 shrink-0 items-center justify-center rounded-8 border-[0.5px] border-line bg-panel text-ink-secondary">
           {icon}
         </span>
       )}
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 grow basis-[14rem] flex-col gap-0.5">
         <p className="text-13 font-medium text-ink">{title}</p>
         {hint && <p className="text-12 text-pretty break-words text-ink-muted">{hint}</p>}
       </div>
