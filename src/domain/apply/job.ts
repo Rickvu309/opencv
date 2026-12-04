@@ -56,7 +56,8 @@ export type Job = AggregateRow & {
 export const jobAggregate = defineAggregate<Job>({
   name: "job",
   keyed: ["steps", "interviews"],
-  volatile: ["lastActivityAt"],
+  // The server assigns `number` when it inserts a job, so a created row's receipt holds a placeholder.
+  volatile: ["lastActivityAt", "number"],
 })
 
 /** The linked CV as the board shows it: a live Paper, or one that was deleted. */

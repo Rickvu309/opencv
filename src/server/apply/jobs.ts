@@ -12,6 +12,8 @@ import { paperSnapshots, papers } from "../db/schema/paper.ts"
 import { type Tx, withUserTx } from "../db/user-tx.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import type { Repository } from "../registry/repositories.ts"
+import type { Slice } from "../../domain/change/index.ts"
+import { canonicalKeyOf } from "./capture/canonical.ts"
 
 type JobRecord = typeof jobs.$inferSelect
 
@@ -67,14 +69,15 @@ function toJob(
   }
 }
 
+/** The columns a write may change. `number` and `created_at` are set once, on insert. */
 function jobValues(row: Job) {
   return {
-    number: row.number,
     stage: row.stage,
     role: row.role,
     company: row.company,
     deadline: row.deadline,
     url: row.url,
+    canonicalKey: canonicalKeyOf(row.url),
     cvPaperId: row.cvPaperId,
     appliedOn: row.appliedOn,
     sentPaperId: row.sentPaperId,
@@ -133,13 +136,21 @@ export const jobRepository: Repository<Job> = {
       )
     return paper ? null : { code: "not_found" }
   },
+  refuseNext: refuseDuplicate,
   writes(tx, before, next) {
     return [...next.values()].flatMap((row) => {
       const values = jobValues(row)
       return [
         tx.db
           .insert(jobs)
-          .values({ id: row.id, userId: tx.userId, version: 1, ...values })
+          .values({
+            id: row.id,
+            userId: tx.userId,
+            version: 1,
+            number: row.number > 0 ? row.number : nextNumber(tx),
+            createdAt: dateFromInstant(row.createdAt),
+            ...values,
+          })
           .onConflictDoUpdate({
             target: jobs.id,
             set: { ...values, version: sql`${jobs.version} + 1`, updatedAt: sql`now()` },
@@ -151,6 +162,37 @@ export const jobRepository: Repository<Job> = {
       ]
     })
   },
+}
+
+/** The person's next job number. Numbers are never reused, so retired jobs count. */
+const nextNumber = (tx: Tx) =>
+  sql<number>`(select coalesce(max(${jobs.number}), 0) + 1 from ${jobs} where ${jobs.userId} = ${tx.userId})`
+
+/** W5.10: a new job whose link is already on the board refuses with the existing job. */
+async function refuseDuplicate(tx: Tx, before: Slice<Job>, next: Slice<Job>) {
+  for (const row of next.values()) {
+    const key = before.has(row.id) ? null : canonicalKeyOf(row.url)
+    if (!key) continue
+    const existing = await findByKey(tx, key)
+    if (existing) return { code: "duplicate", existing: { id: existing.id } } as const
+  }
+  return null
+}
+
+/** The live job with this duplicate key, for W5.10's card. */
+export async function findByKey(tx: Tx, key: string) {
+  const [row] = await tx.db
+    .select({
+      id: jobs.id,
+      number: jobs.number,
+      role: jobs.role,
+      company: jobs.company,
+      stage: jobs.stage,
+    })
+    .from(jobs)
+    .where(and(eq(jobs.userId, tx.userId), eq(jobs.canonicalKey, key), isNull(jobs.deletedAt)))
+    .limit(1)
+  return row ?? null
 }
 
 /**

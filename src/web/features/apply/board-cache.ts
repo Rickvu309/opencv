@@ -1,5 +1,6 @@
 import type { Actor } from "../../../domain/change/index.ts"
 import { type CommandId, type ReceiptId, idSourceFor } from "../../../domain/ids.ts"
+import { type JobAddInput, addedJob } from "../../../domain/apply/commands/job-add.ts"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { type StageEntry, moveCard } from "../../../domain/apply/reduce.ts"
 import {
@@ -21,6 +22,7 @@ export type BoardOp =
       readonly jobId: string
       readonly entry: StageEntry
     }
+  | { readonly kind: "add"; readonly commandId: CommandId; readonly input: JobAddInput }
   | { readonly kind: "delete"; readonly commandId: CommandId; readonly jobId: string }
   | { readonly kind: "undo"; readonly commandId: CommandId; readonly receiptId: ReceiptId }
 
@@ -50,6 +52,34 @@ function runOp(board: Board, op: BoardOp, clock: Clock, actor: Actor): Board {
         return moved.ok ? moved.value : card
       })
     }
+    case "add": {
+      const job = addedJob(op.input, { clock, ids: idSourceFor(op.commandId) })
+      if (!job || board.cards.some((c) => c.id === job.id)) return board
+      // The server numbers the job; until the next fetch the card shows the likely number.
+      const number = board.cards.reduce((max, c) => Math.max(max, c.number), 0) + 1
+      const card: BoardCard = {
+        id: job.id,
+        version: 1,
+        number,
+        stage: job.stage,
+        role: job.role,
+        company: job.company,
+        deadline: job.deadline,
+        cvPaperId: null,
+        appliedOn: null,
+        followUpOn: null,
+        replyBy: null,
+        closedOn: null,
+        closeReason: null,
+        notNowSince: null,
+        createdAt: job.createdAt,
+        stageEnteredAt: job.stageEnteredAt,
+        lastActivityAt: job.lastActivityAt,
+        rounds: [],
+        cv: null,
+      }
+      return { ...board, cards: [...board.cards, card] }
+    }
     case "delete":
       return { ...board, cards: board.cards.filter((c) => c.id !== op.jobId) }
     case "undo":
@@ -72,8 +102,8 @@ export function sent(cache: BoardCache, op: BoardOp): BoardCache {
 
 /**
  * The server committed `op` at `version`. Its effect moves into `confirmed`, which equals the
- * server's board when `prev` is the version the client last knew. An undo's effect is not
- * known here, so it always asks for a fetch.
+ * server's board when `prev` is the version the client last knew. An undo's effect and an
+ * added job's number are not known here, so both ask for a fetch.
  */
 export function acked(
   cache: BoardCache,
@@ -90,7 +120,7 @@ export function acked(
     confirmed: { ...confirmed, version: Math.max(confirmed.version, ack.version) },
     pending: cache.pending.filter((p) => p !== op),
     sync: appliedAck(cache.sync, ack.version),
-    refetch: cache.refetch || gap || op.kind === "undo",
+    refetch: cache.refetch || gap || op.kind === "undo" || op.kind === "add",
   }
 }
 

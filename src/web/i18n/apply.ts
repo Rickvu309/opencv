@@ -165,3 +165,27 @@ export function quietMovesTitle(count: number): string {
 export const QUIET_MOVES_DETAIL = `No activity for ${QUIET_MOVE_DAYS} days.`
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** W5.1, W5.2, W5.10 and W5.11. */
+export const ADD_JOB = {
+  open: "Add a job",
+  title: "Add a job",
+  link: "Job link",
+  paste: "Paste",
+  clearLink: "Clear the link",
+  pasteText: "Paste the job text",
+  textPlaceholder: "Paste the whole job post here",
+  reading: "Reading the job post…",
+  needsText: "This link can't be read here. Paste the job text and the fields fill in.",
+  role: "Role",
+  rolePlaceholder: "Marketing intern",
+  company: "Company",
+  companyPlaceholder: "Lumière",
+  deadline: "Deadline",
+  roleMissing: "Add the role to save this job.",
+  deadlineBad: "Write the deadline as DD/MM/YYYY.",
+  duplicate: "This job is already on your board",
+  failed: "Couldn't add this job. Try again.",
+  cancel: "Cancel",
+  submit: "Add job",
+} as const

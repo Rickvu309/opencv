@@ -150,3 +150,17 @@ function offsetMs(ms: number, zone: Zone): number {
   const wall = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second)
   return wall - Math.floor(ms / 1000) * 1000
 }
+
+/** A date as Vietnamese posts and the add form write it, DD/MM/YYYY. Never read as MM/DD. */
+export function parseDayMonthYear(text: string): LocalDate | null {
+  const m = text.trim().match(/^(\d{1,2})\s*[/.-]\s*(\d{1,2})\s*[/.-]\s*(\d{4})$/)
+  if (!m) return null
+  const date = formatDate(Number(m[3]), Number(m[2]), Number(m[1]))
+  const parsed = LocalDate.safeParse(date)
+  return parsed.success && dateParts(parsed.data).day === Number(m[1]) ? parsed.data : null
+}
+
+export function formatDayMonthYear(date: LocalDate): string {
+  const { year, month, day } = dateParts(date)
+  return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`
+}

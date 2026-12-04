@@ -1,0 +1,134 @@
+Trang chủ
+Về chúng tôi
+Điều kiện
+
+Đăng Nhập
+Đăng Ký
+
+
+
+# Persol Career Tech Studio Vietnam
+
+An Phu Plaza, 117-119 Ly Chinh Thang, TP Hồ Chí Minh
+
+Quy mô công ty : 10-24
+
+Xem thêm
+
+## Tóm lược
+
+* 10-24
+* Product
+* Việt Nam
+
+### Middle/Senior Back End Developer
+
+Persol Career Tech Studio Vietnam
+
+* Quận 3, TP Hồ Chí Minh
+* Lên đến 1750
+* Toàn thời gian
+* English
+* Có kinh nghiêm (Nhân viên)
+
+1
+
+1
+
+* Ngày Đăng:06/08/2026
+
+* Hết hạn
+
+Middle/Senior Back End Developer
+
+Hết hạn
+
+## Mô tả công việc
+
+#### Tóm tắt công việc
+
+* Developing and implementing features relevant to Backend side with Agile Scrum Methodology
+* Maintaining and improving performance of existing systems with flexible solutions.
+* Modifying and refactoring according to changing business requirements.
+* Implementing high-quality software with automation testing.
+* Open-minded newly with many interesting tools and libraries.
+* Self-improvement with huge technical documents and sharing, coaching presentations.
+* For senior level: Support Lead Backend Developer to manage junior/fresher
+
+## Yêu cầu công việc
+
+Must:
+
+*This level able to develop under the direction of the Lead Engineer*
+
+* Willingness to develop and improve services with the sense of ownership
+* Experience development web application using Java from 3 years (exclude training period)
+* Experience with Spring Boot, Spring MVC
+* Basic knowledge and experience with SQL
+* Experience in team development with using Git
+* Experience in development performance-oriented DML
+* Experience in development DDL
+* Experience in designing APIs based on the OpenAPI specification
+
+Preferable:
+
+* Experience with UI library/framework such as React
+* Experience with PHP
+* Knowledge of basic security issues such as SQL injection, XSS, CSRF, etc
+* Experience with web application development using cloud service such as AWS
+* Experienced in team building
+* Experience with Scrum development
+* Basic knowledge and experience with Clean Architecture
+
+## Ngôn ngữ
+
+* + English
+  + Nói: Intermediate -
+    Đọc: Intermediate -
+    Viết: Intermediate
+
+## Yêu cầu kỹ thuật
+
+* Java
+* Spring
+* Spring Boot
+* PHP
+* MS SQL
+* DML
+* DDL
+* XSS
+* CSRF
+* Open API
+* AWS
+* ReactJS
+* Clean Architecture
+* SpringMVC
+
+## NĂNG LỰC
+
+* Scrum
+
+## Thông tin doanh nghiệp
+
+## Persol Career Tech Studio is a studio to create new services related to "WORK".
+
+Our Studio was established in August 2022 to became of creative development professionals that the whole world can be proud of. We were founded from the Japanese parent company but operates independently here in Ho Chi Minh City. We co-develop products together with the Japan team but we are not offshore team just to do what we are told to do. Not an outsourcing company with micro management. We suggest, manage, lead and control the project because it’s our product. We are here to demonstrate values to the world.<GIVE PEOPLE THE POWER TO OWN THEIR WORK- LIFE>
+
+We are a team that creates a fulfilling “new way of working” where the hopes of people and the expectations of society fit perfectly, as if “the way of working” and “the way of life” are merged.
+
+Our studio is primarily responsible for the development of new services of parent company in Japan, and the maintenance of the database systems that form the core of those services. Our goal is to help each individual in the world to correctly know, choose, and act on their own opportunities and potential.
+
+## CHÚNG TÔI LÀ AI
+
+ITJobs được thành lập vào năm 2014 tại Việt Nam và mục tiệu chính là trở thành một trong những chuyên gia hàng đầu về tuyển dụng nhân viên CNTT ở khu vực Châu Á.
+
+* ĐỌC THÊM
+
+## Thông tin
+
+* Giới thiệu
+* Điều kiện
+* Bảo mật
+* Liên hệ
+
+ITJobs Bản quyền © 2013-2021

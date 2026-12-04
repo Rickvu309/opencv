@@ -145,6 +145,8 @@ function prepare(
         actor,
       })
       if (!outcome.ok) return outcome
+      const refused = await repo.refuseNext?.(tx, slice, outcome.value.next)
+      if (refused) return err(refused)
       return ok({
         changes: [{ repo, before: slice, next: outcome.value.next }],
         result: outcome.value.result,

@@ -32,9 +32,13 @@ const schema = z.object({
   ALLOW_LOG_MAIL: flag,
   RESEND_API_KEY: optional,
   MAIL_FROM: z.string().default("opencv <login@mail.opencv.me>"),
+  /** `fake` answers every model call with a script, for tests and lanes. Production refuses it. */
+  COACH_RUNTIME: z.enum(["anthropic", "fake"]).optional(),
+  ANTHROPIC_API_KEY: optional,
 })
 
-export type Env = z.infer<typeof schema> & { DEPLOY_ENV: DeployEnv }
+export type Env = z.infer<typeof schema> & { DEPLOY_ENV: DeployEnv; COACH_RUNTIME: CoachRuntime }
+type CoachRuntime = NonNullable<z.infer<typeof schema>["COACH_RUNTIME"]>
 type DeployEnv = NonNullable<z.infer<typeof schema>["DEPLOY_ENV"]>
 
 export function parseEnv(source: Record<string, string | undefined>): Env {
@@ -42,6 +46,8 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
   const env: Env = {
     ...parsed,
     DEPLOY_ENV: parsed.DEPLOY_ENV ?? (parsed.NODE_ENV === "production" ? "production" : "local"),
+    // Unset, a key selects the real model and no key selects the fake.
+    COACH_RUNTIME: parsed.COACH_RUNTIME ?? (parsed.ANTHROPIC_API_KEY ? "anthropic" : "fake"),
   }
   const deployed = env.DEPLOY_ENV === "staging" || env.DEPLOY_ENV === "production"
   const problems = [
@@ -61,6 +67,8 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
       !env.APP_URL?.startsWith("https://") &&
       "APP_URL is not https",
     env.MAIL_TRANSPORT === "resend" && !env.RESEND_API_KEY && "RESEND_API_KEY is missing",
+    env.DEPLOY_ENV === "production" && env.COACH_RUNTIME === "fake" && "COACH_RUNTIME is fake",
+    env.COACH_RUNTIME === "anthropic" && !env.ANTHROPIC_API_KEY && "ANTHROPIC_API_KEY is missing",
   ].filter(Boolean)
   if (problems.length > 0) {
     throw new Error(`refusing to start in ${env.DEPLOY_ENV}: ${problems.join(", ")}`)

@@ -1,0 +1,685 @@
+{
+  "_how": "Claude Haiku 5.5 structured output per post from gate G4 run 1 (spike/g4 19bb3f70, out/extract), before the evidence guard.",
+  "posts": {
+    "topcv-01": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Chuyên Viên Phát Triển Sản Phẩm Và Dịch Vụ",
+          "evidence": "# Chuyên Viên Phát Triển Sản Phẩm Và Dịch Vụ"
+        },
+        "company": {
+          "value": "Công ty Cổ phần chứng khoán Pinetree",
+          "evidence": "Công ty Cổ phần chứng khoán Pinetree"
+        },
+        "deadline": {
+          "value": "2026-12-18",
+          "evidence": "Hạn ứng tuyển: 18/12/2026"
+        }
+      }
+    },
+    "topcv-02": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Nhân Viên Triển Khai Phần Mềm",
+          "evidence": "Vị trí Nhân Viên Triển Khai Phần Mềm, Tại Hồ Chí Minh, Đi Làm Ngay"
+        },
+        "company": {
+          "value": "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI VÀ DỊCH VỤ SONG ÂN",
+          "evidence": "tuyển dụng bởi công ty CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI VÀ DỊCH VỤ SONG ÂN"
+        },
+        "deadline": {
+          "value": "2026-12-16",
+          "evidence": "Hạn ứng tuyển: 16/12/2026"
+        }
+      }
+    },
+    "topcv-05": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Product & Platform Compliance Specialist",
+          "evidence": "# Product & Platform Compliance Specialist"
+        },
+        "company": {
+          "value": "CÔNG TY CỔ PHẦN IKAME GLOBAL",
+          "evidence": "CÔNG TY CỔ PHẦN IKAME GLOBAL"
+        },
+        "deadline": {
+          "value": "2026-12-15",
+          "evidence": "Hạn ứng tuyển: 15/12/2026"
+        }
+      }
+    },
+    "facebook-10": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Back-end Leader",
+          "evidence": "Tuyển Back-end Leader tại Persol Career Tech Studio VN ở Quận 1 HCM"
+        },
+        "company": {
+          "value": "Persol Career Tech Studio VN",
+          "evidence": "Tuyển Back-end Leader tại Persol Career Tech Studio VN ở Quận 1 HCM"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "itviec-02": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Middle/Senior Back End Developer",
+          "evidence": "Middle/Senior Back End Developer"
+        },
+        "company": {
+          "value": "Persol Career Tech Studio Vietnam",
+          "evidence": "Persol Career Tech Studio Vietnam"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "itviec-03": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Product Owner Leader/Manager Japanese N1/N2",
+          "evidence": "# Product Owner Leader/Manager Japanese N1/N2"
+        },
+        "company": {
+          "value": null,
+          "evidence": null
+        },
+        "deadline": {
+          "value": "2026-12-24",
+          "evidence": "Hạn nộp hồ sơ: **24/12/2026**"
+        }
+      }
+    },
+    "itviec-05": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Engineering Manager Banking/Fintech",
+          "evidence": "# Engineering Manager Banking/Fintech"
+        },
+        "company": {
+          "value": "ITviec Recruitment Consulting",
+          "evidence": "ITviec Recruitment Consulting · Hồ Chí Minh"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "careerviet-01": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Chỉ huy trưởng/Giám Sát Mep",
+          "evidence": "# Chỉ huy trưởng/Giám Sát Mep (Phú Quốc/Hà Nội)"
+        },
+        "company": {
+          "value": "CÔNG TY TNHH CÔNG NGHỆ LONG KHANG",
+          "evidence": "CÔNG TY TNHH CÔNG NGHỆ LONG KHANG"
+        },
+        "deadline": {
+          "value": "2026-12-29",
+          "evidence": "Hết hạn nộp**29/12/2026**"
+        }
+      }
+    },
+    "careerviet-02": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Chuyên viên Văn phòng (Dự án)",
+          "evidence": "# Chuyên viên Văn phòng (Dự án)"
+        },
+        "company": {
+          "value": "Công ty CP Phát Triển Hùng Hậu",
+          "evidence": "Công ty CP Phát Triển Hùng Hậu"
+        },
+        "deadline": {
+          "value": "2026-12-31",
+          "evidence": "Hết hạn nộp**31/12/2026**"
+        }
+      }
+    },
+    "careerviet-03": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Chuyên viên Marketing Tổng hợp",
+          "evidence": "## [HÀ NỘI] CHUYÊN VIÊN MARKETING TỔNG HỢP"
+        },
+        "company": {
+          "value": "CareerViet",
+          "evidence": "As a global leader in recruitment solutions, CareerViet helps change lives and build businesses around the world."
+        },
+        "deadline": {
+          "value": "2026-12-15",
+          "evidence": "| Hết hạn nộp | 15/12/2026 |"
+        }
+      }
+    },
+    "careerviet-04": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Kế Toán Tổng Hợp",
+          "evidence": "# Kế Toán Tổng Hợp"
+        },
+        "company": {
+          "value": "CÔNG TY TNHH NÔNG SẢN PHÚC LÂM",
+          "evidence": "CÔNG TY TNHH NÔNG SẢN PHÚC LÂM"
+        },
+        "deadline": {
+          "value": "2026-12-31",
+          "evidence": "Hết hạn nộp**31/12/2026**"
+        }
+      }
+    },
+    "careerviet-05": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Giám đốc kinh doanh lĩnh vực du học",
+          "evidence": "# GIÁM ĐỐC KINH DOANH LĨNH VỰC DU HỌC"
+        },
+        "company": {
+          "value": "Công ty Trách nhiệm hữu hạn Đầu tư Hợp tác Quốc tế Daystar",
+          "evidence": "## CÔNG TY TRÁCH NHIỆM HỮU HẠN ĐẦU TƯ HỢP TÁC QUỐC TẾ DAYSTAR"
+        },
+        "deadline": {
+          "value": "2026-12-31",
+          "evidence": "Hết hạn nộp31/12/2026"
+        }
+      }
+    },
+    "careerviet-06": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Retail Sales Team Leader",
+          "evidence": "# Retail Sales Team Leader ( Ưu tiên ngành Nội thất)"
+        },
+        "company": {
+          "value": "International IPS",
+          "evidence": "International IPS"
+        },
+        "deadline": {
+          "value": "2026-12-23",
+          "evidence": "Hết hạn nộp**23/12/2026**"
+        }
+      }
+    },
+    "careerviet-07": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Nhân Viên Kế Toán",
+          "evidence": "# Nhân Viên Kế Toán"
+        },
+        "company": {
+          "value": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+          "evidence": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY"
+        },
+        "deadline": {
+          "value": "2026-12-23",
+          "evidence": "Hết hạn nộp**23/12/2026**"
+        }
+      }
+    },
+    "vietnamworks-01": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Customer Financial Services Rep Senior",
+          "evidence": "Customer Financial Services Rep Senior"
+        },
+        "company": {
+          "value": "FedEx Express Vietnam Co., Ltd.",
+          "evidence": "FedEx Express Vietnam Co., Ltd."
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-02": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Nhân Viên Kinh Doanh/ Sale Executive",
+          "evidence": "# Nhân Viên Kinh Doanh/ Sale Executive (HN/ĐN/HCM)"
+        },
+        "company": {
+          "value": "Công Ty TNHH Sản Xuất và Thương Mại United Vision",
+          "evidence": "Công Ty TNHH Sản Xuất và Thương Mại United Vision"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-03": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Business Development & Operations executive",
+          "evidence": "# Business Development & Operations executive"
+        },
+        "company": {
+          "value": "MAKEIO COMPANY LIMITED",
+          "evidence": "MAKEIO COMPANY LIMITED"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-04": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Thư Ký Ban Giám Đốc",
+          "evidence": "# Thư Ký Ban Giám Đốc"
+        },
+        "company": {
+          "value": "CÔNG TY TNHH TRUWELL",
+          "evidence": "CÔNG TY TNHH TRUWELL"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-05": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "General Accountant",
+          "evidence": "# General Accountant"
+        },
+        "company": {
+          "value": "Aurora International School of The Arts",
+          "evidence": "Aurora International School of The Arts"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-06": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Kỹ Sư Giám Sát Thi Công",
+          "evidence": "# Kỹ Sư Giám Sát Thi Công (Thu Nhập Upto 35 Triệu)"
+        },
+        "company": {
+          "value": "Công ty Cổ phần Sản xuất Công nghiệp AMC",
+          "evidence": "Công ty Cổ phần Sản xuất Công nghiệp AMC"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-07": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Quản Lý Vùng ASM kênh GT",
+          "evidence": "# Quản Lý Vùng ASM kênh GT"
+        },
+        "company": {
+          "value": "Alphanam Group",
+          "evidence": "HomeJobsFMCGAlphanam GroupQuản Lý Vùng ASM kênh GT"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "linkedin-03": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Business Development Manager",
+          "evidence": "# Business Development Manager"
+        },
+        "company": {
+          "value": "Huynchi",
+          "evidence": "Huynchi Ho Chi Minh City, Vietnam"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "linkedin-07": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "iOS Developer (Swift)",
+          "evidence": "### iOS Developer (Swift)"
+        },
+        "company": {
+          "value": "Orient Commercial Joint Stock Bank (OCB)",
+          "evidence": "Orient Commercial Joint Stock Bank (OCB)\nHo Chi Minh City, Vietnam"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "facebook-01": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Lập trình viên WebGIS",
+          "evidence": "TUYỂN DỤNG LẬP TRÌNH VIÊN WEBGIS"
+        },
+        "company": {
+          "value": "Viện Công nghệ Tumiki",
+          "evidence": "VIỆN CÔNG NGHỆ TUMIKI"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "facebook-02": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "IT - Truyền thông",
+          "evidence": "Tuyển dụng IT - Truyền thông"
+        },
+        "company": {
+          "value": null,
+          "evidence": null
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "facebook-03": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Chuyên viên AI Automation (n8n/Make/Zapier)",
+          "evidence": "TUYỂN DỤNG CHUYÊN VIÊN AI AUTOMATION (n8n/Make/Zapier)"
+        },
+        "company": {
+          "value": null,
+          "evidence": null
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "facebook-05": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "DevOps Intern",
+          "evidence": "FPT IS TUYỂN DỤNG | DEVOPS INTERN"
+        },
+        "company": {
+          "value": "FPT IS",
+          "evidence": "FPT IS TUYỂN DỤNG | DEVOPS INTERN"
+        },
+        "deadline": {
+          "value": "2026-10-31",
+          "evidence": "Hạn ứng tuyển: 31/10/2026"
+        }
+      }
+    },
+    "careerviet-08": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Sales Engineer – Kỹ Sư Kinh Doanh",
+          "evidence": "Sales Engineer – Kỹ Sư Kinh Doanh"
+        },
+        "company": {
+          "value": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+          "evidence": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY"
+        },
+        "deadline": {
+          "value": "2026-12-23",
+          "evidence": "Hết hạn nộp**23/12/2026**"
+        }
+      }
+    },
+    "careerviet-09": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Chuyên Viên Kỹ Thuật - R&D",
+          "evidence": "# Chuyên Viên Kỹ Thuật - R&D"
+        },
+        "company": {
+          "value": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY",
+          "evidence": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CERGY"
+        },
+        "deadline": {
+          "value": "2026-12-23",
+          "evidence": "Hết hạn nộp**23/12/2026**"
+        }
+      }
+    },
+    "careerviet-10": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Chuyên viên Quan hệ Khách hàng cá nhân",
+          "evidence": "# [Kiên Giang] Chuyên viên Quan hệ Khách hàng cá nhân"
+        },
+        "company": {
+          "value": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+          "evidence": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)"
+        },
+        "deadline": {
+          "value": "2026-12-31",
+          "evidence": "Hết hạn nộp**31/12/2026**"
+        }
+      }
+    },
+    "vietnamworks-08": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Kỹ Sư Kết Cấu",
+          "evidence": "# Kỹ Sư Kết Cấu"
+        },
+        "company": {
+          "value": "Công ty CP Đầu tư Đông Dương",
+          "evidence": "Công ty CP Đầu tư Đông Dương"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "linkedin-08": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Nhân viên hỗ trợ khách hàng",
+          "evidence": "### Nhân viên hỗ trợ khách hàng (Remote - Ca đêm fulltime)"
+        },
+        "company": {
+          "value": "Cennext Inc.",
+          "evidence": "Cennext Inc.,"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "linkedin-09": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Kỹ Thuật Viên Thiết Kế (OPEN FRESHER)",
+          "evidence": "### Kỹ Thuật Viên Thiết Kế (OPEN FRESHER)"
+        },
+        "company": {
+          "value": "CNK Consulting Vietnam",
+          "evidence": "#### CNK Consulting Vietnam Hanoi, Hanoi, Vietnam See who CNK Consulting Vietnam has hired for this role"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "linkedin-10": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "English + French <-> Vietnamese Freelance Remote Interpreter",
+          "evidence": "# English + French <-> Vietnamese Freelance Remote Interpreter"
+        },
+        "company": {
+          "value": "Tonguepoint",
+          "evidence": "Tonguepoint Hanoi 2 tuần trước"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "linkedin-11": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Supply Chain Project Leader",
+          "evidence": "As a Supply Chain Project Leader within the Molex Supply Excellence team"
+        },
+        "company": {
+          "value": "Molex",
+          "evidence": "Molex, a leading global brand under KOCH Industries"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "linkedin-13": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Vietnam Affiliate Manager",
+          "evidence": "# Vietnam Affiliate Manager"
+        },
+        "company": {
+          "value": "2UP",
+          "evidence": "2UP is a brand new and exciting online casino and sportsbook."
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "facebook-08": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "CloudOps Engineer (Mid-Senior)",
+          "evidence": "CloudOps Engineer (Mid-Senior) job opening in Ho Chi Minh City, Vietnam"
+        },
+        "company": {
+          "value": null,
+          "evidence": null
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-09": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Nhân Viên An Toàn Lao Động (Thang Máy)",
+          "evidence": "Nhân Viên An Toàn Lao Động (Thang Máy)"
+        },
+        "company": {
+          "value": "Navigos Search",
+          "evidence": "Navigos Search"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "vietnamworks-10": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Trưởng Bộ Phận Kinh Doanh Mặt Bằng",
+          "evidence": "# Trưởng Bộ Phận Kinh Doanh Mặt Bằng - Alphanam Group"
+        },
+        "company": {
+          "value": "Alphanam Group",
+          "evidence": "Alphanam Group\n\n108 Nguyễn Trãi, Thanh Xuân, Hà Nội"
+        },
+        "deadline": {
+          "value": null,
+          "evidence": null
+        }
+      }
+    },
+    "careerviet-11": {
+      "model": "claude-haiku-5-5",
+      "output": {
+        "role": {
+          "value": "Phó Giám đốc Chi nhánh phụ trách KHCN",
+          "evidence": "# [Bạc Liêu] Phó Giám đốc Chi nhánh phụ trách KHCN"
+        },
+        "company": {
+          "value": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+          "evidence": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)"
+        },
+        "deadline": {
+          "value": "2026-12-31",
+          "evidence": "Hết hạn nộp**31/12/2026**"
+        }
+      }
+    }
+  }
+}

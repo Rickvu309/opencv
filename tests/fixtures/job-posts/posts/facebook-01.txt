@@ -1,0 +1,59 @@
+[VIỆN CÔNG NGHỆ TUMIKI] TUYỂN DỤNG LẬP TRÌNH VIÊN WEBGIS
+
+Mức lương:
+
+• Intern/Fresher: Hỗ trợ chi phí (1 – 2 triệu VND)
+
+• Dưới 01 năm kinh nghiệm: 6 – 8 triệu VND
+
+• 1 – 2 năm kinh nghiệm: 8 – 12 triệu VND
+
+• Trên 2 năm kinh nghiệm: Thỏa thuận
+
+Mô tả công việc:
+
+• Phát triển và duy trì ứng dụng WebGIS
+
+• Xây dựng các module xử lý & trực quan hóa dữ liệu không gian
+
+• Chuẩn hóa dữ liệu GIS, phối hợp nghiên cứu & triển khai giải pháp mới
+
+Yêu cầu:
+
+• Có nền tảng Python tốt
+
+• Hiểu biết cơ bản về GIS (hệ tọa độ, bản đồ, dữ liệu không gian)
+
+• Biết QGIS để biên tập dữ liệu là lợi thế
+
+• Nắm được HTML/CSS/JS để xây dựng website
+
+• Tư duy logic, ham học hỏi, chủ động trong công việc
+
+Quyền lợi:
+
+• Được đào tạo trong môi trường làm việc thực tế
+
+• Cơ hội học hỏi công nghệ mới về GIS & Web
+
+• Tham gia BHXH, BHYT, BHTN đầy đủ
+
+• Nghỉ lễ, Tết, thưởng lễ/Tết, lương tháng 13
+
+• Môi trường trẻ, năng động, lộ trình thăng tiến rõ ràng
+
+Địa điểm: Tòa nhà CIT Building, số 6 ngõ 15 Duy Tân, Cầu Giấy, Hà Nội
+
+Thời gian: Thứ 2 – Thứ 6 (8h30 – 18h00)
+
+Ứng tuyển ngay:
+
+• Gửi CV về email: [email]
+
+• Hoặc liên hệ: [phone]
+
+Like
+
+Comment
+
+Share

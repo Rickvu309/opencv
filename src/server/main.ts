@@ -3,6 +3,8 @@ import { serve } from "@hono/node-server"
 import { createApp } from "./app.ts"
 import { startQuietSweep } from "./apply/sweep.ts"
 import { createAuth } from "./auth.ts"
+import { anthropicClient } from "./coach/anthropic.ts"
+import { fakeClient } from "./coach/fake.ts"
 import { openDatabase } from "./db/client.ts"
 import { parseEnv, servesDevRoutes } from "./env.ts"
 import { logMailer, resendMailer } from "./mail.ts"
@@ -42,12 +44,19 @@ const auth = createAuth({
   devRoutes: servesDevRoutes(env),
 })
 
+const model =
+  env.COACH_RUNTIME === "anthropic" && env.ANTHROPIC_API_KEY
+    ? anthropicClient(env.ANTHROPIC_API_KEY)
+    : fakeClient()
+console.log(`model runtime: ${model.runtime}`)
+
 const dev = production ? null : await devWeb()
 const web = dev?.host ?? (await prodWeb(fileURLToPath(new URL("../../dist/web", import.meta.url))))
 const app = createApp({
   web,
   auth: auth.routes,
   api: { db: database.db, pulses, identify: auth.identify },
+  model,
   dev: !production,
   seedRoutes: env.DEPLOY_ENV === "local" || env.DEPLOY_ENV === "preview",
 })

@@ -74,7 +74,11 @@ export function reduceMove(job: Job, entry: StageEntry, ctx: CommandContext): Re
 }
 
 /** Appends a stage's template steps the first time a job enters it. */
-function seedSteps(steps: readonly Step[], stage: StageId, ctx: CommandContext): readonly Step[] {
+export function seedSteps(
+  steps: readonly Step[],
+  stage: StageId,
+  ctx: Pick<CommandContext, "ids">,
+): readonly Step[] {
   const { seed } = stageSpec(stage)
   if (seed.length === 0 || steps.some((s) => s.seededFor === stage)) return steps
   const start = steps.reduce((max, s) => Math.max(max, s.position), -1) + 1

@@ -18,6 +18,8 @@ export interface Repository<A extends AggregateRow> {
   writes(tx: Tx, before: Slice<A>, next: Slice<A>): SQLWrapper[]
   /** Refuses a parsed input that points at a row of another aggregate the person can't use. */
   refuse?(tx: Tx, command: string, input: unknown): Promise<Refusal | null>
+  /** A rule that needs other rows, such as a unique link, checked inside the person's lock. */
+  refuseNext?(tx: Tx, before: Slice<A>, next: Slice<A>): Promise<Refusal | null>
 }
 
 export type AnyRepository = Repository<AggregateRow>
