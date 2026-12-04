@@ -84,10 +84,12 @@ describe("guardImport", () => {
       "linh@example.test | 0901 234 567",
       "Experience",
       "Marketing intern, Kite Studio",
-      "06/2025 – 08/2025",
+      "\u200206/2025 – 08/2025",
       "Wrote 12 posts for the studio's social channels",
     ])
     expect(unplaced).toEqual([{ line: 7, text: "Page 1 of 2" }])
+    const styles = (doc.content ?? []).map((n) => n.attrs?.style ?? n.type)
+    expect(styles).toEqual(["title", "subtitle", "h1", "h3", "list"])
   })
 
   it("moves the line behind an invented bullet to unplaced and keeps the invention out", () => {

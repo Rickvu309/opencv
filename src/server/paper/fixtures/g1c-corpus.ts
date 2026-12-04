@@ -75,6 +75,8 @@ function block(b: SpikeBlock): PaperDocJson {
   }
 }
 
+const GRAY = { type: "color", attrs: { token: "gray" } }
+
 export function corpusCv(cv: SpikeCv): CorpusCv {
   const { design, header, sections } = cv.doc
   const words: string[] = [header.name, plain(header.contact)]
@@ -93,38 +95,31 @@ export function corpusCv(cv: SpikeCv): CorpusCv {
       }
     }
   }
+  const line = (style: string, content: PaperDocJson[]): PaperDocJson => ({
+    type: "paragraph",
+    attrs: { style },
+    content,
+  })
   const content: PaperDocJson[] = [
-    {
-      type: "header",
-      content: [
-        { type: "name", content: runs(header.name) },
-        { type: "contact", content: runs(header.contact) },
-      ],
-    },
+    line("title", runs(header.name)),
+    line("subtitle", runs(header.contact)),
   ]
   for (const s of sections) {
     words.push(s.title)
-    const children: PaperDocJson[] = [{ type: "sectionTitle", content: runs(s.title) }]
+    content.push(line("h1", runs(s.title)))
     for (const c of s.children) {
       if (c.type === "entry") {
         entries++
         words.push(plain(c.title), c.date)
         links.push(...hrefs(c.title))
         c.blocks.forEach(blockWords)
-        children.push({
-          type: "entry",
-          content: [
-            { type: "entryTitle", content: runs(c.title) },
-            { type: "entryDate", content: runs(c.date) },
-            ...c.blocks.map(block),
-          ],
-        })
+        const date = { type: "text", text: `\u2002${c.date}`, marks: [GRAY] }
+        content.push(line("h3", [...runs(c.title), date]), ...c.blocks.map(block))
       } else {
         blockWords(c)
-        children.push(block(c))
+        content.push(block(c))
       }
     }
-    content.push({ type: "section", attrs: { kind: s.kind }, content: children })
   }
   return {
     id: cv.id,

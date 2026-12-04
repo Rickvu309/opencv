@@ -29,7 +29,7 @@ export const paperImport = defineCommand({
   coach: { tool: "never" },
   locate: () => [],
   run(_slice, input, ctx) {
-    const parsed = parsePaperDoc("cv", input.doc)
+    const parsed = parsePaperDoc(input.doc)
     if (!parsed.ok) return err({ code: "schema", path: "doc", message: parsed.error })
     const id = ctx.ids.next<string>()
     const paper: Paper = {

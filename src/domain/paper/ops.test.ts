@@ -13,7 +13,7 @@ import {
   pendingChanges,
   resolveChange,
 } from "./ops.ts"
-import { cvSchema } from "./schema.ts"
+import { paperSchema } from "./schema.ts"
 
 const t = (text: string) => ({ type: "text", text })
 const para = (id: string, text: string) => ({
@@ -27,44 +27,34 @@ const item = (id: string, text: string) => ({
   content: [para(`${id}p`, text)],
 })
 
+const line = (id: string, style: string, ...content: object[]) => ({
+  type: "paragraph",
+  attrs: { id, style },
+  content,
+})
+
 /** Linh's CV: one role with three bullets, then a skills paragraph. */
 export function sampleCv(): Node {
-  return cvSchema.nodeFromJSON({
+  return paperSchema.nodeFromJSON({
     type: "doc",
     content: [
+      line("name", "title", t("Linh Nguyen")),
+      line("contact", "subtitle", t("Ho Chi Minh City")),
+      line("expT", "h1", t("EXPERIENCE")),
+      line("roleT", "h3", t("Marketing Intern"), {
+        ...t("\u20022025"),
+        marks: [{ type: "color", attrs: { token: "gray" } }],
+      }),
       {
-        type: "header",
-        attrs: { id: "hdr" },
+        type: "list",
+        attrs: { id: "bullets" },
         content: [
-          { type: "name", attrs: { id: "name" }, content: [t("Linh Nguyen")] },
-          { type: "contact", attrs: { id: "contact" }, content: [t("Ho Chi Minh City")] },
+          item("b1", "Wrote three short videos a week for TikTok."),
+          item("b2", "Ran 12 social campaigns."),
+          item("b3", "Grew followers by 38% in four months."),
         ],
       },
-      {
-        type: "section",
-        attrs: { id: "exp", kind: "experience" },
-        content: [
-          { type: "sectionTitle", attrs: { id: "expT" }, content: [t("EXPERIENCE")] },
-          {
-            type: "entry",
-            attrs: { id: "role" },
-            content: [
-              { type: "entryTitle", attrs: { id: "roleT" }, content: [t("Marketing Intern")] },
-              { type: "entryDate", attrs: { id: "roleD" }, content: [t("2025")] },
-              {
-                type: "list",
-                attrs: { id: "bullets" },
-                content: [
-                  item("b1", "Wrote three short videos a week for TikTok."),
-                  item("b2", "Ran 12 social campaigns."),
-                  item("b3", "Grew followers by 38% in four months."),
-                ],
-              },
-            ],
-          },
-          para("skills", "Figma, SQL, Canva"),
-        ],
-      },
+      para("skills", "Figma, SQL, Canva"),
     ],
   })
 }

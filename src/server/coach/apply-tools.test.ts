@@ -361,62 +361,26 @@ describe("the Coach's Apply tools", () => {
     const runId = crypto.randomUUID()
     const [jobId] = await addJobs(userId, ["Marketing intern"])
     const paperId = crypto.randomUUID()
+    const line = (id: string, style: string, text: string) => ({
+      type: "paragraph",
+      attrs: { id, style },
+      content: [{ type: "text", text }],
+    })
     const doc = {
       type: "doc",
       content: [
+        line("n", "title", "Linh Nguyen"),
+        line("c", "subtitle", "Ho Chi Minh City"),
+        line("st", "h1", "EXPERIENCE"),
+        line("et", "h3", "Intern\u20022025"),
         {
-          type: "header",
-          attrs: { id: "h" },
-          content: [
-            { type: "name", attrs: { id: "n" }, content: [{ type: "text", text: "Linh Nguyen" }] },
-            {
-              type: "contact",
-              attrs: { id: "c" },
-              content: [{ type: "text", text: "Ho Chi Minh City" }],
-            },
-          ],
-        },
-        {
-          type: "section",
-          attrs: { id: "s", kind: "experience" },
+          type: "list",
+          attrs: { id: "l" },
           content: [
             {
-              type: "sectionTitle",
-              attrs: { id: "st" },
-              content: [{ type: "text", text: "EXPERIENCE" }],
-            },
-            {
-              type: "entry",
-              attrs: { id: "e" },
-              content: [
-                {
-                  type: "entryTitle",
-                  attrs: { id: "et" },
-                  content: [{ type: "text", text: "Intern" }],
-                },
-                {
-                  type: "entryDate",
-                  attrs: { id: "ed" },
-                  content: [{ type: "text", text: "2025" }],
-                },
-                {
-                  type: "list",
-                  attrs: { id: "l" },
-                  content: [
-                    {
-                      type: "listItem",
-                      attrs: { id: "b" },
-                      content: [
-                        {
-                          type: "paragraph",
-                          attrs: { id: "bp" },
-                          content: [{ type: "text", text: "Wrote three videos a week." }],
-                        },
-                      ],
-                    },
-                  ],
-                },
-              ],
+              type: "listItem",
+              attrs: { id: "b" },
+              content: [line("bp", "normal", "Wrote three videos a week.")],
             },
           ],
         },

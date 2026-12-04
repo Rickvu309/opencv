@@ -358,19 +358,16 @@ TopCV and ITviec returned Cloudflare challenges and VietnamWorks returned an emp
 ### Document model
 
 ```
-cv     doc      := header section*                       attrs: design
-letter doc      := block+                                attrs: design
-header          := name contact photo?
-section         := sectionTitle (entry | block)*         kind: experience | education | skills | projects | activities | custom
-entry           := entryTitle entryDate block*
+doc             := block+                                attrs: design
 block           := paragraph | list
 list            := listItem+                             style: bullet | numbered | check, numbering
 listItem        := paragraph                             checked?
-paragraph       := inline*                               style, align
+paragraph       := inline*                               style: normal | title | subtitle | h1 | h2 | h3, align
 marks           := bold italic underline strike link color highlight font size
 ```
 
-- Ids come in two kinds that never overlap. **Text block ids** name nodes that hold text: `name`, `contact`, `sectionTitle`, `entryTitle`, `entryDate` and `paragraph`. **Container ids** name `section`, `entry`, `list` and `listItem`. A Coach op that edits text takes a text block id. A move or a delete takes a container id.
+- **A Paper is free text, as in Word or Google Docs.** A CV and a Letter share one schema. A CV's parts are paragraph styles, not fields: the name is `title`, the contact line `subtitle`, a section title `h1`, and a role or school line `h3`, with its date after an en space in gray. A person can write any line anywhere, paste keeps its lines, and a delete can cross any part. The kind changes only the blank page and its placeholders. Templates style each paragraph style, and the Word export maps them to Title, Subtitle and Heading 1 to 3. The owner set this on 2026-12-04, after a prototype where the free canvas passed 10 of 11 free-writing cases and a loosened form passed 5 (trail.md).
+- Ids come in two kinds that never overlap. **Text block ids** name paragraphs. **Container ids** name lists and list items. A Coach op that edits text takes a text block id. A move or a delete takes a container id or a paragraph outside a list item.
 - One plugin assigns ids on creation, split and paste. The server assigns ids for Coach inserts.
 - **Design lives in the document.** Template, font, base size, density and margins are attributes on `doc`, changed by a ProseMirror attribute step. A template switch and "Fit to one page" are therefore one Ctrl+Z, sync to other tabs, and bump the document version.
 - Placeholder text such as "Your name" (W4.2) is a decoration, never document text.

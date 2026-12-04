@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 import type { APIRequestContext, Page } from "@playwright/test"
 import { Node } from "prosemirror-model"
 import { Transform } from "prosemirror-transform"
-import { cvSchema } from "../../src/domain/paper/schema.ts"
+import { paperSchema } from "../../src/domain/paper/schema.ts"
 import { logIn } from "./login.ts"
 
 /** A set-up person with one new CV, open in the editor. Returns the Paper's id. */
@@ -30,7 +30,7 @@ export async function storedPaper(api: APIRequestContext, id: string): Promise<S
 
 /** The text of every block the server holds, one per line. */
 export async function storedText(api: APIRequestContext, id: string): Promise<string> {
-  const doc = Node.fromJSON(cvSchema, (await storedPaper(api, id)).doc)
+  const doc = Node.fromJSON(paperSchema, (await storedPaper(api, id)).doc)
   const lines: string[] = []
   doc.descendants((node) => {
     if (node.isTextblock) lines.push(node.textContent)
@@ -47,7 +47,7 @@ export async function writeDoc(
   build: (doc: Node) => Node,
 ): Promise<void> {
   const stored = await storedPaper(api, id)
-  const doc = Node.fromJSON(cvSchema, stored.doc)
+  const doc = Node.fromJSON(paperSchema, stored.doc)
   const next = build(doc)
   const tr = new Transform(doc).replaceWith(0, doc.content.size, next.content)
   const res = await api.post(`/api/paper/${id}/steps`, {
@@ -77,19 +77,14 @@ export function longCv(doc: Node, bullets: number): Node {
       },
     ],
   }))
-  return Node.fromJSON(cvSchema, {
+  return Node.fromJSON(paperSchema, {
     type: "doc",
     attrs: doc.attrs,
     content: [
       doc.child(0).toJSON(),
-      {
-        type: "section",
-        attrs: { id: id(), kind: "experience" },
-        content: [
-          { type: "sectionTitle", attrs: { id: id() }, content: text("Experience") },
-          { type: "list", attrs: { id: id() }, content: items },
-        ],
-      },
+      doc.child(1).toJSON(),
+      { type: "paragraph", attrs: { id: id(), style: "h1" }, content: text("Experience") },
+      { type: "list", attrs: { id: id() }, content: items },
     ],
   })
 }

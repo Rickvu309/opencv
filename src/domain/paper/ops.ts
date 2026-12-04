@@ -5,8 +5,7 @@ import { type Result, err, ok } from "../result.ts"
 import { isNfc } from "../text.ts"
 import { CONTAINER_TYPES, type NewBlockId, TEXT_BLOCK_TYPES } from "./ids.ts"
 import type { PaperDocJson } from "./json.ts"
-import { CHANGE_MARKS, PARAGRAPH_STYLES, schemaFor } from "./schema.ts"
-import type { PaperKind } from "./templates.ts"
+import { CHANGE_MARKS, PARAGRAPH_STYLES, paperSchema } from "./schema.ts"
 
 /**
  * The Coach's four edits to a Paper. Each names its Paper and blocks by id, and the ones that
@@ -116,7 +115,6 @@ export function indexBlocks(doc: Node): Map<string, Located> {
 /** A block a move, delete or insert may name: a container, or a paragraph outside a list item. */
 function isBlockTarget(at: Located): boolean {
   const type = at.node.type.name
-  if (type === "header") return false
   return isContainer(type) || (type === "paragraph" && at.parent.type.name !== "listItem")
 }
 
@@ -574,6 +572,6 @@ export function keptView(doc: Node): Node {
 }
 
 /** `keptView` for stored JSON. */
-export function keptJson(kind: PaperKind, json: PaperDocJson): PaperDocJson {
-  return keptView(schemaFor(kind).nodeFromJSON(json)).toJSON() as PaperDocJson
+export function keptJson(json: PaperDocJson): PaperDocJson {
+  return keptView(paperSchema.nodeFromJSON(json)).toJSON() as PaperDocJson
 }

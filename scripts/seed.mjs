@@ -76,27 +76,31 @@ const bullets = (items) =>
     { style: "bullet" },
   )
 
+/** A CV in styled lines: name, contact, then each section title, entry line and its bullets. */
 function body(paper) {
   if (paper.kind === "letter") return paper.paragraphs.map(paragraph)
+  const line = (style, value) => node("paragraph", text(value), { style })
+  const gray = { type: "color", attrs: { token: "gray" } }
+  const entryLine = (entry) =>
+    node(
+      "paragraph",
+      [
+        ...(text(entry.title) ?? []),
+        ...(entry.date ? [{ type: "text", text: `\u2002${entry.date}`, marks: [gray] }] : []),
+      ],
+      { style: "h3" },
+    )
   return [
-    node("header", [node("name", text(paper.name)), node("contact", text(paper.contact))]),
-    ...paper.sections.map((section) =>
-      node(
-        "section",
-        [
-          node("sectionTitle", text(section.title)),
-          ...(section.entries ?? []).map((entry) =>
-            node("entry", [
-              node("entryTitle", text(entry.title)),
-              node("entryDate", text(entry.date)),
-              ...(entry.bullets?.length ? [bullets(entry.bullets)] : []),
-            ]),
-          ),
-          ...(section.paragraphs ?? []).map(paragraph),
-        ],
-        { kind: section.kind },
-      ),
-    ),
+    line("title", paper.name),
+    line("subtitle", paper.contact),
+    ...paper.sections.flatMap((section) => [
+      line("h1", section.title),
+      ...(section.entries ?? []).flatMap((entry) => [
+        entryLine(entry),
+        ...(entry.bullets?.length ? [bullets(entry.bullets)] : []),
+      ]),
+      ...(section.paragraphs ?? []).map(paragraph),
+    ]),
   ]
 }
 

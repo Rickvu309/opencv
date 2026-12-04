@@ -4,7 +4,7 @@ import { Transform } from "prosemirror-transform"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { type CommandId, UserId } from "../../domain/ids.ts"
 import { PaperId } from "../../domain/paper/ids.ts"
-import { cvSchema } from "../../domain/paper/schema.ts"
+import { paperSchema } from "../../domain/paper/schema.ts"
 import { MAX_STEP_BATCH_BYTES } from "../../domain/paper/step-limits.ts"
 import { systemClock } from "../../domain/time.ts"
 import { type Database, openDatabase, queryRows } from "../db/client.ts"
@@ -43,14 +43,14 @@ async function stored(id: PaperId): Promise<{ doc: Node; version: number }> {
     .from(papers)
     .where(eq(papers.id, id))
   if (!row) throw new Error("no paper")
-  return { doc: cvSchema.nodeFromJSON(row.doc), version: row.version }
+  return { doc: paperSchema.nodeFromJSON(row.doc), version: row.version }
 }
 
 /** Steps that type `text` at the end of the name line. */
 function typeName(doc: Node, text: string): unknown[] {
-  const name = doc.child(0).child(0)
+  const name = doc.child(0)
   return new Transform(doc)
-    .insert(2 + name.content.size, cvSchema.text(text))
+    .insert(1 + name.content.size, paperSchema.text(text))
     .steps.map((s) => s.toJSON())
 }
 
@@ -79,7 +79,7 @@ describe("the step log", () => {
     expect(res).toEqual({ ok: true, value: { status: "accepted", version: 1 } })
     const after = await stored(id)
     expect(after.version).toBe(1)
-    expect(after.doc.child(0).child(0).textContent).toBe("Linh Nguyen")
+    expect(after.doc.child(0).textContent).toBe("Linh Nguyen")
   })
 
   it("answers a stale version with the missing steps and appends nothing", async () => {
@@ -94,7 +94,7 @@ describe("the step log", () => {
       steps: [{ version: 1, clientId: "tab-a", seq: 0, step: first[0] }],
     })
     expect(await stepCount(id)).toBe(1)
-    expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh")
+    expect((await stored(id)).doc.child(0).textContent).toBe("Linh")
   })
 
   it("answers a retry of a batch it took with its first answer, and appends nothing", async () => {
@@ -109,7 +109,7 @@ describe("the step log", () => {
     await append(id, batch(1, "tab-b", typeName(after.doc, " Nguyen")))
     expect(await append(id, sent)).toEqual(first)
     expect(await stepCount(id)).toBe(2)
-    expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh Nguyen")
+    expect((await stored(id)).doc.child(0).textContent).toBe("Linh Nguyen")
   })
 
   it("refuses used seqs sent with other steps as seq_reused, and appends nothing", async () => {
@@ -129,15 +129,15 @@ describe("the step log", () => {
     expect(moved).toEqual({ ok: false, error: "seq_reused" })
 
     expect(await stepCount(id)).toBe(1)
-    expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh")
+    expect((await stored(id)).doc.child(0).textContent).toBe("Linh")
   })
 
   it("checks NFC on the batch's result, so a word composed over two steps is kept", async () => {
     const id = await newCv()
     const { doc } = await stored(id)
     const nfd = "Tuấn".normalize("NFD")
-    const typed = new Transform(doc).insert(2, cvSchema.text(nfd))
-    typed.replaceWith(2, 2 + nfd.length, cvSchema.text("Tuấn"))
+    const typed = new Transform(doc).insert(1, paperSchema.text(nfd))
+    typed.replaceWith(1, 1 + nfd.length, paperSchema.text("Tuấn"))
     const res = await append(
       id,
       batch(
@@ -147,7 +147,7 @@ describe("the step log", () => {
       ),
     )
     expect(res.ok && res.value).toEqual({ status: "accepted", version: 2 })
-    expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Tuấn")
+    expect((await stored(id)).doc.child(0).textContent).toBe("Tuấn")
   })
 
   it("refuses NFD text as not_nfc and a change mark as refused, and changes nothing", async () => {
@@ -162,11 +162,11 @@ describe("the step log", () => {
     })
 
     const contactStart = 4
-    const typed = new Transform(doc).insert(contactStart, cvSchema.text("Linh"))
+    const typed = new Transform(doc).insert(contactStart, paperSchema.text("Linh"))
     const marked = typed.addMark(
       contactStart,
       contactStart + 4,
-      cvSchema.marks.insertion!.create({ changeId: "c1", runId: "r1" }),
+      paperSchema.marks.insertion!.create({ changeId: "c1", runId: "r1" }),
     )
     const mark = await append(
       id,
@@ -294,8 +294,8 @@ describe("POST /api/paper/:id/steps", () => {
     const steps: unknown[] = []
     for (let i = 0; i < 1000; i++) {
       const tr = new Transform(doc).insert(
-        2 + doc.child(0).child(0).content.size,
-        cvSchema.text("Linh Nguyen "),
+        1 + doc.child(0).content.size,
+        paperSchema.text("Linh Nguyen "),
       )
       steps.push(tr.steps[0]!.toJSON())
       doc = tr.doc

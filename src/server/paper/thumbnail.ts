@@ -45,22 +45,6 @@ function children(node: PaperDocJson, budget: Budget): string {
 function render(node: PaperDocJson, budget: Budget): string {
   const inner = () => children(node, budget)
   switch (node.type) {
-    case "header":
-      return `<header class="p-header">${inner()}</header>`
-    case "name":
-      return `<h1 class="p-name">${inner()}</h1>`
-    case "contact":
-      return `<p class="p-contact">${inner()}</p>`
-    case "section":
-      return `<section class="p-section" data-section="${token(node.attrs?.kind)}">${inner()}</section>`
-    case "sectionTitle":
-      return `<h2 class="p-section-title">${inner()}</h2>`
-    case "entry":
-      return `<div class="p-entry">${inner()}</div>`
-    case "entryTitle":
-      return `<p class="p-entry-title">${inner()}</p>`
-    case "entryDate":
-      return `<p class="p-entry-date">${inner()}</p>`
     case "paragraph": {
       const align = token(node.attrs?.align)
       const attrs = `data-indent="${indentOf(node)}" data-spacing="${spacingOf(node)}"`

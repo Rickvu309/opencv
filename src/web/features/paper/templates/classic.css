@@ -1,14 +1,14 @@
 /* Classic: black type, uppercase section titles over a thin rule. */
-.paper-sheet[data-template="classic"] .p-name {
+.paper-sheet[data-template="classic"] .p-para[data-style="title"] {
   font-size: 34px;
   font-weight: 700;
   line-height: 1.25;
 }
-.paper-sheet[data-template="classic"] .p-contact {
+.paper-sheet[data-template="classic"] .p-para[data-style="subtitle"] {
   margin-top: 6px;
   font-size: 13px;
 }
-.paper-sheet[data-template="classic"] .p-section-title {
+.paper-sheet[data-template="classic"] .p-para[data-style="h1"] {
   padding-bottom: 4px;
   border-bottom: 1px solid #1a1a1a;
   font-size: 13px;

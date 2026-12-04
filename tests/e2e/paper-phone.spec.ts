@@ -19,9 +19,9 @@ test("a phone writes in Write view, checks the fit in Page view and reaches the 
   await expect(page.getByRole("toolbar", { name: "Formatting" })).toBeVisible()
   await expect(page.getByRole("button", { name: "Ask Coach" })).toBeVisible()
 
-  await page.locator(".paper-editable .p-name").tap()
+  await page.locator(".paper-editable .p-para[data-style=title]").tap()
   await page.keyboard.type("Linh Nguyen")
-  await expect(page.locator(".paper-editable .p-name")).toHaveText("Linh Nguyen")
+  await expect(page.locator(".paper-editable .p-para[data-style=title]")).toHaveText("Linh Nguyen")
   await expect.poll(() => storedText(page.request, id)).toContain("Linh Nguyen")
 
   // Page shows the A4 sheet fitted to the width, with the fit check above it.

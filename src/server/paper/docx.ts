@@ -21,16 +21,26 @@ const MARGIN_PX = { wide: { y: 88, x: 104 }, normal: { y: 72, x: 88 }, narrow: {
 const SIZE_PX = { 10: 13, 10.5: 14, 11: 15, 12: 16 }
 const A4 = { width: 11906, height: 16838 }
 const INDENT_TW = 24 * TWIP_PER_PX
-const MUTED = "59595B"
-/** Inline dates, as G1d chose for the PDF: the date follows the title after an en space. */
-const DATE_GAP = " "
-
-type Run = { readonly bold?: boolean; readonly color?: string }
+/** sheet.css's text colors, by token. */
+const COLOR_HEX: Record<string, string> = {
+  gray: "6B6B70",
+  red: "C43B3B",
+  orange: "BD4422",
+  green: "1F7A45",
+  blue: "2D68CC",
+  purple: "6E4BD8",
+}
+const HEADINGS = {
+  title: HeadingLevel.TITLE,
+  h1: HeadingLevel.HEADING_1,
+  h2: HeadingLevel.HEADING_2,
+  h3: HeadingLevel.HEADING_3,
+} as const
 
 /**
- * The Paper as an editable Word file, built from the document JSON in the kept view: the name
- * and section titles are headings 1 and 2, each entry title with its date is heading 3, and
- * lists use Word numbering. Layout may differ from the PDF, which W4.16 already says.
+ * The Paper as an editable Word file, built from the document JSON in the kept view. Paragraph
+ * styles become Word's Title, Subtitle and Heading 1 to 3, as a CV's name, contact line,
+ * section titles and entry lines, and lists use Word numbering. Layout may differ from the PDF, which W4.16 already says.
  */
 export async function paperDocx(kind: PaperKind, keptDoc: PaperDocJson, title: string) {
   const design = designOf(keptDoc)
@@ -40,14 +50,17 @@ export async function paperDocx(kind: PaperKind, keptDoc: PaperDocJson, title: s
   const margin = MARGIN_PX[design.margins]
   const lists = { count: 0 }
   const body = (keptDoc.content ?? []).flatMap((node) => blocks(node, lists))
-  const heading = (id: string, name: string, size: number, level: number) => ({
+  const heading = (id: string, name: string, size: number, level: number | null) => ({
     id,
     name,
     basedOn: "Normal",
     next: "Normal",
     quickFormat: true,
-    run: { font: family, size, bold: true, color: "1A1A1A" },
-    paragraph: { outlineLevel: level, spacing: { before: level === 0 ? 0 : 160, after: 40 } },
+    run: { font: family, size, bold: level !== null, color: level === null ? "6B6B70" : "1A1A1A" },
+    paragraph: {
+      ...(level === null ? {} : { outlineLevel: level }),
+      spacing: { before: level === 0 ? 240 : level === null ? 0 : 160, after: 40 },
+    },
   })
   const levels = (
     format: (typeof LevelFormat)[keyof typeof LevelFormat],
@@ -66,7 +79,9 @@ export async function paperDocx(kind: PaperKind, keptDoc: PaperDocJson, title: s
     styles: {
       default: { document: { run: { font: family, size: half, color: "1A1A1A" } } },
       paragraphStyles: [
-        heading("Heading1", "heading 1", half * 2, 0),
+        { ...heading("Title", "Title", half * 2, 0), paragraph: { spacing: { after: 40 } } },
+        heading("Subtitle", "Subtitle", half, null),
+        heading("Heading1", "heading 1", half, 0),
         heading("Heading2", "heading 2", half, 1),
         heading("Heading3", "heading 3", half, 2),
       ],
@@ -98,34 +113,22 @@ export async function paperDocx(kind: PaperKind, keptDoc: PaperDocJson, title: s
 }
 
 function blocks(node: PaperDocJson, lists: { count: number }): Paragraph[] {
-  const inner = () => (node.content ?? []).flatMap((child) => blocks(child, lists))
   switch (node.type) {
-    case "name":
-      return [new Paragraph({ heading: HeadingLevel.HEADING_1, children: inline(node) })]
-    case "sectionTitle":
-      return [new Paragraph({ heading: HeadingLevel.HEADING_2, children: inline(node) })]
-    case "entry": {
-      const [titleNode, dateNode, ...rest] = node.content ?? []
-      const date = dateNode ? inline(dateNode, { bold: false, color: MUTED }) : []
-      const titleRuns = titleNode ? inline(titleNode) : []
-      const head = new Paragraph({
-        heading: HeadingLevel.HEADING_3,
-        children: [
-          ...titleRuns,
-          ...(date.length > 0 ? [new TextRun({ text: DATE_GAP }), ...date] : []),
-        ],
-      })
-      return [head, ...rest.flatMap((child) => blocks(child, lists))]
+    case "paragraph": {
+      const style = node.attrs?.style
+      const heading = HEADINGS[style as keyof typeof HEADINGS]
+      return [
+        new Paragraph({
+          alignment: alignOf(node),
+          ...(heading ? { heading } : style === "subtitle" ? { style: "Subtitle" } : {}),
+          children: inline(node),
+        }),
+      ]
     }
-    case "contact":
-    case "entryTitle":
-    case "entryDate":
-    case "paragraph":
-      return [new Paragraph({ alignment: alignOf(node), children: inline(node) })]
     case "list":
       return listItems(node, lists)
     default:
-      return inner()
+      return (node.content ?? []).flatMap((child) => blocks(child, lists))
   }
 }
 
@@ -157,7 +160,7 @@ function listItems(list: PaperDocJson, lists: { count: number }): Paragraph[] {
 }
 
 /** Text in the kept view: pending insertions are left out, pending deletions stay. */
-function inline(node: PaperDocJson, base: Run = {}): ParagraphChild[] {
+function inline(node: PaperDocJson): ParagraphChild[] {
   const out: ParagraphChild[] = []
   for (const child of node.content ?? []) {
     if (child.type !== "text" || !child.text) continue
@@ -166,11 +169,14 @@ function inline(node: PaperDocJson, base: Run = {}): ParagraphChild[] {
     const has = (type: string) => marks.some((m) => m.type === type)
     const run = {
       text: child.text.normalize("NFC"),
-      bold: base.bold === false ? false : has("bold") || undefined,
+      bold: has("bold") || undefined,
       italics: has("italic") || undefined,
       underline: has("underline") ? {} : undefined,
       strike: has("strike") || undefined,
-      color: base.color,
+      color:
+        COLOR_HEX[
+          (marks.find((m) => m.type === "color")?.attrs as { token?: string })?.token ?? ""
+        ],
     }
     const href = (marks.find((m) => m.type === "link")?.attrs as { href?: unknown } | undefined)
       ?.href

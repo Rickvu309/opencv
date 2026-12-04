@@ -16,7 +16,7 @@ import {
   pendingChanges,
   resolveChange,
 } from "../../domain/paper/ops.ts"
-import { cvSchema } from "../../domain/paper/schema.ts"
+import { paperSchema } from "../../domain/paper/schema.ts"
 import { systemClock } from "../../domain/time.ts"
 import { type Database, openDatabase } from "../db/client.ts"
 import { receipts } from "../db/schema/core.ts"
@@ -99,35 +99,22 @@ function randomCv(rng: Rng): Node {
     content: Array.from({ length: int(rng, 2, 4) }, item),
   })
   const block = () => (rng() < 0.4 ? para() : list())
-  const entry = () => ({
-    type: "entry",
-    attrs: { id: id() },
-    content: [
-      { type: "entryTitle", attrs: { id: id() }, content: t(words(rng, 1, 4)) },
-      { type: "entryDate", attrs: { id: id() }, content: t(words(rng, 1, 2)) },
-      ...Array.from({ length: int(rng, 0, 2) }, block),
-    ],
+  const line = (style: string, min: number, max: number) => ({
+    type: "paragraph",
+    attrs: { id: id(), style },
+    content: t(words(rng, min, max)),
   })
-  const section = () => ({
-    type: "section",
-    attrs: { id: id(), kind: "custom" },
-    content: [
-      { type: "sectionTitle", attrs: { id: id() }, content: t(words(rng, 1, 2)) },
-      ...Array.from({ length: int(rng, 1, 3) }, () => (rng() < 0.5 ? entry() : block())),
-    ],
-  })
-  return cvSchema.nodeFromJSON({
+  const entry = () => [line("h3", 2, 6), ...Array.from({ length: int(rng, 0, 2) }, block)]
+  const section = () => [
+    line("h1", 1, 2),
+    ...Array.from({ length: int(rng, 1, 3) }, () => (rng() < 0.5 ? entry() : [block()])).flat(),
+  ]
+  return paperSchema.nodeFromJSON({
     type: "doc",
     content: [
-      {
-        type: "header",
-        attrs: { id: id() },
-        content: [
-          { type: "name", attrs: { id: id() }, content: t(words(rng, 2, 3)) },
-          { type: "contact", attrs: { id: id() }, content: t(words(rng, 2, 5)) },
-        ],
-      },
-      ...Array.from({ length: int(rng, 1, 3) }, section),
+      line("title", 2, 3),
+      line("subtitle", 2, 5),
+      ...Array.from({ length: int(rng, 1, 3) }, section).flat(),
     ],
   })
 }
@@ -141,7 +128,7 @@ function randomOp(rng: Rng, doc: Node): CoachOp {
   )
   const targets = blocks.filter(
     ([, b]) =>
-      ["section", "entry", "list", "listItem"].includes(b.node.type.name) ||
+      ["list", "listItem"].includes(b.node.type.name) ||
       (b.node.type.name === "paragraph" && b.parent.type.name !== "listItem"),
   )
   const roll = rng()
@@ -280,7 +267,7 @@ function personTypesThenUndoes(
   state = state.apply(
     receiveTransaction(
       state,
-      coachSteps.map((s) => Step.fromJSON(cvSchema, s.toJSON())),
+      coachSteps.map((s) => Step.fromJSON(paperSchema, s.toJSON())),
       coachSteps.map(() => "server"),
     ),
   )
@@ -325,12 +312,12 @@ async function seededCv(): Promise<{ id: PaperId; doc: Node }> {
     .select({ doc: papers.doc, docVersion: papers.docVersion })
     .from(papers)
     .where(eq(papers.id, id))
-  const doc = cvSchema.nodeFromJSON(row!.doc)
+  const doc = paperSchema.nodeFromJSON(row!.doc)
   const name = indexBlocks(doc).get(
-    [...indexBlocks(doc).entries()].find(([, b]) => b.node.type.name === "name")![0],
+    [...indexBlocks(doc).entries()].find(([, b]) => b.node.attrs.style === "title")![0],
   )!
   const typed = (await import("prosemirror-transform")).Transform
-  const tr = new typed(doc).insert(name.pos + 1, cvSchema.text("Wrote three videos"))
+  const tr = new typed(doc).insert(name.pos + 1, paperSchema.text("Wrote three videos"))
   const appended = await appendSteps(
     database.db,
     linh,
@@ -347,7 +334,7 @@ async function seededCv(): Promise<{ id: PaperId; doc: Node }> {
 }
 
 const nameId = (doc: Node) =>
-  [...indexBlocks(doc).entries()].find(([, b]) => b.node.type.name === "name")![0]
+  [...indexBlocks(doc).entries()].find(([, b]) => b.node.attrs.style === "title")![0]
 
 const replaceThree = (id: PaperId, doc: Node): CoachOp => ({
   op: "replace_text",
@@ -362,7 +349,7 @@ async function storedDoc(id: PaperId) {
     .select({ doc: papers.doc, docVersion: papers.docVersion })
     .from(papers)
     .where(eq(papers.id, id))
-  return { doc: cvSchema.nodeFromJSON(row!.doc), version: row!.docVersion }
+  return { doc: paperSchema.nodeFromJSON(row!.doc), version: row!.docVersion }
 }
 
 describe("writeCoachOp", () => {
@@ -444,7 +431,7 @@ describe("writeCoachOp", () => {
   it("refuses a client step that sets a block's suggest", async () => {
     const { id } = await seededCv()
     const { doc, version } = await storedDoc(id)
-    const section = [...indexBlocks(doc).values()].find((b) => b.node.type.name === "header")!
+    const section = [...indexBlocks(doc).values()].find((b) => b.node.attrs.style === "h1")!
     const step = {
       stepType: "attr",
       pos: section.pos,
@@ -515,9 +502,11 @@ describe("Keep, Undo and Undo changes", () => {
 
     // The person types elsewhere after the run.
     const now = await storedDoc(id)
-    const contact = [...indexBlocks(now.doc).values()].find((b) => b.node.type.name === "contact")!
+    const contact = [...indexBlocks(now.doc).values()].find(
+      (b) => b.node.attrs.style === "subtitle",
+    )!
     const { Transform } = await import("prosemirror-transform")
-    const tr = new Transform(now.doc).insert(contact.pos + 1, cvSchema.text("Hà Nội"))
+    const tr = new Transform(now.doc).insert(contact.pos + 1, paperSchema.text("Hà Nội"))
     await appendSteps(
       database.db,
       linh,

@@ -79,23 +79,24 @@ describe("the Coach tool catalog", () => {
 
   it("reads a CV as text with its roles and bullets", () => {
     const text = (t: string) => ({ type: "text", text: t })
+    const line = (style: string, t: string) => ({
+      type: "paragraph",
+      attrs: { style },
+      content: [text(t)],
+    })
     const doc = {
       type: "doc",
       content: [
-        { type: "section", content: [{ type: "paragraph", content: [text("EXPERIENCE")] }] },
+        line("h1", "EXPERIENCE"),
+        line("h3", "Marketing intern, Kite Studio"),
         {
-          type: "entry",
+          type: "list",
           content: [
-            { type: "paragraph", content: [text("Marketing intern, Kite Studio")] },
-            {
-              type: "list",
-              content: [
-                { type: "paragraph", content: [text("Grew TikTok to 12k followers")] },
-                { type: "paragraph", content: [text("Wrote 30 posts")] },
-              ],
-            },
+            { type: "paragraph", content: [text("Grew TikTok to 12k followers")] },
+            { type: "paragraph", content: [text("Wrote 30 posts")] },
           ],
         },
+        line("h3", ""),
       ],
     }
     expect(paperText(doc)).toEqual({
