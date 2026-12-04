@@ -22,6 +22,10 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, other {# trang}}"
 
 #: src/web/i18n/apply.ts
+msgid "This link can’t be read here. Paste the job text and the fields fill in."
+msgstr "Không đọc được liên kết này. Hãy dán nội dung tin tuyển dụng để tự điền các ô."
+
+#: src/web/i18n/apply.ts
 msgid "{n, plural, one {day} other {days}}"
 msgstr "{n, plural, other {ngày}}"
 
@@ -54,10 +58,6 @@ msgstr "Mọi gói"
 msgid "Denied. Nothing changed."
 msgstr "Đã từ chối. Không có gì thay đổi."
 
-#: src/web/i18n/apply.ts
-msgid "Couldn't start Coach. Try again."
-msgstr "Chưa khởi động được Coach. Hãy thử lại."
-
 #: src/web/i18n/coach.ts
 msgid "Keep all"
 msgstr "Giữ tất cả"
@@ -70,10 +70,6 @@ msgstr "Email này thuộc về một tài khoản khác."
 #: src/web/features/apply/job-detail.tsx
 msgid "Sent {0}"
 msgstr "Đã gửi {0}"
-
-#: src/web/i18n/apply.ts
-msgid "This job isn't on your board."
-msgstr "Việc làm này không có trên bảng của bạn."
 
 #: src/web/i18n/settings.ts
 msgid "Browser"
@@ -327,11 +323,6 @@ msgid "Favorite"
 msgstr "Yêu thích"
 
 #. placeholder {0}: card.role
-#: src/web/features/apply/board.tsx
-msgid "Couldn't add the close reason to {0}."
-msgstr "Không thêm được lý do đóng cho {0}."
-
-#. placeholder {0}: card.role
 #. placeholder {1}: card.company
 #: src/web/features/apply/delete-dialog.tsx
 msgid "{0} at {1}, its steps and notes will be gone. Your CV stays in Paper."
@@ -356,10 +347,6 @@ msgstr "Tên"
 #: src/web/i18n/apply.ts
 msgid "Company"
 msgstr "Công ty"
-
-#: src/web/i18n/apply.ts
-msgid "Couldn't add this job. Try again."
-msgstr "Không thêm được việc làm này. Hãy thử lại."
 
 #: src/web/i18n/settings.ts
 msgid "Confirm"
@@ -474,6 +461,14 @@ msgstr "Đã đọc việc làm ở {0}"
 #: src/web/features/auth/welcome.tsx
 msgid "Workspace ready"
 msgstr "Không gian làm việc đã sẵn sàng"
+
+#: src/web/i18n/apply.ts
+msgid "This job isn’t on your board."
+msgstr "Việc làm này không có trên bảng của bạn."
+
+#: src/web/features/apply/board.tsx
+msgid "Your board didn’t load. Reload the page to try again."
+msgstr "Chưa tải được bảng của bạn. Hãy tải lại trang để thử lại."
 
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/zoom.tsx
@@ -774,10 +769,6 @@ msgstr "Hủy"
 msgid "Approved, then undone. The job moved back."
 msgstr "Đã đồng ý, rồi hoàn tác. Việc làm đã được chuyển về chỗ cũ."
 
-#: src/web/features/apply/card-menu.tsx
-msgid "Couldn't copy the link."
-msgstr "Không sao chép được liên kết."
-
 #: src/web/i18n/coach.ts
 msgid "{roles}, {bullets}"
 msgstr "{roles}, {bullets}"
@@ -806,12 +797,6 @@ msgstr "Soạn thư trả lời"
 #: src/web/i18n/apply.ts
 msgid "Not selected"
 msgstr "Không trúng tuyển"
-
-#. placeholder {0}: card.role
-#. placeholder {1}: STAGE_LABELS[card.stage]
-#: src/web/features/apply/board.tsx
-msgid "{0} couldn't move. It's back in {1}."
-msgstr "Không chuyển được {0}. Việc làm đã về lại {1}."
 
 #: src/web/i18n/coach.ts
 msgid "What should a student CV include?"
@@ -910,11 +895,6 @@ msgstr "Không hoàn tác được các thay đổi đó. Hãy thử lại."
 msgid "Add from Paper"
 msgstr "Thêm từ Paper"
 
-#. placeholder {0}: card.role
-#: src/web/features/apply/board.tsx
-msgid "Couldn't delete {0}."
-msgstr "Không xóa được {0}."
-
 #: src/web/i18n/settings.ts
 msgid "While opencv is open"
 msgstr "Khi opencv đang mở"
@@ -934,6 +914,10 @@ msgstr "Chúng tôi đã gửi mã 6 chữ số đến"
 #: src/web/i18n/apply.ts
 msgid "Your CVs"
 msgstr "CV của bạn"
+
+#: src/web/i18n/apply.ts
+msgid "This job didn’t load. Reload the page to try again."
+msgstr "Chưa tải được việc làm này. Hãy tải lại trang để thử lại."
 
 #: src/web/i18n/settings.ts
 msgid "Change email"
@@ -968,9 +952,17 @@ msgstr "{pages, plural, other {# trang}}"
 msgid "Log in to"
 msgstr "Đăng nhập vào"
 
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t undo. Try again."
+msgstr "Không hoàn tác được. Hãy thử lại."
+
 #: src/web/i18n/coach.ts
 msgid "Editing your Paper"
 msgstr "Đang sửa Paper của bạn"
+
+#: src/web/i18n/apply.ts
+msgid "Couldn’t save that change. Try again."
+msgstr "Không lưu được thay đổi đó. Hãy thử lại."
 
 #: src/web/i18n/coach.ts
 msgid "Nothing left to undo."
@@ -1021,10 +1013,6 @@ msgstr "Vị trí"
 msgid "Reading a job"
 msgstr "Đang đọc một việc làm"
 
-#: src/web/features/apply/board.tsx
-msgid "Your board didn't load. Reload the page to try again."
-msgstr "Chưa tải được bảng của bạn. Hãy tải lại trang để thử lại."
-
 #: src/web/i18n/settings.ts
 msgid "Interface"
 msgstr "Giao diện"
@@ -1042,10 +1030,6 @@ msgstr "Khi biểu mẫu yêu cầu .docx"
 #: src/web/i18n/coach.ts
 msgid "Chats on this letter"
 msgstr "Đoạn chat về thư này"
-
-#: src/web/i18n/apply.ts
-msgid "You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
-msgstr "Bạn vừa đọc nhiều tin tuyển dụng. Hãy tự điền các ô, hoặc thử lại sau vài phút."
 
 #: src/web/i18n/settings.ts
 msgid "Export"
@@ -1084,11 +1068,6 @@ msgstr "Mã sai hoặc đã hết hạn."
 #: src/web/i18n/settings.ts
 msgid "Deleting…"
 msgstr "Đang xóa…"
-
-#. placeholder {0}: card.role
-#: src/web/features/apply/board.tsx
-msgid "Couldn't move {0}."
-msgstr "Không chuyển được {0}."
 
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/toolbar.tsx
@@ -1148,10 +1127,6 @@ msgstr "Gỡ {name}"
 msgid "Closes in"
 msgstr "Đóng sau"
 
-#: src/web/features/apply/mark-applied-dialog.tsx
-msgid "We keep a copy of the CV you sent, so later edits don't change it."
-msgstr "Chúng tôi giữ một bản CV bạn đã gửi, nên những lần sửa sau không làm thay đổi nó."
-
 #: src/web/shell/dead-end.tsx
 msgid "Reload"
 msgstr "Tải lại"
@@ -1167,6 +1142,10 @@ msgstr "Không tìm thấy đoạn chat này. Có thể nó đã bị xóa."
 #: src/web/i18n/coach.ts
 msgid "Copy a job link first, then paste it here."
 msgstr "Hãy sao chép liên kết việc làm trước, rồi dán vào đây."
+
+#: src/web/i18n/apply.ts
+msgid "Couldn’t add this job. Try again."
+msgstr "Không thêm được việc làm này. Hãy thử lại."
 
 #: src/web/i18n/coach.ts
 msgid "Added a line"
@@ -1279,7 +1258,6 @@ msgstr "Chuyển CV cũ của tôi thành Paper"
 
 #: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/library.tsx
-#: src/web/i18n/apply.ts
 msgid "Couldn't save that change. Try again."
 msgstr "Không lưu được thay đổi đó. Hãy thử lại."
 
@@ -1303,10 +1281,6 @@ msgstr "JPEG"
 msgid "Google didn’t finish logging you in. Try again or use your email."
 msgstr "Google chưa đăng nhập xong cho bạn. Hãy thử lại hoặc dùng email."
 
-#: src/web/features/apply/board.tsx
-msgid "Couldn't undo. Try again."
-msgstr "Không hoàn tác được. Hãy thử lại."
-
 #: src/web/i18n/coach.ts
 msgid "{n, plural, one {# change} other {# changes}}"
 msgstr "{n, plural, other {# thay đổi}}"
@@ -1318,6 +1292,10 @@ msgstr "Không tìm thấy Paper này. Có thể nó đã bị xóa."
 #: src/web/i18n/settings.ts
 msgid "Coach usage"
 msgstr "Mức dùng Coach"
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "We keep a copy of the CV you sent, so later edits don’t change it."
+msgstr "Chúng tôi giữ một bản CV bạn đã gửi, nên những lần sửa sau không làm thay đổi nó."
 
 #. placeholder {0}: monthDay(dayOf(card.stageEnteredAt, clock), clock.today)
 #: src/web/i18n/apply.ts
@@ -1419,6 +1397,10 @@ msgstr "Tiêu đề 1"
 msgid "Google sign-in isn’t ready yet. Use your email for now."
 msgstr "Đăng nhập bằng Google chưa sẵn sàng. Tạm thời hãy dùng email của bạn."
 
+#: src/web/i18n/apply.ts
+msgid "You’ve read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
+msgstr "Bạn vừa đọc nhiều tin tuyển dụng. Hãy tự điền các ô, hoặc thử lại sau vài phút."
+
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Numbered list"
@@ -1502,6 +1484,11 @@ msgstr "Đã xóa một dòng"
 msgid "Back to Papers"
 msgstr "Quay lại danh sách Paper"
 
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t add the close reason to {0}."
+msgstr "Không thêm được lý do đóng cho {0}."
+
 #: src/web/i18n/settings.ts
 msgid "We’ll email you once, when your spot is ready."
 msgstr "Chúng tôi chỉ email bạn một lần, khi có chỗ cho bạn."
@@ -1556,9 +1543,10 @@ msgstr "Tiêu đề mục"
 msgid "Tailor my CV"
 msgstr "Chỉnh CV cho phù hợp"
 
-#: src/web/i18n/apply.ts
-msgid "This link can't be read here. Paste the job text and the fields fill in."
-msgstr "Không đọc được liên kết này. Hãy dán nội dung tin tuyển dụng để tự điền các ô."
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t delete {0}."
+msgstr "Không xóa được {0}."
 
 #: src/web/shell/dead-end.tsx
 msgid "Reload to try again."
@@ -1937,6 +1925,10 @@ msgstr "Đơn"
 msgid "Insert"
 msgstr "Chèn"
 
+#: src/web/features/apply/card-menu.tsx
+msgid "Couldn’t copy the link."
+msgstr "Không sao chép được liên kết."
+
 #: src/web/i18n/settings.ts
 msgid "Type DELETE to confirm"
 msgstr "Gõ DELETE để xác nhận"
@@ -2043,6 +2035,10 @@ msgstr "Lọc việc làm"
 #: src/web/i18n/apply.ts
 msgid "Add a CV"
 msgstr "Thêm CV"
+
+#: src/web/i18n/apply.ts
+msgid "Back to Apply"
+msgstr "Quay lại Ứng tuyển"
 
 #: src/web/i18n/coach.ts
 msgid "Compare two offers"
@@ -2191,6 +2187,11 @@ msgstr "Email của bạn giờ là {email}."
 msgid "Linked to this job"
 msgstr "Đã gắn với việc làm này"
 
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t move {0}."
+msgstr "Không chuyển được {0}."
+
 #: src/web/features/auth/login.tsx
 msgid "name@example.com"
 msgstr "ten@example.com"
@@ -2215,6 +2216,10 @@ msgstr "{name} không có chữ nào Coach đọc được."
 #: src/web/i18n/coach.ts
 msgid "Closed because you undid this run's changes."
 msgstr "Đã đóng vì bạn đã hoàn tác các thay đổi của lần chạy này."
+
+#: src/web/i18n/apply.ts
+msgid "Couldn’t start Coach. Try again."
+msgstr "Chưa khởi động được Coach. Hãy thử lại."
 
 #: src/web/i18n/stages.ts
 msgid "Applied"
@@ -2252,10 +2257,6 @@ msgstr "Yêu thích"
 msgid "Approved. The job moved."
 msgstr "Đã đồng ý. Việc làm đã được chuyển."
 
-#: src/web/i18n/apply.ts
-msgid "This job didn't load. Reload the page to try again."
-msgstr "Chưa tải được việc làm này. Hãy tải lại trang để thử lại."
-
 #: src/web/features/paper/search.tsx
 #: src/web/i18n/apply.ts
 msgid "Clear"
@@ -2269,6 +2270,12 @@ msgstr "Công cụ"
 #: src/web/i18n/coach.ts
 msgid "Text"
 msgstr "Văn bản"
+
+#. placeholder {0}: card.role
+#. placeholder {1}: STAGE_LABELS[card.stage]
+#: src/web/features/apply/board.tsx
+msgid "{0} couldn’t move. It’s back in {1}."
+msgstr "Không chuyển được {0}. Việc làm đã về lại {1}."
 
 #: src/web/features/auth/name.tsx
 msgid "Continue"

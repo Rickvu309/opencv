@@ -176,9 +176,9 @@ export const ADD_JOB = {
   clearLink: t`Clear the link`,
   pasteText: t`Paste the job text`,
   textPlaceholder: t`Paste the whole job post here`,
-  tooFast: t`You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes.`,
+  tooFast: t`You’ve read a lot of job posts just now. Fill in the fields, or try again in a few minutes.`,
   reading: t`Reading the job post…`,
-  needsText: t`This link can't be read here. Paste the job text and the fields fill in.`,
+  needsText: t`This link can’t be read here. Paste the job text and the fields fill in.`,
   role: t`Role`,
   rolePlaceholder: t`Marketing intern`,
   company: t`Company`,
@@ -187,7 +187,7 @@ export const ADD_JOB = {
   roleMissing: t`Add the role to save this job.`,
   deadlineBad: t`Write the deadline as DD/MM/YYYY.`,
   duplicate: t`This job is already on your board`,
-  failed: t`Couldn't add this job. Try again.`,
+  failed: t`Couldn’t add this job. Try again.`,
   cancel: t`Cancel`,
   submit: t`Add job`,
 } as const
@@ -257,7 +257,7 @@ export const JOB_PAGE = {
     t`Help me prep for my interview for the ${job.role} role at ${job.company}.`,
   replyMessage: (job: Pick<Job, "role" | "company">) =>
     t`Draft a reply to the offer for the ${job.role} role at ${job.company}.`,
-  coachFailed: t`Couldn't start Coach. Try again.`,
+  coachFailed: t`Couldn’t start Coach. Try again.`,
   addTime: t`Add the interview time`,
   editTime: t`Edit the interview`,
   addOffer: t`Add the offer`,
@@ -277,9 +277,10 @@ export const JOB_PAGE = {
   startsOn: t`Starts on`,
   save: t`Save`,
   cancel: t`Cancel`,
-  notFound: t`This job isn't on your board.`,
-  didntLoad: t`This job didn't load. Reload the page to try again.`,
-  saveFailed: t`Couldn't save that change. Try again.`,
+  notFound: t`This job isn’t on your board.`,
+  backToApply: t`Back to Apply`,
+  didntLoad: t`This job didn’t load. Reload the page to try again.`,
+  saveFailed: t`Couldn’t save that change. Try again.`,
 } as const
 
 export const FILTERS = {
