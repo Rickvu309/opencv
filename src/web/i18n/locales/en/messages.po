@@ -330,6 +330,10 @@ msgstr "Retry"
 msgid "Add the interview time"
 msgstr "Add the interview time"
 
+#: src/web/routes/welcome.tsx
+msgid "Welcome"
+msgstr "Welcome"
+
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Favorite"
 msgstr "Favorite"
@@ -376,6 +380,10 @@ msgstr "Confirm"
 #: src/web/i18n/coach.ts
 msgid "Coach couldn't get that message. Try again."
 msgstr "Coach couldn't get that message. Try again."
+
+#: src/web/shell/dead-end.tsx
+msgid "Page not found"
+msgstr "Page not found"
 
 #: src/web/features/paper/editor/editor.tsx
 msgid "Coach changes are still pending. The file leaves them out."
@@ -441,6 +449,10 @@ msgstr "6 months · 8 million VND a month"
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Increase font size"
 msgstr "Increase font size"
+
+#: src/web/shell/dead-end.tsx
+msgid "The link may be old, or the address has a typo."
+msgstr "The link may be old, or the address has a typo."
 
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Subtitle"
@@ -746,6 +758,7 @@ msgstr "Adding jobs to your board"
 #: src/web/features/apply/job-detail.tsx
 #: src/web/features/paper/editor/more-tools.tsx
 #: src/web/i18n/settings.ts
+#: src/web/routes/_app/apply.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Apply"
 msgstr "Apply"
@@ -979,6 +992,8 @@ msgstr "Line {n}"
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/i18n/coach.ts
 #: src/web/i18n/settings.ts
+#: src/web/routes/_app/coach.$chatId.tsx
+#: src/web/routes/_app/coach.index.tsx
 #: src/web/shell/bottom-bar.tsx
 #: src/web/shell/coach-panel.tsx
 #: src/web/shell/sidebar.tsx
@@ -1059,6 +1074,8 @@ msgstr "{0, plural, one {# line over} other {# lines over}}"
 #: src/web/features/paper/editor/setup.ts
 #: src/web/features/paper/library.tsx
 #: src/web/i18n/settings.ts
+#: src/web/routes/_app/paper.index.tsx
+#: src/web/routes/paper.$id.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Paper"
 msgstr "Paper"
@@ -1138,6 +1155,10 @@ msgstr "Closes in"
 msgid "We keep a copy of the CV you sent, so later edits don't change it."
 msgstr "We keep a copy of the CV you sent, so later edits don't change it."
 
+#: src/web/shell/dead-end.tsx
+msgid "Reload"
+msgstr "Reload"
+
 #: src/web/i18n/apply.ts
 msgid "No CVs yet. Make one in Paper."
 msgstr "No CVs yet. Make one in Paper."
@@ -1189,6 +1210,10 @@ msgstr "fits one page"
 #: src/web/features/apply/delete-dialog.tsx
 msgid "Delete job"
 msgstr "Delete job"
+
+#: src/web/shell/dead-end.tsx
+msgid "Something broke on this page."
+msgstr "Something broke on this page."
 
 #. placeholder {0}: wallTimeOf(endsAt, clock.zone)
 #: src/web/i18n/apply.ts
@@ -1327,10 +1352,6 @@ msgstr "Job"
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Bold"
 msgstr "Bold"
-
-#: src/web/routes/__root.tsx
-msgid "Not found"
-msgstr "Not found"
 
 #. placeholder {0}: card.company
 #: src/web/features/apply/mark-applied-dialog.tsx
@@ -1538,6 +1559,10 @@ msgstr "Tailor my CV"
 msgid "This link can't be read here. Paste the job text and the fields fill in."
 msgstr "This link can't be read here. Paste the job text and the fields fill in."
 
+#: src/web/shell/dead-end.tsx
+msgid "Reload to try again."
+msgstr "Reload to try again."
+
 #: src/web/i18n/coach.ts
 msgid "Stopped"
 msgstr "Stopped"
@@ -1557,6 +1582,10 @@ msgstr "Quiet for"
 #: src/web/features/auth/session-expired.tsx
 msgid "Log in again. Your work is saved."
 msgstr "Log in again. Your work is saved."
+
+#: src/web/shell/dead-end.tsx
+msgid "Go to Apply"
+msgstr "Go to Apply"
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Menus"
@@ -1758,6 +1787,10 @@ msgstr "Moved a block"
 msgid "{name} isn't a PDF or Word file."
 msgstr "{name} isn't a PDF or Word file."
 
+#: src/web/shell/dead-end.tsx
+msgid "This page doesn’t exist"
+msgstr "This page doesn’t exist"
+
 #. placeholder {0}: job.role
 #. placeholder {1}: job.company
 #: src/web/shell/bottom-bar.tsx
@@ -1933,6 +1966,10 @@ msgstr "Setting up your space."
 msgid "Waiting for you. Nothing changes until you approve."
 msgstr "Waiting for you. Nothing changes until you approve."
 
+#: src/web/routes/login.tsx
+msgid "Log in"
+msgstr "Log in"
+
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Role, company"
 msgstr "Role, company"
@@ -2003,6 +2040,7 @@ msgstr "Add a CV"
 msgid "Compare two offers"
 msgstr "Compare two offers"
 
+#: src/web/routes/_app/settings.$section.tsx
 #: src/web/shell/settings-nav.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Settings"

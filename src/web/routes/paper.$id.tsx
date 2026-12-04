@@ -1,8 +1,10 @@
+import { t } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { PaperEditor, type EditablePaper } from "../features/paper/editor/editor.tsx"
 import type { UserId } from "../../domain/ids.ts"
 import { requireSetUp } from "../lib/require-set-up.ts"
+import { pageTitle } from "../lib/page-title.ts"
 import { usePersonQuery } from "../lib/person-query.ts"
 
 /** The Paper editor fills the window, outside the app shell (W4.3). */
@@ -26,10 +28,13 @@ function PaperRoute() {
     // The editor owns the text once open; a refetch would only rebuild it.
     { staleTime: Number.POSITIVE_INFINITY },
   )
-  if (paper.isPending) return <div className="h-dvh bg-editor" />
+  // The tab follows the Paper's name through renames, so React's own <title> carries it, not `head`.
+  const title = <title>{pageTitle(paper.data?.title || t`Paper`)}</title>
+  if (paper.isPending) return <div className="h-dvh bg-editor">{title}</div>
   if (!paper.data) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-3 bg-editor text-14 text-ink-secondary">
+        {title}
         <Trans>This paper isn't here. It may have been deleted.</Trans>
         <Link to="/paper" className="text-ink underline">
           <Trans>Back to Papers</Trans>
@@ -37,5 +42,10 @@ function PaperRoute() {
       </div>
     )
   }
-  return <PaperEditor key={paper.data.id} paper={paper.data} userId={me.id as UserId} />
+  return (
+    <>
+      {title}
+      <PaperEditor key={paper.data.id} paper={paper.data} userId={me.id as UserId} />
+    </>
+  )
 }

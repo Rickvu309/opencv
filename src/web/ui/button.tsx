@@ -33,6 +33,15 @@ const textSizes: Record<ButtonSize, string> = {
   sm: "h-7 px-2 text-13",
 }
 
+/** The button look, for a link that should read as a button. */
+export function buttonClass(variant: ButtonVariant = "outline", size: ButtonSize = "md") {
+  return cx(
+    base,
+    variants[variant],
+    variant === "text" ? textSizes[size] : [sizes[size], filledDisabled].join(" "),
+  )
+}
+
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   size?: ButtonSize
@@ -45,18 +54,7 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
-  return (
-    <button
-      type={type}
-      className={cx(
-        base,
-        variants[variant],
-        variant === "text" ? textSizes[size] : [sizes[size], filledDisabled].join(" "),
-        className,
-      )}
-      {...props}
-    />
-  )
+  return <button type={type} className={cx(buttonClass(variant, size), className)} {...props} />
 }
 
 export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
