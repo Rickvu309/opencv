@@ -10,8 +10,8 @@ import { WaitlistModal } from "./waitlist-modal.tsx"
 const COPY = SETTINGS.billing
 
 /**
- * W6.3 and W6.8. Pro is waitlist-only in v1, so Upgrade opens W6.7 and there is no card or
- * invoice to show. `?waitlist=1` opens W6.7 straight away, for the site's waitlist link.
+ * W6.3 and W6.8. Pro is waitlist-only in v1, so the Pro card says it is full, its button opens
+ * W6.7, and there is no card or invoice to show. `?waitlist=1` opens W6.7 straight away, for the site's waitlist link.
  */
 export function Billing({ userId, waitlistOpen }: { userId: UserId; waitlistOpen: boolean }) {
   const account = useAccount(userId)
@@ -57,9 +57,9 @@ export function Billing({ userId, waitlistOpen }: { userId: UserId; waitlistOpen
                 </Row>
               ) : (
                 <div className="flex flex-col">
-                  <Row title={COPY.upgradeToPro} hint={COPY.proPrice} className="py-4">
+                  <Row title={COPY.full} hint={COPY.proPrice} className="py-4">
                     <Button variant="accent" size="sm" onClick={() => setOpen(true)}>
-                      {COPY.upgradeNow}
+                      {SETTINGS.waitlist.join}
                     </Button>
                   </Row>
                   <ul className="mx-5 grid grid-cols-2 gap-x-6 gap-y-2.5 border-t-[0.5px] border-line-soft py-4">

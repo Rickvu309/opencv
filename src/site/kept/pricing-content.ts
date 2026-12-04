@@ -1,3 +1,4 @@
+import { PRO_PERKS } from "../../domain/coach/plans.ts"
 import { type Cta, PLANS, STAGE, stage } from "../product.ts"
 
 export type CompareCell = { kind: "check" } | { kind: "dash" } | { kind: "text"; value: string }
@@ -54,7 +55,7 @@ export const pricingContent = {
       tone: "white",
       surface: "mesh",
       lead: "Everything in Free, plus",
-      features: ["A higher weekly Coach limit"],
+      features: PRO_PERKS,
     },
   } satisfies Record<keyof typeof PLANS, PricingPlan>,
   included: {

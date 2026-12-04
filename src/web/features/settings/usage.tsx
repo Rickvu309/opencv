@@ -55,7 +55,7 @@ export function Usage() {
                   search={{ waitlist: 1 }}
                   className="inline-flex h-8 shrink-0 items-center rounded-8 border border-line bg-card px-3 text-13 font-medium text-ink transition-colors duration-150 ease-micro hover:bg-panel"
                 >
-                  {COPY.upgradeToPro}
+                  {SETTINGS.waitlist.join}
                 </Link>
               </Row>
             </Group>
