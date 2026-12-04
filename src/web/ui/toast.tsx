@@ -10,6 +10,10 @@ export function Toaster() {
       position="bottom-center"
       containerAriaLabel={t`Notifications`}
       offset={24}
+      // W1.2 and W4.17 draw one 44 px line up to 560 px wide; Sonner's 356 px default wraps them.
+      style={{ "--width": "560px" } as React.CSSProperties}
+      // Under 600 px Sonner pins both sides and also sets width 100%, which pushes the centre 16 px right.
+      className="max-[600px]:!w-auto"
       icons={{
         success: <Check aria-hidden className="size-4" strokeWidth={2} />,
         info: <Info aria-hidden className="size-4" strokeWidth={2} />,
@@ -18,7 +22,7 @@ export function Toaster() {
         unstyled: true,
         classNames: {
           toast:
-            "flex min-h-11 w-auto max-w-[min(560px,calc(100vw-32px))] items-center gap-3 rounded-22 bg-ink py-1.5 pr-1.5 pl-4 text-14 font-medium text-ink-on-dark shadow-float",
+            "inset-x-0 mx-auto flex min-h-11 w-fit max-w-[min(560px,calc(100vw-32px))] items-center gap-3 rounded-22 bg-ink py-1.5 pr-1.5 pl-4 text-14 font-medium text-ink-on-dark shadow-float",
           content: "min-w-0",
           // A long or translated title wraps inside the phone's width instead of running off it.
           title: "min-w-0 py-1 text-pretty",
