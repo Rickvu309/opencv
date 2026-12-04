@@ -56,31 +56,8 @@ export type AppOptions = {
   observability?: Observability
 }
 
-const notFoundPage = (lang: string, words: string) =>
-  `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${words}</title></head><body><h1>${words}</h1></body></html>`
-
-const NOT_FOUND_HTML = {
-  en: notFoundPage("en", "Not found"),
-  vi: notFoundPage("vi", "Không tìm thấy"),
-}
-
-/**
- * The browser's language rule from `web/i18n/locale.ts`, read from Accept-Language: the first
- * language opencv speaks, else English. A Language setting lives in the browser, out of reach here.
- */
-export function notFoundLocale(acceptLanguage: string | undefined): keyof typeof NOT_FOUND_HTML {
-  const tags = (acceptLanguage ?? "")
-    .split(",")
-    .map((part) => {
-      const [tag = "", ...params] = part.trim().split(";")
-      const q = params.map((p) => /^\s*q=([\d.]+)/.exec(p)?.[1]).find(Boolean)
-      return { base: tag.toLowerCase().split("-")[0], q: q === undefined ? 1 : Number(q) }
-    })
-    .filter((t) => t.q > 0)
-    .sort((a, b) => b.q - a.q)
-  const first = tags.find((t) => t.base === "vi" || t.base === "en")
-  return first?.base === "vi" ? "vi" : "en"
-}
+const NOT_FOUND_HTML =
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not found</title></head><body><h1>Not found</h1></body></html>'
 
 export function createApp({
   web,
@@ -139,13 +116,7 @@ export function createApp({
 
   app.use(sitePages(site))
   app.use(web.assets)
-  app.notFound((c) => {
-    c.header("vary", "accept-language", { append: true })
-    const locale = notFoundLocale(c.req.header("accept-language"))
-    // The site's 404 page is English; a Vietnamese browser keeps the Vietnamese page.
-    if (locale === "en" && site !== EMPTY_SITE) return c.html(site.notFound, 404)
-    return c.html(NOT_FOUND_HTML[locale], 404)
-  })
+  app.notFound((c) => c.html(site === EMPTY_SITE ? NOT_FOUND_HTML : site.notFound, 404))
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse()
     // A burst past one person's write line, from any route that writes through withUserTx.

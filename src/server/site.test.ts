@@ -149,23 +149,16 @@ describe("who answers which URL", () => {
     }
   })
 
-  it("keeps the Vietnamese 404 page for a Vietnamese browser", async () => {
-    const res = await app.request("/nope", { headers: { "accept-language": "vi-VN,vi;q=0.9" } })
-    expect(res.status).toBe(404)
-    expect(await res.text()).toContain("Không tìm thấy")
-  })
-
-  it("answers / with the browser's 404 page when no site is built", async () => {
+  it("answers / with the plain 404 page when no site is built", async () => {
     const bare = createApp({
       web: { shell: async () => SHELL, assets: (_c, next) => next() },
       session,
     })
     const res = await bare.request("/", { headers: { "accept-language": "vi" } })
     expect(res.status).toBe(404)
-    expect(await res.text()).toContain("Không tìm thấy")
-    // Cacheable, so a shared cache keys it by both the session cookie and the language.
+    expect(await res.text()).toContain("<h1>Not found</h1>")
+    // Cacheable, so a shared cache keys it by the session cookie.
     expect(res.headers.get("vary")).toContain("cookie")
-    expect(res.headers.get("vary")).toContain("accept-language")
   })
 })
 

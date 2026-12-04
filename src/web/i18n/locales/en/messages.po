@@ -2304,6 +2304,10 @@ msgstr "Resets {0} at {1}."
 msgid "Copy link"
 msgstr "Copy link"
 
+#: src/web/features/auth/login.tsx
+msgid "Google sign-in isn't ready yet. Use your email for now."
+msgstr "Google sign-in isn't ready yet. Use your email for now."
+
 #: src/web/i18n/apply.ts
 msgid "Tailor a copy with Coach"
 msgstr "Tailor a copy with Coach"
