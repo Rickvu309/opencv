@@ -56,14 +56,51 @@ export const postJson = (path: string, body: unknown, init?: RequestInit) =>
     body: JSON.stringify(body),
   })
 
+let known: Me | null = null
+
+const personListeners = new Set<() => void>()
+
+/** Runs whenever the tab's person changes, so a per-person cache can drop the last person's data. */
+export function onPersonChange(listener: () => void): () => void {
+  personListeners.add(listener)
+  return () => personListeners.delete(listener)
+}
+
+const LAST_APP_PATH = "opencv.lastAppPath"
+
+/** Drops everything this tab holds for the last person, before the next one renders. */
+function forgetPerson() {
+  known = null
+  try {
+    sessionStorage.removeItem(LAST_APP_PATH)
+  } catch {}
+  for (const listener of personListeners) listener()
+}
+
+/** A code was accepted: the session is new and may belong to someone else. */
+export function startSession() {
+  forgetPerson()
+  clearExpired()
+}
+
 /** The person behind the session cookie, or null. Never reports a 401. */
 export async function fetchMe(): Promise<Me | null> {
   const res = await fetch("/api/me")
-  if (res.status === 401) return null
+  if (res.status === 401) {
+    known = null
+    return null
+  }
   if (!res.ok) throw new Error(`/api/me ${res.status}`)
   const me = (await res.json()) as Me
+  if (known && known.id !== me.id) forgetPerson()
+  known = me
   rememberLogin(me.email, me.google)
   return me
+}
+
+/** The app shell's person, fetched once. Every fetchMe refreshes it and logging out clears it. */
+export async function knownMe(): Promise<Me | null> {
+  return known ?? fetchMe()
 }
 
 let provider: Promise<GoogleProvider> | null = null
@@ -110,9 +147,25 @@ export function lastLogin(): LastLogin | null {
 }
 
 export function forgetLogin() {
+  forgetPerson()
   try {
     localStorage.removeItem(LAST_LOGIN)
   } catch {}
+}
+
+/** Where "Back to app" returns: the last route outside Settings in this tab. */
+export function rememberAppPath(href: string) {
+  try {
+    sessionStorage.setItem(LAST_APP_PATH, href)
+  } catch {}
+}
+
+export function lastAppPath(): string | null {
+  try {
+    return sessionStorage.getItem(LAST_APP_PATH)
+  } catch {
+    return null
+  }
 }
 
 export type SendResult =

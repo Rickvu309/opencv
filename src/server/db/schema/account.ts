@@ -1,5 +1,16 @@
 import { sql } from "drizzle-orm"
-import { boolean, index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core"
+import {
+  boolean,
+  check,
+  index,
+  integer,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core"
+import { FAVORITE_KINDS } from "../../../domain/account/favorites.ts"
 
 const createdAt = () =>
   timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`)
@@ -87,5 +98,24 @@ export const loginSends = pgTable(
   (t) => [
     index("login_sends_email").on(t.email, t.sentAt),
     index("login_sends_ip").on(t.ip, t.sentAt),
+  ],
+)
+
+/** The sidebar's Favorites. Written only by `favorite.toggle`; unfavoriting sets `deleted_at`. */
+export const favorites = pgTable(
+  "favorites",
+  {
+    userId: uuid("user_id").notNull(),
+    targetId: uuid("target_id").notNull(),
+    kind: text("kind", { enum: FAVORITE_KINDS }).notNull(),
+    title: text("title").notNull(),
+    favoritedAt: timestamp("favorited_at", { withTimezone: true }).notNull(),
+    version: integer("version").notNull(),
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.targetId] }),
+    check("favorites_kind", sql.raw(`kind in (${FAVORITE_KINDS.map((k) => `'${k}'`).join(", ")})`)),
   ],
 )

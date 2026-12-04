@@ -6,15 +6,18 @@ test("/health prints ok", async ({ request }) => {
   expect(await res.text()).toBe("ok")
 })
 
-test("/ renders the root route without console errors", async ({ page }) => {
+test("/ sends a logged-out visitor to log in without console errors", async ({ page }) => {
   const errors: string[] = []
   page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(msg.text())
+    // Asking /api/me while logged out answers 401 by design.
+    const expected = msg.location().url.endsWith("/api/me")
+    if (msg.type() === "error" && !expected) errors.push(msg.text())
   })
   page.on("pageerror", (err) => errors.push(err.message))
 
   await page.goto("/")
-  await expect(page.getByRole("heading", { name: "opencv" })).toBeVisible()
+  await expect(page).toHaveURL(/\/login$/)
+  await expect(page.getByLabel("Email")).toBeVisible()
   expect(errors).toEqual([])
 })
 

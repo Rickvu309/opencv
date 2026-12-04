@@ -1,8 +1,9 @@
+import { favoriteToggle } from "./account/favorites.ts"
 import type { AnyCommand, AnyRead } from "./change/index.ts"
 import { noteGet, noteSet } from "./demo/note.ts"
 
 /** The one list of commands. HTTP routing, the typed web client and the Coach tools derive from it. */
-export const ALL_COMMANDS = [noteSet] as const
+export const ALL_COMMANDS = [noteSet, favoriteToggle] as const
 export const ALL_READS = [noteGet] as const
 
 export type Command = (typeof ALL_COMMANDS)[number]
