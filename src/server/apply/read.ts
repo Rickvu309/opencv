@@ -1,6 +1,8 @@
-import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm"
+import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm"
 import { Hono } from "hono"
-import type { Board, BoardCard } from "../../domain/apply/job.ts"
+import { type JobReceipt, jobActivity } from "../../domain/apply/activity.ts"
+import type { Board, BoardCard, CvChoice, JobDetail } from "../../domain/apply/job.ts"
+import type { Touched } from "../../domain/change/index.ts"
 import { STAGE } from "../../domain/apply/stages.ts"
 import { z } from "zod"
 import { ReceiptId, type UserId } from "../../domain/ids.ts"
@@ -9,7 +11,9 @@ import type { Db } from "../db/client.ts"
 import { jobInterviews, jobs } from "../db/schema/apply.ts"
 import { receipts, userClock } from "../db/schema/core.ts"
 import { papers } from "../db/schema/paper.ts"
+import { userRead } from "../db/user-tx.ts"
 import type { ApiDeps } from "../registry/http.ts"
+import { jobRepository } from "./jobs.ts"
 import { SWEEP_JOB, sweepQuiet, zoneOf } from "./sweep.ts"
 
 /**
@@ -114,6 +118,79 @@ export async function readBoard(db: Db, userId: UserId): Promise<Board> {
   )
 }
 
+/**
+ * `job.read`: one live job by its number, with its CV rows and its activity from receipts.
+ * Null when the person has no such job.
+ */
+export async function readJob(db: Db, userId: UserId, number: number): Promise<JobDetail | null> {
+  const tx = userRead(db, userId)
+  const [row] = await db
+    .select({ id: jobs.id })
+    .from(jobs)
+    .where(and(eq(jobs.userId, userId), eq(jobs.number, number), isNull(jobs.deletedAt)))
+  const job = row ? (await jobRepository.load(tx, [row.id])).get(row.id) : undefined
+  if (!job) return null
+
+  const paperIds = [job.cvPaperId, job.sentPaperId].filter((id): id is string => id !== null)
+  const linked =
+    paperIds.length === 0
+      ? []
+      : await db
+          .select({
+            id: papers.id,
+            title: papers.title,
+            updatedAt: papers.updatedAt,
+            deletedAt: papers.deletedAt,
+          })
+          .from(papers)
+          .where(and(eq(papers.userId, userId), inArray(papers.id, paperIds)))
+  const paper = (id: string | null) => (id ? linked.find((p) => p.id === id) : undefined)
+  const cv = paper(job.cvPaperId)
+  const sent = paper(job.sentPaperId)
+
+  const touching = await db
+    .select({ at: receipts.createdAt, touched: receipts.touched })
+    .from(receipts)
+    .where(
+      and(
+        eq(receipts.userId, userId),
+        sql`${receipts.touched} @> ${JSON.stringify([{ aggregate: "job", id: job.id }])}::jsonb`,
+      ),
+    )
+    .orderBy(asc(receipts.createdAt))
+  const parts: JobReceipt[] = touching.flatMap(({ at, touched }) =>
+    (touched as Touched[])
+      .filter((t) => t.aggregate === "job" && t.id === job.id)
+      .map((t) => ({ at: instantFromDate(at), change: t.change })),
+  )
+
+  return {
+    job,
+    cv:
+      job.cvPaperId === null
+        ? null
+        : cv && !cv.deletedAt
+          ? { id: cv.id, title: cv.title, updatedAt: instantFromDate(cv.updatedAt) }
+          : { deleted: true },
+    sent: sent && job.sentPaperId ? { paperId: job.sentPaperId, title: sent.title } : null,
+    activity: jobActivity(parts, job.createdAt),
+  }
+}
+
+/** The person's live CVs for the W5.15 menu, most recently edited first. */
+export async function listCvs(db: Db, userId: UserId): Promise<CvChoice[]> {
+  const rows = await db
+    .select({ id: papers.id, title: papers.title, updatedAt: papers.updatedAt })
+    .from(papers)
+    .where(and(eq(papers.userId, userId), eq(papers.kind, "cv"), isNull(papers.deletedAt)))
+    .orderBy(desc(papers.updatedAt), desc(papers.id))
+  return rows.map((r) => ({ ...r, updatedAt: instantFromDate(r.updatedAt) }))
+}
+
+const JobReadInput = z.strictObject({
+  input: z.strictObject({ number: z.number().int().positive() }),
+})
+
 /** The W5.19 banner's dismiss and "See them": the sweep moves stop showing. */
 export async function markMovesSeen(db: Db, userId: UserId, receiptIds: readonly string[]) {
   if (receiptIds.length === 0) return
@@ -134,6 +211,25 @@ export function boardRoutes(deps: ApiDeps): Hono {
     if (!userId) return c.json({ code: "unauthenticated" }, 401)
     await sweepQuiet(deps.db, userId, systemClock().now)
     return c.json(await readBoard(deps.db, userId))
+  })
+
+  api.post("/reads/job.read", async (c) => {
+    const userId = await deps.identify(c.req.raw)
+    if (!userId) return c.json({ code: "unauthenticated" }, 401)
+    const body = JobReadInput.safeParse(await c.req.json().catch(() => null))
+    if (!body.success)
+      return c.json(
+        { code: "schema", path: "input.number", message: "Expected a job number." },
+        400,
+      )
+    const detail = await readJob(deps.db, userId, body.data.input.number)
+    return detail ? c.json(detail) : c.json({ code: "not_found" }, 404)
+  })
+
+  api.post("/reads/cv.list", async (c) => {
+    const userId = await deps.identify(c.req.raw)
+    if (!userId) return c.json({ code: "unauthenticated" }, 401)
+    return c.json({ cvs: await listCvs(deps.db, userId) })
   })
 
   api.post("/board/seen", async (c) => {

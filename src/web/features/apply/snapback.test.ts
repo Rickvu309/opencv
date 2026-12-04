@@ -84,6 +84,8 @@ function newJob(i: number, stage: StageId): Job {
     sentSnapshotId: null,
     followUpOn: applied ? ("2026-11-27" as LocalDate) : null,
     replyBy: null,
+    offerTerms: null,
+    offerStartsOn: null,
     closedOn: stage === "closed" ? ("2026-11-21" as LocalDate) : null,
     closeReason: null,
     notNowSince: stage === "not_now" ? ("2026-11-21" as LocalDate) : null,

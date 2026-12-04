@@ -3,7 +3,14 @@ import { Hono } from "hono"
 import { z } from "zod"
 import { jobMove } from "../../domain/apply/commands/job-move.ts"
 import { type Job, jobAggregate } from "../../domain/apply/job.ts"
-import { CloseReason, NOT_NOW_WHY, STAGE, StageId } from "../../domain/apply/stages.ts"
+import {
+  CloseReason,
+  NOT_NOW_WHY,
+  STAGE,
+  STEP_TEMPLATES,
+  StageId,
+  type StepTemplate,
+} from "../../domain/apply/stages.ts"
 import type { CommandId } from "../../domain/ids.ts"
 import { Instant, LocalDate, dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { jobInterviews, jobSteps, jobs } from "../db/schema/apply.ts"
@@ -41,6 +48,8 @@ function toJob(
     sentSnapshotId: r.sentSnapshotId,
     followUpOn: r.followUpOn as LocalDate | null,
     replyBy: r.replyBy as LocalDate | null,
+    offerTerms: r.offerTerms,
+    offerStartsOn: r.offerStartsOn as LocalDate | null,
     closedOn: r.closedOn as LocalDate | null,
     closeReason: r.closeReason,
     notNowSince: r.notNowSince as LocalDate | null,
@@ -62,6 +71,9 @@ function toJob(
         id: i.id,
         round: i.round,
         startsAt: i.startsAt ? instant(i.startsAt) : null,
+        endsAt: i.endsAt ? instant(i.endsAt) : null,
+        place: i.place,
+        with: i.withWhom,
       })),
     stageEnteredAt: instant(r.stageEnteredAt),
     lastActivityAt: instant(r.lastActivityAt),
@@ -84,6 +96,8 @@ function jobValues(row: Job) {
     sentSnapshotId: row.sentSnapshotId,
     followUpOn: row.followUpOn,
     replyBy: row.replyBy,
+    offerTerms: row.offerTerms,
+    offerStartsOn: row.offerStartsOn,
     closedOn: row.closedOn,
     closeReason: row.closeReason,
     notNowSince: row.notNowSince,
@@ -257,7 +271,13 @@ function roundWrites(tx: Tx, row: Job): SQLWrapper[] {
         ),
       ),
     ...row.interviews.map((round) => {
-      const values = { round: round.round, startsAt: maybeDate(round.startsAt) }
+      const values = {
+        round: round.round,
+        startsAt: maybeDate(round.startsAt),
+        endsAt: maybeDate(round.endsAt),
+        place: round.place,
+        withWhom: round.with,
+      }
       return tx.db
         .insert(jobInterviews)
         .values({ id: round.id, jobId: row.id, userId: tx.userId, ...values })
@@ -282,8 +302,30 @@ export const SeedJob = z.strictObject({
   notNowSince: LocalDate.nullable().default(null),
   notNowWhy: z.enum(NOT_NOW_WHY).nullable().default(null),
   cvPaperId: z.uuid().nullable().default(null),
+  sentPaperId: z.uuid().nullable().default(null),
+  offerTerms: z.string().nullable().default(null),
+  offerStartsOn: LocalDate.nullable().default(null),
+  note: z.string().default(""),
+  steps: z
+    .array(
+      z.strictObject({
+        template: z.enum(STEP_TEMPLATES as [StepTemplate, ...StepTemplate[]]).nullable(),
+        label: z.string().nullable(),
+        done: z.boolean(),
+        seededFor: StageId.nullable(),
+      }),
+    )
+    .default([]),
   rounds: z
-    .array(z.strictObject({ round: z.number().int().positive(), startsAt: Instant }))
+    .array(
+      z.strictObject({
+        round: z.number().int().positive(),
+        startsAt: Instant,
+        endsAt: Instant.nullable().default(null),
+        place: z.string().nullable().default(null),
+        with: z.string().nullable().default(null),
+      }),
+    )
     .default([]),
   createdAt: Instant,
   stageEnteredAt: Instant,
@@ -300,7 +342,7 @@ export async function insertJobs(tx: Tx, seeds: readonly SeedJob[]): Promise<str
   for (const input of seeds) {
     const seed = SeedJob.parse(input)
     const id = crypto.randomUUID()
-    const { rounds, createdAt, stageEnteredAt, lastActivityAt, ...facts } = seed
+    const { rounds, steps, createdAt, stageEnteredAt, lastActivityAt, ...facts } = seed
     await tx.db.insert(jobs).values({
       id,
       userId: tx.userId,
@@ -317,7 +359,21 @@ export async function insertJobs(tx: Tx, seeds: readonly SeedJob[]): Promise<str
         userId: tx.userId,
         round: round.round,
         startsAt: dateFromInstant(round.startsAt),
+        endsAt: round.endsAt ? dateFromInstant(round.endsAt) : null,
+        place: round.place,
+        withWhom: round.with,
       })
+    }
+    if (steps.length > 0) {
+      await tx.db.insert(jobSteps).values(
+        steps.map((step, position) => ({
+          id: crypto.randomUUID(),
+          jobId: id,
+          userId: tx.userId,
+          position,
+          ...step,
+        })),
+      )
     }
     ids.push(id)
   }

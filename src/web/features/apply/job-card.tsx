@@ -1,5 +1,14 @@
 import { Calendar, CircleAlert, Clock3, FileText, Mail, Plus, RefreshCw } from "lucide-react"
-import { memo, useEffect, useRef, useState } from "react"
+import { useNavigate } from "@tanstack/react-router"
+import {
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactElement,
+  memo,
+  useEffect,
+  useRef,
+  useState,
+} from "react"
 import type { BoardCard } from "../../../domain/apply/job.ts"
 import { CLOSE_REASONS, STAGE, stageSpec } from "../../../domain/apply/stages.ts"
 import { boardStamp, cardEvent } from "../../../domain/apply/stamps.ts"
@@ -12,11 +21,14 @@ import {
   stageFact,
   stampCopy,
 } from "../../i18n/apply.ts"
+import { usePersonCache } from "../../lib/person-query.ts"
 import { cx } from "../../ui/cx.ts"
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../../ui/menu.tsx"
 import { Stamp } from "../../ui/stamp.tsx"
 import { CardMenu, useBoardActions } from "./card-menu.tsx"
+import { CvMenu } from "./cv-menu.tsx"
 import { useDraggableJob } from "./drag.tsx"
+import { JOB_STALE_MS, jobKey, readJob } from "./job-detail.tsx"
 import { TONES } from "./tones.ts"
 
 /** The board sends this to a focused card when `S` is pressed. */
@@ -56,7 +68,27 @@ export const JobCard = memo(function JobCard({
   const ref = useRef<HTMLElement>(null)
   const flash = useRef<HTMLSpanElement>(null)
   const [menu, setMenu] = useState<"all" | "move" | null>(null)
+  const navigate = useNavigate()
+  const { personId } = useBoardActions()
+  const cache = usePersonCache(personId)
   useDraggableJob(ref, card.id)
+
+  const open = () =>
+    void navigate({
+      to: "/apply/$jobNumber",
+      params: { jobNumber: String(card.number) },
+      search: (prev) => prev,
+    })
+  // A click on the card opens it, unless it landed on one of the card's own controls.
+  const onClick = (event: MouseEvent) => {
+    if ((event.target as Element).closest("button, a, [role=menu]")) return
+    open()
+  }
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Enter" && event.target === ref.current) open()
+  }
+  const prefetch = () =>
+    void cache.prefetch(jobKey(card.number), readJob(card.number), { staleTime: JOB_STALE_MS })
 
   useEffect(() => {
     const element = ref.current
@@ -87,7 +119,12 @@ export const JobCard = memo(function JobCard({
         ref={ref}
         tabIndex={0}
         data-job-id={card.id}
+        data-job-number={card.number}
         aria-label={`${card.role}, ${card.company}`}
+        onClick={onClick}
+        onKeyDown={onKeyDown}
+        onPointerEnter={prefetch}
+        onFocus={prefetch}
         className={cx(
           "group/card relative cursor-grab rounded-14 border border-line bg-card px-4 pt-3.5 pb-4 shadow-card",
           "data-dragging:opacity-40",
@@ -140,7 +177,7 @@ export const JobCard = memo(function JobCard({
             {eventText.text}
           </p>
         )}
-        {closed && !card.closeReason ? <ReasonChip card={card} /> : <CvChip cv={card.cv} />}
+        {closed && !card.closeReason ? <ReasonChip card={card} /> : <CvChip card={card} />}
         {stampText && (
           <Stamp
             tone={stampText.tone}
@@ -182,8 +219,10 @@ function ReasonChip({ card }: { card: BoardCard }) {
   )
 }
 
-/** The linked CV, or the way to add one. Linking a CV arrives with the job page. */
-function CvChip({ cv }: { cv: BoardCard["cv"] }) {
+/** The linked CV, or the W5.15 menu to add one. */
+function CvChip({ card }: { card: BoardCard }) {
+  const actions = useBoardActions()
+  const { cv } = card
   const pill = "mt-3 inline-flex h-7 max-w-full items-center gap-1.5 rounded-full px-2.5 text-13"
   if (cv && "title" in cv) {
     return (
@@ -199,15 +238,40 @@ function CvChip({ cv }: { cv: BoardCard["cv"] }) {
       Add a CV
     </>
   )
+  const menu = (trigger: ReactElement<Record<string, unknown>>) => (
+    <CvMenu
+      role={card.role}
+      linkedId={null}
+      trigger={trigger}
+      onPick={(picked) => actions.linkCv(card, picked)}
+    />
+  )
   if (cv) {
     return (
       <p className={cx(pill, "bg-chip text-ink-muted")}>
         <CircleAlert aria-hidden className="size-3.5 shrink-0" />
         CV deleted
         <span aria-hidden className="h-3 w-px bg-line-strong" />
-        <span className="flex items-center gap-1 text-ink">{add}</span>
+        {menu(
+          <button
+            type="button"
+            className="flex items-center gap-1 rounded-full text-ink hover:underline"
+          >
+            {add}
+          </button>,
+        )}
       </p>
     )
   }
-  return <p className={cx(pill, "border border-line-strong text-ink-secondary")}>{add}</p>
+  return menu(
+    <button
+      type="button"
+      className={cx(
+        pill,
+        "border border-line-strong text-ink-secondary hover:bg-chip hover:text-ink data-popup-open:bg-chip",
+      )}
+    >
+      {add}
+    </button>,
+  )
 }

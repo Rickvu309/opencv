@@ -17,6 +17,7 @@ import { Route as AppApplyRouteImport } from './routes/_app/apply'
 import { Route as AppCoachRouteImport } from './routes/_app/coach'
 import { Route as DevKitRouteImport } from './routes/dev.kit'
 import { Route as LoginCodeRouteImport } from './routes/login.code'
+import { Route as AppApplyJobNumberRouteImport } from './routes/_app/apply.$jobNumber'
 import { Route as AppPaperIndexRouteImport } from './routes/_app/paper.index'
 import { Route as AppPaperIdRouteImport } from './routes/_app/paper.$id'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings.index'
@@ -61,6 +62,11 @@ const LoginCodeRoute = LoginCodeRouteImport.update({
   path: '/code',
   getParentRoute: () => LoginRoute,
 } as any)
+const AppApplyJobNumberRoute = AppApplyJobNumberRouteImport.update({
+  id: '/$jobNumber',
+  path: '/$jobNumber',
+  getParentRoute: () => AppApplyRoute,
+} as any)
 const AppPaperIndexRoute = AppPaperIndexRouteImport.update({
   id: '/paper/',
   path: '/paper/',
@@ -86,10 +92,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
-  '/apply': typeof AppApplyRoute
+  '/apply': typeof AppApplyRouteWithChildren
   '/coach': typeof AppCoachRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/apply/$jobNumber': typeof AppApplyJobNumberRoute
   '/paper/$id': typeof AppPaperIdRoute
   '/settings/$section': typeof AppSettingsSectionRoute
   '/paper/': typeof AppPaperIndexRoute
@@ -99,10 +106,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
-  '/apply': typeof AppApplyRoute
+  '/apply': typeof AppApplyRouteWithChildren
   '/coach': typeof AppCoachRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/apply/$jobNumber': typeof AppApplyJobNumberRoute
   '/paper/$id': typeof AppPaperIdRoute
   '/settings/$section': typeof AppSettingsSectionRoute
   '/paper': typeof AppPaperIndexRoute
@@ -114,10 +122,11 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
-  '/_app/apply': typeof AppApplyRoute
+  '/_app/apply': typeof AppApplyRouteWithChildren
   '/_app/coach': typeof AppCoachRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
+  '/_app/apply/$jobNumber': typeof AppApplyJobNumberRoute
   '/_app/paper/$id': typeof AppPaperIdRoute
   '/_app/settings/$section': typeof AppSettingsSectionRoute
   '/_app/paper/': typeof AppPaperIndexRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/dev/kit'
     | '/login/code'
+    | '/apply/$jobNumber'
     | '/paper/$id'
     | '/settings/$section'
     | '/paper/'
@@ -146,6 +156,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/dev/kit'
     | '/login/code'
+    | '/apply/$jobNumber'
     | '/paper/$id'
     | '/settings/$section'
     | '/paper'
@@ -160,6 +171,7 @@ export interface FileRouteTypes {
     | '/_app/coach'
     | '/dev/kit'
     | '/login/code'
+    | '/_app/apply/$jobNumber'
     | '/_app/paper/$id'
     | '/_app/settings/$section'
     | '/_app/paper/'
@@ -232,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginCodeRouteImport
       parentRoute: typeof LoginRoute
     }
+    '/_app/apply/$jobNumber': {
+      id: '/_app/apply/$jobNumber'
+      path: '/$jobNumber'
+      fullPath: '/apply/$jobNumber'
+      preLoaderRoute: typeof AppApplyJobNumberRouteImport
+      parentRoute: typeof AppApplyRoute
+    }
     '/_app/paper/': {
       id: '/_app/paper/'
       path: '/paper'
@@ -263,8 +282,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AppApplyRouteChildren {
+  AppApplyJobNumberRoute: typeof AppApplyJobNumberRoute
+}
+
+const AppApplyRouteChildren: AppApplyRouteChildren = {
+  AppApplyJobNumberRoute: AppApplyJobNumberRoute,
+}
+
+const AppApplyRouteWithChildren = AppApplyRoute._addFileChildren(
+  AppApplyRouteChildren,
+)
+
 interface AppRouteChildren {
-  AppApplyRoute: typeof AppApplyRoute
+  AppApplyRoute: typeof AppApplyRouteWithChildren
   AppCoachRoute: typeof AppCoachRoute
   AppPaperIdRoute: typeof AppPaperIdRoute
   AppSettingsSectionRoute: typeof AppSettingsSectionRoute
@@ -273,7 +304,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppApplyRoute: AppApplyRoute,
+  AppApplyRoute: AppApplyRouteWithChildren,
   AppCoachRoute: AppCoachRoute,
   AppPaperIdRoute: AppPaperIdRoute,
   AppSettingsSectionRoute: AppSettingsSectionRoute,

@@ -47,6 +47,8 @@ export const jobs = pgTable(
     sentSnapshotId: uuid("sent_snapshot_id"),
     followUpOn: localDate("follow_up_on"),
     replyBy: localDate("reply_by"),
+    offerTerms: text("offer_terms"),
+    offerStartsOn: localDate("offer_starts_on"),
     closedOn: localDate("closed_on"),
     closeReason: text("close_reason", { enum: CLOSE_REASONS }),
     notNowSince: localDate("not_now_since"),

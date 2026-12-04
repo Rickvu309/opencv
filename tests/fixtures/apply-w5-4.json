@@ -1,0 +1,229 @@
+{
+  "email": "linh@example.test",
+  "name": "Linh Nguyen",
+  "cvs": ["Junior Marketing CV", "Product Intern CV", "Business Analyst CV", "PM CV"],
+  "jobs": [
+    {
+      "number": 3,
+      "stage": "not_now",
+      "company": "Kite Studio",
+      "role": "Social media intern",
+      "saved": -88,
+      "notNow": -58,
+      "why": "quiet"
+    },
+    {
+      "number": 2,
+      "stage": "not_now",
+      "company": "Orchard Pay",
+      "role": "Data intern",
+      "saved": -93,
+      "activity": -91,
+      "notNow": -61,
+      "why": "quiet"
+    },
+    {
+      "number": 1,
+      "stage": "not_now",
+      "company": "Lotus Bank",
+      "role": "Teller trainee",
+      "saved": -101,
+      "activity": -100,
+      "notNow": -70,
+      "why": "quiet"
+    },
+    {
+      "number": 12,
+      "stage": "maybe",
+      "company": "Lumière",
+      "role": "Marketing intern",
+      "saved": -2,
+      "activity": 0,
+      "deadline": 3,
+      "cv": "Junior Marketing CV",
+      "steps": [
+        {
+          "template": "save_post",
+          "done": true
+        },
+        {
+          "template": "tailor_cv",
+          "done": true
+        },
+        {
+          "template": "send_application"
+        },
+        {
+          "template": "follow_up"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "stage": "maybe",
+      "company": "Nami Labs",
+      "role": "Growth analyst intern",
+      "saved": 0,
+      "deadline": 5
+    },
+    {
+      "number": 9,
+      "stage": "maybe",
+      "company": "Kite Studio",
+      "role": "Content marketing intern",
+      "saved": -9,
+      "cv": "Junior Marketing CV"
+    },
+    {
+      "number": 11,
+      "stage": "applied",
+      "company": "Lumière",
+      "role": "Brand intern",
+      "saved": -3,
+      "applied": -1,
+      "activity": -1,
+      "cv": "Junior Marketing CV"
+    },
+    {
+      "number": 10,
+      "stage": "applied",
+      "company": "Nami Labs",
+      "role": "Marketing analyst intern",
+      "saved": -4,
+      "applied": -2,
+      "activity": -2,
+      "cv": "Junior Marketing CV"
+    },
+    {
+      "number": 8,
+      "stage": "applied",
+      "company": "Kite Studio",
+      "role": "Copywriter intern",
+      "saved": -5,
+      "applied": -2,
+      "activity": -1,
+      "cv": "Junior Marketing CV"
+    },
+    {
+      "number": 6,
+      "stage": "applied",
+      "company": "Lotus Bank",
+      "role": "Management trainee",
+      "saved": -6,
+      "applied": -2,
+      "activity": -2,
+      "cv": "Junior Marketing CV"
+    },
+    {
+      "number": 7,
+      "stage": "interview",
+      "company": "Orchard Pay",
+      "role": "Associate PM intern",
+      "saved": -50,
+      "applied": -46,
+      "activity": -1,
+      "entered": -40,
+      "rounds": [
+        {
+          "round": 1,
+          "on": 4,
+          "at": "10:00",
+          "until": "10:45",
+          "place": "Orchard Pay office, District 1",
+          "with": "Minh Tran"
+        }
+      ],
+      "cv": "PM CV",
+      "steps": [
+        {
+          "template": "send_application",
+          "done": true
+        },
+        {
+          "label": "Research their savings app",
+          "done": true
+        },
+        {
+          "label": "Practise three PM questions"
+        },
+        {
+          "label": "Bring the checkout study"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "stage": "interview",
+      "company": "Lotus Bank",
+      "role": "Business analyst intern",
+      "saved": -60,
+      "applied": -58,
+      "activity": -4,
+      "entered": -50,
+      "rounds": [
+        {
+          "round": 1,
+          "on": -10,
+          "at": "14:00"
+        },
+        {
+          "round": 2,
+          "on": 9,
+          "at": "09:00"
+        }
+      ],
+      "cv": "Junior Marketing CV"
+    },
+    {
+      "number": 4,
+      "stage": "closed",
+      "company": "Nami Labs",
+      "role": "Sales intern",
+      "saved": -40,
+      "applied": -35,
+      "activity": -11,
+      "closed": -11,
+      "reason": "not_selected"
+    },
+    {
+      "number": 13,
+      "stage": "closed",
+      "company": "Lotus Bank",
+      "role": "Retail intern",
+      "saved": -50,
+      "activity": -30,
+      "closed": -30,
+      "reason": "withdrew"
+    },
+    {
+      "number": 15,
+      "stage": "offer",
+      "company": "Lotus Bank",
+      "role": "Digital marketing intern",
+      "saved": -30,
+      "applied": -27,
+      "activity": -1,
+      "entered": -1,
+      "replyBy": 7,
+      "offerTerms": "6 months · 8 million VND a month",
+      "startsOn": "2027-01-05",
+      "cv": "Junior Marketing CV",
+      "steps": [
+        {
+          "template": "send_application",
+          "done": true
+        },
+        {
+          "template": "read_offer",
+          "done": true
+        },
+        {
+          "template": "ask_start_date"
+        },
+        {
+          "template": "reply"
+        }
+      ]
+    }
+  ]
+}

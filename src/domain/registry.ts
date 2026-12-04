@@ -1,7 +1,12 @@
 import { favoriteToggle } from "./account/favorites.ts"
 import { jobAdd } from "./apply/commands/job-add.ts"
 import { jobDelete } from "./apply/commands/job-delete.ts"
+import { jobEdit } from "./apply/commands/job-edit.ts"
+import { jobSetInterview } from "./apply/commands/job-interview.ts"
+import { jobLinkCv } from "./apply/commands/job-link-cv.ts"
 import { jobMove } from "./apply/commands/job-move.ts"
+import { jobSetOffer } from "./apply/commands/job-offer.ts"
+import { stepAdd, stepRemove, stepToggle } from "./apply/commands/step.ts"
 import type { AnyCommand, AnyRead } from "./change/index.ts"
 import { paperCreate } from "./paper/commands/paper-create.ts"
 import { paperDelete } from "./paper/commands/paper-delete.ts"
@@ -18,6 +23,13 @@ export const ALL_COMMANDS = [
   jobAdd,
   jobMove,
   jobDelete,
+  jobEdit,
+  jobSetInterview,
+  jobSetOffer,
+  jobLinkCv,
+  stepAdd,
+  stepToggle,
+  stepRemove,
 ] as const
 export const ALL_READS = [] as const
 

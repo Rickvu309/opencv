@@ -64,8 +64,8 @@ describe("favorite.toggle", () => {
     await toggle({ kind: "paper", targetId: cv, on: true })
     await toggle({ kind: "job", targetId: job, on: true })
     expect(await list()).toEqual([
-      { targetId: cv, kind: "paper", title: "Junior Marketing CV" },
-      { targetId: job, kind: "job", title: "Marketing intern" },
+      { targetId: cv, kind: "paper", title: "Junior Marketing CV", number: null },
+      { targetId: job, kind: "job", title: "Marketing intern", number: 12 },
     ])
     expect(await list(other)).toEqual([])
   })

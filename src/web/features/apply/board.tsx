@@ -1,6 +1,13 @@
 import { useMutation } from "@tanstack/react-query"
+import { Outlet, getRouteApi, useMatch } from "@tanstack/react-router"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
+import {
+  type BoardFilter,
+  companiesOf,
+  filterCards,
+  isFiltering,
+} from "../../../domain/apply/filter.ts"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { columnsOf, defaultExpanded } from "../../../domain/apply/order.ts"
 import type { StageEntry } from "../../../domain/apply/reduce.ts"
@@ -15,7 +22,7 @@ import { type Actor, type CommandResponse, UNDO_COMMAND } from "../../../domain/
 import type { JobAddInput } from "../../../domain/apply/commands/job-add.ts"
 import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
-import { STAGE_LABELS } from "../../i18n/apply.ts"
+import { JOB_PAGE, STAGE_LABELS } from "../../i18n/apply.ts"
 import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
 import { onPersonChange, postJson } from "../../lib/session.ts"
 import { COMMAND_SCOPE, CommandRefused, postCommand } from "../../lib/use-command.ts"
@@ -37,6 +44,8 @@ import {
   withDraft,
 } from "./board-cache.ts"
 import { type BoardActions, BoardActionsContext } from "./card-menu.tsx"
+import { FilterBar, FilterButton } from "./filter-bar.tsx"
+import { BoardViewContext, JOB } from "./job-detail.tsx"
 import { CollapsedColumn } from "./collapsed-column.tsx"
 import { Column, type Landing } from "./column.tsx"
 import { DeleteJobDialog } from "./delete-dialog.tsx"
@@ -47,6 +56,7 @@ import { useMoveAnnouncer } from "./move-announcer.tsx"
 
 const BOARD: DataKey = ["board"]
 const NO_CARDS: readonly BoardCard[] = []
+const appRoute = getRouteApi("/_app/apply")
 
 // The cache outlives the board's mount, so a command still in flight after the person
 // leaves Apply settles into the same cache they come back to. It belongs to one person: the
@@ -104,6 +114,8 @@ const commandOf = (op: BoardOp) => {
       return { name: "job.delete", input: { jobId: op.jobId } }
     case "undo":
       return { name: UNDO_COMMAND, input: { receiptId: op.receiptId } }
+    case "edit":
+      return { name: op.name, input: op.input }
   }
 }
 
@@ -145,6 +157,9 @@ function useBoardCommands(actor: Actor) {
       const next = drain(cache)
       keepCache(actor.userId, next.cache)
       if (next.fetch) void entries.invalidate(BOARD)
+      // The job page shows what the server made of the queue once it is empty: seeded steps,
+      // activity and the linked CV.
+      if (next.cache.pending.length === 0) void entries.invalidate(JOB)
     },
   })
   const { mutateAsync } = mutation
@@ -218,6 +233,10 @@ function storeColumns(stages: readonly StageId[]) {
 
 /** W5.1 to W5.21: six stage columns, opened and folded per person, from real jobs. */
 export function ApplyBoard({ personId }: { readonly personId: string }) {
+  const filter = appRoute.useSearch()
+  const navigate = appRoute.useNavigate()
+  const detailOpen = Boolean(useMatch({ from: "/_app/apply/$jobNumber", shouldThrow: false }))
+  const [showFilters, setShowFilters] = useState(false)
   const actor = useMemo<Actor>(() => ({ kind: "person", userId: personId as UserId }), [personId])
   const board = useBoard(actor)
   const send = useBoardCommands(actor)
@@ -235,8 +254,18 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     () => (board.data ? withDraft(board.data, draft).cards : NO_CARDS),
     [board.data, draft],
   )
-  const columns = useMemo(() => columnsOf(cards, clock), [cards, clock])
-  const expanded = new Set(chosen ?? defaultExpanded(cards, clock))
+  const filtering = isFiltering(filter)
+  const visible = useMemo(() => filterCards(cards, filter, clock), [cards, filter, clock])
+  const columns = useMemo(() => columnsOf(visible, clock), [visible, clock])
+  const companies = useMemo(() => companiesOf(cards), [cards])
+  // While filtering, the stages with a match open and the rest fold to their count.
+  const expanded = new Set(
+    filtering
+      ? STAGES.map((s) => s.id).filter((id) => columns[id].length > 0)
+      : (chosen ?? defaultExpanded(cards, clock)),
+  )
+  const setFilter = (next: BoardFilter) =>
+    void navigate({ search: () => next, replace: true, resetScroll: false })
   const moves = (board.data?.quietMoves ?? []).filter((m) => !seen.has(m.receiptId))
 
   const setExpanded = (stage: StageId, open: boolean) => {
@@ -302,6 +331,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   }
 
   const actions: BoardActions = {
+    personId: actor.userId,
     move(card, to) {
       if (card.stage === to) return
       const keyboard = Boolean(document.activeElement?.closest("[data-job-id], [role=menu]"))
@@ -324,6 +354,19 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     },
     remove(card) {
       setDeleting(card)
+    },
+    async edit(edit) {
+      const res = await send({ kind: "edit", ...edit })
+      if (!res.ok && res.error.message !== "unauthenticated") toast(JOB_PAGE.saveFailed)
+      return res.ok
+    },
+    linkCv(card, cv) {
+      void actions.edit({
+        commandId: newCommandId(),
+        name: "job.linkCv",
+        input: { jobId: card.id, paperId: cv.id },
+        card: { cvPaperId: cv.id, cv: { title: cv.title }, lastActivityAt: clock.now },
+      })
     },
   }
 
@@ -375,10 +418,14 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   }
 
   // `N` opens the add form with focus in Job link.
-  useHotkeys("n", (event) => {
-    event.preventDefault()
-    openAdd()
-  })
+  useHotkeys(
+    "n",
+    (event) => {
+      event.preventDefault()
+      openAdd()
+    },
+    { enabled: !detailOpen },
+  )
 
   const confirmApplied = (draftCard: BoardCard, application: Application) => {
     // The dialog shows the draft, already in Applied. The move runs from the stage it left.
@@ -405,12 +452,16 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   })
 
   // `S` on a focused card opens its Move to menu.
-  useHotkeys("s", (event) => {
-    const focused = document.activeElement
-    if (!(focused instanceof HTMLElement) || !focused.dataset.jobId) return
-    event.preventDefault()
-    focused.dispatchEvent(new Event(OPEN_MOVE_TO))
-  })
+  useHotkeys(
+    "s",
+    (event) => {
+      const focused = document.activeElement
+      if (!(focused instanceof HTMLElement) || !focused.dataset.jobId) return
+      event.preventDefault()
+      focused.dispatchEvent(new Event(OPEN_MOVE_TO))
+    },
+    { enabled: !detailOpen },
+  )
 
   // `Z` undoes the person's last receipt, as the toast's Undo does. Text fields keep their `z`.
   useHotkeys("z", (event) => {
@@ -423,77 +474,107 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
 
   const draftCard = draft ? (cards.find((c) => c.id === draft.jobId) ?? null) : null
 
+  // The job page lies over the board, which stays mounted, so closing it finds the board
+  // scrolled where the person left it.
   return (
-    <MainPanel title="Apply">
-      {region}
-      {board.isError ? (
-        <PanelEmpty>Your board didn't load. Reload the page to try again.</PanelEmpty>
-      ) : board.isPending ? null : (
-        <BoardActionsContext.Provider value={actions}>
-          {moves.length > 0 && (
-            <QuietMovesBanner
-              count={moves.length}
-              onSee={() => {
-                setExpanded(STAGE.not_now, true)
-                markSeen()
-              }}
-              onDismiss={markSeen}
-            />
-          )}
-          <div className="mx-auto flex w-max items-start gap-3.5 px-6 py-3">
-            {STAGES.map(({ id }) =>
-              expanded.has(id) ? (
-                <Column
-                  key={id}
-                  stage={id}
-                  cards={columns[id]}
-                  clock={clock}
-                  landing={landing}
-                  onCollapse={() => setExpanded(id, false)}
-                  top={
-                    id === STAGE.maybe ? (
-                      <div data-add-job>
-                        <AddJob
-                          open={adding}
-                          onOpen={openAdd}
-                          onClose={closeAdd}
-                          onAdd={addJob}
-                          onOpenJob={openJob}
-                          findJob={findJob}
-                        />
-                      </div>
-                    ) : undefined
-                  }
-                />
-              ) : (
-                <CollapsedColumn
-                  key={id}
-                  stage={id}
-                  count={columns[id].length}
-                  onExpand={() => setExpanded(id, true)}
-                />
-              ),
+    <BoardActionsContext.Provider value={actions}>
+      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+        {region}
+        <div inert={detailOpen} className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <MainPanel
+            title="Apply"
+            actions={
+              <FilterButton
+                open={showFilters || filtering}
+                onToggle={() => {
+                  if (filtering) setFilter({})
+                  setShowFilters(!(showFilters || filtering))
+                }}
+              />
+            }
+          >
+            {(showFilters || filtering) && (
+              <FilterBar
+                filter={filter}
+                companies={companies}
+                count={visible.length}
+                onChange={setFilter}
+              />
             )}
-          </div>
-          <MarkAppliedDialog
-            userId={actor.userId}
-            card={draftCard}
-            today={clock.today}
-            onConfirm={confirmApplied}
-            onCancel={() => {
-              const left = draft && board.data?.cards.find((c) => c.id === draft.jobId)
-              if (left) refocus(left.id, left.stage)
-              setDraft(null)
-            }}
-          />
-          <DeleteJobDialog
-            card={deleting}
-            onOpenChange={(open) => !open && setDeleting(null)}
-            onConfirm={(card) => void confirmDelete(card)}
-          />
-        </BoardActionsContext.Provider>
-      )}
-    </MainPanel>
+            {board.isError ? (
+              <PanelEmpty>Your board didn't load. Reload the page to try again.</PanelEmpty>
+            ) : board.isPending ? null : (
+              <>
+                {moves.length > 0 && (
+                  <QuietMovesBanner
+                    count={moves.length}
+                    onSee={() => {
+                      setExpanded(STAGE.not_now, true)
+                      markSeen()
+                    }}
+                    onDismiss={markSeen}
+                  />
+                )}
+                <div className="mx-auto flex w-max items-start gap-3.5 px-6 py-3">
+                  {STAGES.map(({ id }) =>
+                    expanded.has(id) ? (
+                      <Column
+                        key={id}
+                        stage={id}
+                        cards={columns[id]}
+                        clock={clock}
+                        landing={landing}
+                        onCollapse={() => setExpanded(id, false)}
+                        top={
+                          id === STAGE.maybe && !filtering ? (
+                            <div data-add-job>
+                              <AddJob
+                                open={adding}
+                                onOpen={openAdd}
+                                onClose={closeAdd}
+                                onAdd={addJob}
+                                onOpenJob={openJob}
+                                findJob={findJob}
+                              />
+                            </div>
+                          ) : undefined
+                        }
+                      />
+                    ) : (
+                      <CollapsedColumn
+                        key={id}
+                        stage={id}
+                        count={columns[id].length}
+                        onExpand={() => setExpanded(id, true)}
+                      />
+                    ),
+                  )}
+                </div>
+                <MarkAppliedDialog
+                  userId={actor.userId}
+                  card={draftCard}
+                  today={clock.today}
+                  onConfirm={confirmApplied}
+                  onCancel={() => {
+                    const left = draft && board.data?.cards.find((c) => c.id === draft.jobId)
+                    if (left) refocus(left.id, left.stage)
+                    setDraft(null)
+                  }}
+                />
+                <DeleteJobDialog
+                  card={deleting}
+                  onOpenChange={(open) => !open && setDeleting(null)}
+                  onConfirm={(card) => void confirmDelete(card)}
+                />
+              </>
+            )}
+          </MainPanel>
+        </div>
+        <BoardViewContext.Provider value={{ cards, clock, status: board.status }}>
+          <Outlet />
+        </BoardViewContext.Provider>
+      </div>
+    </BoardActionsContext.Provider>
   )
 }
 

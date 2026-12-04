@@ -19,8 +19,18 @@ afterEach(() => {
 })
 
 const FAVORITES: FavoriteView[] = [
-  { targetId: "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b", kind: "paper", title: "Junior Marketing CV" },
-  { targetId: "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c", kind: "job", title: "Lumière application" },
+  {
+    targetId: "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+    kind: "paper",
+    title: "Junior Marketing CV",
+    number: null,
+  },
+  {
+    targetId: "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c",
+    kind: "job",
+    title: "Lumière application",
+    number: 12,
+  },
 ]
 
 function renderAt(path: string, favorites: FavoriteView[] = []) {
@@ -72,7 +82,7 @@ describe("Sidebar", () => {
 
     expect(cv.getAttribute("href")).toBe("/paper/5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b")
     expect(cv.querySelector("svg")?.classList.contains("lucide-file-text")).toBe(true)
-    expect(job.getAttribute("href")).toBe("/apply/6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c")
+    expect(job.getAttribute("href")).toBe("/apply/12")
     expect(job.querySelector("svg")?.classList.contains("lucide-briefcase")).toBe(true)
     expect(current()).toContain("Junior Marketing CV")
   })

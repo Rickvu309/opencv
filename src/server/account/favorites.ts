@@ -70,6 +70,8 @@ export const favoriteRepository: Repository<Favorite> = {
 export type FavoriteView = Pick<Favorite, "kind"> & {
   readonly targetId: string
   readonly title: string
+  /** A job's number, which its page is addressed by. Null for a paper. */
+  readonly number: number | null
 }
 
 /**
@@ -89,6 +91,7 @@ export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
       targetId: favorites.targetId,
       kind: favorites.kind,
       title: sql<string>`coalesce(${papers.title}, ${jobs.role})`,
+      number: jobs.number,
     })
     .from(favorites)
     .leftJoin(
