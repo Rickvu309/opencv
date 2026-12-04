@@ -31,6 +31,7 @@ import { CardMenu, useBoardActions } from "./card-menu.tsx"
 import { CvMenu } from "./cv-menu.tsx"
 import { useDraggableJob } from "./drag.tsx"
 import { JOB_STALE_MS, jobKey, readJob } from "./job-detail.tsx"
+import { MoveSheet } from "./move-sheet.tsx"
 import { TONES } from "./tones.ts"
 
 /** The board sends this to a focused card when `S` is pressed. */
@@ -72,10 +73,13 @@ export const JobCard = memo(function JobCard({
   const flash = useRef<HTMLSpanElement>(null)
   const [menu, setMenu] = useState<"all" | "move" | null>(null)
   const navigate = useNavigate()
-  const { personId } = useBoardActions()
-  const cache = usePersonCache(personId)
+  const actions = useBoardActions()
+  const cache = usePersonCache(actions.personId)
+  const compact = useCompact()
   // A phone moves a job through Move to, never by drag: a held card would fight the swipe.
-  useDraggableJob(ref, card.id, !useCompact())
+  useDraggableJob(ref, card.id, !compact)
+  // A phone shows Move to alone as a sheet, not as the menu.
+  const sheet = compact && menu === "move"
 
   const open = () =>
     void navigate({
@@ -204,11 +208,19 @@ export const JobCard = memo(function JobCard({
         <CardMenu
           card={card}
           corner={stampText ? "bottom" : "top"}
-          open={menu !== null}
+          open={menu !== null && !sheet}
           moveOnly={menu === "move"}
           onOpenChange={(open) => setMenu((m) => (open ? (m ?? "all") : null))}
           onMoveOnly={() => setMenu("move")}
         />
+        {compact && (
+          <MoveSheet
+            card={card}
+            open={sheet}
+            onOpenChange={(open) => !open && setMenu(null)}
+            onMove={(to) => actions.move(card, to)}
+          />
+        )}
       </article>
     </li>
   )

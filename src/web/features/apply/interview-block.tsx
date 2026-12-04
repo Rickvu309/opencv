@@ -71,7 +71,7 @@ export function EventBand({
         <span className="mt-0.5 text-24 font-bold text-ink tabular-nums">{tile.day}</span>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-15 font-medium">{title}</p>
+        <p className="truncate text-15 font-medium max-sm:whitespace-normal">{title}</p>
         {detail && <p className="mt-0.5 truncate text-13 text-ink-on-dark/75">{detail}</p>}
       </div>
       <IconButton

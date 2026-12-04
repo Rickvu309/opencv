@@ -20,7 +20,6 @@ import {
   MenuTrigger,
 } from "../../ui/menu.tsx"
 import { toast } from "../../ui/toast.tsx"
-import { MoveSheet } from "./move-sheet.tsx"
 
 /** A job command from the job page or a card, with what it changes on the card. */
 export type JobEdit = {
@@ -107,7 +106,7 @@ export function usePinnedJobs(): readonly PinnedJob[] {
 
 /**
  * A card's "…" menu (W5.8). `S` on a focused card opens it on Move to alone. On a phone the
- * button always shows, and Move to is a sheet in place of the submenu.
+ * button always shows, and Move to hands over to the card's sheet in place of the submenu.
  */
 export function CardMenu({
   card,
@@ -123,7 +122,7 @@ export function CardMenu({
   open: boolean
   moveOnly: boolean
   onOpenChange: (open: boolean) => void
-  /** Reopens the menu on Move to alone, which a phone shows as the sheet. */
+  /** Opens Move to alone, which a phone shows as the sheet. */
   onMoveOnly: () => void
 }) {
   const actions = useBoardActions()
@@ -153,92 +152,78 @@ export function CardMenu({
   ))
 
   return (
-    <>
-      <Menu open={open && !(compact && moveOnly)} onOpenChange={onOpenChange}>
-        <MenuTrigger
-          aria-label={t`Actions for ${card.role}`}
-          className={cx(
-            corner === "top" ? "top-3" : "bottom-3",
-            "absolute right-3 flex size-7 items-center justify-center rounded-6 bg-card text-ink-secondary",
-            "opacity-0 transition-opacity duration-150 ease-micro group-hover/card:opacity-100 group-focus-within/card:opacity-100",
-            "hover:bg-chip focus-visible:opacity-100 data-popup-open:bg-chip data-popup-open:opacity-100",
-            // Touch has no hover to reveal it, so a phone always shows it, with a 44 px target.
-            "max-sm:opacity-100 max-sm:before:absolute max-sm:before:-inset-2 max-sm:active:bg-pressed",
-          )}
-        >
-          <MoreHorizontal aria-hidden className="size-4" />
-        </MenuTrigger>
-        <MenuPopup align="start" side="bottom" className="w-57" onKeyDown={onDigit}>
-          {moveOnly ? (
-            <>
-              <p className="px-2 pt-1 pb-1.5 text-12 font-medium text-ink-muted">
+    <Menu open={open} onOpenChange={onOpenChange}>
+      <MenuTrigger
+        aria-label={t`Actions for ${card.role}`}
+        className={cx(
+          corner === "top" ? "top-3" : "bottom-3",
+          "absolute right-3 flex size-7 items-center justify-center rounded-6 bg-card text-ink-secondary",
+          "opacity-0 transition-opacity duration-150 ease-micro group-hover/card:opacity-100 group-focus-within/card:opacity-100",
+          "hover:bg-chip focus-visible:opacity-100 data-popup-open:bg-chip data-popup-open:opacity-100",
+          // Touch has no hover to reveal it, so a phone always shows it, with a 44 px target.
+          "max-sm:opacity-100 max-sm:before:absolute max-sm:before:-inset-2 max-sm:active:bg-pressed",
+        )}
+      >
+        <MoreHorizontal aria-hidden className="size-4" />
+      </MenuTrigger>
+      <MenuPopup align="start" side="bottom" className="w-57" onKeyDown={onDigit}>
+        {moveOnly ? (
+          <>
+            <p className="px-2 pt-1 pb-1.5 text-12 font-medium text-ink-muted">
+              <Trans>Move to</Trans>
+            </p>
+            {stageItems}
+          </>
+        ) : (
+          <>
+            <MenuItem
+              icon={<ArrowUpRight aria-hidden />}
+              shortcut="↵"
+              onClick={() => router.history.push(jobPath(card))}
+            >
+              <Trans>Open</Trans>
+            </MenuItem>
+            {compact ? (
+              <MenuItem icon={<ArrowRight aria-hidden />} closeOnClick={false} onClick={onMoveOnly}>
                 <Trans>Move to</Trans>
-              </p>
-              {stageItems}
-            </>
-          ) : (
-            <>
-              <MenuItem
-                icon={<ArrowUpRight aria-hidden />}
-                shortcut="↵"
-                onClick={() => router.history.push(jobPath(card))}
-              >
-                <Trans>Open</Trans>
               </MenuItem>
-              {compact ? (
-                <MenuItem
-                  icon={<ArrowRight aria-hidden />}
-                  closeOnClick={false}
-                  onClick={onMoveOnly}
-                >
+            ) : (
+              <MenuSubmenu>
+                <MenuSubmenuTrigger icon={<ArrowRight aria-hidden />}>
                   <Trans>Move to</Trans>
-                </MenuItem>
-              ) : (
-                <MenuSubmenu>
-                  <MenuSubmenuTrigger icon={<ArrowRight aria-hidden />}>
-                    <Trans>Move to</Trans>
-                  </MenuSubmenuTrigger>
-                  <MenuPopup side="right" align="start" className="w-48" onKeyDown={onDigit}>
-                    {stageItems}
-                  </MenuPopup>
-                </MenuSubmenu>
-              )}
-              <MenuItem icon={<Pin aria-hidden />} onClick={() => togglePin(card)}>
-                {pinned ? t`Unpin from bottom bar` : t`Pin to bottom bar`}
+                </MenuSubmenuTrigger>
+                <MenuPopup side="right" align="start" className="w-48" onKeyDown={onDigit}>
+                  {stageItems}
+                </MenuPopup>
+              </MenuSubmenu>
+            )}
+            <MenuItem icon={<Pin aria-hidden />} onClick={() => togglePin(card)}>
+              {pinned ? t`Unpin from bottom bar` : t`Pin to bottom bar`}
+            </MenuItem>
+            <MenuItem
+              icon={<Link2 aria-hidden />}
+              onClick={() => {
+                const url = new URL(jobPath(card), window.location.origin).href
+                navigator.clipboard.writeText(url).then(
+                  () => toast.success(t`Link copied`),
+                  () => toast(t`Couldn’t copy the link.`),
+                )
+              }}
+            >
+              <Trans>Copy link</Trans>
+            </MenuItem>
+            <MenuSeparator />
+            {card.stage !== STAGE.not_now && (
+              <MenuItem icon={<Clock3 aria-hidden />} onClick={() => moveTo(STAGE.not_now)}>
+                <Trans>Not now</Trans>
               </MenuItem>
-              <MenuItem
-                icon={<Link2 aria-hidden />}
-                onClick={() => {
-                  const url = new URL(jobPath(card), window.location.origin).href
-                  navigator.clipboard.writeText(url).then(
-                    () => toast.success(t`Link copied`),
-                    () => toast(t`Couldn’t copy the link.`),
-                  )
-                }}
-              >
-                <Trans>Copy link</Trans>
-              </MenuItem>
-              <MenuSeparator />
-              {card.stage !== STAGE.not_now && (
-                <MenuItem icon={<Clock3 aria-hidden />} onClick={() => moveTo(STAGE.not_now)}>
-                  <Trans>Not now</Trans>
-                </MenuItem>
-              )}
-              <MenuItem icon={<Trash2 aria-hidden />} onClick={() => actions.remove(card)}>
-                <Trans>Delete</Trans>
-              </MenuItem>
-            </>
-          )}
-        </MenuPopup>
-      </Menu>
-      {compact && (
-        <MoveSheet
-          card={card}
-          open={open && moveOnly}
-          onOpenChange={onOpenChange}
-          onMove={moveTo}
-        />
-      )}
-    </>
+            )}
+            <MenuItem icon={<Trash2 aria-hidden />} onClick={() => actions.remove(card)}>
+              <Trans>Delete</Trans>
+            </MenuItem>
+          </>
+        )}
+      </MenuPopup>
+    </Menu>
   )
 }

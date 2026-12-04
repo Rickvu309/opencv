@@ -380,7 +380,12 @@ function CvRow({ card, detail, clock }: { card: BoardCard; detail: JobDetail; cl
         <FileText aria-hidden className="size-4 text-ink-secondary" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className={cx("truncate text-15 font-medium", open ? "text-ink" : "text-ink-muted")}>
+        <p
+          className={cx(
+            "truncate text-15 font-medium max-sm:whitespace-normal",
+            open ? "text-ink" : "text-ink-muted",
+          )}
+        >
           {title}
         </p>
         {line && <p className="truncate text-13 text-ink-muted">{line}</p>}
