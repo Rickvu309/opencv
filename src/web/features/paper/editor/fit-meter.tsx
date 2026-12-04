@@ -189,30 +189,39 @@ export function FitMeter({ store }: { store: FitStore }) {
 
 /**
  * The phone's Page view shows the sheet near half size, where the meter's own label is too
- * small to read, so the verdict sits above the sheet: green when it fits, red once it runs over.
+ * small to read, so the verdict sits above the sheet: green when it fits, red once it runs over,
+ * with the Format menu's Fit to one page beside it.
  */
-export function FitCheck({ store }: { store: FitStore }) {
+export function FitCheck({ store, onFit }: { store: FitStore; onFit: () => void }) {
   const shown = useSyncExternalStore(store.subscribe, store.get)
   const fit = shown?.fit
-  const Icon = fit?.kind === "over" ? FileExclamationPoint : FileCheck
+  const over = fit?.kind === "over"
+  const Icon = over ? FileExclamationPoint : FileCheck
   return (
-    <p
-      role="status"
-      className={cx(
-        "flex min-h-5 items-center justify-center gap-1.5 text-14 font-medium",
-        fit?.kind === "over"
-          ? "text-error"
-          : fit?.kind === "fits"
-            ? "text-stage-offer"
-            : "text-ink-secondary",
+    <div className="flex min-h-9 items-center justify-center gap-3">
+      <p
+        role="status"
+        className={cx(
+          "flex items-center gap-1.5 text-14 font-medium",
+          over ? "text-error" : fit?.kind === "fits" ? "text-stage-offer" : "text-ink-secondary",
+        )}
+      >
+        {fit && (
+          <>
+            <Icon size={16} strokeWidth={1.75} aria-hidden />
+            {fit.kind === "fits" ? t`Fits on one page` : fitLabel(fit)}
+          </>
+        )}
+      </p>
+      {over && (
+        <button
+          type="button"
+          onClick={onFit}
+          className="h-9 rounded-full border border-line bg-card px-3 text-13 font-medium text-ink transition-[background-color,scale] duration-(--duration-micro) ease-micro active:scale-[0.97] active:bg-pressed motion-reduce:active:scale-100"
+        >
+          {t`Fit to one page`}
+        </button>
       )}
-    >
-      {fit && (
-        <>
-          <Icon size={16} strokeWidth={1.75} aria-hidden />
-          {fit.kind === "fits" ? t`Fits on one page` : fitLabel(fit)}
-        </>
-      )}
-    </p>
+    </div>
   )
 }

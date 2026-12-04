@@ -180,6 +180,7 @@ msgstr "{n, plural, one {Uploading # file} other {Uploading # files}}"
 msgid "Moves to Not now today"
 msgstr "Moves to Not now today"
 
+#: src/web/features/paper/editor/fit-meter.tsx
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Fit to one page"
 msgstr "Fit to one page"

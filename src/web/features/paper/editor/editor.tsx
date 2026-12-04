@@ -31,7 +31,7 @@ import { type PaperFile, downloadPaper, printPaper } from "../download.ts"
 import { PAPERS } from "../library.tsx"
 import { type AppendAnswer, PaperSync, type StepsSince, type Transport } from "./collab.ts"
 
-import { FitCheck, FitMeter, FitStore, fitPlugin } from "./fit-meter.tsx"
+import { FitCheck, FitMeter, FitStore, fitPlugin, fitToOnePage } from "./fit-meter.tsx"
 import { IncomingGate } from "./incoming-gate.ts"
 import { PaperHeader } from "./menubar.tsx"
 import { type PendingRecord, type PendingStore, indexedDbStore } from "./pending-store.ts"
@@ -474,7 +474,12 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
                   : "paper-fit-outside min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-3 pb-8"
             }
           >
-            {editor && compact && view === "page" && <FitCheck store={fit} />}
+            {editor && compact && view === "page" && (
+              <FitCheck
+                store={fit}
+                onFit={() => fitToOnePage(editor.state, editor.view.dispatch, editor.view)}
+              />
+            )}
             <div
               className={
                 !compact ? "mx-auto w-fit" : view === "write" ? undefined : "mx-auto mt-3 w-fit"
