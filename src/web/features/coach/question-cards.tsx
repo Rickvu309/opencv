@@ -91,7 +91,9 @@ export function QuestionCards({
         <button key={option.id} {...itemProps(i)} className={cx(card, "min-h-[60px] py-2.5")}>
           <span className="flex min-w-0 flex-1 flex-col gap-1">
             {option.eyebrow && <Eyebrow text={option.eyebrow} />}
-            <span className="truncate text-15 font-semibold text-ink">{option.label}</span>
+            <span className="truncate text-15 font-semibold text-ink max-sm:whitespace-normal max-sm:wrap-break-word">
+              {option.label}
+            </span>
           </span>
           {(option.detail || option.closesIn !== undefined) && (
             <span

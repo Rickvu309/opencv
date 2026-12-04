@@ -26,7 +26,7 @@ export function PersonMessage({ message }: { message: Pick<ChatMessage, "text" |
         </ul>
       )}
       {message.text && (
-        <p className="max-w-[80%] rounded-22 bg-pressed px-4 py-2.5 text-15 whitespace-pre-wrap text-ink">
+        <p className="max-w-[80%] rounded-22 bg-pressed px-4 py-2.5 text-15 whitespace-pre-wrap wrap-anywhere text-ink max-sm:max-w-[85%]">
           {message.text}
         </p>
       )}
@@ -153,7 +153,9 @@ export function RunReply({
         {expanded && view.steps.length > 0 && <StepList id={stepsId} steps={view.steps} />}
         {waiting && <Skeleton />}
         {view.text && (
-          <p className="text-15 leading-[1.6] whitespace-pre-wrap text-ink">{view.text}</p>
+          <p className="text-15 leading-[1.6] whitespace-pre-wrap wrap-break-word text-ink">
+            {view.text}
+          </p>
         )}
         {view.end.kind === "done" && view.end.reason === "stopped" && (
           <p className="text-13 text-ink-muted">{COACH.stopped}</p>

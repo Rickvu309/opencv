@@ -24,6 +24,8 @@ export const COACH = {
   send: t`Send`,
   stop: t`Stop`,
   attach: t`Attach a file`,
+  addToChat: t`Add to chat`,
+  jumpToLatest: t`Jump to latest`,
   removeFile: (name: string) => t`Remove ${name}`,
   somethingElse: t`Something else`,
   stopped: t`Stopped`,

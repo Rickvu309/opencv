@@ -17,6 +17,7 @@ import {
 } from "lucide-react"
 import { useRef, useState } from "react"
 import { COACH, IDEAS, type IdeaIcon, MORE_IDEAS, backLine, browserZone } from "../../i18n/coach.ts"
+import { useCompact } from "../../lib/compact.ts"
 import { MainPanel } from "../../shell/main-panel.tsx"
 import { cx } from "../../ui/cx.ts"
 import { toast } from "../../ui/toast.tsx"
@@ -24,7 +25,7 @@ import { useSendMessage, useUsage } from "./api.ts"
 import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
 import { Composer, type ComposerSubmit, useWaitNotice } from "./composer.tsx"
-import { ChatSwitcher } from "./history-popover.tsx"
+import { ChatSwitcher, PhoneChatActions } from "./history-popover.tsx"
 
 const ICONS: Record<IdeaIcon, LucideIcon> = {
   "file-text": FileText,
@@ -57,6 +58,7 @@ export function CoachHome() {
   // Kept until the server takes the message, so a retried send can't start a second chat.
   const ids = useRef<{ chatId: string; messageId: string } | null>(null)
   const limit = usage.data?.reached ? usage.data : null
+  const compact = useCompact()
 
   const [waitNotice, showWait] = useWaitNotice()
   const submit = async ({ text: body, fileIds }: ComposerSubmit) => {
@@ -98,8 +100,13 @@ export function CoachHome() {
   const ideas = more ? [...MORE_IDEAS, ...IDEAS] : IDEAS
 
   return (
-    <MainPanel title={<ChatSwitcher title={COACH.newChat} />}>
-      <div className="flex min-h-full flex-col items-center justify-center px-6 pt-10 pb-24">
+    <MainPanel
+      // Phones name the tab and keep Chats and New chat in the header.
+      {...(compact
+        ? { title: t`Coach`, actions: <PhoneChatActions /> }
+        : { title: <ChatSwitcher title={COACH.newChat} /> })}
+    >
+      <div className="flex min-h-full flex-col items-center justify-center px-6 pt-10 pb-24 max-sm:px-4 max-sm:pt-6 max-sm:pb-16">
         <div className="@container flex w-[680px] max-w-full flex-col items-center gap-6">
           <h2 className="text-26 font-semibold tracking-[-0.01em] text-ink">{COACH.greeting}</h2>
           <Composer
@@ -107,7 +114,8 @@ export function CoachHome() {
             onText={setText}
             onSubmit={submit}
             inputRef={input}
-            autoFocus
+            // A phone opens its keyboard for a focused field, which would cover the page on arrival.
+            autoFocus={!compact}
             mode={limit ? "limit" : "idle"}
             backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
             notice={
@@ -124,6 +132,8 @@ export function CoachHome() {
             ref={row}
             className={cx(
               "-mt-1 w-full overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none]",
+              // Phones run the row to the screen's edges, so a chip scrolls out under the fade.
+              "max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:overscroll-x-contain max-sm:px-4",
               "@min-[600px]:overflow-x-visible @min-[600px]:[mask-image:none]",
             )}
           >

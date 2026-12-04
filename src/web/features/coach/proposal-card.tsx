@@ -48,25 +48,40 @@ export function ProposalCard({
   }
   const open = status === "open"
   return (
-    <div className="flex items-center gap-3.5 rounded-14 border border-line bg-card py-3 pr-3 pl-3.5 shadow-card">
+    <div className="flex items-center gap-3.5 rounded-14 border border-line bg-card py-3 pr-3 pl-3.5 shadow-card max-sm:flex-wrap max-sm:gap-y-3">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-8 border border-line bg-field text-ink-secondary">
         <SquareKanban aria-hidden size={15} strokeWidth={1.5} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-15 font-medium text-ink">
+        <span className="truncate text-15 font-medium text-ink max-sm:whitespace-normal max-sm:wrap-break-word">
           {proposal.copy ? stepLine(proposal.copy).label : proposal.summary}
         </span>
-        <span aria-live="polite" className="truncate text-13 text-ink-muted">
+        <span
+          aria-live="polite"
+          className="truncate text-13 text-ink-muted max-sm:whitespace-normal"
+        >
           {open ? COACH.proposalWaiting : undone ? COACH.proposalUndone : DECIDED[status]}
         </span>
       </span>
       {open && (
-        <span className="flex shrink-0 items-center gap-1.5">
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => void decide("deny")}>
+        <span className="flex shrink-0 items-center gap-1.5 max-sm:basis-full">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={busy}
+            onClick={() => void decide("deny")}
+            className={phoneButton}
+          >
             <X aria-hidden className="size-3.5" />
             {COACH.deny}
           </Button>
-          <Button size="sm" variant="dark" disabled={busy} onClick={() => void decide("approve")}>
+          <Button
+            size="sm"
+            variant="dark"
+            disabled={busy}
+            onClick={() => void decide("approve")}
+            className={phoneButton}
+          >
             <Check aria-hidden className="size-3.5" />
             {COACH.approve}
           </Button>
@@ -75,3 +90,6 @@ export function ProposalCard({
     </div>
   )
 }
+
+/** Half the card each on a phone, tall enough for a thumb. */
+const phoneButton = "max-sm:h-10 max-sm:flex-1 max-sm:text-14"
