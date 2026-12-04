@@ -316,7 +316,7 @@ const plusButton =
 
 /** A phone's round dock button: 40 px drawn, 48 px to the thumb, on the text's last line. */
 const phoneRound =
-  "max-sm:order-1 max-sm:relative max-sm:mb-0.5 max-sm:size-10 max-sm:shrink-0 max-sm:select-none max-sm:after:absolute max-sm:after:-inset-1 max-sm:after:content-['']"
+  "max-sm:relative max-sm:mb-0.5 max-sm:size-10 max-sm:shrink-0 max-sm:select-none max-sm:after:absolute max-sm:after:-inset-1 max-sm:after:content-['']"
 
 const ICON = { size: 15, strokeWidth: 1.5, "aria-hidden": true } as const
 
