@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AppApplyRouteImport } from './routes/_app/apply'
+import { Route as AppYouRouteImport } from './routes/_app/you'
 import { Route as DevKitRouteImport } from './routes/dev.kit'
 import { Route as LoginCodeRouteImport } from './routes/login.code'
 import { Route as PaperIdRouteImport } from './routes/paper.$id'
@@ -46,6 +47,11 @@ const WelcomeRoute = WelcomeRouteImport.update({
 const AppApplyRoute = AppApplyRouteImport.update({
   id: '/apply',
   path: '/apply',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppYouRoute = AppYouRouteImport.update({
+  id: '/you',
+  path: '/you',
   getParentRoute: () => AppRoute,
 } as any)
 const DevKitRoute = DevKitRouteImport.update({
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
   '/apply': typeof AppApplyRouteWithChildren
+  '/you': typeof AppYouRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
   '/paper/$id': typeof PaperIdRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
   '/apply': typeof AppApplyRouteWithChildren
+  '/you': typeof AppYouRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
   '/paper/$id': typeof PaperIdRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRouteWithChildren
   '/welcome': typeof WelcomeRoute
   '/_app/apply': typeof AppApplyRouteWithChildren
+  '/_app/you': typeof AppYouRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
   '/paper/$id': typeof PaperIdRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/welcome'
     | '/apply'
+    | '/you'
     | '/dev/kit'
     | '/login/code'
     | '/paper/$id'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/welcome'
     | '/apply'
+    | '/you'
     | '/dev/kit'
     | '/login/code'
     | '/paper/$id'
@@ -179,6 +190,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/welcome'
     | '/_app/apply'
+    | '/_app/you'
     | '/dev/kit'
     | '/login/code'
     | '/paper/$id'
@@ -234,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/apply'
       fullPath: '/apply'
       preLoaderRoute: typeof AppApplyRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/you': {
+      id: '/_app/you'
+      path: '/you'
+      fullPath: '/you'
+      preLoaderRoute: typeof AppYouRouteImport
       parentRoute: typeof AppRoute
     }
     '/dev/kit': {
@@ -316,6 +335,7 @@ const AppApplyRouteWithChildren = AppApplyRoute._addFileChildren(
 
 interface AppRouteChildren {
   AppApplyRoute: typeof AppApplyRouteWithChildren
+  AppYouRoute: typeof AppYouRoute
   AppCoachChatIdRoute: typeof AppCoachChatIdRoute
   AppSettingsSectionRoute: typeof AppSettingsSectionRoute
   AppCoachIndexRoute: typeof AppCoachIndexRoute
@@ -325,6 +345,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppApplyRoute: AppApplyRouteWithChildren,
+  AppYouRoute: AppYouRoute,
   AppCoachChatIdRoute: AppCoachChatIdRoute,
   AppSettingsSectionRoute: AppSettingsSectionRoute,
   AppCoachIndexRoute: AppCoachIndexRoute,

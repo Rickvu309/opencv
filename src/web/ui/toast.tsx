@@ -1,15 +1,22 @@
 import { Check, Info } from "lucide-react"
 import { t } from "@lingui/core/macro"
 import { Toaster as Sonner } from "sonner"
+import { useCompact } from "../lib/compact.ts"
 
 export { toast } from "sonner"
 
+/** Phones lift toasts above the tab bar (48 px tabs and 8 px of padding) and the home indicator. */
+const ABOVE_TAB_BAR = { bottom: "calc(68px + env(safe-area-inset-bottom, 0px))" }
+
 export function Toaster() {
+  const compact = useCompact()
   return (
     <Sonner
       position="bottom-center"
       containerAriaLabel={t`Notifications`}
-      offset={24}
+      // Sonner switches to `mobileOffset` under 600 px; 600 to 639 px is still a phone here.
+      offset={compact ? ABOVE_TAB_BAR : 24}
+      mobileOffset={ABOVE_TAB_BAR}
       // W1.2 and W4.17 draw one 44 px line up to 560 px wide; Sonner's 356 px default wraps them.
       style={{ "--width": "560px" } as React.CSSProperties}
       // Under 600 px Sonner pins both sides and also sets width 100%, which pushes the centre 16 px right.

@@ -163,6 +163,9 @@
 
   --ease-micro: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Paired with the eases: micro for presses and hovers, panel for sheets and drawers. */
+  --duration-micro: 150ms;
+  --duration-panel: 280ms;
 }
 
 @layer base {
@@ -173,6 +176,10 @@
     -webkit-font-smoothing: antialiased;
     /* Phones flash a gray box over a tapped control; each control draws its own pressed state. */
     -webkit-tap-highlight-color: transparent;
+    /* No font inflation when a phone turns sideways. */
+    -webkit-text-size-adjust: 100%;
+    /* The app scrolls inside its panels; pulling past the top must not reload the page. */
+    overscroll-behavior: none;
   }
 
   /* Taps fire at once instead of waiting to see whether a double-tap zoom follows. */
@@ -180,6 +187,12 @@
   button,
   [role="button"] {
     touch-action: manipulation;
+  }
+  /* A long press on a control selects its label on phones; text that is content stays selectable. */
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   #root {
@@ -189,6 +202,49 @@
   :focus-visible {
     outline: 1.5px solid var(--color-focus);
     outline-offset: 2px;
+  }
+}
+
+/*
+  The bottom sheet (ui/sheet.tsx) on Base UI's Drawer. Base UI writes the drag offset to
+  --drawer-swipe-movement-y on the popup itself and sets data-swiping while a finger is down,
+  so the sheet follows the finger with no transition and settles on the panel curve on release.
+*/
+@layer components {
+  .sheet-backdrop {
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    transition: opacity var(--duration-panel) var(--ease-panel);
+  }
+  .sheet-backdrop[data-starting-style],
+  .sheet-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  .sheet-popup {
+    transform: translateY(var(--drawer-swipe-movement-y, 0px));
+    transition:
+      transform var(--duration-panel) var(--ease-panel),
+      opacity var(--duration-panel) var(--ease-panel);
+  }
+  .sheet-popup[data-starting-style],
+  .sheet-popup[data-ending-style] {
+    transform: translateY(100%);
+  }
+  /* A fast fling closes faster. */
+  .sheet-popup[data-ending-style],
+  .sheet-backdrop[data-ending-style] {
+    transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--duration-panel));
+  }
+  .sheet-popup[data-swiping],
+  .sheet-backdrop[data-swiping] {
+    transition-duration: 0ms;
+  }
+  /* The drag still tracks the finger; opening and closing only fade. */
+  @media (prefers-reduced-motion: reduce) {
+    .sheet-popup[data-starting-style],
+    .sheet-popup[data-ending-style] {
+      transform: translateY(var(--drawer-swipe-movement-y, 0px));
+      opacity: 0;
+    }
   }
 }
 

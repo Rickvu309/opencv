@@ -134,12 +134,15 @@ export function onPersonChange(listener: () => void): () => void {
 }
 
 const LAST_APP_PATH = "opencv.lastAppPath"
+/** The last path on each phone tab (shell/tabs.ts). It belongs to the person, like the last app path. */
+export const TAB_MEMORY = "opencv.tabs"
 
 /** Drops everything this tab holds for the last person, before the next one renders. */
 function forgetPerson() {
   known = null
   try {
     sessionStorage.removeItem(LAST_APP_PATH)
+    sessionStorage.removeItem(TAB_MEMORY)
   } catch {}
   for (const listener of personListeners) listener()
 }

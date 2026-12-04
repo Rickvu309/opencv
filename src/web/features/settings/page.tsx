@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import type { ReactNode } from "react"
 import type { UserId } from "../../../domain/ids.ts"
 import { type DataKey, usePersonQuery } from "../../lib/person-query.ts"
@@ -43,8 +44,8 @@ export function SettingsPage({
   children: ReactNode
 }) {
   return (
-    <MainPanel>
-      <div className="mx-auto flex w-[640px] max-w-full flex-col gap-6 px-4 pt-14 pb-10">
+    <MainPanel back={{ href: "/you", label: t`You` }}>
+      <div className="mx-auto flex w-[640px] max-w-full flex-col gap-6 px-4 pt-14 pb-10 max-sm:pt-2">
         <header className="flex flex-col gap-1">
           <h1 className="text-24 font-semibold text-ink">{title}</h1>
           {(subtitle || aside) && (

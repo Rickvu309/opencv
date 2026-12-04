@@ -5,6 +5,7 @@ export const APP_PREFIXES = [
   "/paper",
   "/apply",
   "/settings",
+  "/you",
   "/dev",
 ] as const
 
