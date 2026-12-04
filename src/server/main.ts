@@ -15,6 +15,7 @@ import { startCoachRecovery } from "./jobs/coach.ts"
 import { startPurge } from "./jobs/purge.ts"
 import { createObservability } from "./observability.ts"
 import { startPulseHub } from "./pulse.ts"
+import { loadSite } from "./site.ts"
 import { devWeb, prodWeb } from "./web.ts"
 
 const env = parseEnv(process.env)
@@ -86,9 +87,14 @@ const stopPurge = await startPurge(env.DATABASE_URL, database.db)
 
 const dev = production ? null : await devWeb()
 const web = dev?.host ?? (await prodWeb(fileURLToPath(new URL("../../dist/web", import.meta.url))))
+const site = await loadSite(fileURLToPath(new URL("../../dist/site", import.meta.url)), {
+  required: production,
+})
 const app = createApp({
   web,
   renders,
+  site,
+  session: auth.sessionTarget,
   auth: auth.routes,
   api: {
     db: database.db,

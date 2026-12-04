@@ -440,7 +440,13 @@ export function createAuth(config: AuthConfig) {
   if (config.devRoutes && config.mockOidc)
     routes.route("/dev/oidc", mockOidcRoutes({ secret, appUrl: config.appUrl }))
 
-  return { better, routes, identify, googleProvider }
+  /** Where `/` and `/login` send a person who is already logged in. */
+  async function sessionTarget(request: Request, next: string | null): Promise<string | null> {
+    const u = await sessionUser(request)
+    return u ? afterLogin(u, next) : null
+  }
+
+  return { better, routes, identify, googleProvider, sessionTarget }
 }
 
 /** The browser counts down from `waitMs`, so its own clock never decides when Resend opens. */

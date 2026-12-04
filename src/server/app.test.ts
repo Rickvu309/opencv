@@ -32,7 +32,6 @@ describe("app", () => {
     expect(await shell.text()).toBe(SHELL)
     expect(shell.headers.get("x-robots-tag")).toBe("noindex")
 
-    expect((await app.request("/")).status).toBe(200)
     expect((await app.request("/applyx")).status).toBe(404)
     expect((await app.request("/nope")).status).toBe(404)
   })
@@ -79,9 +78,9 @@ describe("app", () => {
       },
     })
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined)
-    const res = await crashing.request("/")
+    const res = await crashing.request("/coach")
     expect(res.status).toBe(500)
-    expect(log).toHaveBeenCalledWith("GET / failed: Error (23505)")
+    expect(log).toHaveBeenCalledWith("GET /coach failed: Error (23505)")
     expect(JSON.stringify(log.mock.calls)).not.toContain("private note")
     log.mockRestore()
   })

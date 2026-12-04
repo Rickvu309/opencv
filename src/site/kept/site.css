@@ -1,0 +1,356 @@
+/* The site's own look, kept from archive/v1. Everything is scoped under `.site`, so the
+   app's tokens never repaint it and these never leak into the app. */
+@import "./landing.css";
+@import "./reveal.css";
+@import "./pricing.css";
+@import "./about/about.css";
+@import "./about/about-figures.css";
+@import "./blog/blog.css";
+@import "./help/help.css";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/inter-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/inter-600.woff2") format("woff2");
+}
+
+/* The old app's global tokens that the site reads. */
+.site {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #202630;
+  --card: oklch(1 0 0);
+  --primary: #294b70;
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: #5e6877;
+  --border: #e1e5eb;
+  --ring: var(--primary);
+  --chart-2: oklch(0.65 0.13 154.934);
+  --chart-3: oklch(0.567 0.159 275.206);
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --duration-micro: 150ms;
+  --ease-micro: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-panel: 280ms;
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+
+  min-block-size: 100svh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(> .site) {
+  margin: 0;
+  background: #ffffff;
+}
+
+/* The reset the old app got from Tailwind's preflight, at zero specificity. */
+:where(.site) *,
+:where(.site) ::before,
+:where(.site) ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+:where(.site) :is(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(.site) :is(ol, ul) {
+  list-style: none;
+}
+:where(.site) :is(img, svg) {
+  display: block;
+  max-inline-size: 100%;
+}
+:where(.site) img {
+  block-size: auto;
+}
+:where(.site) a {
+  color: inherit;
+  text-decoration: inherit;
+}
+:where(.site) :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+:where(.site) button {
+  cursor: pointer;
+}
+:where(.site) table {
+  border-collapse: collapse;
+}
+:where(.site) hr {
+  block-size: 0;
+  border-block-start-width: 1px;
+  color: inherit;
+}
+:where(.site) :focus-visible {
+  outline: 3px solid color-mix(in oklch, var(--ring) 50%, transparent);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* The utilities the old markup took from Tailwind. */
+.site-strong {
+  color: var(--foreground);
+}
+.site-small {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+}
+.site-mark {
+  flex-shrink: 0;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--foreground);
+}
+.site-logo[data-size="sm"] .site-mark {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.site-wordmark {
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  text-transform: lowercase;
+}
+
+/* Buttons, from the old app's ghost button plus the landing's tones. */
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  font-weight: 500;
+  color: var(--foreground);
+  transition-property: background-color, filter, box-shadow;
+  transition-duration: var(--duration-micro);
+  transition-timing-function: var(--ease-micro);
+}
+.site-button-nav {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+@media (pointer: coarse) {
+  .site-button-nav {
+    block-size: 2.75rem;
+  }
+}
+.site-button-close {
+  block-size: 2.75rem;
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+}
+.site-button-primary {
+  background-image:
+    radial-gradient(
+      ellipse 90% 85% at 55% 60%,
+      color-mix(in oklch, var(--ring) 40%, var(--background)),
+      transparent 72%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in oklch, var(--ring) 10%, var(--background)),
+      color-mix(in oklch, var(--ring) 18%, var(--background)) 48%,
+      color-mix(in oklch, var(--ring) 13%, var(--background))
+    );
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--background) 70%, transparent);
+}
+.site-button-quiet {
+  background: color-mix(in oklch, var(--foreground) 4%, transparent);
+}
+.site-button-plan {
+  inline-size: 100%;
+  padding-inline: 0.75rem;
+  font-size: 15px;
+}
+.site-button-neutral {
+  background: color-mix(in oklch, var(--foreground) 4%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+.site-button-white {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--card) 70%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-button-primary:hover,
+  .site-button-white:hover {
+    filter: brightness(0.98);
+  }
+  .site-button-quiet:hover,
+  .site-button-neutral:hover {
+    background: color-mix(in oklch, var(--foreground) 7%, transparent);
+  }
+  .site-icon-button:hover {
+    background: color-mix(in oklch, var(--foreground) 5%, transparent);
+  }
+}
+
+/* Zero specificity, so the nav's own rule can hide the menu button on wide screens. */
+:where(.site-icon-button) {
+  display: inline-flex;
+}
+.site-icon-button {
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 0.5rem;
+}
+.site-icon-button svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* The phone menu: a popover that slides in from the end edge. */
+.site-sheet {
+  inset: 0 0 0 auto;
+  margin: 0;
+  inline-size: 280px;
+  max-inline-size: 80vw;
+  block-size: 100svh;
+  max-block-size: none;
+  padding: calc(env(safe-area-inset-top, 0px) + 0.5rem) 0.5rem 0.5rem;
+  border-inline-start: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.site-sheet:popover-open {
+  display: flex;
+}
+.site-sheet::backdrop {
+  background: color-mix(in oklch, var(--foreground) 20%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-sheet {
+    transition:
+      translate var(--duration-panel) var(--ease-panel),
+      display var(--duration-panel) allow-discrete,
+      overlay var(--duration-panel) allow-discrete;
+    translate: 100% 0;
+  }
+  .site-sheet:popover-open {
+    translate: 0 0;
+  }
+  @starting-style {
+    .site-sheet:popover-open {
+      translate: 100% 0;
+    }
+  }
+}
+.site-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 0.75rem;
+}
+.site-sheet-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.site-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.site-field-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.site-input {
+  block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--card);
+  font-size: 1rem;
+}
+
+.landing-board {
+  aspect-ratio: 16 / 10;
+}
+
+.legal-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-inline-size: 42rem;
+  padding-block: clamp(3rem, 7vw, 6.5rem) 2rem;
+}
+.legal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.legal-effective {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+.legal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.legal-section h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.legal-section p {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.not-found {
+  align-items: flex-start;
+  padding-block-end: 4rem;
+}
