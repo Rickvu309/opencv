@@ -18,8 +18,11 @@ minimumReleaseAgeExclude:
   - "@babel/types@8.1.5"
 allowBuilds:
   esbuild: false
-# One copy of each ProseMirror package, so steps and nodes from the domain and from Tiptap mix.
 overrides:
+  # drizzle-kit 0.31.11 (latest) still loads @esbuild-kit/core-utils, which pins esbuild ~0.18.20
+  # (GHSA-67mh-4wv8-2f99). Give it the esbuild drizzle-kit already uses.
+  "@esbuild-kit/core-utils>esbuild": 0.25.12
+  # One copy of each ProseMirror package, so steps and nodes from the domain and from Tiptap mix.
   prosemirror-model: 1.25.13
   prosemirror-state: 1.4.4
   prosemirror-transform: 1.12.7
