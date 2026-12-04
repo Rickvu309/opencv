@@ -604,10 +604,6 @@ msgstr "Paper này đã thay đổi ở một thẻ khác. Đang tải lại."
 msgid "Verifying"
 msgstr "Đang kiểm tra"
 
-#: src/web/features/auth/name.tsx
-msgid "What's your name?"
-msgstr "Bạn tên là gì?"
-
 #. placeholder {0}: planLabel(plan)
 #: src/web/i18n/settings.ts
 msgid "You’re on the {0} plan."
@@ -1899,6 +1895,7 @@ msgstr "Đã tải xuống {name}"
 #: src/web/i18n/settings.ts
 msgid "Pro has three times the weekly limit. It’s full right now."
 msgstr "Pro có hạn mức tuần gấp ba. Hiện gói này đã kín chỗ."
+
 #: src/web/features/auth/name.tsx
 msgid "What’s your name?"
 msgstr "Bạn tên là gì?"
@@ -2464,10 +2461,6 @@ msgstr "với {name}"
 #: src/web/i18n/settings.ts
 msgid "Couldn’t save that. Try again."
 msgstr "Không lưu được. Hãy thử lại."
-
-#: src/web/features/auth/code.tsx
-msgid "Didn't get it? "
-msgstr "Chưa nhận được? "
 
 #: src/web/features/apply/add-job.tsx
 msgid "DD/MM/YYYY"
