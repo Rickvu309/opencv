@@ -216,6 +216,10 @@ msgstr "Đang đọc Paper của bạn"
 msgid "runs past one page"
 msgstr "dài quá một trang"
 
+#: src/web/routes/_app/you.tsx
+msgid "Recent chats"
+msgstr "Đoạn chat gần đây"
+
 #: src/web/i18n/coach.ts
 msgid "{name} is too long for a CV."
 msgstr "{name} quá dài cho một CV."
@@ -748,6 +752,7 @@ msgstr "Đang thêm việc làm vào bảng"
 #: src/web/i18n/settings.ts
 #: src/web/routes/_app/apply.tsx
 #: src/web/shell/sidebar.tsx
+#: src/web/shell/tab-bar.tsx
 msgid "Apply"
 msgstr "Ứng tuyển"
 
@@ -990,6 +995,7 @@ msgstr "Dòng {n}"
 #: src/web/shell/bottom-bar.tsx
 #: src/web/shell/coach-panel.tsx
 #: src/web/shell/sidebar.tsx
+#: src/web/shell/tab-bar.tsx
 msgid "Coach"
 msgstr "Coach"
 
@@ -1058,6 +1064,7 @@ msgstr "{0, plural, other {Quá # dòng}}"
 #: src/web/routes/_app/paper.index.tsx
 #: src/web/routes/paper.$id.tsx
 #: src/web/shell/sidebar.tsx
+#: src/web/shell/tab-bar.tsx
 msgid "Paper"
 msgstr "Paper"
 
@@ -1068,6 +1075,10 @@ msgstr "Mã sai hoặc đã hết hạn."
 #: src/web/i18n/settings.ts
 msgid "Deleting…"
 msgstr "Đang xóa…"
+
+#: src/web/shell/main-panel.tsx
+msgid "Back to {label}"
+msgstr "Quay lại {label}"
 
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/toolbar.tsx
@@ -1325,6 +1336,12 @@ msgstr "In đậm"
 msgid "Applied to {0}?"
 msgstr "Đã ứng tuyển vào {0}?"
 
+#: src/web/features/settings/page.tsx
+#: src/web/routes/_app/you.tsx
+#: src/web/shell/tab-bar.tsx
+msgid "You"
+msgstr "Bạn"
+
 #: src/web/i18n/coach.ts
 msgid "Upgrade"
 msgstr "Nâng cấp"
@@ -1374,6 +1391,7 @@ msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, other {# kết quả}}"
 
 #: src/web/shell/sidebar.tsx
+#: src/web/shell/tab-bar.tsx
 msgid "App"
 msgstr "Ứng dụng"
 
@@ -2045,6 +2063,7 @@ msgid "Compare two offers"
 msgstr "So sánh hai offer"
 
 #: src/web/routes/_app/settings.$section.tsx
+#: src/web/routes/_app/you.tsx
 #: src/web/shell/settings-nav.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Settings"
@@ -2249,6 +2268,7 @@ msgstr "hôm nay"
 msgid "Reply to the offer"
 msgstr "Trả lời offer"
 
+#: src/web/routes/_app/you.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Favorites"
 msgstr "Yêu thích"
@@ -2422,6 +2442,7 @@ msgid "Underline"
 msgstr "Gạch chân"
 
 #: src/web/i18n/apply.ts
+#: src/web/ui/sheet.tsx
 msgid "Close"
 msgstr "Đóng"
 

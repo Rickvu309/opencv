@@ -16,6 +16,7 @@ import type { ReactNode } from "react"
 import { Button, IconButton } from "../ui/button.tsx"
 import { Chip } from "../ui/chip.tsx"
 import { ConfirmDialog } from "../ui/dialog.tsx"
+import { Sheet, SheetClose, SheetPopup, SheetTrigger } from "../ui/sheet.tsx"
 import { Input } from "../ui/input.tsx"
 import {
   Menu,
@@ -214,6 +215,22 @@ function Kit() {
             confirmLabel="Delete"
             onConfirm={() => toast("Job deleted")}
           />
+        </Section>
+
+        <Section title="Sheet">
+          <Sheet>
+            <SheetTrigger render={<Button variant="outline">Move to</Button>} />
+            <SheetPopup title="Move to">
+              {STAGES.map((stage) => (
+                <SheetClose
+                  key={stage}
+                  className="flex h-11 w-full items-center rounded-10 px-3 text-left text-15 font-medium text-ink-secondary active:bg-pressed"
+                >
+                  {stage}
+                </SheetClose>
+              ))}
+            </SheetPopup>
+          </Sheet>
         </Section>
 
         <Section title="Toast">
