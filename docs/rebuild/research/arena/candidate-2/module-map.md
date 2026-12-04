@@ -69,24 +69,24 @@ src/
 
 ## Import rules (one list)
 
-| Importer | May import |
-|---|---|
-| `core/*` | `core/*`, `zod` |
+| Importer                             | May import                                                                                                                                                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `core/*`                             | `core/*`, `zod`                                                                                                                                                                                                                      |
 | `apply`, `paper`, `coach`, `account` | `core/*`, own files. **Never another context.** Cross-context needs go through a port in `core` (today: `FactRequest` for the Paper snapshot, a known leak: S-4). Coach uses `apply/stages` only in `site/copy.ts`, which is a leaf. |
-| `site/*` | `core/*`, `apply/stages`, `coach/plans` (tokens only) |
-| `registry.ts` | every context + `core` |
-| `server/*` | `registry`, `core`, contexts' public `index.ts` and ports |
-| `web/*` | `registry` (types), contexts' public `index.ts`, `site/cta`. Never `server/*`. |
+| `site/*`                             | `core/*`, `apply/stages`, `coach/plans` (tokens only)                                                                                                                                                                                |
+| `registry.ts`                        | every context + `core`                                                                                                                                                                                                               |
+| `server/*`                           | `registry`, `core`, contexts' public `index.ts` and ports                                                                                                                                                                            |
+| `web/*`                              | `registry` (types), contexts' public `index.ts`, `site/cta`. Never `server/*`.                                                                                                                                                       |
 
 Importable internals: each context's `index.ts` is the only allowed deep-import target; enforce with an oxlint `no-restricted-imports` pattern `src/*/!(index)` for importers outside the context. `core/*` is public by design.
 
 ## Where each plan PR lands
 
-| Plan PR | Lands in |
-|---|---|
-| OC-03 registry, receipts, undo | `core/{command,undo,receipts,tools,ids,time}.ts`, `registry.ts`, `server/dispatch.ts`, `server/http.ts`. Must include `stream` and `DocEffect` from day one (otherwise OC-10/14 re-open the contract). |
-| OC-06/07/09 Apply | `apply/*`; `web/features/apply` |
-| OC-10/11/12/14 Paper | `paper/*`, `server/paper/*` (authority impl), `web/features/paper` |
-| OC-13/14/15 Coach | `coach/*`, `server/coach/*` (loop adapters). **No `tools.ts`**: tools come from `core/tools.ts`. |
-| OC-16 settings | `account/commands.ts` |
-| landing (no PR exists in the plan; D-02) | `site/*`, `web-site/` build entry, `server/` mount. Proposed PR OC-04b after OC-04 (needs `/login`). |
+| Plan PR                                  | Lands in                                                                                                                                                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| OC-03 registry, receipts, undo           | `core/{command,undo,receipts,tools,ids,time}.ts`, `registry.ts`, `server/dispatch.ts`, `server/http.ts`. Must include `stream` and `DocEffect` from day one (otherwise OC-10/14 re-open the contract). |
+| OC-06/07/09 Apply                        | `apply/*`; `web/features/apply`                                                                                                                                                                        |
+| OC-10/11/12/14 Paper                     | `paper/*`, `server/paper/*` (authority impl), `web/features/paper`                                                                                                                                     |
+| OC-13/14/15 Coach                        | `coach/*`, `server/coach/*` (loop adapters). **No `tools.ts`**: tools come from `core/tools.ts`.                                                                                                       |
+| OC-16 settings                           | `account/commands.ts`                                                                                                                                                                                  |
+| landing (no PR exists in the plan; D-02) | `site/*`, `web-site/` build entry, `server/` mount. Proposed PR OC-04b after OC-04 (needs `/login`).                                                                                                   |

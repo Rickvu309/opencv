@@ -23,16 +23,16 @@ Scope: read-only research, 2026-11-29. Evidence labels: **read** (seen in a file
 
 All paths at tag `archive/v1`, read with `git show`. Apply was 141 commits across web, domain and api (**measured**, `git log -- apps/web/src/features/apply packages/domain/src/apply apps/api/src/job`).
 
-| Failure | Evidence | Root cause | What the rebuild does instead |
-|---|---|---|---|
-| Two stage vocabularies at once | Issue #437 (open): code used `inbox prep sent live closed` while docs said `saved applied interview offer closed`. Even at the final tag `packages/domain/src/apply/job-posting.ts` still exports `applyStageSchema = ["inbox","prep","sent","live","closed"]` and `apps/api/src/registry/receipt.ts` maps `saved` to `inbox` (**read**). | Stage ids were strings repeated across files, with no single owner. | One `STAGES` table owns id, label, order, tint, entry payload and seeded steps. DB column is a Postgres enum generated from it. A type test fails if any other file declares a stage literal. |
-| Card snaps back after drop | Issue #339 "keyboard drop announces a move but the card stays (production)": passed on instant PGlite, failed under real latency because a re-render unmounted the dragged card mid-drop. Issue #977 and commit `034cb5a2` added `apply-board-drops.ts`, a per-card drop queue, property tests and `ApplyPersist.tla` to stop refetches overwriting optimistic state (**read**). | Optimistic state lived in a component overlay that raced the query cache. Ordering of server responses vs refetches was not modelled in the data. | Version-stamped responses (section 4.2). The cache is the only optimistic store. No overlay, no queue reducer. |
-| Keyboard drag under latency | #339, dnd-kit `KeyboardSensor` with Space pickup in `packages/ui/src/components/kanban.tsx` (**read**). | Keyboard DnD depends on drag state surviving re-renders. | Keyboard and screen-reader users move cards with a menu that issues one command. No keyboard drag state exists. |
-| Drag felt stiff | #1682 "cards move stiffly", #1693 "drags snap with no feedback", #1507 lift and settle (**read**). | Kibo kanban on dnd-kit, animation bolted on later. | Pragmatic native preview, column tint, post-move flash. No settle animation that blocks. |
-| Undo erased a later change | #956: move twice, undo the first, second move lost. Fixed by `expect` queries per operation (`apps/api/src/job/undo-guards.ts`, `registry/expectation.ts`) (**read**). | Undo was retrofitted per operation. | Generic field-level receipts from command one (section 5). |
-| Positions sorted by locale | `jobs.position text NOT NULL` with no collation in `apps/api/drizzle/0000_opencv_app.sql`; `jobsOf` orders by `asc(position)` in SQL while `compareJobs` uses JS `<` (**read**). Base-62 keys mix upper and lower case, so under a non-C collation SQL order and JS order disagree (**inferred**; Postgres docs confirm text `ORDER BY` follows the column collation). | Latent bug, never hit because the UI always appended. | No position column in v1. If manual order returns, `COLLATE "C"`. |
-| Deadline anchored two ways | `deadlineInstant` anchors a date at 12:00 UTC (`apply-stages.ts`), `calendarJobs` anchors it at 00:00Z (`apps/api/src/job/board.ts`) (**read**). | A calendar date was treated as an instant. | Deadline is a `LocalDate`. Days-left is computed only from two local dates in the user's zone. |
-| Toy extractor | `previewJob` falls back to the regex `^(.+?) is hiring an (.+?) in ...` and only uses the LLM reader when one is installed (`apps/api/src/job/preview.ts`) (**read**). | Fixture-shaped parsing in production code. | JSON-LD, then schema-constrained LLM extraction with evidence (section 7). |
+| Failure                        | Evidence                                                                                                                                                                                                                                                                                                                                                                         | Root cause                                                                                                                                        | What the rebuild does instead                                                                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Two stage vocabularies at once | Issue #437 (open): code used `inbox prep sent live closed` while docs said `saved applied interview offer closed`. Even at the final tag `packages/domain/src/apply/job-posting.ts` still exports `applyStageSchema = ["inbox","prep","sent","live","closed"]` and `apps/api/src/registry/receipt.ts` maps `saved` to `inbox` (**read**).                                        | Stage ids were strings repeated across files, with no single owner.                                                                               | One `STAGES` table owns id, label, order, tint, entry payload and seeded steps. DB column is a Postgres enum generated from it. A type test fails if any other file declares a stage literal. |
+| Card snaps back after drop     | Issue #339 "keyboard drop announces a move but the card stays (production)": passed on instant PGlite, failed under real latency because a re-render unmounted the dragged card mid-drop. Issue #977 and commit `034cb5a2` added `apply-board-drops.ts`, a per-card drop queue, property tests and `ApplyPersist.tla` to stop refetches overwriting optimistic state (**read**). | Optimistic state lived in a component overlay that raced the query cache. Ordering of server responses vs refetches was not modelled in the data. | Version-stamped responses (section 4.2). The cache is the only optimistic store. No overlay, no queue reducer.                                                                                |
+| Keyboard drag under latency    | #339, dnd-kit `KeyboardSensor` with Space pickup in `packages/ui/src/components/kanban.tsx` (**read**).                                                                                                                                                                                                                                                                          | Keyboard DnD depends on drag state surviving re-renders.                                                                                          | Keyboard and screen-reader users move cards with a menu that issues one command. No keyboard drag state exists.                                                                               |
+| Drag felt stiff                | #1682 "cards move stiffly", #1693 "drags snap with no feedback", #1507 lift and settle (**read**).                                                                                                                                                                                                                                                                               | Kibo kanban on dnd-kit, animation bolted on later.                                                                                                | Pragmatic native preview, column tint, post-move flash. No settle animation that blocks.                                                                                                      |
+| Undo erased a later change     | #956: move twice, undo the first, second move lost. Fixed by `expect` queries per operation (`apps/api/src/job/undo-guards.ts`, `registry/expectation.ts`) (**read**).                                                                                                                                                                                                           | Undo was retrofitted per operation.                                                                                                               | Generic field-level receipts from command one (section 5).                                                                                                                                    |
+| Positions sorted by locale     | `jobs.position text NOT NULL` with no collation in `apps/api/drizzle/0000_opencv_app.sql`; `jobsOf` orders by `asc(position)` in SQL while `compareJobs` uses JS `<` (**read**). Base-62 keys mix upper and lower case, so under a non-C collation SQL order and JS order disagree (**inferred**; Postgres docs confirm text `ORDER BY` follows the column collation).           | Latent bug, never hit because the UI always appended.                                                                                             | No position column in v1. If manual order returns, `COLLATE "C"`.                                                                                                                             |
+| Deadline anchored two ways     | `deadlineInstant` anchors a date at 12:00 UTC (`apply-stages.ts`), `calendarJobs` anchors it at 00:00Z (`apps/api/src/job/board.ts`) (**read**).                                                                                                                                                                                                                                 | A calendar date was treated as an instant.                                                                                                        | Deadline is a `LocalDate`. Days-left is computed only from two local dates in the user's zone.                                                                                                |
+| Toy extractor                  | `previewJob` falls back to the regex `^(.+?) is hiring an (.+?) in ...` and only uses the LLM reader when one is installed (`apps/api/src/job/preview.ts`) (**read**).                                                                                                                                                                                                           | Fixture-shaped parsing in production code.                                                                                                        | JSON-LD, then schema-constrained LLM extraction with evidence (section 7).                                                                                                                    |
 
 What worked and should be kept (**read**): one command registry for UI, Coach and agents (ADR 0007), SSRF-hardened fetch (`apps/api/src/job/fetch-posting.ts`: blocked hosts, private IPv4/IPv6, 8 s timeout, 512 KB cap, 4 redirects), duplicate refusal with the existing job's id and stage, scripted fake Coach runtime.
 
@@ -44,16 +44,16 @@ What worked and should be kept (**read**): one command registry for UI, Coach an
 
 Versions from `registry.npmjs.org/<pkg>/latest`, activity from the GitHub API.
 
-| Package | Latest | Published | Status | Fit for this board |
-|---|---|---|---|---|
-| `@atlaskit/pragmatic-drag-and-drop` | 4.0.0 | 2026-09-24 | Active, repo pushed 2026-11-28 | **Pick.** Native DnD, any element is a drop target, optional auto-scroll, flourish, drop-indicator, react-accessibility packages. |
-| `…-auto-scroll` / `-flourish` / `-react-drop-indicator` / `-react-accessibility` / `-hitbox` | 3.2.1 / 3.2.5 / 4.3.0 / 3.2.5 / 3.0.0 | Sep to Nov 2026 | Active | Auto-scroll and flourish used; drop-indicator only if manual order returns. |
-| `@dnd-kit/core` + `sortable` (classic) | 6.3.1 / 10.0.0 | 2024-12 | No release in about 12 months | The old build used it. Skip. |
-| `@dnd-kit/react` / `dom` | 0.5.3 | 2026-10-31 | `latest` but 0.x; its accessibility and sensors pages returned 404 | Runner-up only if we need a styled (non-native) drag preview. |
-| `react-aria-components` | 1.22.1 (`react-aria` 3.53.1) | 2026-10-09 | Active | Best built-in keyboard and screen-reader DnD; no auto-scroll or board primitive. Strongest a11y runner-up. |
-| `motion` | 14.14.0 | 2026-11-13 | Active | Layout animation for column expand and collapse, not the DnD engine (`Reorder` is single-list). |
-| `sortablejs` / `react-sortablejs` | 1.15.7 / 6.1.4 | 2026-02 / 2022-05 | Slow / stale | Skip. |
-| `@hello-pangea/dnd`, `react-beautiful-dnd` | 18.0.1 / 13.1.1 | 2025-02 / deprecated | Fork / deprecated | Skip. |
+| Package                                                                                      | Latest                                | Published            | Status                                                             | Fit for this board                                                                                                                |
+| -------------------------------------------------------------------------------------------- | ------------------------------------- | -------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `@atlaskit/pragmatic-drag-and-drop`                                                          | 4.0.0                                 | 2026-09-24           | Active, repo pushed 2026-11-28                                     | **Pick.** Native DnD, any element is a drop target, optional auto-scroll, flourish, drop-indicator, react-accessibility packages. |
+| `…-auto-scroll` / `-flourish` / `-react-drop-indicator` / `-react-accessibility` / `-hitbox` | 3.2.1 / 3.2.5 / 4.3.0 / 3.2.5 / 3.0.0 | Sep to Nov 2026      | Active                                                             | Auto-scroll and flourish used; drop-indicator only if manual order returns.                                                       |
+| `@dnd-kit/core` + `sortable` (classic)                                                       | 6.3.1 / 10.0.0                        | 2024-12              | No release in about 12 months                                      | The old build used it. Skip.                                                                                                      |
+| `@dnd-kit/react` / `dom`                                                                     | 0.5.3                                 | 2026-10-31           | `latest` but 0.x; its accessibility and sensors pages returned 404 | Runner-up only if we need a styled (non-native) drag preview.                                                                     |
+| `react-aria-components`                                                                      | 1.22.1 (`react-aria` 3.53.1)          | 2026-10-09           | Active                                                             | Best built-in keyboard and screen-reader DnD; no auto-scroll or board primitive. Strongest a11y runner-up.                        |
+| `motion`                                                                                     | 14.14.0                               | 2026-11-13           | Active                                                             | Layout animation for column expand and collapse, not the DnD engine (`Reorder` is single-list).                                   |
+| `sortablejs` / `react-sortablejs`                                                            | 1.15.7 / 6.1.4                        | 2026-02 / 2022-05    | Slow / stale                                                       | Skip.                                                                                                                             |
+| `@hello-pangea/dnd`, `react-beautiful-dnd`                                                   | 18.0.1 / 13.1.1                       | 2025-02 / deprecated | Fork / deprecated                                                  | Skip.                                                                                                                             |
 
 Open flag (**read**, unresolved): the atlassian.design sidebar prints "Deprecated" directly above the "Pragmatic drag and drop" link in its Libraries nav. The npm package carries no deprecation, 4.0.0 shipped in September, the repo was pushed yesterday, and a search found only narrower deprecations (legacy import paths in 3.0.0, `box-without-terminal` in the drop indicator). Prototype P0 resolves this before any code depends on it.
 
@@ -79,17 +79,17 @@ Open flag (**read**, unresolved): the atlassian.design sidebar prints "Deprecate
 
 Versions from npm (**read**).
 
-| Option | Version | Status | Write model | Verdict for a single-user board with server-validated commands and AI commands |
-|---|---|---|---|---|
-| TanStack Query | `@tanstack/react-query` 5.108.4 | Stable | Your API; optimistic via cache or via `mutation.variables`; `scope: {id}` serialises mutations with the same id | **Pick.** Smallest moving part that meets the need. |
-| TanStack DB | `@tanstack/db` 1.0.0-rc.1.6 | Release candidate | Collections with `onInsert/onUpdate/onDelete`, pending changes layered over synced data, rollback on throw | Good shape, but RC API risk on a foundation. Revisit at 1.0. |
-| Rocicorp Zero | `@rocicorp/zero` 1.12.0 | GA since 1.0 | Custom mutators run locally and again on your push endpoint in a DB transaction (authoritative); self-hosted `zero-cache` replicates Postgres | **Runner-up.** Flips the choice if offline or instant multi-view reads become a requirement. |
-| Replicache | n/a | Maintenance mode, Rocicorp points to Zero | Push/pull | Skip. |
-| ElectricSQL | `@electric-sql/client` 1.5.28 | Read-path sync only ("Electric does not do write-path sync") | Your API for writes | Fine for reads; adds infra without solving writes. |
-| LiveStore | 0.5.1 | Pre-1.0, docs "work in progress" | Event sourcing on SQLite | Skip. |
-| InstantDB / Convex | 1.0.67 / 1.51.0 | Not verified | Hosted / own backend | Not Postgres-first. Skip. |
-| Triplit | 1.0.50 | Supabase hired the co-founder 2025-10-08 and said it would not integrate Triplit | n/a | Avoid. |
-| Jazz | 2.0.0-beta.5 | Beta | n/a | Avoid. |
+| Option             | Version                         | Status                                                                           | Write model                                                                                                                                   | Verdict for a single-user board with server-validated commands and AI commands               |
+| ------------------ | ------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| TanStack Query     | `@tanstack/react-query` 5.108.4 | Stable                                                                           | Your API; optimistic via cache or via `mutation.variables`; `scope: {id}` serialises mutations with the same id                               | **Pick.** Smallest moving part that meets the need.                                          |
+| TanStack DB        | `@tanstack/db` 1.0.0-rc.1.6     | Release candidate                                                                | Collections with `onInsert/onUpdate/onDelete`, pending changes layered over synced data, rollback on throw                                    | Good shape, but RC API risk on a foundation. Revisit at 1.0.                                 |
+| Rocicorp Zero      | `@rocicorp/zero` 1.12.0         | GA since 1.0                                                                     | Custom mutators run locally and again on your push endpoint in a DB transaction (authoritative); self-hosted `zero-cache` replicates Postgres | **Runner-up.** Flips the choice if offline or instant multi-view reads become a requirement. |
+| Replicache         | n/a                             | Maintenance mode, Rocicorp points to Zero                                        | Push/pull                                                                                                                                     | Skip.                                                                                        |
+| ElectricSQL        | `@electric-sql/client` 1.5.28   | Read-path sync only ("Electric does not do write-path sync")                     | Your API for writes                                                                                                                           | Fine for reads; adds infra without solving writes.                                           |
+| LiveStore          | 0.5.1                           | Pre-1.0, docs "work in progress"                                                 | Event sourcing on SQLite                                                                                                                      | Skip.                                                                                        |
+| InstantDB / Convex | 1.0.67 / 1.51.0                 | Not verified                                                                     | Hosted / own backend                                                                                                                          | Not Postgres-first. Skip.                                                                    |
+| Triplit            | 1.0.50                          | Supabase hired the co-founder 2025-10-08 and said it would not integrate Triplit | n/a                                                                                                                                           | Avoid.                                                                                       |
+| Jazz               | 2.0.0-beta.5                    | Beta                                                                             | n/a                                                                                                                                           | Avoid.                                                                                       |
 
 Linear's engine (from the `wzhudev/reverse-linear-sync-engine` writeup, **read**; Linear's own post is a talk announcement): server is the source of truth, client keeps an IndexedDB copy, edits are optimistic and queued as transactions, a global monotonic `lastSyncId` orders all changes, and deltas go to every client including the author. The idea worth stealing is the monotonic sync id, not the engine.
 
@@ -105,16 +105,17 @@ Idempotency (**read**): Stripe stores the first response per client key (UUID v4
 
 Every move between any two stages is allowed. People mis-drop, recruiters skip steps, offers get rescinded. The machine is about entry requirements and effects, not legal edges. This answers design-spec question 10.
 
-| Stage id | Label | Entry payload (required in the `job.move` input) | UI on drop | Effects on entry | Quiet tracking | Stamp |
-|---|---|---|---|---|---|---|
-| `not_now` | Not now | `{ why: "person" }` (system sweep sends `"quiet"`) | none | `notNowSince = today` | no | none |
-| `maybe` | Maybe? | none | none | none | yes | `CLOSES IN n` when deadline is 0 to 7 days away |
-| `applied` | Applied | `{ appliedOn: LocalDate, sentPaperId: PaperId \| null }` | W5.18 dialog when the job has no application yet; card shows in Applied as pending while it is open; Cancel animates it back | creates the Application with a frozen copy of the sent Paper; seeds Applied steps; sets "Send the application" step done | yes | `QUIET FOR n` at 7+ days; "Moves to Not now in n days" line from day 21 |
-| `interview` | Interview | none (details optional, edited later) | inline "Add time" prompt on the card, not blocking | seeds Interview steps once | no | `INTERVIEW n` days to next round |
-| `offer` | Offer | none (details optional) | inline "Add reply-by date" prompt | seeds Offer steps once | no | `REPLY IN n` |
-| `closed` | Closed | `{ reason: ClosedReason \| null }` | toast `Moved to Closed` + Undo (W5.13); card shows a reason picker chip until set | `closedOn = today` | no | `CLOSED` |
+| Stage id    | Label     | Entry payload (required in the `job.move` input)         | UI on drop                                                                                                                   | Effects on entry                                                                                                         | Quiet tracking | Stamp                                                                   |
+| ----------- | --------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------- | ----------------------------------------------------------------------- |
+| `not_now`   | Not now   | `{ why: "person" }` (system sweep sends `"quiet"`)       | none                                                                                                                         | `notNowSince = today`                                                                                                    | no             | none                                                                    |
+| `maybe`     | Maybe?    | none                                                     | none                                                                                                                         | none                                                                                                                     | yes            | `CLOSES IN n` when deadline is 0 to 7 days away                         |
+| `applied`   | Applied   | `{ appliedOn: LocalDate, sentPaperId: PaperId \| null }` | W5.18 dialog when the job has no application yet; card shows in Applied as pending while it is open; Cancel animates it back | creates the Application with a frozen copy of the sent Paper; seeds Applied steps; sets "Send the application" step done | yes            | `QUIET FOR n` at 7+ days; "Moves to Not now in n days" line from day 21 |
+| `interview` | Interview | none (details optional, edited later)                    | inline "Add time" prompt on the card, not blocking                                                                           | seeds Interview steps once                                                                                               | no             | `INTERVIEW n` days to next round                                        |
+| `offer`     | Offer     | none (details optional)                                  | inline "Add reply-by date" prompt                                                                                            | seeds Offer steps once                                                                                                   | no             | `REPLY IN n`                                                            |
+| `closed`    | Closed    | `{ reason: ClosedReason \| null }`                       | toast `Moved to Closed` + Undo (W5.13); card shows a reason picker chip until set                                            | `closedOn = today`                                                                                                       | no             | `CLOSED`                                                                |
 
 `ClosedReason = "missed_deadline" | "not_selected" | "withdrew" | "other"`. Recommended defaults for open questions (each is a product call the user can change):
+
 - Quiet sweep: only `maybe` and `applied` move to `not_now` after 30 quiet days (W5.5, W5.7, W5.19). Interview and offer are event-driven and never auto-move.
 - No automatic close on a passed deadline. The stamp changes to "Deadline passed" and the person (or a Coach suggestion) closes it with `missed_deadline`. Reason: the person may have applied off-app, and silent closes are the surprise W5.19's banner exists to soften. W5.13's "missed the deadline" card is then a person's choice.
 - `CLOSES IN` stamp threshold 7 days; `QUIET FOR` at 7+ days to match the `Quiet 7+ days` filter (W5.9).
@@ -126,8 +127,8 @@ Every move between any two stages is allowed. People mis-drop, recruiters skip s
 ```ts
 type JobId = string & { readonly brand: "JobId" }
 type PaperId = string & { readonly brand: "PaperId" }
-type LocalDate = string & { readonly brand: "LocalDate" }   // "2026-12-05", a calendar date in the user's zone
-type Instant = string & { readonly brand: "Instant" }       // ISO UTC
+type LocalDate = string & { readonly brand: "LocalDate" } // "2026-12-05", a calendar date in the user's zone
+type Instant = string & { readonly brand: "Instant" } // ISO UTC
 
 const STAGES = ["not_now", "maybe", "applied", "interview", "offer", "closed"] as const
 type Stage = (typeof STAGES)[number]
@@ -142,18 +143,18 @@ type StageEntry =
 
 type Job = {
   id: JobId
-  number: number                        // per-user sequence shown as "12"
-  version: number                       // bumped on every write to this job
+  number: number // per-user sequence shown as "12"
+  version: number // bumped on every write to this job
   stage: Stage
   stageEnteredAt: Instant
-  role: string                          // required, W5.11
-  company: string                       // required
+  role: string // required, W5.11
+  company: string // required
   deadline: LocalDate | null
   source: { url: string | null; canonicalKey: string | null; host: string | null }
-  postText: string | null               // cleaned text kept for the Coach
-  cvPaperId: PaperId | null             // live link ("Tailored for this job")
+  postText: string | null // cleaned text kept for the Coach
+  cvPaperId: PaperId | null // live link ("Tailored for this job")
   application: { appliedOn: LocalDate; sent: SentPaper | null } | null
-  interviews: InterviewRound[]          // "Round 2, Dec 8"; next round drives the stamp
+  interviews: InterviewRound[] // "Round 2, Dec 8"; next round drives the stamp
   offer: { replyBy: LocalDate | null; terms: string | null; startsOn: LocalDate | null } | null
   closure: { closedOn: LocalDate; reason: ClosedReason | null } | null
   notNow: { since: LocalDate; why: "person" | "quiet" } | null
@@ -163,7 +164,14 @@ type Job = {
   createdAt: Instant
 }
 type SentPaper = { paperId: PaperId; revisionId: string; title: string; sentOn: LocalDate }
-type InterviewRound = { id: string; round: number; startsAt: Instant | null; endsAt: Instant | null; place: string | null; with: string | null }
+type InterviewRound = {
+  id: string
+  round: number
+  startsAt: Instant | null
+  endsAt: Instant | null
+  place: string | null
+  with: string | null
+}
 type Step = { id: string; label: string; done: boolean; seededFor: Stage | null }
 ```
 
@@ -172,10 +180,11 @@ DB invariants as CHECK constraints (the database refuses illegal states even fro
 ### 3.3 Order within a column
 
 **v1: derived order, no stored position.** Sort key per stage, computed on read from facts:
+
 1. Earliest upcoming dated thing: deadline (maybe), follow-up due (applied), next interview start (interview), offer reply-by (offer).
 2. Then `lastActivityAt` descending.
 3. Then `number` descending (stable tiebreak).
-Not now and Closed sort by `notNow.since` / `closedOn` descending.
+   Not now and Closed sort by `notNow.since` / `closedOn` descending.
 
 This matches the designs (**inferred** from W5.3, W5.7, W5.16 card order: the 3-days deadline card leads Maybe?, the "Follow up today" card leads Applied, Thursday's interview precedes Dec 8). A dropped card lands where the sort puts it and flashes there; the drop target is the whole column, as W5.6 draws.
 
@@ -231,18 +240,18 @@ Which columns are expanded is per-user view state (`localStorage`, wrapped in tr
 
 One endpoint, one registry, one zod contract per command shared by web, server and Coach tools.
 
-| Command | Input | Coach policy | Undo |
-|---|---|---|---|
-| `job.capture` (read) | `{ url } \| { text }` | auto | n/a |
-| `job.add` | `{ commandId, role, company, deadline?, source?, postText?, stage?: "maybe" }` | confirm for single add from chat; batch add (W2.6 "added 10") is one receipt | delete the added job if untouched |
-| `job.move` | `{ commandId, jobId, entry: StageEntry }` | auto for maybe/not_now/interview/offer; confirm for applied; confirm for closed | field-level |
-| `job.edit` | `{ commandId, jobId, patch: { role?, company?, deadline?, note? } }` | auto (note), confirm (role/company/deadline) | field-level |
-| `job.setInterview` / `job.setOffer` | round or offer fields | auto | field-level |
-| `job.linkCv` | `{ jobId, paperId \| null }` | auto | field-level |
-| `step.add` / `step.toggle` / `step.remove` | | auto | field-level |
-| `job.delete` | `{ jobId }` | never | soft delete restore (person only) |
-| `receipt.undo` | `{ receiptId }` | auto (Coach can undo its own) | n/a |
-| `board.read`, `job.read` | | auto | n/a |
+| Command                                    | Input                                                                          | Coach policy                                                                    | Undo                              |
+| ------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | --------------------------------- |
+| `job.capture` (read)                       | `{ url } \| { text }`                                                          | auto                                                                            | n/a                               |
+| `job.add`                                  | `{ commandId, role, company, deadline?, source?, postText?, stage?: "maybe" }` | confirm for single add from chat; batch add (W2.6 "added 10") is one receipt    | delete the added job if untouched |
+| `job.move`                                 | `{ commandId, jobId, entry: StageEntry }`                                      | auto for maybe/not_now/interview/offer; confirm for applied; confirm for closed | field-level                       |
+| `job.edit`                                 | `{ commandId, jobId, patch: { role?, company?, deadline?, note? } }`           | auto (note), confirm (role/company/deadline)                                    | field-level                       |
+| `job.setInterview` / `job.setOffer`        | round or offer fields                                                          | auto                                                                            | field-level                       |
+| `job.linkCv`                               | `{ jobId, paperId \| null }`                                                   | auto                                                                            | field-level                       |
+| `step.add` / `step.toggle` / `step.remove` |                                                                                | auto                                                                            | field-level                       |
+| `job.delete`                               | `{ jobId }`                                                                    | never                                                                           | soft delete restore (person only) |
+| `receipt.undo`                             | `{ receiptId }`                                                                | auto (Coach can undo its own)                                                   | n/a                               |
+| `board.read`, `job.read`                   |                                                                                | auto                                                                            | n/a                               |
 
 Idempotency: `commandId` unique per user in a `receipts` table written in the same transaction as the change. A replay returns the stored response; the same `commandId` with a different input returns 422 (IETF draft semantics). Moves are absolute (`entry.to`), so a replay converges to the same state even without the table.
 
@@ -270,14 +279,14 @@ The W5.13 toast Undo, a `Z` shortcut for the last person receipt, Coach turn "Un
 
 ### 7.1 What the sites actually allow (fetched 2026-11-29)
 
-| Site | robots.txt on job detail | Plain server fetch | JSON-LD `JobPosting` | Stable id for the duplicate key |
-|---|---|---|---|---|
-| CareerViet | Detail path `/vi/tim-viec-lam/` not blocked; GPTBot and ClaudeBot explicitly allowed | 200, server-rendered, about 1.5 MB | **Yes**: title, datePosted, validThrough, hiringOrganization, jobLocation, baseSalary, employmentType | hex id before `.html` (`…35C8D177.html`); `/en/` twin shares it |
-| VietnamWorks | `*-jv` pages not blocked | 200 but a Next.js client-rendered shell (`BAILOUT_TO_CLIENT_SIDE_RENDERING`), no job text | **No** in the HTML received | number before `-jv` |
-| TopCV | Allowed for `*` | **Cloudflare managed challenge, 403** | unknown | `/<id>.html` or `-j<id>.html` |
-| ITviec | Allowed (two `*` groups, ambiguous) | **Cloudflare "Attention Required", 403** | unknown | slug with its 4-char suffix (**inferred** from search URLs) |
-| LinkedIn | could not fetch | could not test | unknown | `/jobs/view/<id>` |
-| Facebook groups | `Disallow: /` for `*`, separate blocks for AI bots; Terms 3.2 bar automated collection without permission | login-gated | n/a | `/groups/<gid>/posts/<pid>` (**inferred**) |
+| Site            | robots.txt on job detail                                                                                  | Plain server fetch                                                                        | JSON-LD `JobPosting`                                                                                  | Stable id for the duplicate key                                 |
+| --------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| CareerViet      | Detail path `/vi/tim-viec-lam/` not blocked; GPTBot and ClaudeBot explicitly allowed                      | 200, server-rendered, about 1.5 MB                                                        | **Yes**: title, datePosted, validThrough, hiringOrganization, jobLocation, baseSalary, employmentType | hex id before `.html` (`…35C8D177.html`); `/en/` twin shares it |
+| VietnamWorks    | `*-jv` pages not blocked                                                                                  | 200 but a Next.js client-rendered shell (`BAILOUT_TO_CLIENT_SIDE_RENDERING`), no job text | **No** in the HTML received                                                                           | number before `-jv`                                             |
+| TopCV           | Allowed for `*`                                                                                           | **Cloudflare managed challenge, 403**                                                     | unknown                                                                                               | `/<id>.html` or `-j<id>.html`                                   |
+| ITviec          | Allowed (two `*` groups, ambiguous)                                                                       | **Cloudflare "Attention Required", 403**                                                  | unknown                                                                                               | slug with its 4-char suffix (**inferred** from search URLs)     |
+| LinkedIn        | could not fetch                                                                                           | could not test                                                                            | unknown                                                                                               | `/jobs/view/<id>`                                               |
+| Facebook groups | `Disallow: /` for `*`, separate blocks for AI bots; Terms 3.2 bar automated collection without permission | login-gated                                                                               | n/a                                                                                                   | `/groups/<gid>/posts/<pid>` (**inferred**)                      |
 
 **Consequence.** Server fetch works on one of the four Vietnamese boards sampled (one page per site, so a **measured** sample of one each, not a rate). The two biggest by reputation (TopCV, ITviec) sit behind Cloudflare challenges, and the product must not try to evade those. Paste is not a fallback, it is a primary path. This changes the add-form design: W5.2's "Job link" field stays, but when capture cannot read the page the form reveals "Paste the job text" in place with the link kept for the duplicate key. The browser extension (or a bookmarklet, **inferred** cheaper first step) moves to the first follow-up after v1, because the person's own browser already has the page past any challenge.
 
@@ -312,9 +321,24 @@ input: { url } | { text, url? }
 ```ts
 type Capture =
   | { status: "duplicate"; jobId: JobId; stage: Stage }
-  | { status: "needs_text"; url: string | null; reason: "blocked" | "login" | "unreadable" | "too_large" }
-  | { status: "filled" | "partial"; key: string | null; fields: CapturedFields; missing: ("role" | "company" | "deadline")[] }
-type CapturedFields = { role: Field; company: Field; deadline: Field<LocalDate>; location: Field; postText: string }
+  | {
+      status: "needs_text"
+      url: string | null
+      reason: "blocked" | "login" | "unreadable" | "too_large"
+    }
+  | {
+      status: "filled" | "partial"
+      key: string | null
+      fields: CapturedFields
+      missing: ("role" | "company" | "deadline")[]
+    }
+type CapturedFields = {
+  role: Field
+  company: Field
+  deadline: Field<LocalDate>
+  location: Field
+  postText: string
+}
 type Field<T = string> = { value: T | null; source: "jsonld" | "model" | "person" }
 ```
 
@@ -345,15 +369,15 @@ Chrome `activeTab` (**read**) grants temporary access to the current tab only af
 
 ## 9. Performance budget
 
-| Measure | Budget | How it is checked |
-|---|---|---|
-| Cards in DOM | at most 20 per expanded column, then "N more" (W5.20); about 60 to 120 cards rendered even with 500 jobs | design; no virtualisation needed |
-| React renders during a drag | 0 card renders between dragstart and drop; only the hovered column's tint state changes | React Profiler in P1 |
-| Main-thread work per frame while dragging | under 8 ms at 4x CPU throttle on a 500-job board | Chrome performance trace, P1 |
-| Drop to visible card in new column | under 50 ms (optimistic) | P1 trace |
-| `job.move` server p95 | under 150 ms in region; client never waits on it | API timing |
-| `board.read` for 500 jobs | under 300 ms p95, payload under 150 KB gzip | API timing |
-| Capture p95 (fetch plus extract) | under 6 s with a progress state; JSON-LD hits under 1.5 s | P4 corpus |
+| Measure                                   | Budget                                                                                                   | How it is checked                |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Cards in DOM                              | at most 20 per expanded column, then "N more" (W5.20); about 60 to 120 cards rendered even with 500 jobs | design; no virtualisation needed |
+| React renders during a drag               | 0 card renders between dragstart and drop; only the hovered column's tint state changes                  | React Profiler in P1             |
+| Main-thread work per frame while dragging | under 8 ms at 4x CPU throttle on a 500-job board                                                         | Chrome performance trace, P1     |
+| Drop to visible card in new column        | under 50 ms (optimistic)                                                                                 | P1 trace                         |
+| `job.move` server p95                     | under 150 ms in region; client never waits on it                                                         | API timing                       |
+| `board.read` for 500 jobs                 | under 300 ms p95, payload under 150 KB gzip                                                              | API timing                       |
+| Capture p95 (fetch plus extract)          | under 6 s with a progress state; JSON-LD hits under 1.5 s                                                | P4 corpus                        |
 
 Numbers are targets (**guess**) to be confirmed or revised against the P1 baseline, per the measure-before-trusting rule.
 
@@ -363,14 +387,14 @@ Numbers are targets (**guess**) to be confirmed or revised against the P1 baseli
 
 ### 10.1 The recommendation
 
-| Decision | Choice | Strongest runner-up | What would flip it |
-|---|---|---|---|
-| Ordering | Derived urgency order per stage, no stored rank | Fractional keys (`fractional-indexing` 4.0.0, `COLLATE "C"`, neighbour ids) | P2: 2 or more of 5 testers try to reorder within a column, or the user decides personal priority beats urgency |
-| DnD | Pragmatic drag and drop 4.x + auto-scroll + flourish; Move-to menu for keyboard, SR and touch | React Aria Components DnD (best built-in keyboard and SR drag) | P0 finds Pragmatic actually deprecated, or P5 shows menu moves fail screen-reader users where RAC's flow passes |
-| Client state | TanStack Query 5.108 + version-stamped command responses | Rocicorp Zero 1.12 with custom mutators | Offline writes or instant multi-view reads become a requirement, or optimistic code grows past one reducer |
-| Stage model | Fixed six-stage table, any-to-any, discriminated entry payload, DB CHECKs | Configurable user stages (Huntr) | User research shows people rename or add stages |
-| Undo | Generic field-level receipts | Per-command inverse functions (old build) | A command whose inverse is not "restore fields" (none in v1) |
-| Capture | Canonical key, site gate, guarded fetch, JSON-LD, LLM with evidence; paste revealed in place on any miss | Extension (or bookmarklet) as the primary capture | P4 server fetch success under 60 percent across the Vietnamese boards. Early sample already points there: 1 of 4 boards readable (section 7.1). If P4 confirms, build the extension right after v1. |
+| Decision     | Choice                                                                                                   | Strongest runner-up                                                         | What would flip it                                                                                                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ordering     | Derived urgency order per stage, no stored rank                                                          | Fractional keys (`fractional-indexing` 4.0.0, `COLLATE "C"`, neighbour ids) | P2: 2 or more of 5 testers try to reorder within a column, or the user decides personal priority beats urgency                                                                                      |
+| DnD          | Pragmatic drag and drop 4.x + auto-scroll + flourish; Move-to menu for keyboard, SR and touch            | React Aria Components DnD (best built-in keyboard and SR drag)              | P0 finds Pragmatic actually deprecated, or P5 shows menu moves fail screen-reader users where RAC's flow passes                                                                                     |
+| Client state | TanStack Query 5.108 + version-stamped command responses                                                 | Rocicorp Zero 1.12 with custom mutators                                     | Offline writes or instant multi-view reads become a requirement, or optimistic code grows past one reducer                                                                                          |
+| Stage model  | Fixed six-stage table, any-to-any, discriminated entry payload, DB CHECKs                                | Configurable user stages (Huntr)                                            | User research shows people rename or add stages                                                                                                                                                     |
+| Undo         | Generic field-level receipts                                                                             | Per-command inverse functions (old build)                                   | A command whose inverse is not "restore fields" (none in v1)                                                                                                                                        |
+| Capture      | Canonical key, site gate, guarded fetch, JSON-LD, LLM with evidence; paste revealed in place on any miss | Extension (or bookmarklet) as the primary capture                           | P4 server fetch success under 60 percent across the Vietnamese boards. Early sample already points there: 1 of 4 boards readable (section 7.1). If P4 confirms, build the extension right after v1. |
 
 ### 10.2 Prototype sequence (throwaway, each ends in a pass/fail check)
 
@@ -402,6 +426,7 @@ Only after P0 to P3 pass does product code start; P4 to P6 can run alongside the
 Repository and design (read): `git show archive/v1:` paths named in section 1; `gh issue view` 437, 339, 977, 956, 1682, 1693 on `Rickvu309/opencv`; Brilliant canvas `main` boards W5.1 to W5.21 exported as JPEG; `scratchpad/legacy-report.md`, `scratchpad/design-spec.md`, `scratchpad/stack-research.md`.
 
 DnD and craft:
+
 - https://registry.npmjs.org/ (latest metadata for every package version cited)
 - https://api.github.com/repos/atlassian/pragmatic-drag-and-drop
 - https://api.github.com/repos/clauderic/dnd-kit
@@ -434,6 +459,7 @@ DnD and craft:
 - https://simplify.jobs/tracker
 
 Ordering, sync, undo, idempotency:
+
 - https://github.com/rocicorp/fractional-indexing
 - https://www.figma.com/blog/realtime-editing-of-ordered-sequences/
 - https://www.figma.com/blog/how-figmas-multiplayer-technology-works/
@@ -456,6 +482,7 @@ Ordering, sync, undo, idempotency:
 - https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
 
 Capture, legal, LLM:
+
 - https://www.topcv.vn/robots.txt, https://www.vietnamworks.com/robots.txt, https://itviec.com/robots.txt, https://careerviet.vn/robots.txt, https://www.facebook.com/robots.txt
 - https://www.facebook.com/terms
 - https://www.topcv.vn/viec-lam/thuc-tap-sinh-tuyen-dung/1090169.html (Cloudflare 403)

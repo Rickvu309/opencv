@@ -12,14 +12,14 @@ The four test blocks are in the last section, **IME scripts**, and are marked A,
 
 ## Gate rows
 
-| Row | Gate | Device | Input method and setting | Browsers | Combinations to record |
-|---|---|---|---|---|---|
-| 1 | yes | Your Mac | macOS built-in Telex, VNI, Simple Telex | Safari, Chrome, Firefox | 3 methods x 3 browsers = 9 |
-| 2 | yes | Your Mac (grant Accessibility permission) | OpenKey in backspace mode; OpenKey with "send per keystroke"; GoTiengViet. Type the Telex strings | Safari, Chrome | 3 settings x 2 browsers = 6 |
-| 4 | yes | Windows 11 PC. Highest priority | Unikey 4.6, Telex and VNI, each with "Unicode dựng sẵn" and with "Unicode tổ hợp" | Chrome, Edge, Firefox | 4 settings x 3 browsers = 12 |
-| 5 | yes | Windows 11 PC | EVKey default; EVKey with "Use clipboard to send key". Type the Telex strings | Chrome, Edge | 2 settings x 2 browsers = 4 |
-| 7 | yes | iPhone, autocorrect on | Apple Vietnamese Telex keyboard; Apple Vietnamese VNI keyboard | Safari; one in-app webview (open the link from a Zalo or Messenger chat to yourself) | 2 x 2 = 4 |
-| 8 | yes | Android. Pixel-class phone and a Samsung phone | Gboard Telex, Laban Key (Pixel-class); Samsung Keyboard Telex (Samsung) | Chrome; one in-app webview | 3 x 2 = 6 |
+| Row | Gate | Device                                         | Input method and setting                                                                          | Browsers                                                                             | Combinations to record       |
+| --- | ---- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------- |
+| 1   | yes  | Your Mac                                       | macOS built-in Telex, VNI, Simple Telex                                                           | Safari, Chrome, Firefox                                                              | 3 methods x 3 browsers = 9   |
+| 2   | yes  | Your Mac (grant Accessibility permission)      | OpenKey in backspace mode; OpenKey with "send per keystroke"; GoTiengViet. Type the Telex strings | Safari, Chrome                                                                       | 3 settings x 2 browsers = 6  |
+| 4   | yes  | Windows 11 PC. Highest priority                | Unikey 4.6, Telex and VNI, each with "Unicode dựng sẵn" and with "Unicode tổ hợp"                 | Chrome, Edge, Firefox                                                                | 4 settings x 3 browsers = 12 |
+| 5   | yes  | Windows 11 PC                                  | EVKey default; EVKey with "Use clipboard to send key". Type the Telex strings                     | Chrome, Edge                                                                         | 2 settings x 2 browsers = 4  |
+| 7   | yes  | iPhone, autocorrect on                         | Apple Vietnamese Telex keyboard; Apple Vietnamese VNI keyboard                                    | Safari; one in-app webview (open the link from a Zalo or Messenger chat to yourself) | 2 x 2 = 4                    |
+| 8   | yes  | Android. Pixel-class phone and a Samsung phone | Gboard Telex, Laban Key (Pixel-class); Samsung Keyboard Telex (Samsung)                           | Chrome; one in-app webview                                                           | 3 x 2 = 6                    |
 
 Rows 3, 6, 9 and 10 are not part of G1a. Row 3 and row 6 belong to the Paper PR (OC-14), and rows 9 and 10 are low priority.
 

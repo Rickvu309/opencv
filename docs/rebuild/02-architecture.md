@@ -91,6 +91,7 @@ docs/rebuild/
 ```
 
 Three import rules are enforced by CI:
+
 - `domain/` imports nothing from `server/`, `web/` or `site/`. A script compiles `domain/` alone, so a server import fails the build.
 - `site/` imports nothing from `web/`. It may import `domain/apply` and `domain/coach` to read `STAGES` and `PLANS`.
 - No file imports past a module's public entry. This is enforced with oxlint `no-restricted-imports`.
@@ -99,30 +100,48 @@ Three import rules are enforced by CI:
 
 ### Tables and their only writer
 
-| Table | Only writer | Notes |
-|---|---|---|
-| `user`, `session`, `verification`, `account` | Better Auth | `user` gains `time_zone`, `start_page`, `plan`, `notify_email`, `notify_browser` |
-| `user_clock` | `withUserTx` | one row per user, holds `board_version`, `last_swept_on` and the time zone the weekly limit uses. Locking it serializes one user's row writes |
-| `jobs`, `job_steps`, `job_interviews` | `dispatch` | CHECK constraints tie stage to its facts. `number` is assigned by the server per user |
-| `papers` title, kind and deletion columns | `dispatch` | |
-| `papers.doc`, `papers.version`, `paper_steps`, `paper_ops` | the step log | steps are kept 30 days after a snapshot |
-| `paper_snapshots` | `dispatch` (a sent CV) and the step log (periodic) | a sent CV snapshot is never purged while a job points to it |
-| `receipts` | `dispatch`, in the same transaction as the change | Apply field changes and handles to Coach changes on papers |
-| `coach_chats`, `coach_messages`, `coach_runs`, `coach_run_events`, `coach_proposals` | the Coach run loop and tools | |
-| `usage_ledger` | `recordModelCall` | one row per model call, with `purpose` (`coach`, `capture`, `import`) |
-| `files`, `favorites`, `waitlist` | `dispatch` | a favorite is a paper or a job, nothing else |
+| Table                                                                                | Only writer                                        | Notes                                                                                                                                         |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user`, `session`, `verification`, `account`                                         | Better Auth                                        | `user` gains `time_zone`, `start_page`, `plan`, `notify_email`, `notify_browser`                                                              |
+| `user_clock`                                                                         | `withUserTx`                                       | one row per user, holds `board_version`, `last_swept_on` and the time zone the weekly limit uses. Locking it serializes one user's row writes |
+| `jobs`, `job_steps`, `job_interviews`                                                | `dispatch`                                         | CHECK constraints tie stage to its facts. `number` is assigned by the server per user                                                         |
+| `papers` title, kind and deletion columns                                            | `dispatch`                                         |                                                                                                                                               |
+| `papers.doc`, `papers.version`, `paper_steps`, `paper_ops`                           | the step log                                       | steps are kept 30 days after a snapshot                                                                                                       |
+| `paper_snapshots`                                                                    | `dispatch` (a sent CV) and the step log (periodic) | a sent CV snapshot is never purged while a job points to it                                                                                   |
+| `receipts`                                                                           | `dispatch`, in the same transaction as the change  | Apply field changes and handles to Coach changes on papers                                                                                    |
+| `coach_chats`, `coach_messages`, `coach_runs`, `coach_run_events`, `coach_proposals` | the Coach run loop and tools                       |                                                                                                                                               |
+| `usage_ledger`                                                                       | `recordModelCall`                                  | one row per model call, with `purpose` (`coach`, `capture`, `import`)                                                                         |
+| `files`, `favorites`, `waitlist`                                                     | `dispatch`                                         | a favorite is a paper or a job, nothing else                                                                                                  |
 
 ### Lists declared once
 
 ```ts
 // domain/apply/stages.ts
 export const STAGES = [
-  { id: "not_now",   tone: "neutral", quietTracked: false, datedBy: null,        seed: [] },
-  { id: "maybe",     tone: "purple",  quietTracked: true,  datedBy: "deadline",  seed: ["save_post", "tailor_cv", "send_application", "follow_up"] },
-  { id: "applied",   tone: "blue",    quietTracked: true,  datedBy: "follow_up", seed: [] },
-  { id: "interview", tone: "teal",    quietTracked: false, datedBy: "next_round", seed: ["research_company", "practise_questions"] },
-  { id: "offer",     tone: "green",   quietTracked: false, datedBy: "reply_by",  seed: ["read_offer", "ask_start_date", "reply"] },
-  { id: "closed",    tone: "neutral", quietTracked: false, datedBy: null,        seed: [] },
+  { id: "not_now", tone: "neutral", quietTracked: false, datedBy: null, seed: [] },
+  {
+    id: "maybe",
+    tone: "purple",
+    quietTracked: true,
+    datedBy: "deadline",
+    seed: ["save_post", "tailor_cv", "send_application", "follow_up"],
+  },
+  { id: "applied", tone: "blue", quietTracked: true, datedBy: "follow_up", seed: [] },
+  {
+    id: "interview",
+    tone: "teal",
+    quietTracked: false,
+    datedBy: "next_round",
+    seed: ["research_company", "practise_questions"],
+  },
+  {
+    id: "offer",
+    tone: "green",
+    quietTracked: false,
+    datedBy: "reply_by",
+    seed: ["read_offer", "ask_start_date", "reply"],
+  },
+  { id: "closed", tone: "neutral", quietTracked: false, datedBy: null, seed: [] },
 ] as const
 ```
 
@@ -137,11 +156,14 @@ export const STAGES = [
 ```ts
 export const jobMove = defineCommand({
   name: "job.move",
-  aggregate: jobAggregate,                      // a job with its steps and interviews
+  aggregate: jobAggregate, // a job with its steps and interviews
   input: z.object({ jobId: JobId, entry: StageEntry }),
   locate: (input) => [input.jobId],
-  coach: { describe: "Move a job to another stage.", policy: (i) => (i.entry.to === "applied" || i.entry.to === "closed" ? "confirm" : "auto") },
-  run: (slice, input, ctx) => reduceMove(slice, input.entry, ctx),   // pure, in domain/
+  coach: {
+    describe: "Move a job to another stage.",
+    policy: (i) => (i.entry.to === "applied" || i.entry.to === "closed" ? "confirm" : "auto"),
+  },
+  run: (slice, input, ctx) => reduceMove(slice, input.entry, ctx), // pure, in domain/
 })
 ```
 
@@ -185,19 +207,19 @@ The old landing (`research/landing-report.md`) is kept as its own prerendered bu
 
 `server/site.ts` decides in this order:
 
-| Request | Answer |
-|---|---|
-| Host `app.opencv.me` or `www.opencv.me` | 301 to the same path and query on `opencv.me` |
-| `/health`, `/api/*` | the API |
-| `/` without a session cookie | the prerendered landing, `Cache-Control: public, s-maxage=300` |
-| `/` with a valid session | 302 to the person's start page, `Cache-Control: private, no-store` |
-| `/` with an invalid cookie | the landing, and the cookie is cleared |
-| `/sign-in`, `/sign-up`, `/signin` | 301 to `/login`, query kept |
-| `/login` with a valid session | 302 to the start page |
-| A path in `PUBLIC_PAGES` | its prerendered HTML |
-| `sitemap.xml`, `robots.txt` | generated from `PUBLIC_PAGES` |
-| A path under `APP_PREFIXES` | the SPA shell, `X-Robots-Tag: noindex` |
-| Anything else | `404.html` with status 404 |
+| Request                                 | Answer                                                             |
+| --------------------------------------- | ------------------------------------------------------------------ |
+| Host `app.opencv.me` or `www.opencv.me` | 301 to the same path and query on `opencv.me`                      |
+| `/health`, `/api/*`                     | the API                                                            |
+| `/` without a session cookie            | the prerendered landing, `Cache-Control: public, s-maxage=300`     |
+| `/` with a valid session                | 302 to the person's start page, `Cache-Control: private, no-store` |
+| `/` with an invalid cookie              | the landing, and the cookie is cleared                             |
+| `/sign-in`, `/sign-up`, `/signin`       | 301 to `/login`, query kept                                        |
+| `/login` with a valid session           | 302 to the start page                                              |
+| A path in `PUBLIC_PAGES`                | its prerendered HTML                                               |
+| `sitemap.xml`, `robots.txt`             | generated from `PUBLIC_PAGES`                                      |
+| A path under `APP_PREFIXES`             | the SPA shell, `X-Robots-Tag: noindex`                             |
+| Anything else                           | `404.html` with status 404                                         |
 
 - The session check on `/` is bounded at 150 ms and falls back to the landing.
 - A Cloudflare cache rule bypasses the cache when a session cookie is present, so a redirect is never cached for everyone.
@@ -209,10 +231,12 @@ The old landing (`research/landing-report.md`) is kept as its own prerendered bu
 The pages kept are `/`, `/pricing`, `/about`, `/help`, `/stories`, `/blog` and the 7 posts. New pages are `/terms` and `/privacy`, because W1.1's footer links to them and old issue #652 says they never existed. A new `404` page also ships.
 
 Kept as is:
+
 - The visual design, layout, CSS and the landing's own tokens, scoped under `.site` so the app's tokens do not leak in or out.
 - The blog posts and the help structure.
 
 Changed so the site describes the product that ships:
+
 - **CTAs.** Every CTA is a typed `cta("log-in")` or `cta("waitlist")`, rendered to `/login` or the W6.7 waitlist. `Link` from the router becomes plain `<a>` in 8 files.
 - **Stage names, plan names, prices and limits** are rendered from `STAGES` and `PLANS`, so copy cannot say "Saved" or "Light and Max" again.
 - **Every other factual claim** is listed in `site/claims.ts` with a verdict: `keep`, `rewrite`, `remove` or `unreviewed`. The build fails while any claim is `unreviewed`, and it fails on retired words (Inbox, Pitch, Proof, Saved as a stage, daily caps, "billed monthly in USD").
@@ -221,11 +245,13 @@ Changed so the site describes the product that ships:
 - **Product figures.** The animated figures in `figures/oc` and `figures/phone` draw the old product: Inbox, the Saved stage and an Approve button. v1 replaces them with static WebP exports of the matching Brilliant boards (W5.3, W4.1, W2.8). Animated figures can return later, built on the new app's real components with fixture data.
 
 Prerender fixes:
+
 - `use-landing-fonts.ts` must not read `document.fonts` during render.
 - Figures mount on the client only.
 - Inline `style` attributes become classes, so the site's CSP needs no `unsafe-inline`.
 
 SEO:
+
 - `PUBLIC_PAGES` drives the HTML, title, description, canonical, og and twitter tags, JSON-LD (`Organization`, `WebSite`, `Article` for posts), `sitemap.xml` and `robots.txt`.
 - `robots.txt` disallows `/api/`, `/dev/` and the app prefixes.
 
@@ -262,7 +288,7 @@ A job has a stage and stage facts. Moves between any two stages are allowed, bec
 
 ```ts
 type StageEntry =
-  | { to: "not_now" }                                    // "quiet" is derived from the System actor, not sent
+  | { to: "not_now" } // "quiet" is derived from the System actor, not sent
   | { to: "maybe" }
   | { to: "applied"; application: "keep" | { appliedOn: LocalDate; sentPaperId: PaperId | null } }
   | { to: "interview" }
@@ -270,15 +296,15 @@ type StageEntry =
   | { to: "closed"; reason: ClosedReason | null }
 ```
 
-| Stage | UI on entry | Effect |
-|---|---|---|
-| Not now | none | `not_now_since = today`, with `why` set from the actor |
-| Maybe? | none | default for new jobs |
-| Applied, first time | W5.18 dialog. The card waits in Applied as pending, and Cancel returns it | freezes the sent Paper as a snapshot, marks the Send step done |
-| Applied, moving back | none | `application: "keep"` keeps the existing application |
-| Interview | inline "Add time" on the card | seeds Interview steps once |
-| Offer | inline "Add reply-by date" | seeds Offer steps once |
-| Closed | W5.13 toast with Undo, reason chip on the card | `closed_on = today` |
+| Stage                | UI on entry                                                               | Effect                                                         |
+| -------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Not now              | none                                                                      | `not_now_since = today`, with `why` set from the actor         |
+| Maybe?               | none                                                                      | default for new jobs                                           |
+| Applied, first time  | W5.18 dialog. The card waits in Applied as pending, and Cancel returns it | freezes the sent Paper as a snapshot, marks the Send step done |
+| Applied, moving back | none                                                                      | `application: "keep"` keeps the existing application           |
+| Interview            | inline "Add time" on the card                                             | seeds Interview steps once                                     |
+| Offer                | inline "Add reply-by date"                                                | seeds Offer steps once                                         |
+| Closed               | W5.13 toast with Undo, reason chip on the card                            | `closed_on = today`                                            |
 
 The follow-up date is the application day plus 7 days, unless the person sets another date. It drives "Follow up today" (W5.7) and the Applied column's order, and it matches the "Follow up a week later" step.
 
@@ -293,6 +319,7 @@ There is no stored position in v1. Each column sorts by what needs the person ne
 One query loads the board as `{ version, cards }`. Commands run in one TanStack mutation scope, in order. Each one updates the cache optimistically with the same pure `run` the server uses. Each acknowledgement carries `{ version, prev, cards }`.
 
 `decideSnapshot(state, snapshot)` is pure and shared with the G2c test harness:
+
 - The client keeps a floor: the highest board version it has applied, from an acknowledgement or a snapshot. A snapshot from a refetch, a window focus or a pulse is applied only if its version is at least the floor and no command is pending, and applying it raises the floor. Otherwise it is dropped and refetched after the queue drains. G2c showed why: with a floor that only acknowledgements raise, two refetches that cross in flight moved a card back in 103 of 1,000 sequences.
 - If an acknowledgement's `prev` is not the version the client last knew, another writer slipped in between, for example the Coach. The client refetches when idle.
 
@@ -356,6 +383,7 @@ One ProseMirror contenteditable sits on one 794x1123 px sheet with 72/88 px padd
 ### Vietnamese input rules
 
 There are two input models:
+
 - macOS, Windows 11, iOS and Android keyboards compose each word as a live composition.
 - Unikey, EVKey and OpenKey never open a composition. They send fake Backspaces and then the replacement characters.
 
@@ -382,7 +410,7 @@ The editor follows four rules (`editor-research.md` section 6):
 ```ts
 type CoachOp =
   | { op: "replace_text"; blockId: TextBlockId; expect: string; replace: string }
-  | { op: "insert_block"; after: ContainerId; block: NewBlock }       // NewBlock is flat: kind, style, text. Never recursive
+  | { op: "insert_block"; after: ContainerId; block: NewBlock } // NewBlock is flat: kind, style, text. Never recursive
   | { op: "delete_block"; target: ContainerId; expect: string }
   | { op: "move_block"; target: ContainerId; after: ContainerId }
 ```
@@ -428,25 +456,34 @@ Text deltas are combined into one stored event per 200 ms, not one row per token
 
 ```ts
 type RunEvent =
-  | { t: "run_step"; id: string; label: string; detail?: string; status: "active" | "done" | "pending" }   // W2.5
+  | {
+      t: "run_step"
+      id: string
+      label: string
+      detail?: string
+      status: "active" | "done" | "pending"
+    } // W2.5
   | { t: "text"; delta: string }
-  | { t: "artifact"; paperId: PaperId; changes: number; fits: boolean | null }                          // W2.8
-  | { t: "question"; prompt: string; options: QuestionOption[]; allowOther: boolean }                   // W2.9
-  | { t: "proposal"; proposalId: ProposalId; summary: string }                                         // confirm policy
+  | { t: "artifact"; paperId: PaperId; changes: number; fits: boolean | null } // W2.8
+  | { t: "question"; prompt: string; options: QuestionOption[]; allowOther: boolean } // W2.9
+  | { t: "proposal"; proposalId: ProposalId; summary: string } // confirm policy
   | { t: "turn_reset"; turn: number }
   | { t: "usage"; costMicros: number }
-  | { t: "done"; workedMs: number } | { t: "error"; message: string }
+  | { t: "done"; workedMs: number }
+  | { t: "error"; message: string }
 // every event is stored as { runId, seq, turn, event }
 ```
 
 ### Tools
 
 The catalog is built at boot from three sources:
+
 - `ALL_COMMANDS` with a `coach` policy other than `never`;
 - the Paper ops above;
 - read tools: `read_paper`, `read_board`, `read_job`, `read_attachment`, `capture_job_post`, `check_fit` and `ask_question`.
 
 `strictSchema` makes every write tool legal for Claude strict tool use. Read tools are sent without `strict`, and zod validates them on arrival, because gate G3 measured that the API refuses more than 15 strict tools in one request ("compiled grammar is too large"). A boot check fails when the strict tool count exceeds 15:
+
 - **Names.** Dots become underscores, so `job.move` becomes `job_move`.
 - **Unions.** zod 4.6.7 emits `oneOf` for a discriminated union, which strict mode does not support, so it is rewritten to `anyOf`.
 - **Refused at boot.** Recursive schemas and objects without `additionalProperties: false` fail the boot.
@@ -454,6 +491,7 @@ The catalog is built at boot from three sources:
 - **Choice.** Tools use `tool_choice: auto`, because Sonnet 5.5 and Opus 5.5 reject a forced tool choice.
 
 Policies:
+
 - `auto` runs the command at once.
 - `confirm` writes a `coach_proposals` row with the versions of the rows involved. The browser gets only the proposal id and a summary. Approve dispatches the stored input with those versions as `expect`, so a stale proposal refuses `out_of_date`. Deny closes it.
 - `never` produces no tool. The Coach has no delete tool for jobs or Papers, and no Keep tool for changes. A usage test asserts both at compile time.
@@ -481,13 +519,13 @@ From the Apply board, "Tailor a copy with Coach" (W5.15) duplicates the Paper fi
 
 ### Routes
 
-| Route | Boards |
-|---|---|
-| `/login`, `/login/code`, `/welcome` | W1.1 to W1.7 |
-| `/coach`, `/coach/:chatId` | W2.1 to W2.10 |
-| `/paper`, `/paper/:id` | W3.1 to W3.7, W4.1 to W4.17 |
-| `/apply`, `/apply/:jobNumber` | W5.1 to W5.21 |
-| `/settings/*` | W6.1 to W6.9 |
+| Route                               | Boards                      |
+| ----------------------------------- | --------------------------- |
+| `/login`, `/login/code`, `/welcome` | W1.1 to W1.7                |
+| `/coach`, `/coach/:chatId`          | W2.1 to W2.10               |
+| `/paper`, `/paper/:id`              | W3.1 to W3.7, W4.1 to W4.17 |
+| `/apply`, `/apply/:jobNumber`       | W5.1 to W5.21               |
+| `/settings/*`                       | W6.1 to W6.9                |
 
 `APP_PREFIXES` lists `/login`, `/welcome`, `/coach`, `/paper`, `/apply`, `/settings` and `/dev`. Every other path belongs to the public site or is a 404.
 
@@ -517,6 +555,7 @@ The boards repeat about 30 structures (`design-spec.md` section 5). Each becomes
 **Errors.** Every refusal code maps to one sentence. Unexpected errors go to Sentry with the run id or command id. A failed optimistic command rolls the cache back, animates the card back and shows a toast with Retry.
 
 **Security.**
+
 - Cookie sessions are `SameSite=Lax` on one origin.
 - Every read filters by `user_id` through one query helper.
 - Outside fetches use the SSRF guard.
@@ -529,17 +568,18 @@ The boards repeat about 30 structures (`design-spec.md` section 5). Each becomes
 
 **Performance budgets.**
 
-| Measure | Budget |
-|---|---|
-| Keystroke to next frame in the editor | p95 under 16 ms at 4x CPU throttle, and within 2 ms of a bare contenteditable |
-| Drag frame time with 500 cards | p95 under 16 ms |
-| Board load with 200 jobs | under 300 ms server time |
-| Coach first event after send | under 1.5 s |
-| PDF render of one page | under 3 s, queued |
-| Initial JS for `/apply` | under 250 KB gzip, editor code split into `/paper/:id` |
-| Landing `/` | HTML first byte under 200 ms from Ho Chi Minh City, no JS needed for the first paint |
+| Measure                               | Budget                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Keystroke to next frame in the editor | p95 under 16 ms at 4x CPU throttle, and within 2 ms of a bare contenteditable        |
+| Drag frame time with 500 cards        | p95 under 16 ms                                                                      |
+| Board load with 200 jobs              | under 300 ms server time                                                             |
+| Coach first event after send          | under 1.5 s                                                                          |
+| PDF render of one page                | under 3 s, queued                                                                    |
+| Initial JS for `/apply`               | under 250 KB gzip, editor code split into `/paper/:id`                               |
+| Landing `/`                           | HTML first byte under 200 ms from Ho Chi Minh City, no JS needed for the first paint |
 
 **Testing.**
+
 - Vitest on PGlite covers the pure domain and the command handlers.
 - Fixed-seed property tests cover the snap-back rule, undo of changes and the quiet sweep.
 - Playwright runs end-to-end tests against the built Docker image with Postgres 17 and the fake Coach.
@@ -553,6 +593,7 @@ The boards repeat about 30 structures (`design-spec.md` section 5). Each becomes
 Three candidates sketched this architecture in parallel from the same brief, and all three compile under TypeScript 7.0.2 with `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. The sketches and their full defect lists are in `research/arena/`. The cross-judge step was skipped because the configured judge pool had only Claude models, the same family as the orchestrator.
 
 **Base: candidate 1.** It won on five points:
+
 - It names the two write paths openly instead of claiming one.
 - It computes receipts instead of declaring them.
 - It moves design into the document so template changes undo.
@@ -560,17 +601,20 @@ Three candidates sketched this architecture in parallel from the same brief, and
 - It found the missing production cutover.
 
 **Taken from candidate 2:**
+
 - Volatile columns are left out of receipts.
 - Handles to Coach changes live in the same `receipts` table, so a mixed run undoes in one transaction.
 - The `awaiting` run status releases the worker.
 - Every landing claim carries a verdict and the build fails on `unreviewed`.
 
 **Taken from candidate 3:**
+
 - The CI script that compiles `domain/` alone.
 - At most one unfinished run per user.
 - The compile-time proof that the Coach has no delete or Keep tool.
 - The whole-queue composition hold.
 
 **Rejected:**
+
 - Candidate 2's single registry that also carries typing as a "stream" command. It puts keystroke traffic on the per-user lock and duplicates the step log.
 - Candidate 3's per-context undo stores. They make "Undo changes" on a mixed run a non-atomic fan-out.

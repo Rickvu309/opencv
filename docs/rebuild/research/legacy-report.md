@@ -16,34 +16,42 @@ Goal restated: the user wiped `main` on purpose and wants a fresh design for the
 All from package.json files at archive/v1.
 
 **Monorepo and tooling**
+
 - pnpm 10.33.4 workspace (`pnpm-workspace.yaml`: `apps/*`, `packages/*`), Turborepo `^2.11.9` (`turbo.json`), Node `>=22.16` (Railway builds set Node 24), TypeScript `~6`, Prettier 3.9 + tailwind plugin, oxlint `^1.95` (`oxlint.config.ts`, `lint:design`) plus ESLint 10 / typescript-eslint 8 per package, `ts-packwerk 0.1.3` (`packwerk.yml`: layers app, shell, feature, kernel, platform), `outtrue`, `fontkit`, Playwright-core 1.65 for UI checks.
 - Tests: vitest 5 (api, web, ui, paper-engine), node:test (domain, guards, scripts), fast-check 4.10 (property tests), testing-library + jsdom 27 + fake-indexeddb (web), PGlite 0.5 (devDependency of api only, `DB_DRIVER=pglite` for local dev and harness clones), TLA+ (tla2tools 1.7.4 pinned by sha in `.github/workflows/ci.yml`, Java 21).
 
 **Web** (`apps/web/package.json`)
+
 - React 19.3, Vite 8.1, TanStack Router `^1.170` and TanStack Query `^5.104`, Tailwind 4 (`@tailwindcss/vite`), Better Auth client, sonner, lucide-react, zod 4, `use-effect-reducer`, `prosemirror-model` (pure, for the engine types).
 - UI kit `packages/ui`: shadcn 4 + `@base-ui/react` + class-variance-authority + `@dnd-kit/core|sortable` (Apply board), `@fontsource-variable/inter`, tw-animate-css.
 - `packages/stageshow`: vendored faux-product-UI illustration kit for the landing page (`vendor.mjs`, `NOTICE.md`).
 - Deployed as static SPA behind Caddy (`apps/web/Dockerfile`, `Caddyfile`, generated `host-routing.caddy`) with a marketing host (`opencv.me`) and an app host (`app.opencv.me`).
 
 **API** (`apps/api/package.json`)
+
 - Hono `^4.13` on `@hono/node-server` 2.1, Drizzle ORM 0.45 + drizzle-kit 0.31 + `pg` 8.23, zod 4, Better Auth `^1.7.7` with `emailOTP`, `genericOAuth` (Google), `@better-auth/oauth-provider` and `@better-auth/cimd` (it is also an OAuth server for outside agents).
 - AI: `@anthropic-ai/sdk` 1.6.0 directly (no Vercel AI SDK). Model constant `COACH_MODEL = "claude-opus-5-5"` for every plan and mode (`packages/domain/src/coach/coach.ts`).
 - MCP server: `@modelcontextprotocol/server` 2.4.0 + `@modelcontextprotocol/hono` (outside agents drive the same commands).
 - Documents: `pdfkit` 0.21 (PDF out), `mammoth` 1.13 and `@xmldom/xmldom` (Word in), `unpdf` 1.9 (PDF text in), own `.docx` writer (`apps/api/src/paper/word/write-docx.ts`).
 
 **Paper engine** (`packages/paper-engine/package.json`)
+
 - Headless ProseMirror only: `prosemirror-model|state|transform|history|collab`, `linebreak` 1.1.0. No `prosemirror-view`, no Tiptap, no BlockNote, no Yjs (all removed at the end, ADR 0009).
 
 **Fonts** (`packages/paper-fonts/fonts.json`, `apps/web/public/fonts/*`)
+
 - Liberation Sans, Serif, Mono and Carlito (sha256 pinned), with a generated metrics table per face (`packages/paper-fonts/metrics/*.json`). Caladea was dropped because it lacks 37 Vietnamese code points (ADR 0009). Landing uses Inter variable. A freshness test (`scripts/paper-font-metrics-fresh.test.mjs`) checks metrics against font files.
 
 **Deploy and infra** (`.railway/railway.ts`, `apps/web/Dockerfile`, `docs/adr/0003`)
+
 - Railway only (earlier: Vercel for web, Aug to Oct; `vercel.json` and `railway.json` appear in history). Two services, `api` (Nixpacks, `preDeployCommand: pnpm --filter api run migrate`, `/health` check, restart ON_FAILURE x10) and `web` (Dockerfile + Caddy). Managed Postgres with app tables in schema `opencv_app`. Infra as code via the `railway` npm package (`railway/iac`). Merge to `main` is a production deploy; Railway waits for approval that names only a green commit (ADR 0003). No staging.
 
 **CI** (`.github/workflows/ci.yml`, `nightly.yml`, `.github/rulesets/main.json`)
+
 - Jobs: guards (matrix), static (prettier, lint, typecheck, build via turbo `--affected`), test-api (3 shards), formal-postgres (postgres:18 service), test-web (3 shards), formal-tla (gated on touched models), aggregate `ci`. Nightly "Full run on main" opens an issue on failure. Ruleset: linear history, required check `ci`, 0 required reviews. `CODEOWNERS`, issue templates, labels file.
 
 **Env vars** (`.env.example`)
+
 - Web: `VITE_API_URL`, `VITE_PUBLIC_ORIGIN`, `VITE_APP_ORIGIN`.
 - API: `PORT`, `WEB_ORIGINS` (supports one `*` per entry), `DATABASE_URL`, `SESSION_SECRET` (32+), `AUTH_URL`, `RESEND_API_KEY`, `AUTH_EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ANTHROPIC_API_KEY`, `COACH_DAILY_TURN_LIMIT_{FREE,PRO_FREE,LIGHT,MAX}` (20, 0, 10, 5), `COACH_SESSION_HOURS` (4), `COACH_RUNTIME=fake`, `COACH_DURABLE`, `GMAIL_ENABLED`, `INBOX_FIXTURE`, `MAIL_PROVIDER=fake`, seed vars `SEED_EMAIL|PASSWORD|NAME`, `DB_DRIVER=pglite`.
 
@@ -66,8 +74,8 @@ All from package.json files at archive/v1.
 
 ### 2b. Coach: one registry, tool calling, streaming, undo, quotas, fake runtime
 
-- **One registry** (ADR 0007, `packages/domain/src/operation.ts`, `apps/api/src/registry/registry.ts`, `bind.ts`). Each product action is an *operation pair*: a contract in `packages/domain/src/operations/<ctx>/<verb>/operation.ts` (`defineOperation`: name, `kind: read|command`, zod `input`/`publicResult`, `coach: auto|confirm|never`, `destructive`, `idempotency: keyed|none`, `writes`/`dependsOn` resource refs, delegate marker for outside agents) and a server binding `apps/api/src/<ctx>/operations/<verb>/server.ts` with its reversal. A generator (`scripts/catalog.mjs`, output `packages/domain/src/generated/catalog.ts` and `apps/api/src/generated/catalog.ts`) builds the catalog and gates `build` and `typecheck`. **79 operations (49 commands, 30 reads).** The web calls two generic endpoints, `POST /api/commands/:name` and `POST /api/reads/:name`; the Coach tool list and the MCP tool list are built from the same registry. The kernel knows actors (Person, Coach, Delegate, Visitor), never a context.
-- **Approval and undo**: `coach: confirm` makes a command a *Proposal* in `pending_actions`; the person's Approval executes it as the Coach actor; every executed command writes an `activity` row (receipt) with a reversal plan and an expectation (`expect`) so Undo refuses if later state changed (`registry/expectation.ts`, `undo-guards`, TLA+ `UndoLater.tla`). Idempotency keys in an `idempotency` table.
+- **One registry** (ADR 0007, `packages/domain/src/operation.ts`, `apps/api/src/registry/registry.ts`, `bind.ts`). Each product action is an _operation pair_: a contract in `packages/domain/src/operations/<ctx>/<verb>/operation.ts` (`defineOperation`: name, `kind: read|command`, zod `input`/`publicResult`, `coach: auto|confirm|never`, `destructive`, `idempotency: keyed|none`, `writes`/`dependsOn` resource refs, delegate marker for outside agents) and a server binding `apps/api/src/<ctx>/operations/<verb>/server.ts` with its reversal. A generator (`scripts/catalog.mjs`, output `packages/domain/src/generated/catalog.ts` and `apps/api/src/generated/catalog.ts`) builds the catalog and gates `build` and `typecheck`. **79 operations (49 commands, 30 reads).** The web calls two generic endpoints, `POST /api/commands/:name` and `POST /api/reads/:name`; the Coach tool list and the MCP tool list are built from the same registry. The kernel knows actors (Person, Coach, Delegate, Visitor), never a context.
+- **Approval and undo**: `coach: confirm` makes a command a _Proposal_ in `pending_actions`; the person's Approval executes it as the Coach actor; every executed command writes an `activity` row (receipt) with a reversal plan and an expectation (`expect`) so Undo refuses if later state changed (`registry/expectation.ts`, `undo-guards`, TLA+ `UndoLater.tla`). Idempotency keys in an `idempotency` table.
 - **Streaming**: Hono SSE (`apps/api/src/coach/sse.ts`, `http.ts`, route `POST /:id/turns`, `GET /:id/events`), heartbeat, abort handling, typed stream parts in `packages/domain/src/coach`. Model calls use `client.beta.messages.toolRunner` with `thinking: adaptive`, `output_config.effort: medium`, eager input streaming, `cache_control` ephemeral on the stable prompt, `max_iterations` 8, 4096 output tokens per step (`apps/api/src/coach/anthropic-runtime.ts`, `task-budget.ts`).
 - **Durable tasks**: Coach work that continues after the person leaves (`coach_tasks`, `task_events`, `task_checkpoints`, `tool_intents`; `task-store.ts`, `worker.ts`, `embedded-worker.ts`; TLA+ `CoachTask.tla`, `CoachTurn.tla` with ~16 configs and mutant configs). Heavy machinery for a single-process Node API.
 - **Quotas**: daily turn caps per plan/mode through env (`COACH_DAILY_TURN_LIMIT_*`), usage rows in `coach_usage` (`usage-store.ts`, `coach-usage-schema.ts`), plan `free|pro` and Coach mode Free/Light/Max in `packages/domain/src/account/account.ts`. Free and Pro-free caps are 20 and 0; Light 10; Max 5. All modes use the same model; modes differ by cap only (**inferred** from `DEFAULT_COACH_MODELS`).
@@ -106,11 +114,13 @@ All from package.json files at archive/v1.
 ## 3. Pain: churn, rewrites, deprecated parts
 
 **Measured from `git log --name-only`**
+
 - Most-touched product files: `apps/api/src/paper/store.ts` (56), `apps/web/src/features/paper/paper-library.tsx` (56), `apps/api/src/app.ts` (55), `apps/api/src/paper/commands.ts` (52), `packages/domain/src/index.ts` (59), generated `packages/domain/src/generated/catalog.ts` (57), `apps/web/src/features/coach/coach-tool-labels.ts` (48), `apps/api/src/db/schema.ts` (38), `apps/api/drizzle/meta/_journal.json` (38).
 - Process files outrank product files: `AGENTS.md` 104, `docs/packs.md` 64 (generated doc committed), `scripts/ocv-tools/*` 1,025 touches, `scripts/guard-ledger/*` 479, `.claude/skills` 718.
 - In Nov, scripts touches (3,155) were about 23 percent of all file touches vs 10,346 in apps and packages. Scripts total 69.5k LOC, near the size of the API.
 
 **Rewritten more than twice**
+
 1. **Paper document and editor: five generations in about 12 weeks.** (a) structured CV field editor with jsonb content and v1/v2 codecs (Aug 25 to Oct); (b) block editor on BlockNote + Yjs log (Nov 2 to 4; `45c14332`, `8a898484`); (c) "Word pages" where the imported .docx is source of truth (Nov 8 to 12, ADR 0008 first form); (d) rich Tiptap + Yjs (`packages/paper-crdt`, Nov 15 to 17, ADR 0004); (e) ProseMirror engine with server log (Nov 27 to 28, ADR 0009). ADR 0005 states it: "four generations of the Paper document, two ways to declare an operation... fourteen cleanup programs each added a new generation and left the old one standing". 167 of the commits that mention Paper are in November. Cause: editor-quality requirements (IME, undo, paste, Word fidelity, same page everywhere) were learned only after shipping each; the Yjs ADR itself says semantic rebase was disabled because a second text representation flattened structure, and ADR 0009's person audit found Ctrl+A plus a key wiped a Paper, 200 ms per keystroke on a three-page CV, and dropped rich paste.
 2. **API shape: registry rebuilt.** "rebuild the api on one registry" (`63944da8`, 2026-10-27), then op pairs (Nov 25 to 26), then ADR 0006/0007 refactors of control. ADR 0005 counts two ways to declare an operation and a kernel importing the products it serves.
 3. **Coach runtime: three providers/SDKs and two UIs** (OpenRouter, Vercel AI SDK, Anthropic SDK; assistant-ui, AI Elements); "remove the deprecated single-model Coach path" (Oct 23); "Remove old Coach path once the saved path has run safely" (#1129, open); durable task machinery added in Nov.
@@ -118,6 +128,7 @@ All from package.json files at archive/v1.
 5. **UI vs design file.** Design source `opencv.pen`, `opencv-kit` CLI, parity frames, "screens show controls their design frame does not have" (#948, #951, #954, #498). Design token and kit follow-up issues (#335 to #337). Fixed costs spent on pixel parity guards rather than users.
 
 **Self-measured dysfunction (open issues)**
+
 - #1303: 51 of 118 commits on main start with fix (43 percent; target under 25). #1304: 45 percent of 244 the week before.
 - #1310: 57 percent of fixes repaired code last touched the same week (89 percent the week before).
 - #1305: owner caught 39 percent of fixes. #1306: PR #1096 merged with 74 source files against a 25-file rule.
@@ -127,22 +138,23 @@ All from package.json files at archive/v1.
 - Open work still inside the product: #1166 CI test balance, #1432 saves moving PR head, #1749 tests that assert styling words, #1461/#1462 writing-page save bugs, #1450 deep link waits for whole document list, #288 TypeScript 7 upgrade, #287 PGlite upgrade (harness clone times out), #292 Vite upgrade.
 
 **Deprecated or legacy markers**
+
 - `docs/adr/0004` superseded by 0009; `0008` amended by 0009. Dropped tables: `paper_doc_updates`, `paper_package_{heads,versions,candidates,trash}` (migration `0029_paper_drop_old`). Migrations `0009_reset_paper_rows`, `0028_paper_engine_reset` reset Paper data because "stored data is test data". `scripts/retired/` holds 169 retirement records for removed checks. `.claude/` was deleted (PR #1096, 285 files) then skills moved to `.agents/skills`. `packages/paper-crdt` deleted in `0ced81aa`.
 
 ## 4. Scale facts (measured, tracked files at archive/v1)
 
-| Area | Files | LOC (ts/tsx/mjs/js/css/sql) | Test files | Test cases (it/test lines) |
-|---|---|---|---|---|
-| apps/web | 842 | 110,645 | 260 | 1,448 |
-| apps/api | 630 | 67,609 | 168 | 821 |
-| scripts | 1,031 | 69,516 | 220 | 1,390 |
-| packages/domain | 194 | 12,584 | 30 | 108 |
-| packages/ui | 94 | 11,352 | 22 | 176 |
-| packages/paper-engine | 55 | 7,438 | 15 | 79 |
-| packages/stageshow | 51 | 6,595 | 1 | n/a |
-| packages/guards | 10 | 510 | 5 | 15 |
-| packages/paper-corpus | 48 | 147 | 1 | n/a |
-| packages/paper-fonts | 16 | 0 (JSON data) | 0 | n/a |
+| Area                  | Files | LOC (ts/tsx/mjs/js/css/sql) | Test files | Test cases (it/test lines) |
+| --------------------- | ----- | --------------------------- | ---------- | -------------------------- |
+| apps/web              | 842   | 110,645                     | 260        | 1,448                      |
+| apps/api              | 630   | 67,609                      | 168        | 821                        |
+| scripts               | 1,031 | 69,516                      | 220        | 1,390                      |
+| packages/domain       | 194   | 12,584                      | 30         | 108                        |
+| packages/ui           | 94    | 11,352                      | 22         | 176                        |
+| packages/paper-engine | 55    | 7,438                       | 15         | 79                         |
+| packages/stageshow    | 51    | 6,595                       | 1          | n/a                        |
+| packages/guards       | 10    | 510                         | 5          | 15                         |
+| packages/paper-corpus | 48    | 147                         | 1          | n/a                        |
+| packages/paper-fonts  | 16    | 0 (JSON data)               | 0          | n/a                        |
 
 - Total tracked files 3,038. Product code (apps and packages) about 216k LOC; scripts about 70k LOC more.
 - **Roughly 4,000 test cases**, 29 property/model/formal test files named in the tree, 16 `*.formal.test.ts`, 11 TLA+ specs (`apps/api/src/**/*.tla`, plus `apps/web/src/features/apply/ApplyPersist.tla`) each with mutant configs.

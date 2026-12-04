@@ -8,14 +8,14 @@ Sheet: https://rickvu309.github.io/opencv/g1cd/
 
 For each row, open the sheet in that browser, type the row's label in "Device and browser", press **Measure all** and wait for "Done" (under a minute). Read the bold line under the buttons, then press **Copy results** and paste the JSON back into the chat with the row number. If Copy is blocked, long-press the box at the bottom and copy from there.
 
-| Row | Device | Browser | Label to type |
-|---|---|---|---|
-| 1 | Mac | Safari | `mac safari` |
-| 2 | Mac | Chrome | `mac chrome` |
-| 3 | Mac | Firefox | `mac firefox` |
-| 4 | Windows PC | Chrome | `windows chrome` |
-| 5 | Windows PC | Edge | `windows edge` |
-| 6 | iPhone | Safari | `iphone safari` |
+| Row | Device     | Browser | Label to type    |
+| --- | ---------- | ------- | ---------------- |
+| 1   | Mac        | Safari  | `mac safari`     |
+| 2   | Mac        | Chrome  | `mac chrome`     |
+| 3   | Mac        | Firefox | `mac firefox`    |
+| 4   | Windows PC | Chrome  | `windows chrome` |
+| 5   | Windows PC | Edge    | `windows edge`   |
+| 6   | iPhone     | Safari  | `iphone safari`  |
 
 A row passes when the bold line starts with "PASS". "Disagreements inside the 20px band" are allowed. Anything "Outside the band", or any font error, fails the row. Paste the JSON even when a row fails.
 
@@ -30,10 +30,10 @@ Download these four files from the "Word export check" list at the bottom of the
 - `cv-18.docx`: English, Be Vietnam Pro
 - `cv-19.docx`: English, Inter
 
-| Row | App | How to open |
-|---|---|---|
-| 7 | Word (Windows or Mac) | Double-click the file. If it opens in Protected View, press Enable Editing |
-| 8 | Google Docs | drive.google.com, New, File upload, then open the file with Google Docs |
+| Row | App                   | How to open                                                                |
+| --- | --------------------- | -------------------------------------------------------------------------- |
+| 7   | Word (Windows or Mac) | Double-click the file. If it opens in Protected View, press Enable Editing |
+| 8   | Google Docs           | drive.google.com, New, File upload, then open the file with Google Docs    |
 
 For each file, check these five things and note any that fail:
 

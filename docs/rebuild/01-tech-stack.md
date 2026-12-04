@@ -14,50 +14,50 @@ Evidence for every pick lives in `research/`. Each claim below names its source 
 
 ## Picks at a glance
 
-| Layer | Pick | Version checked | Runner-up |
-|---|---|---|---|
-| Language | TypeScript | 7.0.2 (fallback 6.x) | none |
-| Runtime | Node.js LTS | 26.13.1 | Bun 1.4 |
-| Package manager | pnpm | 12.23.0 | bun install |
-| Web build | Vite | 8.4.0 | none |
-| UI library | React | 19.3.1 | none |
-| Routing | TanStack Router | 1.170.46 | React Router 8.5.3 data mode |
-| Server state | TanStack Query | 5.108.4 | Rocicorp Zero 1.12 |
-| Server | Hono | 4.13.23 | TanStack Start 1.170 |
-| Database | Postgres 17 on Neon, Singapore | n/a | Supabase |
-| ORM and migrations | Drizzle ORM and drizzle-kit | 0.45.4, exact pin | Kysely |
-| Local and test database | PGlite | 0.6.1 | Docker Postgres |
-| Background jobs | pg-boss | 12.40.0 | Inngest |
-| Auth | Better Auth, `emailOTP` plugin and Google | 1.7.29 | Clerk |
-| Email | Resend, Tokyo region | n/a | Amazon SES Singapore |
-| Editor | ProseMirror through Tiptap 3 MIT core | `@tiptap/core` 3.35.1, `prosemirror-view` 1.44.0 | Structured fields with a rendered page |
-| Change marks | In-house `insertion` and `deletion` marks (changed 2026-12-03) | n/a | `@handlewithcare/prosemirror-suggest-changes` 0.1.8 |
-| Collab protocol | `prosemirror-collab` | 1.3.1 | none |
-| PDF | Playwright Chromium `page.pdf()` | 1.65.1 | Cloudflare Browser Rendering |
-| Word export | `docx` | 9.16.2 | none |
-| CV import | `unpdf`, `mammoth`, Claude structured output | exact pins | pdf.js heuristics |
-| AI client | `@anthropic-ai/sdk` | 1.14.0 | Vercel AI SDK 7 |
-| Models | Claude Sonnet 5.5 and Haiku 5.5, Opus 5.5 by plan | ids `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5` | none |
-| Styling | Tailwind CSS v4 | 4.3.5 | none |
-| Primitives | Base UI | `@base-ui/react` 1.9.0 | Radix 1.8.1 |
-| Icons | Lucide | `lucide-react` 1.84.0 | none |
-| Drag and drop | Pragmatic drag and drop | 4.0.0 | `@dnd-kit/react` 0.5.3 |
-| Toasts | Sonner | 2.0.8 | none |
-| Motion | Motion | 14.14.0 | CSS only |
-| Shortcuts | `react-hotkeys-hook` | 5.4.0 | none |
-| OTP input | `input-otp` | 1.5.0 | none |
-| Validation | zod | 4.6.7 | none |
-| i18n | Lingui | 6.12.0 | Paraglide JS 3 |
-| Files | Cloudflare R2 | n/a | S3 |
-| Hosting | Railway, Singapore, behind Cloudflare | n/a | Fly.io `sin` |
-| Errors | Sentry | `@sentry/react` 11.20.0 | none |
-| Product analytics and flags | PostHog EU, proxied | `posthog-js` 1.455.4 | none |
-| LLM traces and evals | Langfuse cloud | `@langfuse/tracing` 6.1.1 | Braintrust |
-| Unit and integration tests | Vitest | 5.1.2 | none |
-| End-to-end and screenshots | Playwright Test | 1.65.1 | none |
-| Lint | oxlint, type-aware | 1.95.0 | Biome lint |
-| Format | Biome | 2.6.9 | oxfmt |
-| CI | GitHub Actions in the Playwright Docker image | n/a | none |
+| Layer                       | Pick                                                           | Version checked                                                | Runner-up                                           |
+| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| Language                    | TypeScript                                                     | 7.0.2 (fallback 6.x)                                           | none                                                |
+| Runtime                     | Node.js LTS                                                    | 26.13.1                                                        | Bun 1.4                                             |
+| Package manager             | pnpm                                                           | 12.23.0                                                        | bun install                                         |
+| Web build                   | Vite                                                           | 8.4.0                                                          | none                                                |
+| UI library                  | React                                                          | 19.3.1                                                         | none                                                |
+| Routing                     | TanStack Router                                                | 1.170.46                                                       | React Router 8.5.3 data mode                        |
+| Server state                | TanStack Query                                                 | 5.108.4                                                        | Rocicorp Zero 1.12                                  |
+| Server                      | Hono                                                           | 4.13.23                                                        | TanStack Start 1.170                                |
+| Database                    | Postgres 17 on Neon, Singapore                                 | n/a                                                            | Supabase                                            |
+| ORM and migrations          | Drizzle ORM and drizzle-kit                                    | 0.45.4, exact pin                                              | Kysely                                              |
+| Local and test database     | PGlite                                                         | 0.6.1                                                          | Docker Postgres                                     |
+| Background jobs             | pg-boss                                                        | 12.40.0                                                        | Inngest                                             |
+| Auth                        | Better Auth, `emailOTP` plugin and Google                      | 1.7.29                                                         | Clerk                                               |
+| Email                       | Resend, Tokyo region                                           | n/a                                                            | Amazon SES Singapore                                |
+| Editor                      | ProseMirror through Tiptap 3 MIT core                          | `@tiptap/core` 3.35.1, `prosemirror-view` 1.44.0               | Structured fields with a rendered page              |
+| Change marks                | In-house `insertion` and `deletion` marks (changed 2026-12-03) | n/a                                                            | `@handlewithcare/prosemirror-suggest-changes` 0.1.8 |
+| Collab protocol             | `prosemirror-collab`                                           | 1.3.1                                                          | none                                                |
+| PDF                         | Playwright Chromium `page.pdf()`                               | 1.65.1                                                         | Cloudflare Browser Rendering                        |
+| Word export                 | `docx`                                                         | 9.16.2                                                         | none                                                |
+| CV import                   | `unpdf`, `mammoth`, Claude structured output                   | exact pins                                                     | pdf.js heuristics                                   |
+| AI client                   | `@anthropic-ai/sdk`                                            | 1.14.0                                                         | Vercel AI SDK 7                                     |
+| Models                      | Claude Sonnet 5.5 and Haiku 5.5, Opus 5.5 by plan              | ids `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5` | none                                                |
+| Styling                     | Tailwind CSS v4                                                | 4.3.5                                                          | none                                                |
+| Primitives                  | Base UI                                                        | `@base-ui/react` 1.9.0                                         | Radix 1.8.1                                         |
+| Icons                       | Lucide                                                         | `lucide-react` 1.84.0                                          | none                                                |
+| Drag and drop               | Pragmatic drag and drop                                        | 4.0.0                                                          | `@dnd-kit/react` 0.5.3                              |
+| Toasts                      | Sonner                                                         | 2.0.8                                                          | none                                                |
+| Motion                      | Motion                                                         | 14.14.0                                                        | CSS only                                            |
+| Shortcuts                   | `react-hotkeys-hook`                                           | 5.4.0                                                          | none                                                |
+| OTP input                   | `input-otp`                                                    | 1.5.0                                                          | none                                                |
+| Validation                  | zod                                                            | 4.6.7                                                          | none                                                |
+| i18n                        | Lingui                                                         | 6.12.0                                                         | Paraglide JS 3                                      |
+| Files                       | Cloudflare R2                                                  | n/a                                                            | S3                                                  |
+| Hosting                     | Railway, Singapore, behind Cloudflare                          | n/a                                                            | Fly.io `sin`                                        |
+| Errors                      | Sentry                                                         | `@sentry/react` 11.20.0                                        | none                                                |
+| Product analytics and flags | PostHog EU, proxied                                            | `posthog-js` 1.455.4                                           | none                                                |
+| LLM traces and evals        | Langfuse cloud                                                 | `@langfuse/tracing` 6.1.1                                      | Braintrust                                          |
+| Unit and integration tests  | Vitest                                                         | 5.1.2                                                          | none                                                |
+| End-to-end and screenshots  | Playwright Test                                                | 1.65.1                                                         | none                                                |
+| Lint                        | oxlint, type-aware                                             | 1.95.0                                                         | Biome lint                                          |
+| Format                      | Biome                                                          | 2.6.9                                                          | oxfmt                                               |
+| CI                          | GitHub Actions in the Playwright Docker image                  | n/a                                                            | none                                                |
 
 The versions come from the npm registry on 2026-11-29 (`stack-research.md`, "How this was researched"). A second check on the same day re-read all 37 pinned versions from npm. Every one matched and none is deprecated.
 
@@ -101,16 +101,16 @@ The old app rebuilt Paper five times in 12 weeks: a field editor, BlockNote with
 
 What was rejected, and why:
 
-| Option | Why it lost |
-|---|---|
-| Paid Tiptap Pages | Team plan at $179 a month, still beta, and "a block taller than a page causes an infinite layout loop" per its own docs |
-| Tiptap Tracked Changes and AI Toolkit | Paid add-ons priced by sales, in no plan |
-| Lexical | No schema validation, no pagination, no tracked changes |
-| Slate and Plate | Vietnamese input reports (slate#5918, plate#3869, plate#3937) and re-renders during composition |
-| BlockNote | Block editor with no page model, and its AI and DOCX packages are GPL or commercial |
-| CKEditor 5 | Track changes is $299 a month on top of Professional, and pagination is export-only |
-| Canvas engines and hidden-input engines | Rebuilds the old fifth engine and loses native IME and spellcheck |
-| Yjs | Gave the old app two state models and aborts compositions on remote changes (tiptap#8817) |
+| Option                                  | Why it lost                                                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Paid Tiptap Pages                       | Team plan at $179 a month, still beta, and "a block taller than a page causes an infinite layout loop" per its own docs |
+| Tiptap Tracked Changes and AI Toolkit   | Paid add-ons priced by sales, in no plan                                                                                |
+| Lexical                                 | No schema validation, no pagination, no tracked changes                                                                 |
+| Slate and Plate                         | Vietnamese input reports (slate#5918, plate#3869, plate#3937) and re-renders during composition                         |
+| BlockNote                               | Block editor with no page model, and its AI and DOCX packages are GPL or commercial                                     |
+| CKEditor 5                              | Track changes is $299 a month on top of Professional, and pagination is export-only                                     |
+| Canvas engines and hidden-input engines | Rebuilds the old fifth engine and loses native IME and spellcheck                                                       |
+| Yjs                                     | Gave the old app two state models and aborts compositions on remote changes (tiptap#8817)                               |
 
 **Change marks.** Coach changes land as `insertion` and `deletion` marks tagged with a change id and a run id. That matches W4.1, where the old word "three" is struck through in red next to an underlined green "3". `@handlewithcare/prosemirror-suggest-changes` 0.1.8 provides the marks and the apply and revert commands. It is 0.x with a small user base, and its last release was 2025-11-18, more than a year ago. Gate G1b tests it under concurrent typing. If it fails, we write the two marks ourselves. **Changed 2026-12-03:** OC-14 writes the two marks in-house. The library keys on `id`, needs its own `modification` mark and works on an `EditorState`, while the product schema already carries `changeId` and `runId` and the server needs only keep and revert, about 30 lines. G1b's 1,000-run property test passes on the in-house code. Block-level changes (inserted, deleted and moved blocks) are in-house in either case, because inline marks can't wrap a block boundary, so budget several days, not one.
 

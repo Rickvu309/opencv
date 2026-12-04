@@ -64,25 +64,25 @@ src/
 
 ## Import rules (all mechanically checkable)
 
-| From | May import |
-|---|---|
-| `kernel/*` | nothing outside `kernel/` |
-| `<ctx>/shared.ts` and the files it re-exports | `kernel/`, zod |
-| `<ctx>/*` (server) | `kernel/`, own folder, `<ctx>/shared.ts`. Never another context |
-| `site/content.ts` | `apply/shared`, `account/plans` (derive, never retype) |
-| `coach/*` | `kernel/` only; receives `CoachSurface[]` |
-| `http/app.ts`, `compose.ts` | every context's public entry |
-| `web/**` | `<ctx>/shared.ts`, `kernel/` |
+| From                                          | May import                                                      |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| `kernel/*`                                    | nothing outside `kernel/`                                       |
+| `<ctx>/shared.ts` and the files it re-exports | `kernel/`, zod                                                  |
+| `<ctx>/*` (server)                            | `kernel/`, own folder, `<ctx>/shared.ts`. Never another context |
+| `site/content.ts`                             | `apply/shared`, `account/plans` (derive, never retype)          |
+| `coach/*`                                     | `kernel/` only; receives `CoachSurface[]`                       |
+| `http/app.ts`, `compose.ts`                   | every context's public entry                                    |
+| `web/**`                                      | `<ctx>/shared.ts`, `kernel/`                                    |
 
 The one coupling that looks like a cheat and is not: `site/content.ts` imports `apply/shared` so the
 landing's stage names come from `STAGES`. That is derive-instead-of-sync, and it is browser-safe.
 
 ## Public entry per module
 
-| Module | Server entry | Browser entry | What a caller learns |
-|---|---|---|---|
-| account | `createAccount().visitor / ctxFor` | none | a cookie becomes a `Ctx` |
-| apply | `apply.open(ctx)` -> `PersonBoard` or `CoachBoard` | `apply/shared` | one method per operation; receipt, version, replay inside |
-| paper | `paper.open(ctx, id)` -> `PersonPaper` or `CoachPaper` | `paper/shared` | steps, suggestions, fit; the log is private |
-| coach | `coach.open(ctx)` -> `CoachSession` | `coach/shared` | send, tail, stop, answer, undo run, quota |
-| site | `site.entry / page / legacy / seo` | `site/shared` | what `/` does, where CTAs go, what SEO emits |
+| Module  | Server entry                                           | Browser entry  | What a caller learns                                      |
+| ------- | ------------------------------------------------------ | -------------- | --------------------------------------------------------- |
+| account | `createAccount().visitor / ctxFor`                     | none           | a cookie becomes a `Ctx`                                  |
+| apply   | `apply.open(ctx)` -> `PersonBoard` or `CoachBoard`     | `apply/shared` | one method per operation; receipt, version, replay inside |
+| paper   | `paper.open(ctx, id)` -> `PersonPaper` or `CoachPaper` | `paper/shared` | steps, suggestions, fit; the log is private               |
+| coach   | `coach.open(ctx)` -> `CoachSession`                    | `coach/shared` | send, tail, stop, answer, undo run, quota                 |
+| site    | `site.entry / page / legacy / seo`                     | `site/shared`  | what `/` does, where CTAs go, what SEO emits              |

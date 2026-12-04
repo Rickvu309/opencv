@@ -11,22 +11,23 @@ Read-only grounding for "keep the old landing page", written 2026-11-29 from `gi
 
 ## Pages
 
-| Route | Component | Title |
-|---|---|---|
-| `/` | `features/landing/landing-page.tsx` | "opencv. Get your butt in your dream seat." |
-| `/pricing` | `landing-pricing.tsx` | "opencv. Pricing" |
-| `/about` | `about/about-page.tsx` | "opencv. About" |
-| `/help` | `help/help-page.tsx`, client-side search | "opencv. Help" |
-| `/stories` | `landing-stories-page.tsx`, 7 stories from `landing-stories-content.json` | "opencv. Stories" |
-| `/blog` | `blog/blog-index.tsx` | "opencv. Blog" |
-| `/blog/$slug` | `blog/blog-post.tsx`, 7 posts in `blog/posts/*.ts` | "opencv. <post title>" |
-| 404 | `features/app-shell/not-found-page.tsx` | "opencv", status 200 |
+| Route         | Component                                                                 | Title                                       |
+| ------------- | ------------------------------------------------------------------------- | ------------------------------------------- |
+| `/`           | `features/landing/landing-page.tsx`                                       | "opencv. Get your butt in your dream seat." |
+| `/pricing`    | `landing-pricing.tsx`                                                     | "opencv. Pricing"                           |
+| `/about`      | `about/about-page.tsx`                                                    | "opencv. About"                             |
+| `/help`       | `help/help-page.tsx`, client-side search                                  | "opencv. Help"                              |
+| `/stories`    | `landing-stories-page.tsx`, 7 stories from `landing-stories-content.json` | "opencv. Stories"                           |
+| `/blog`       | `blog/blog-index.tsx`                                                     | "opencv. Blog"                              |
+| `/blog/$slug` | `blog/blog-post.tsx`, 7 posts in `blog/posts/*.ts`                        | "opencv. <post title>"                      |
+| 404           | `features/app-shell/not-found-page.tsx`                                   | "opencv", status 200                        |
 
 There are no Terms or Privacy pages. `landing-page.test.tsx` asserts their absence, and open issue #652 says sign-in asks users to accept documents that do not exist. The new W1 boards repeat that footer.
 
 ## How `/` decides
 
 `indexRoute.beforeLoad` in `apps/web/src/router.tsx` works as follows:
+
 1. On the public host it shows the landing with no session check.
 2. Otherwise it calls `checkSession()`, retrying after 200 ms and 600 ms. A signed-out visitor goes to `/sign-in` on the app host and sees the landing on a single origin. A signed-in visitor goes to the start page, default `/apply`.
 3. On a single origin, first paint waits for the session call. With no API reachable it measured about 1.6 s to first paint.

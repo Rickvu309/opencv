@@ -4,12 +4,14 @@ Source: `/Users/quanvu/Brilliant/OpenCV/main.bl` (16,600 rows, 71 top-level boar
 
 Notation: `T` sizes are `px/weight` with r=400, m=500, sb=600, b=700. Counts are row counts in main.bl. "Hidden" means the row exists but has `hidden` set (invisible in the render).
 
----------------------------------------------------------------------------
+---
+
 ## 0. App chrome shared by W2, W3, W5, W6 (listed once; boards below only list what differs)
 
 Screen = 1440x900, background `#EFEFF0` (surface). Layout = 244px Sidebar + Main wrap (padding 8 top/right) containing Main panel (radius 8, fill `#FAFAFA`, 0.5px `#E2E2E2` stroke, header 44px with 1px bottom rule `#EDEDEF`) and a 40px Bottom bar below it.
 
 Sidebar (244 wide, padding 10, gap 1):
+
 - Top row 36px: logo mark 20x20 + wordmark `opencv` (Inter 14/sb). Right: Search icon button (28x28, `search`) and New chat button (`square-pen`, 28x28, white, radius 14, 1px `#E2E2E2`, tiny shadow).
 - Nav Coach (`message-circle`, "Coach"), section label "Your work" (12/m `#969799`, with 9px chevron meaning collapsible), Nav Paper (`file-text`, "Paper"), Nav Apply (`square-kanban`, "Apply"), section label "Favorites" (collapsible), then 3 favorites: "Junior Marketing CV" (`file-text`), "Lumière application" (`briefcase`), "Checkout UX study" (`medal`).
 - Nav item = 28px high, padding 8, gap 8, radius 6, icon 16, label 13/m `#59595B`. Selected = fill `#E1E1E2` and label `#1A1A1A`.
@@ -22,10 +24,12 @@ Floating Coach panel ("Chat panel", absolute, bottom-right, hidden by default on
 
 Settings variant (W6): Sidebar replaced by Settings nav (see W6).
 
----------------------------------------------------------------------------
+---
+
 ## 1. Screen inventory
 
 ### W1 Sign in (7 boards, 1440x900, white bg)
+
 Two columns, 720 each. Left: Top brand (mark + "opencv" 15/sb), centered Form column 360 wide. Right: photo stage `Assets/photos/working-kounotori-unsplash.jpg` (credit in layer name: "photo: Kounotori, Unsplash"), radius 20, black gradient overlay (top 0.78 to 0 at 45%), copy top-left in white 30/sb: line 1 `Write your CV with a coach.` line 2 `Track every application.` (second line dimmed). Footer under form on every board: `By continuing, you agree to the Terms of Service and Privacy Policy.` (12/r `#969799`; "Terms of Service" and "Privacy Policy" are links in context, no span data).
 
 - W1.1 Continue. Empty email state. Copy: `Log in to` + logo mark + `opencv` (title row, 28/sb); button `Continue with Google` (white, 1px `#E4E4E7`, radius 22, 44 high, Google G four-color glyph 18px); divider `or`; label `Email`; input placeholder `name@example.com` (15/r `#A0A0A2`, radius 10, 44 high); primary `Continue with email` (pill, 44 high, radius 22, lavender gradient, see tokens).
@@ -37,6 +41,7 @@ Two columns, 720 each. Left: Top brand (mark + "opencv" 15/sb), centered Form co
 - W1.7 Welcome. Title `Welcome to` + mark + `opencv`; sub `Setting up your space.`; checklist of 3 steps: `Account created` (done, grey), `Workspace ready` (done, grey), `Getting your coach ready` (current, dark 14.5/m). Transient provisioning screen.
 
 ### W2 Coach chat (10 boards)
+
 - W2.1 New chat. Main panel header: chat switcher `New chat` (13/m, with chevron) and `history` icon. Body centered column 680 wide: heading `How can I help?` (26/sb). Composer dock (680 wide, radius 18, 1px `#E4E4E7`, two soft shadows): placeholder `Ask Coach anything` (15/r `#A0A0A2`), bottom row: `plus` attach button (circle), context chip `Junior Marketing CV` (12.5/m, `#F4F4F5`, shows attached Paper context), `mic` icon, Send button (32px circle, lavender gradient, arrow-up). Suggestion chips row (scrolls/clips horizontally): `More ideas` (`refresh-cw`, muted), `Review my CV`, `Find roles`, `Prep an interview` (`messages-square`), `Write a cover letter` (`mail`), `Plan my week` (`calendar`), `Negotiate an offer` (`handshake`). Review my CV and Find roles icons are `file-text` and `briefcase`.
 - W2.2 Chat history. History popover (from `history` icon): search field `Search chats`, row `New chat` with `⌘ N`, groups `Today`: `Tailor my CV for Lumière` `9:41`, `Prep for Local startup interview` `8:15`; `Yesterday`: `Rewrite my internship bullets` `Tue`, `Is this offer fair?` `Tue`; `Last 7 days`: `Cover letter for Regional bank` `Oct 21`, `Which roles fit me?` `Oct 20`. (Dates are inconsistent with "Today" = Nov 29, see section 6.)
 - W2.3 More ideas. "More ideas" pressed, second chip set appended: `Follow up on an application` (`send`), `Compare two offers` (`scale`), `Improve my LinkedIn` (`circle-user`), `Companies hiring now` (`building-2`), `Set a weekly goal` (`target`).
@@ -49,7 +54,9 @@ Two columns, 720 each. Left: Top brand (mark + "opencv" 15/sb), centered Form co
 - W2.10 File attached. New chat in full page with `How can I help?`; attachment chips: `Old CV.pdf` / `PDF  ·  2 pages`, `Lumière job post.png` (image thumb); composer text `Make my CV fit this job`; footer status `Uploading 1 file`.
 
 ### W3 Paper library (7 boards)
+
 Header: title `Paper` (13/m), search field `Search Paper` (12.5), primary pill `New` with plus. Grid of cards: each card = page thumbnail 150x212 (white, radius 3, two shadows; mini-rendered document at 3.8 to 4.8px type) with label (13/m) and meta (12/r `#A0A0A2`) below. A dashed `New paper` tile (plus icon) is the last grid item.
+
 - W3.1 Paper library, empty. Only the dashed `New paper` tile (name suffix "Cover letters" in layer, unused).
 - W3.2 Paper library. Six docs: `Junior Marketing CV` `2h ago`; `Product Intern CV` `Yesterday`; `Business Analyst CV` `Oct 14`; `Cover letter, Lumière` `3h ago`; `Thank-you note` `Oct 12`; `Startup cover letter` `Sep 28`. Thumbnail fixture content: Linh Nguyen, `Marketing  |  Ho Chi Minh City`, EXPERIENCE / `Marketing Intern, Lumière` `2025` / `Ran 12 social campaigns and grew followers by 38% in four months.` / `Content Lead, Business Club` `2024` / `Wrote a weekly newsletter for 1,200 students.` / EDUCATION `University of Economics` / SKILLS `Figma, SQL, Google Analytics, Canva, Vietnamese, English`; Product CV: `Product Intern, Shopline` `Shipped a saved-cart flow used by 40k buyers each week.`, `UX Research Assistant` `Ran 18 user interviews and built a feature map.`, `University of Science`; BA CV: `Data Intern, Regional bank` `Built a loan dashboard that cut reporting from 6 hours to 1.`, `Finance Club, Treasurer` `Managed a 90M VND budget across 14 events.`, `Foreign Trade University`; cover letter: `linh.nguyen@gmail.com`, `October 24, 2026`, `Dear Hiring Team at Lumière,` `I've followed Lumière's launches since your first skincare drop, and I'd love to help write the next one.` `At my internship I ran 12 campaigns and grew followers by 38%.` `Best,` `Linh`; thank-you: `Dear Hiring Team at Regional bank,` `Thank you for talking with me on Tuesday about the Business Analyst role.` `I enjoyed hearing how the team uses data to price loans.`; startup letter: `Dear Hiring Team at Local startup,` `Your product helps small shops sell online, and that is the problem I want to work on.` `I shipped a saved-cart flow used by 40k buyers.` Thumbnails are live renders of document content (product must render a miniature of page 1).
 - W3.3 Paper menus. Card context menu (hover `ellipsis`): `Open` (`external-link`), `Rename` (`pencil`), `Duplicate`, `Download PDF` (`download`), `Delete` (`trash-2`).
@@ -59,8 +66,10 @@ Header: title `Paper` (13/m), search field `Search Paper` (12.5), primary pill `
 - W3.7 Search results. Search `CV`, result count `3 results for “CV”` (12.5 `#A0A0A2`), grid filtered to the three CV docs.
 
 ### W4 Paper editor (17 boards, bg `#F8F9FB`, no sidebar)
+
 Layout: Header 64px: logo (28px, links back), title block (title row `Junior Marketing CV` 19/r + star favorite; menu bar `File Edit View Insert Format Tools Coach Help`, 14/r), right: Coach toggle (40px dark circle `#1B1B1F`, chat glyph). Workspace: Doc column (toolbar pill + canvas) and right Coach panel (376 wide column, card radius 24 white, shadows y1 b2 + y8 b24). Toolbar: white pill 44 high radius 22, shadows same. Page: 794x1123 (A4 at 96dpi), white, padding 72/88, 1px `#DADCE0`, shadow o.04.
 Toolbar order (Lucide): `search`, `undo-2`, `redo-2`, `printer`, `spell-check`, `paintbrush` (paint format) | `100%` zoom select | `Normal text` style select | font select (label text `Inter`, layer named `Arial`) | `minus` size box `11` `plus` | `bold` `italic` `underline` `baseline` (text color) `highlighter` | `ellipsis-vertical` (more) | right: `pencil` edit-mode select with caret, and `chevron-up` collapse toolbar.
+
 - W4.1 Editor (Coach has one pending suggestion). Doc: `Linh Nguyen` (34/b), contact line `linh.nguyen@gmail.com  |  090 123 4567  |  Ho Chi Minh City` (13/r `#6B6B70`); heading `EXPERIENCE` (13/b, rule under); entry `Marketing Intern, Lumière` (15/m) + right-aligned `Jun 2025 to now` (14/r `#6B6B70`); bullets `•  Ran 12 social campaigns and grew followers by 38% in four months.` and `•  Wrote weekly TikTok scripts; three 3 passed 100k views.` where "three" is red strikethrough `#C93C3C` and "3" green underline `#1F7A45` (Coach suggested edit shown inline, tracked-change style); heading `EDUCATION` with placeholder entry `School, degree` / `Years` (grey `#A8AAB0`); `SKILLS` with placeholder `Tools, software and languages`. Coach panel: header `Chats on this CV` (history glyph, chevron), right: usage ring, `square-pen`; user bubble `Check my CV for the Lumière marketing intern role.`; activity `Read my CV and the job post.` (collapsed, wording `Read your CV and the job post`); coach `Changed three to 3 in Experience. Numbers in digits scan faster.` + `Undo`; coach `Education is empty. Tell me your school and degree and I will add them.`; composer `Ask Coach` with `plus`.
 - W4.2 New paper. Title `Untitled paper`; page is a template skeleton with placeholders: `Your name` (34/b `#C4C6CB`), `Email  |  Phone  |  City`, `Role, company` / `Dates`, `•  What you did, and what changed because of it`. Coach panel header `New chat`; card `Start your CV with Coach` / `Pick one, or ask anything below.`; ideas `Write a first draft from my notes`, `Turn my LinkedIn into a CV`, `What should a student CV include?`.
 - W4.3 Coach closed. Panel hidden; page centered wider; bullet shows accepted text `3 passed 100k views.` (suggestion resolved: "three" removed). Coach toggle button is the only affordance to reopen.
@@ -80,6 +89,7 @@ Toolbar order (Lucide): `search`, `undo-2`, `redo-2`, `printer`, `spell-check`, 
 - W4.17 Downloaded. Dark toast: `Junior Marketing CV.pdf downloaded`.
 
 ### W5 Apply board (21 boards; 20 at 1440x900, W5.21 at 1280x800)
+
 Header (44px): title `Apply`; right: `filter`/sliders icon button (opens W5.9 filter row). Board = horizontally centered row of six stage columns with 14px gap, padding 12/24. Columns are accordions: expanded column = 340px wide (header label centered, dot + uppercase label, cards below); collapsed column = 44px x 580px vertical pill with count on top and vertical uppercase label, vertical gradient fill (stage tint to white, radius 22). Last item `+` (add column? unlabeled). Typical default: Maybe? and the most relevant other column expanded (W5.3: Maybe? and Interview). In W5.6 the hover target (Applied) is shown solid blue as drop target.
 Stage columns, in order: NOT NOW, MAYBE?, APPLIED, INTERVIEW, OFFER, CLOSED.
 Column header in expanded state: dot + `MAYBE?` (12.5/sb, letter-spaced) etc. Maybe? column always starts with the Add box: dark pill `Add a job` + kbd chip `N`.
@@ -108,7 +118,9 @@ Job card (expanded, 340 wide, radius 14, 1px `#E4E4E7`, shadow o.04 y1 b3, paddi
 - W5.21 Narrow screen. 1280x800 artboard; identical structure: sidebar 244 stays, board columns reflow to the narrower main (Maybe? 340 still, collapsed pills for others, Applied 4 Interview 2 Offer 0 Closed 2). No mobile layout exists; narrowest design is 1280.
 
 ### W6 Settings (9 boards)
+
 Settings nav (replaces Sidebar, same 244 width, `#EFEFF0`): `arrow-left` `Back to app`; label `Settings`; items `Preferences` (`sliders-horizontal`), `Usage & limits` (`gauge`), `Billing` (`credit-card`), `Account` (`circle-user`). Selected item fill `#E1E1E2`. Body: bg `#F9F9FA`, column 640 wide centered, H1 24/sb, group labels 13/m `#59595B`, cards white radius 10 with 0.5px `#E2E2E2`, rows 13/m with 12.5/r `#969799` helper, controls selects 32 high radius 7 1px `#E2E2E2`.
+
 - W6.1 Preferences. `Preferences`; group `Interface`: `Time zone` / `Used for interviews and deadlines` select `Ho Chi Minh City (UTC+7)`; `Start page` / `What opens when you sign in` select `Apply`. Group `Notifications`: `Email` (`mail` tile) / `linh.nguyen@gmail.com` status `Enabled` + chevron; `Browser` (`monitor` tile) / `While opencv is open` status `Enabled`.
 - W6.2 Usage & limits. `Usage & limits` / `You're on the Free plan.` Group `Coach usage`: `This week` / `Resets Monday at 7:00`, progress bar (track `#F0F0F0`, 6px) with `38% used`. Upsell card: `arrow-up-right` tile, `Need more?` / `Pro gives you unlimited Coach chats.` button `Upgrade to Pro`.
 - W6.3 Billing. `Billing` / `You're on the Free plan.` link `All plans` (chevron). Card `Free plan` / `$0 a month. Limited Coach chats on the basic model.` Upgrade card: `Upgrade to Pro` / `$9 a month. Cancel anytime.` button `Upgrade now` (lavender pill) with checklist `Unlimited Coach chats`, `Stronger Coach model`, `Priority support`. Group `Payment`: `Payment method` / `No card added` button `Add card`; `Invoices` / `None yet`.
@@ -119,7 +131,8 @@ Settings nav (replaces Sidebar, same 244 width, `#EFEFF0`): `arrow-left` `Back t
 - W6.8 On the waitlist. Billing upgrade card now: `Pro is full right now` / `You're on the waitlist. We'll email linh.nguyen@gmail.com when your spot is ready.` pill `On the waitlist`; dark toast `Thanks for waiting. Keep using Free until your spot is ready.`
 - W6.9 Waitlist, long email. Same as W6.7 with email `nguyen.thi.minh…@student.ueh.edu.vn` (input truncates with ellipsis in the middle).
 
----------------------------------------------------------------------------
+---
+
 ## 2. Domain model implied
 
 Types are inferred, not specified. Enums listed with the exact UI strings.
@@ -142,7 +155,8 @@ Transitions seen: any stage to any stage via drag (W5.6), card `Move to` list (W
 **Coach**: Chat (id, title auto, scope: global or attached to a Paper (`Chats on this CV`), pinned/favorite star, createdAt, grouped `Today/Yesterday/Last 7 days`), Message (role user/coach, text; language follows user, Vietnamese examples), attachments (file: name, type PDF/PNG, `PDF  ·  2 pages`, upload progress `Uploading 1 file`), context chips (Paper `Junior Marketing CV`, job from Apply, pasted job link, selection from doc), Run (`Working, 9s` then `Worked for 38s`; steps with status done/active/pending and secondary detail e.g. `2 roles, 6 bullets`, `3 of 6`), Tool runs: read paper, read job posting, draft bullet rewrites, check fits one page, rewrite bullet n, (add jobs to Apply, tailor copy, draft reply). Artifact (card: paper title + `3 changes  ·  fits one page` + `Open`/`Undo changes`), Question (single-choice cards from Apply data + `Something else` free text), follow-up suggestions, reply actions (copy, regenerate, thumbs up/down, read aloud), usage meter.
 **Undo**: per-run revert of all document changes (`Undo` / `Undo changes`); also per-suggestion in-doc marks; Apply has toast Undo for Closed.
 
----------------------------------------------------------------------------
+---
+
 ## 3. Interactions
 
 Global: sidebar nav (Coach, Paper, Apply, favorites); search icon (global search, no screen drawn); New chat icon; Settings via footer gear; Back to app; Bottom bar Coach opens floating panel; History icon opens chat history (W2.2); `⌘ N` new chat (shown in history); `N` creates a job on Apply; File menu shortcuts `⌘N`, `⌘O`, `⌘P`, style `⌘⌥0`; card menu `↵` = Open; add form `↵` submits. Scrim dialogs: W3.5, W5.14, W5.18, W6.5, W6.6, W6.7/W6.9. Toasts (dark `#1A1A1A`, radius 22, 44 high, white 13.5/m, bottom center): W1.2, W4.17, W5.13 (with Undo), W6.8.
@@ -155,7 +169,8 @@ Settings: selects, toggles by chevron rows (Email, Browser), name edit, change p
 Auth: Continue with Google (not ready toast), email → code (autofocus six boxes, `Open email`, resend countdown, wrong/expired error, verifying state) → name (first time) → welcome provisioning → app. Session expiry dialog: re-auth with Google or emailed code, or log out; "Your work is saved".
 Empty/error/limit states present: Paper empty (W3.1), no search results (W3.4), Board empty (W5.1), Coach cap (W2.6, W4.15), Role missing, duplicate job, session expired, Google unavailable, wrong code. Absent: upload failure, network error, Coach failure, loading skeletons, Paper error, rename conflict, billing failure.
 
----------------------------------------------------------------------------
+---
+
 ## 4. Visual system actually used (counts are row counts in main.bl)
 
 Typeface: Inter for 3,193 of 3,250 text rows. Others (Arimo 36, Montserrat, Carlito, Inconsolata, Tinos, PT Sans, Amatic SC, Caveat, Comfortaa, Comic Neue, Cousine, EB Garamond, Gelasio, Anton, Lexend, Lobster, Lora, Merriweather, Nunito: 1 to 2 each) are font-menu previews (W4.7) and likely stand-ins for Arial/Times/Courier etc. Weights: 500 (1,424), 400 (1,100), 600 (420), 700 (306). Line height mostly auto 1.18 to 1.25 (`lh(auto,1.2)` family ~2,600 rows), body in doc 1.45 to 1.5.
@@ -177,7 +192,8 @@ Brand mark: 20px rounded-square outline (stroke 2 `#1B1B1F`) with a filled quart
 Imagery: only `Assets/photos/working-kounotori-unsplash.jpg` is referenced (7 times, W1.1 to W1.7). All other files in `Assets/` (`agency.jpg`, `bank.jpg`, `cafe.jpg`, `design.jpg`, `ecommerce.jpg`, `fintech.jpg`, `lumiere.jpg`, `startup.jpg`, `team-cafe.jpg`, `photo-*.jpg` x8, `photos/*` copies incl. `coach-above-clouds.jpg`, `Assets/pen/`) are not referenced by main.bl (likely templates for paper thumbnails or an earlier iteration). Unsplash attribution is in the layer name only.
 Dark mode, density modes, accessibility modes: none designed. The `.ds` defines modes but screens do not use them.
 
----------------------------------------------------------------------------
+---
+
 ## 5. Reusable components (all repeated by copy, no master components)
 
 - **Sidebar / SettingsNav**: spec in section 0; variants: Coach/Paper/Apply selected, favorites rows, collapsed section chevrons.
@@ -203,7 +219,8 @@ Dark mode, density modes, accessibility modes: none designed. The `.ds` defines 
 - **EmptyState** (W3.4 `?` illustration, W5.1 column hint, W3.1 tile).
 - **StatusLine** (spinner + `Verifying`, `Uploading 1 file`, error row with `circle-alert`).
 
----------------------------------------------------------------------------
+---
+
 ## 6. Open product questions, inconsistencies, unfinished
 
 1. Hidden stale artifacts: every nav item carries a hidden `⌘K`; `Share` is hidden on W2.5 to W2.10 headers; hidden Chat panel on W3, W5, W6 shows `New chat` / `Reply…` and uses a different style (radius 12, header buttons minimize/expand/close) than the visible one in W2.7 (radius 24, usage ring, `square-pen`). Which panel is canonical? Is `Share` in scope?

@@ -12,13 +12,13 @@ Branch `spike/g3`, code in `spikes/g1f/`. Run on 2026-11-30 on the cloud box (Li
 
 > G1f. Import. Run text extraction plus Claude structured output on 30 labelled CVs. Pass when every source line is placed or listed as unplaced, field accuracy is written down, and no content is invented.
 
-| Clause | Haiku 5.5 | Sonnet 5.5 | Evidence |
-|---|---|---|---|
-| Text extraction plus Claude structured output on 30 labelled CVs | done. 30 PDFs and 10 DOCX, 40 imports | done. 40 imports | `out/extracted/`, `out/import/{haiku,sonnet}/` |
-| Labels written from the source data before any model call | done. Commit `d47ab27c4` comes before the first import call | same | `labels/`, `labels/WRITTEN_AT.txt` |
-| Every source line placed or listed as unplaced | **pass.** 40 of 40 files, 0 of 1,207 lines missing, 0 bad line references, 0 unplaced | **pass.** Same | `out/scores-*.json` (`missingLines`, `invalidRefs`) |
-| Field accuracy written down | done. Table below | done | `out/scores-*.json` |
-| No content invented | **pass.** 0 output tokens absent from the source text | **pass.** 0 | `out/scores-*.json` (`inventedTokens`) |
+| Clause                                                           | Haiku 5.5                                                                             | Sonnet 5.5       | Evidence                                            |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------- | --------------------------------------------------- |
+| Text extraction plus Claude structured output on 30 labelled CVs | done. 30 PDFs and 10 DOCX, 40 imports                                                 | done. 40 imports | `out/extracted/`, `out/import/{haiku,sonnet}/`      |
+| Labels written from the source data before any model call        | done. Commit `d47ab27c4` comes before the first import call                           | same             | `labels/`, `labels/WRITTEN_AT.txt`                  |
+| Every source line placed or listed as unplaced                   | **pass.** 40 of 40 files, 0 of 1,207 lines missing, 0 bad line references, 0 unplaced | **pass.** Same   | `out/scores-*.json` (`missingLines`, `invalidRefs`) |
+| Field accuracy written down                                      | done. Table below                                                                     | done             | `out/scores-*.json`                                 |
+| No content invented                                              | **pass.** 0 output tokens absent from the source text                                 | **pass.** 0      | `out/scores-*.json` (`inventedTokens`)              |
 
 ## Method
 
@@ -33,20 +33,20 @@ Branch `spike/g3`, code in `spikes/g1f/`. Run on 2026-11-30 on the cloud box (Li
 
 ## Field accuracy
 
-| Field | Haiku, all 40 | Haiku, PDF | Haiku, DOCX | Sonnet, all 40 | Sonnet, PDF | Sonnet, DOCX |
-|---|---|---|---|---|---|---|
-| Name | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Contact items (recall) | 0.994 | 0.992 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Section title (recall) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Section kind | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Entry title (recall) | 0.962 | 0.949 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Entry date (matched entries) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Paragraph and bullet text (recall) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Bullet or paragraph type | 0.962 | 0.997 | 0.865 | 0.998 | 1.000 | 0.992 |
-| Block placed in the right entry | 0.970 | 0.959 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Text copied verbatim from its lines | 0.994 | 0.992 | 1.000 | 0.993 | 0.991 | 1.000 |
-| Cost, 40 files | $0.064 | | | $0.829 | | |
-| Mean time per file | 8.5 s | | | 7.6 s | | |
+| Field                               | Haiku, all 40 | Haiku, PDF | Haiku, DOCX | Sonnet, all 40 | Sonnet, PDF | Sonnet, DOCX |
+| ----------------------------------- | ------------- | ---------- | ----------- | -------------- | ----------- | ------------ |
+| Name                                | 1.000         | 1.000      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Contact items (recall)              | 0.994         | 0.992      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Section title (recall)              | 1.000         | 1.000      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Section kind                        | 1.000         | 1.000      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Entry title (recall)                | 0.962         | 0.949      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Entry date (matched entries)        | 1.000         | 1.000      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Paragraph and bullet text (recall)  | 1.000         | 1.000      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Bullet or paragraph type            | 0.962         | 0.997      | 0.865       | 0.998          | 1.000       | 0.992        |
+| Block placed in the right entry     | 0.970         | 0.959      | 1.000       | 1.000          | 1.000       | 1.000        |
+| Text copied verbatim from its lines | 0.994         | 0.992      | 1.000       | 0.993          | 0.991       | 1.000        |
+| Cost, 40 files                      | $0.064        |            |             | $0.829         |             |              |
+| Mean time per file                  | 8.5 s         |            |             | 7.6 s          |             |              |
 
 What the misses were:
 

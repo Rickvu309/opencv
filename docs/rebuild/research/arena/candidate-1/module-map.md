@@ -57,17 +57,17 @@ src/
 
 ## Ownership of state
 
-| State | Owner (only writer) | Readers |
-|---|---|---|
-| `jobs`, `job_steps`, `job_interviews` | `server/registry.dispatch` via `jobRepository` | board read, Coach read tools, activity log (from receipts) |
-| `papers` meta columns (title, kind, deleted_at, copied_from) | `dispatch` via the paper repository | library, job cards (CV chip) |
-| `papers.doc`, `papers.version`, `paper_steps`, `paper_ops` | `server/paper/steplog` | editor collab, read_paper, print, verdict |
-| `paper_snapshots` | `dispatch` effects (`paper.snapshot`) and steplog (periodic) | Version history, "CV you sent" |
-| `receipts` | `dispatch` (same tx as the change) | undo, activity log, W5.19 banner, run undo |
-| `user_clock` (board_version, last_swept_on, quota zone) | `withUserTx` / `dispatch` | board ack, pulse |
-| `coach_runs`, `coach_run_events`, `coach_proposals` | `server/coach/run` + `tools` | SSE tail, run card |
-| `usage_ledger` | `server/coach/ledger.recordModelCall` (Coach, capture, import) | quota, W6.2 |
-| public HTML, sitemap, robots | `site/prerender` at build time | `server/site` |
+| State                                                        | Owner (only writer)                                            | Readers                                                    |
+| ------------------------------------------------------------ | -------------------------------------------------------------- | ---------------------------------------------------------- |
+| `jobs`, `job_steps`, `job_interviews`                        | `server/registry.dispatch` via `jobRepository`                 | board read, Coach read tools, activity log (from receipts) |
+| `papers` meta columns (title, kind, deleted_at, copied_from) | `dispatch` via the paper repository                            | library, job cards (CV chip)                               |
+| `papers.doc`, `papers.version`, `paper_steps`, `paper_ops`   | `server/paper/steplog`                                         | editor collab, read_paper, print, verdict                  |
+| `paper_snapshots`                                            | `dispatch` effects (`paper.snapshot`) and steplog (periodic)   | Version history, "CV you sent"                             |
+| `receipts`                                                   | `dispatch` (same tx as the change)                             | undo, activity log, W5.19 banner, run undo                 |
+| `user_clock` (board_version, last_swept_on, quota zone)      | `withUserTx` / `dispatch`                                      | board ack, pulse                                           |
+| `coach_runs`, `coach_run_events`, `coach_proposals`          | `server/coach/run` + `tools`                                   | SSE tail, run card                                         |
+| `usage_ledger`                                               | `server/coach/ledger.recordModelCall` (Coach, capture, import) | quota, W6.2                                                |
+| public HTML, sitemap, robots                                 | `site/prerender` at build time                                 | `server/site`                                              |
 
 ## Lists that exist exactly once
 

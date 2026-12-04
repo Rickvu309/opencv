@@ -15,13 +15,13 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 Models are routed by job, to spend the operator's OpenCode Go free tier first and keep Claude for judgment.
 
-| Role | Model | How it runs |
-|---|---|---|
-| Live verification lanes, all PRs | `opencode/hy4-flash-free` | `opencode run -m opencode/hy4-flash-free` in the lane's worktree |
-| One of the two audit lanes per PR, and the arena cross-judge | `opencode/hy4-flash-free` | same. A non-Claude judge gives the independent read that a Claude-only pool can't |
-| Mechanical edits (regenerated migrations and route trees, copy rewrites from `site/claims.ts`, fixture data) | `opencode/hy4-flash-free` | same |
-| PR owners writing product code, the other audit lane | `sonnet` | `Agent` tool, per `~/.claude/rules/pstack-models.md` |
-| Root verdicts, design and gate judgments | `opus` | the root session |
+| Role                                                                                                         | Model                     | How it runs                                                                       |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------- | --------------------------------------------------------------------------------- |
+| Live verification lanes, all PRs                                                                             | `opencode/hy4-flash-free` | `opencode run -m opencode/hy4-flash-free` in the lane's worktree                  |
+| One of the two audit lanes per PR, and the arena cross-judge                                                 | `opencode/hy4-flash-free` | same. A non-Claude judge gives the independent read that a Claude-only pool can't |
+| Mechanical edits (regenerated migrations and route trees, copy rewrites from `site/claims.ts`, fixture data) | `opencode/hy4-flash-free` | same                                                                              |
+| PR owners writing product code, the other audit lane                                                         | `sonnet`                  | `Agent` tool, per `~/.claude/rules/pstack-models.md`                              |
+| Root verdicts, design and gate judgments                                                                     | `opus`                    | the root session                                                                  |
 
 - **Fallback.** The free list rotates. It changed between two `opencode models` calls a minute apart on 2026-11-29. Before each tick, run `opencode models` once. If `opencode/hy4-flash-free` is missing, use HungerG Free when it is listed (its id was not listed on 2026-11-29, so confirm it then), else run that lane on `sonnet` and record the fallback.
 - **Data rule.** Free models only ever see the repo, fixtures and the lane's own screenshots. They never see real user data, production logs, `.env` values or keys.
@@ -1331,23 +1331,23 @@ Each layer's runner-up and its switch condition is in `01-tech-stack.md`. This a
 
 ## Appendix C. Risks
 
-| Risk | Lands in | What the owner watches |
-|---|---|---|
-| Vietnamese input breaks in the editor | G1a, OC-11, OC-14 | Rows 1, 4, 7 and 8 of the IME matrix on real hardware. The switch to the runner-up editor if they fail |
-| Change-mark plugin 0.1.8 corrupts text | G1b, OC-14 | The fixed-seed property test. Fall back to in-house marks |
-| Fit band too wide near the boundary | G1c, OC-12 | Corpus disagreement above one line |
-| Chromium memory in the container | OC-12 | Pool of 2 per replica, queue depth, container memory under load |
-| Coach cost above budget | G3, OC-13 | Ledger cost per active user per week against the G3 estimate |
-| Haiku 5.5 quality on Vietnamese CV edits | G3 | Eval pass rate and invented-fact count |
-| Job boards block server fetch | G4, OC-08 | Per-site fetch success. Paste is a primary path either way |
-| Pragmatic deprecation | G2a, OC-07 | Switch to `@dnd-kit/react` with the same column targets |
-| Better Auth security releases | OC-04 | Advisories, exact pin, upgrade PRs within a week |
-| Neon ownership change | OC-01 | Pricing changes. Any Postgres 17 host works |
-| Resend delivery to Vietnamese inboxes | OC-04 | Seed tests on Gmail, Outlook and local providers before launch |
-| Process weight grows like the old repo | every PR | A new guard needs a written incident it would have caught |
-| Free OpenCode models leave the free list | every PR | `opencode models` before each tick. Fall back to HungerG Free or `sonnet` and record it |
-| Old landing claims or stories are not real | OC-18 | Every claim has a verdict. Stories stay withheld until confirmed |
-| Cutover loses or mangles old users' data | OC-19 | Dry runs on staging, converter tests on the old corpus, 30 days of read-only `old.opencv.me` |
+| Risk                                       | Lands in          | What the owner watches                                                                                 |
+| ------------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| Vietnamese input breaks in the editor      | G1a, OC-11, OC-14 | Rows 1, 4, 7 and 8 of the IME matrix on real hardware. The switch to the runner-up editor if they fail |
+| Change-mark plugin 0.1.8 corrupts text     | G1b, OC-14        | The fixed-seed property test. Fall back to in-house marks                                              |
+| Fit band too wide near the boundary        | G1c, OC-12        | Corpus disagreement above one line                                                                     |
+| Chromium memory in the container           | OC-12             | Pool of 2 per replica, queue depth, container memory under load                                        |
+| Coach cost above budget                    | G3, OC-13         | Ledger cost per active user per week against the G3 estimate                                           |
+| Haiku 5.5 quality on Vietnamese CV edits   | G3                | Eval pass rate and invented-fact count                                                                 |
+| Job boards block server fetch              | G4, OC-08         | Per-site fetch success. Paste is a primary path either way                                             |
+| Pragmatic deprecation                      | G2a, OC-07        | Switch to `@dnd-kit/react` with the same column targets                                                |
+| Better Auth security releases              | OC-04             | Advisories, exact pin, upgrade PRs within a week                                                       |
+| Neon ownership change                      | OC-01             | Pricing changes. Any Postgres 17 host works                                                            |
+| Resend delivery to Vietnamese inboxes      | OC-04             | Seed tests on Gmail, Outlook and local providers before launch                                         |
+| Process weight grows like the old repo     | every PR          | A new guard needs a written incident it would have caught                                              |
+| Free OpenCode models leave the free list   | every PR          | `opencode models` before each tick. Fall back to HungerG Free or `sonnet` and record it                |
+| Old landing claims or stories are not real | OC-18             | Every claim has a verdict. Stories stay withheld until confirmed                                       |
+| Cutover loses or mangles old users' data   | OC-19             | Dry runs on staging, converter tests on the old corpus, 30 days of read-only `old.opencv.me`           |
 
 ## Appendix D. Links and reading list
 
