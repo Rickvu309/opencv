@@ -14,6 +14,7 @@ services:
       retries: 30
 
   app:
+    image: opencv-e2e:local
     build:
       context: ../..
       args:

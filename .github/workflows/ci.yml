@@ -30,10 +30,11 @@ jobs:
             run: pnpm typecheck:domain
           - check: vitest
             # The PDF tests render in Playwright's Chromium and read the files back with poppler,
-            # pdf.js and pdfminer.six, the ATS-style parser.
+            # pdf.js and pdfminer.six, the ATS-style parser. The runner image already has
+            # Chromium's system libraries, so no apt-get update sits on the critical path.
             run: >-
-              pnpm exec playwright install --with-deps --only-shell chromium &&
-              sudo apt-get install -y --no-install-recommends poppler-utils &&
+              pnpm exec playwright install --only-shell chromium &&
+              (command -v pdftotext || sudo apt-get install -y --no-install-recommends poppler-utils) &&
               pipx install pdfminer.six==20250506 &&
               pnpm test
           - check: build
@@ -52,7 +53,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: docker build --tag opencv:ci .
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: opencv:ci
+          cache-from: type=gha,scope=opencv
+          cache-to: type=gha,scope=opencv,mode=max
       - run: docker image inspect opencv:ci --format 'image size {{.Size}} bytes' | tee -a "$GITHUB_STEP_SUMMARY"
 
   e2e:
@@ -65,8 +73,20 @@ jobs:
           node-version-file: .nvmrc
       - run: npm install -g pnpm@12.23.0
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: docker compose -f tests/e2e/compose.yml up --build --detach --wait
+      - run: pnpm exec playwright install --only-shell chromium
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      # Reads the production image's layers too: only the build stage differs.
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: opencv-e2e:local
+          build-args: VITE_DEV_KIT=1
+          cache-from: |
+            type=gha,scope=opencv-e2e
+            type=gha,scope=opencv
+          cache-to: type=gha,scope=opencv-e2e,mode=max
+      - run: docker compose -f tests/e2e/compose.yml up --detach --wait
       - run: pnpm test:e2e
         env:
           E2E_BASE_URL: http://localhost:8080
@@ -74,3 +94,15 @@ jobs:
         run: docker compose -f tests/e2e/compose.yml logs
       - if: always()
         run: docker compose -f tests/e2e/compose.yml down --volumes
+
+  # The one required check. Jobs above can be added, renamed or sharded without touching the ruleset.
+  ci:
+    if: always()
+    needs: [checks, docker, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ] || exit 1; done
