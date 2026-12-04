@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { foldForSearch } from "../../../domain/text.ts"
 import { LocalDate } from "../../../domain/time.ts"
 import type { ModelClient, StructuredReply } from "../../coach/anthropic.ts"
 
@@ -70,13 +71,19 @@ export function postText(text: string): string {
 }
 
 /**
- * Keeps a field only when its evidence is literally in the text, and a deadline only when its
- * day, month and year are written in that evidence. So no deadline is ever invented.
+ * Keeps a role or company only when its value is written in its evidence and the evidence is in
+ * the text, compared after NFC and folding, and a deadline only when its day, month and year
+ * are written in that evidence. So no field is ever invented.
  */
 export function guardExtraction(output: ModelOutput, text: string): ExtractedFields {
+  const folded = foldForSearch(text)
   const quoted = (q: ModelOutput["role"]) => {
     const value = q.value?.trim()
-    return value && q.evidence && text.includes(q.evidence) ? value.normalize("NFC") : null
+    if (!value || !q.evidence) return null
+    const evidence = foldForSearch(q.evidence)
+    return folded.includes(evidence) && evidence.includes(foldForSearch(value))
+      ? value.normalize("NFC")
+      : null
   }
   return {
     role: quoted(output.role),

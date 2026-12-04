@@ -101,7 +101,7 @@ describe("POST /api/commands/:name", () => {
     expect((await app.request("/api/nope")).status).toBe(404)
   })
 
-  it("refuses another person's command id on a create instead of failing", async () => {
+  it("creates another person's own paper when they reuse a command id", async () => {
     const commandId = crypto.randomUUID()
     const mine = await post("/api/commands/paper.create", {
       commandId,
@@ -114,8 +114,8 @@ describe("POST /api/commands/:name", () => {
       { commandId, input: { kind: "cv", title: "theirs" } },
       other,
     )
-    expect(theirs.status).toBe(422)
-    expect(await theirs.json()).toEqual({ code: "idempotency_mismatch" })
+    expect(theirs.status).toBe(200)
+    expect((await theirs.json()).result.paperId).not.toBe(paperId)
     const read = await app.request(`/api/paper/${paperId}`, { headers: { "x-test-person": linh } })
     expect(await read.json()).toMatchObject({ title: "mine", version: 1 })
   })

@@ -1,9 +1,11 @@
+import { i18n } from "@lingui/core"
+import { t } from "@lingui/core/macro"
 import { useRouter } from "@tanstack/react-router"
 import { useRef, useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
 import { SETTINGS } from "../../i18n/settings.ts"
 import { usePersonCache } from "../../lib/person-query.ts"
-import { apiFetch, forgetLogin, postJson } from "../../lib/session.ts"
+import { forgetLogin, personFetch, postJson } from "../../lib/session.ts"
 import { Button } from "../../ui/button.tsx"
 import { Input } from "../../ui/input.tsx"
 import { toast } from "../../ui/toast.tsx"
@@ -26,7 +28,7 @@ export function AccountSettings({ userId }: { userId: UserId }) {
   const [deleting, setDeleting] = useState(false)
   const data = account.data
   return (
-    <SettingsPage title="Account">
+    <SettingsPage title={t`Account`}>
       {data && (
         <>
           <Group label={COPY.profile}>
@@ -35,7 +37,7 @@ export function AccountSettings({ userId }: { userId: UserId }) {
             <EmailRow userId={userId} email={data.email} />
           </Group>
           <Group label={COPY.data}>
-            <ExportRow />
+            <ExportRow userId={userId} />
             <LogOutRow />
             <Row title={COPY.deleteAccount} hint={COPY.deleteHint}>
               <Button variant="outline" size="sm" onClick={() => setDeleting(true)}>
@@ -60,9 +62,10 @@ function Profile({ userId, account }: { userId: UserId; account: Account }) {
     setBusy(true)
     const form = new FormData()
     form.set("file", picked)
-    const res = await apiFetch("/api/account/photo", { method: "POST", body: form }).catch(
-      () => null,
-    )
+    const res = await personFetch(userId, "/api/account/photo", {
+      method: "POST",
+      body: form,
+    }).catch(() => null)
     setBusy(false)
     if (!res?.ok) return void toast(COPY.photoFailed)
     const { image } = (await res.json()) as { image: string }
@@ -164,7 +167,10 @@ function EmailRow({ userId, email }: { userId: UserId; email: string }) {
     setError(null)
     const res =
       step.kind === "email"
-        ? await postJson("/api/account/email/code", { email: value.trim() }).catch(() => null)
+        ? await postJson("/api/account/email/code", {
+            email: value.trim(),
+            locale: i18n.locale,
+          }).catch(() => null)
         : await postJson("/api/account/email", { code: value.trim() }).catch(() => null)
     setBusy(false)
     const body = ((await res?.json().catch(() => null)) ?? {}) as {
@@ -248,12 +254,12 @@ function EmailRow({ userId, email }: { userId: UserId; email: string }) {
   )
 }
 
-function ExportRow() {
+function ExportRow({ userId }: { userId: UserId }) {
   const [busy, setBusy] = useState(false)
 
   async function download() {
     setBusy(true)
-    const res = await apiFetch("/api/account/export").catch(() => null)
+    const res = await personFetch(userId, "/api/account/export").catch(() => null)
     if (!res?.ok) {
       setBusy(false)
       return void toast(COPY.exportFailed)

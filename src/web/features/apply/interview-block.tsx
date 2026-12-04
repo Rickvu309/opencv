@@ -230,12 +230,14 @@ export function InterviewBlock({ job, clock, send }: { job: Job; clock: Clock; s
   }
 
   if (!round?.startsAt) return <AddBand label={JOB_PAGE.addTime} onClick={() => setEditing(true)} />
-  const name = round.round > 1 ? `Round ${round.round}` : "Interview"
+  const name = JOB_PAGE.roundName(round.round)
   return (
     <EventBand
       tile={dateTile(localDateOf(round.startsAt, clock.zone), "weekday")}
       title={`${name}, ${roundTime(round.startsAt, round.endsAt, clock)}`}
-      detail={[round.place, round.with && `with ${round.with}`].filter(Boolean).join(" · ")}
+      detail={[round.place, round.with && JOB_PAGE.withPerson(round.with)]
+        .filter(Boolean)
+        .join(" · ")}
       coach={JOB_PAGE.prepWithCoach}
       onCoach={() => void ask(job, JOB_PAGE.prepMessage(job))}
       onEdit={() => setEditing(true)}

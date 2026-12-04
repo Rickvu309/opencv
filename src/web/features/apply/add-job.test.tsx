@@ -36,6 +36,7 @@ function setup(outcome: AddOutcome = { kind: "added" }) {
   const onOpenJob = vi.fn()
   render(
     <AddJob
+      personId="1f2e3d4c-5b6a-4987-8a6b-5c4d3e2f1a0b"
       open
       onOpen={() => {}}
       onClose={onClose}
@@ -158,5 +159,14 @@ describe("AddJob", () => {
     fireEvent.blur(field("Job link"))
     expect(await screen.findByLabelText("Paste the job text")).toBeTruthy()
     expect(captures).toEqual([expect.objectContaining({ link: "http://169.254.169.254/" })])
+  })
+
+  test("after too many reads in a row, asks to wait a few minutes", async () => {
+    reply = { code: "rate_limited", retryAt: "2026-12-07T00:10:00.000Z" }
+    replyStatus = 429
+    setup()
+    fireEvent.change(field("Job link"), { target: { value: "https://lumiere.vn/careers/2" } })
+    fireEvent.blur(field("Job link"))
+    expect((await screen.findAllByText(/try again in a few minutes/)).length).toBeGreaterThan(0)
   })
 })

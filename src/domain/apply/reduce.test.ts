@@ -12,7 +12,7 @@ const userId = "1f2e3d4c-5b6a-4987-8a6b-5c4d3e2f1a0b" as UserId
 const clock = clockAt("2026-11-29T02:30:00.000Z" as Instant, DEFAULT_ZONE)
 const ctx = (actor: Actor): CommandContext => ({
   clock,
-  ids: idSourceFor("6f7a8b9c-0d1e-4f2a-8b3c-4d5e6f7a8b9c" as CommandId),
+  ids: idSourceFor(actor.userId, "6f7a8b9c-0d1e-4f2a-8b3c-4d5e6f7a8b9c" as CommandId),
   actor,
 })
 const person = ctx({ kind: "person", userId })

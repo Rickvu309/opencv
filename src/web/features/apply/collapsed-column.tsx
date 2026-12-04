@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { type StageId, stageSpec } from "../../../domain/apply/stages.ts"
 import { STAGE_LABELS } from "../../i18n/apply.ts"
 import { cx } from "../../ui/cx.ts"
@@ -38,7 +39,7 @@ export function CollapsedColumn({
       type="button"
       data-stage={stage}
       aria-expanded={false}
-      aria-label={`${STAGE_LABELS[stage]}, ${count} ${count === 1 ? "job" : "jobs"}`}
+      aria-label={`${STAGE_LABELS[stage]}, ${plural(count, { one: "# job", other: "# jobs" })}`}
       onClick={onExpand}
       className={cx(
         "group/pill relative flex h-145 w-11 shrink-0 flex-col items-center gap-3 rounded-22 bg-linear-to-b to-transparent pt-4",

@@ -1,7 +1,7 @@
 import { Check, SquareKanban, X } from "lucide-react"
 import { useState } from "react"
 import type { ProposalStatus, RunEvent } from "../../../domain/coach/events.ts"
-import { COACH } from "../../i18n/coach.ts"
+import { COACH, stepLine } from "../../i18n/coach.ts"
 import { Button } from "../../ui/button.tsx"
 import { toast } from "../../ui/toast.tsx"
 import { decideProposal } from "./api.ts"
@@ -27,12 +27,13 @@ export function ProposalCard({
 }: {
   proposal: Proposal
   status: ProposalStatus
-  /** The person undid this run's changes here, so a waiting card closes without a reload. */
+  /** The person undid this run's changes: a waiting card closes, an approved move reads undone. */
   closed?: boolean
   onDecided?: (status: ProposalStatus) => void
 }) {
   const [decided, setStatus] = useState(stored)
   const status = closed && decided === "open" ? "expired" : decided
+  const undone = closed && status === "approved"
   const [busy, setBusy] = useState(false)
   const decide = async (decision: "approve" | "deny") => {
     setBusy(true)
@@ -52,9 +53,11 @@ export function ProposalCard({
         <SquareKanban aria-hidden size={15} strokeWidth={1.5} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-15 font-medium text-ink">{proposal.summary}</span>
+        <span className="truncate text-15 font-medium text-ink">
+          {proposal.copy ? stepLine(proposal.copy).label : proposal.summary}
+        </span>
         <span aria-live="polite" className="truncate text-13 text-ink-muted">
-          {open ? COACH.proposalWaiting : DECIDED[status]}
+          {open ? COACH.proposalWaiting : undone ? COACH.proposalUndone : DECIDED[status]}
         </span>
       </span>
       {open && (

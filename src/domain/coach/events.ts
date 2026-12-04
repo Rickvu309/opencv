@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { StageId } from "../apply/stages.ts"
 
 /**
  * A Proposal's state. `stale` is an Approve refused because the job changed after the Coach read
@@ -55,15 +56,51 @@ export const QuestionOption = z.strictObject({
   label: z.string(),
   eyebrow: z.string().optional(),
   detail: z.string().optional(),
+  /** Days until a job's deadline, shown as "Closes in 3 days" in the person's language. */
+  closesIn: z.number().int().nonnegative().optional(),
   urgent: z.boolean().optional(),
 })
 export type QuestionOption = z.infer<typeof QuestionOption>
+
+/**
+ * What a Run step or a Proposal says, as data. The words live in `web/i18n/coach.ts`, so the
+ * Coach panel reads in the person's language. `working` names the tool while it runs.
+ */
+export const StepCopy = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("working"), tool: z.string() }),
+  // The Paper ops by name; ops.ts would pull ProseMirror into every screen. The server's
+  // OP_TOOLS record fails to compile when an op is missing here.
+  z.strictObject({
+    kind: z.literal("op_done"),
+    op: z.enum(["replace_text", "insert_block", "delete_block", "move_block"]),
+  }),
+  z.strictObject({
+    kind: z.literal("read_paper"),
+    title: z.string(),
+    cv: z.strictObject({ roles: z.number().int(), bullets: z.number().int() }).optional(),
+  }),
+  z.strictObject({ kind: z.literal("read_board"), jobs: z.number().int() }),
+  z.strictObject({ kind: z.literal("read_job"), company: z.string(), role: z.string().optional() }),
+  z.strictObject({ kind: z.literal("read_post") }),
+  z.strictObject({ kind: z.literal("checked_fit"), pages: z.number().int().nullable() }),
+  z.strictObject({ kind: z.literal("jobs_added"), count: z.number().int() }),
+  z.strictObject({ kind: z.literal("cv_linked"), linked: z.boolean() }),
+  z.strictObject({ kind: z.literal("job_moved"), to: StageId }),
+  z.strictObject({ kind: z.literal("tailored_copy") }),
+  z.strictObject({ kind: z.literal("move_job"), job: z.string().nullable(), to: StageId }),
+])
+export type StepCopy = z.infer<typeof StepCopy>
 
 export const RunEvent = z.discriminatedUnion("t", [
   z.strictObject({
     t: z.literal("run_step"),
     id: z.string(),
-    label: z.string(),
+    /**
+     * Readers prefer `copy`. The server also writes `label` in English, which the image before
+     * `copy` reads; a fake-runtime script writes only its own `label`.
+     */
+    copy: StepCopy.optional(),
+    label: z.string().optional(),
     detail: z.string().optional(),
     status: StepStatus,
     /** The Paper block a write tool is changing, for the editor's writing decoration (W4.11). */
@@ -86,7 +123,13 @@ export const RunEvent = z.discriminatedUnion("t", [
     allowOther: z.boolean(),
   }),
   z.strictObject({ t: z.literal("answer"), questionId: z.string(), text: z.string() }),
-  z.strictObject({ t: z.literal("proposal"), proposalId: z.string(), summary: z.string() }),
+  z.strictObject({
+    t: z.literal("proposal"),
+    proposalId: z.string(),
+    copy: StepCopy.optional(),
+    /** English for the image before `copy`, which reads only this. Readers prefer `copy`. */
+    summary: z.string().optional(),
+  }),
   z.strictObject({ t: z.literal("follow_ups"), prompts: z.array(z.string()) }),
   z.strictObject({ t: z.literal("turn_reset"), turn: z.number().int().nonnegative() }),
   z.strictObject({ t: z.literal("usage"), costMicros: z.number().int().nonnegative() }),
@@ -109,7 +152,8 @@ export type StoredEvent = {
 
 export type RunStep = {
   readonly id: string
-  readonly label: string
+  readonly copy?: StepCopy
+  readonly label?: string
   readonly detail?: string
   readonly status: z.infer<typeof StepStatus>
   readonly paperId?: string

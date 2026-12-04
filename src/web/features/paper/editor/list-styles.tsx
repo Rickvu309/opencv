@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import type { Editor } from "@tiptap/core"
 import { ChevronDown, List, ListChecks, ListOrdered } from "lucide-react"
 import { NUMBERINGS, type Numbering, listMarkers } from "../../../../domain/paper/lists.ts"
@@ -38,18 +39,18 @@ export function CheckListTool({ editor, list }: { editor: Editor; list: ToolbarS
   return (
     <span className="flex items-center">
       <ToolButton
-        label="Checklist"
+        label={t`Checklist`}
         shortcut="⌘⇧9"
         active={inCheck}
         icon={<ListChecks {...iconProps} />}
         onClick={() => runCommand(editor, toggleList("check"))}
       />
-      <Caret label="Checklist style">
+      <Caret label={t`Checklist style`}>
         <div className="flex gap-2">
           {[true, false].map((strike) => (
             <PopoverClose
               key={String(strike)}
-              aria-label={strike ? "Strike checked items" : "Keep checked items plain"}
+              aria-label={strike ? t`Strike checked items` : t`Keep checked items plain`}
               aria-pressed={inCheck && list?.strike === strike}
               className={cx(presetCell, "w-24")}
               onClick={() => runCommand(editor, setCheckStrike(strike))}
@@ -78,7 +79,7 @@ export function CheckListTool({ editor, list }: { editor: Editor; list: ToolbarS
 export function BulletListTool({ editor, list }: { editor: Editor; list: ToolbarState["list"] }) {
   return (
     <ToolButton
-      label="Bulleted list"
+      label={t`Bulleted list`}
       shortcut="⌘⇧8"
       active={list?.style === "bullet"}
       icon={<List {...iconProps} />}
@@ -93,18 +94,18 @@ export function NumberedListTool({ editor, list }: { editor: Editor; list: Toolb
   return (
     <span className="flex items-center">
       <ToolButton
-        label="Numbered list"
+        label={t`Numbered list`}
         shortcut="⌘⇧7"
         active={current !== null}
         icon={<ListOrdered {...iconProps} />}
         onClick={() => runCommand(editor, toggleList("numbered"))}
       />
-      <Caret label="Numbered list style">
+      <Caret label={t`Numbered list style`}>
         <div className="grid grid-cols-3 gap-2">
           {(Object.keys(NUMBERINGS) as Numbering[]).map((numbering) => (
             <PopoverClose
               key={numbering}
-              aria-label={`Numbered ${numbering}`}
+              aria-label={t`Numbered ${numbering}`}
               aria-pressed={current === numbering}
               className={cx(presetCell, "w-20 font-mono")}
               onClick={() => runCommand(editor, setNumbering(numbering))}

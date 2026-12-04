@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { FileText, MessageCircle } from "lucide-react"
 import { type ReactElement, useState } from "react"
 import type { CvChoice } from "../../../domain/apply/job.ts"
@@ -100,7 +101,9 @@ export function CvMenu({
             </span>
             <span className="min-w-0">
               <span className="block text-14">{JOB_PAGE.tailor}</span>
-              <span className="block truncate text-12 text-ink-muted">Made for {role}</span>
+              <span className="block truncate text-12 text-ink-muted">
+                <Trans>Made for {role}</Trans>
+              </span>
             </span>
           </span>
         </MenuItem>

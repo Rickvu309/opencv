@@ -1,9 +1,8 @@
-import { AsyncLocalStorage } from "node:async_hooks"
-import { createHmac, randomUUID, timingSafeEqual } from "node:crypto"
+import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { emailOTP, genericOAuth } from "better-auth/plugins"
-import { and, desc, eq, gt, inArray, sql } from "drizzle-orm"
+import { and, desc, eq, gt, inArray, isNotNull, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Context } from "hono"
 import { deleteCookie, getCookie, setCookie } from "hono/cookie"
@@ -15,8 +14,9 @@ import { DEFAULT_ZONE } from "../domain/time.ts"
 import type { Db } from "./db/client.ts"
 import { account, loginSends, session, user, verification } from "./db/schema/account.ts"
 import { userClock } from "./db/schema/core.ts"
-import type { Mailer } from "./mail.ts"
+import { type Mailer, loginCodeMail, mailLocale } from "./mail.ts"
 import { MOCK_PROVIDER_ID, mockOidcRoutes, readMockCode } from "./mock-oidc.ts"
+import { VERIFY_RATE, slidingWindow } from "./rate-limit.ts"
 
 export const CODE_TTL_S = 300
 export const CODE_ATTEMPTS = 3
@@ -41,9 +41,6 @@ const BETTER_AUTH_ROUTES: ReadonlyArray<readonly [method: string, path: RegExp]>
   ["POST", /^\/sign-out$/],
 ]
 
-/** Holds the address /api/login/code cleared, so no other caller can make Better Auth send mail. */
-const clearedSend = new AsyncLocalStorage<string>()
-
 export type AuthConfig = {
   db: Db
   mailer: Mailer
@@ -53,18 +50,14 @@ export type AuthConfig = {
   mockOidc?: boolean
   /** Mount /api/dev/*. Only local and preview servers do. */
   devRoutes?: boolean
+  /** Which proxy header carries the client address. Unset, only the socket address counts. */
+  trustProxy?: TrustProxy
   now?: () => Date
 }
 
-export type GoogleProvider = "google" | typeof MOCK_PROVIDER_ID | null
+export type TrustProxy = "cloudflare" | "railway"
 
-function codeMail(email: string, code: string) {
-  return {
-    to: email,
-    subject: `Your opencv code is ${code}`,
-    text: `Your opencv code is ${code}. It works for 5 minutes, in the browser where you asked for it.\n\nIf you didn't ask for it, you can ignore this email.`,
-  }
-}
+export type GoogleProvider = "google" | typeof MOCK_PROVIDER_ID | null
 
 export type BetterAuth = ReturnType<typeof makeBetterAuth>
 
@@ -74,11 +67,9 @@ function makeBetterAuth(config: AuthConfig, secret: string) {
       otpLength: 6,
       expiresIn: CODE_TTL_S,
       allowedAttempts: CODE_ATTEMPTS,
-      sendVerificationOTP: async ({ email, otp, type }) => {
-        if (type !== "sign-in" || clearedSend.getStore() !== email) {
-          throw new Error("code mail goes only through /api/login/code")
-        }
-        await config.mailer.send(codeMail(email, otp))
+      // /api/login/code mails its own per-browser codes. Better Auth only mints the session.
+      sendVerificationOTP: async () => {
+        throw new Error("code mail goes only through /api/login/code")
       },
     }),
     ...(config.mockOidc
@@ -171,7 +162,7 @@ const Email = z
   .toLowerCase()
   .pipe(z.email({ message: "Enter an email address like name@example.com." }))
 
-const SendBody = z.object({ email: Email })
+const SendBody = z.object({ email: Email, locale: z.unknown().optional() })
 const VerifyBody = z.object({
   email: Email,
   code: z.string().regex(/^\d{6}$/, "The code is 6 digits."),
@@ -198,13 +189,19 @@ export function createAuth(config: AuthConfig) {
   const sign = (value: string) =>
     createHmac("sha256", `${secret}:login-browser`).update(value).digest("base64url")
 
+  const clientIp = (c: Context) =>
+    clientIpFrom(
+      c.req.raw.headers,
+      (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming
+        ?.socket?.remoteAddress,
+      config.trustProxy,
+    )
+
   function readBrowser(c: Context): string | null {
     const raw = getCookie(c, BROWSER_COOKIE)
     const [id, mac] = raw?.split(".") ?? []
     if (!id || !mac) return null
-    const expected = Buffer.from(sign(id))
-    const given = Buffer.from(mac)
-    return expected.length === given.length && timingSafeEqual(expected, given) ? id : null
+    return safeEqual(sign(id), mac) ? id : null
   }
 
   function bindBrowser(c: Context): string {
@@ -249,19 +246,53 @@ export function createAuth(config: AuthConfig) {
     return new Date(Math.max(...times))
   }
 
-  async function latestSend(email: string, at: Date) {
-    const [row] = await db
-      .select({ browserId: loginSends.browserId, sentAt: loginSends.sentAt })
-      .from(loginSends)
-      .where(
-        and(
-          eq(loginSends.email, email),
-          gt(loginSends.sentAt, new Date(at.getTime() - CODE_TTL_S * 1000)),
-        ),
+  const hashCode = (email: string, browserId: string, code: string) =>
+    createHmac("sha256", `${secret}:login-code`)
+      .update(`${email}:${browserId}:${code}`)
+      .digest("hex")
+
+  /**
+   * Each browser checks only the latest code it asked for, so a send from someone else's
+   * browser never replaces this person's live code. A right code is spent on first use.
+   */
+  async function checkCode(
+    email: string,
+    browserId: string | null,
+    code: string,
+    at: Date,
+  ): Promise<"ok" | "wrong_code" | "locked" | "other_browser"> {
+    return db.transaction(async (tx) => {
+      await tx.execute(sqlLock(email))
+      // A send without a hash came from a release before 0013, during a rollback; it never verifies.
+      const live = and(
+        gt(loginSends.sentAt, new Date(at.getTime() - CODE_TTL_S * 1000)),
+        isNotNull(loginSends.codeHash),
       )
-      .orderBy(desc(loginSends.sentAt))
-      .limit(1)
-    return row ?? null
+      const [sent] = browserId
+        ? await tx
+            .select()
+            .from(loginSends)
+            .where(and(eq(loginSends.email, email), eq(loginSends.browserId, browserId), live))
+            .orderBy(desc(loginSends.sentAt))
+            .limit(1)
+        : []
+      if (!sent) {
+        const [elsewhere] = await tx
+          .select({ id: loginSends.id })
+          .from(loginSends)
+          .where(and(eq(loginSends.email, email), live))
+          .limit(1)
+        return elsewhere ? "other_browser" : "wrong_code"
+      }
+      if (sent.attempts >= CODE_ATTEMPTS) return "locked"
+      const right =
+        sent.codeHash !== null && safeEqual(sent.codeHash, hashCode(email, sent.browserId, code))
+      await tx
+        .update(loginSends)
+        .set({ attempts: right ? CODE_ATTEMPTS : sent.attempts + 1 })
+        .where(eq(loginSends.id, sent.id))
+      return right ? "ok" : "wrong_code"
+    })
   }
 
   async function sessionUser(request: Request): Promise<SessionUser | null> {
@@ -292,6 +323,7 @@ export function createAuth(config: AuthConfig) {
   }
 
   const routes = new Hono()
+  const verifyLimited = slidingWindow(VERIFY_RATE)
 
   routes.all("/auth/*", async (c) => {
     // Codes go only through /api/login, which binds them to a browser and limits sends.
@@ -317,20 +349,21 @@ export function createAuth(config: AuthConfig) {
     const ip = clientIp(c)
     const browserId = bindBrowser(c)
     const at = now()
+    const code = String(randomInt(0, 1_000_000)).padStart(6, "0")
 
     const allowedAt = await db.transaction(async (tx) => {
       await tx.execute(sqlLock(email))
       const allowed = await nextAllowedAt(tx, email, ip, at)
       if (allowed > at) return allowed
-      await tx.insert(loginSends).values({ email, ip, browserId, sentAt: at })
+      await tx
+        .insert(loginSends)
+        .values({ email, ip, browserId, sentAt: at, codeHash: hashCode(email, browserId, code) })
       return null
     })
     if (allowedAt) {
       return c.json({ code: "limit_reached", ...wait(allowedAt, at) }, 429)
     }
-    await clearedSend.run(email, () =>
-      better.api.sendVerificationOTP({ body: { email, type: "sign-in" } }),
-    )
+    await config.mailer.send(loginCodeMail(email, code, mailLocale(body.data.locale)))
     return c.json({
       email,
       ...wait(await nextAllowedAt(db, email, ip, at), at),
@@ -342,21 +375,16 @@ export function createAuth(config: AuthConfig) {
     const body = VerifyBody.safeParse(await c.req.json().catch(() => null))
     if (!body.success) return c.json(schemaError(body.error), 400)
     const { email, code, next } = body.data
-    const sent = await latestSend(email, now())
-    if (!sent) return c.json({ code: "wrong_code" }, 400)
-    if (sent.browserId !== readBrowser(c)) return c.json({ code: "other_browser" }, 403)
+    const at = now().getTime()
+    const retryAt = verifyLimited(clientIp(c), at)
+    if (retryAt) return c.json({ code: "too_fast", retryAfterMs: retryAt - at }, 429)
+    const verdict = await checkCode(email, readBrowser(c), code, now())
+    if (verdict === "other_browser") return c.json({ code: verdict }, 403)
+    if (verdict !== "ok") return c.json({ code: verdict }, 400)
 
-    let loggedIn: Awaited<ReturnType<typeof logIn>>
-    try {
-      loggedIn = await logIn(email, code, c.req.raw.headers)
-    } catch (error) {
-      const reason = (error as { body?: { code?: string } }).body?.code
-      if (reason === "TOO_MANY_ATTEMPTS") return c.json({ code: "locked" }, 400)
-      if (reason === "INVALID_OTP" || reason === "OTP_EXPIRED") {
-        return c.json({ code: "wrong_code" }, 400)
-      }
-      throw error
-    }
+    // The code is spent above, so a session is minted through Better Auth's one-time path.
+    const otp = await better.api.createVerificationOTP({ body: { email, type: "sign-in" } })
+    const loggedIn = await logIn(email, otp, c.req.raw.headers)
     for (const cookie of loggedIn.headers.getSetCookie())
       c.header("set-cookie", cookie, { append: true })
     deleteCookie(c, BROWSER_COOKIE, { path: "/api/login" })
@@ -427,14 +455,31 @@ function sqlLock(email: string) {
   return sql`select pg_advisory_xact_lock(hashtext(${`login:${email}`}))`
 }
 
-function clientIp(c: Context): string {
-  const cf = c.req.header("cf-connecting-ip")
-  if (cf) return cf
-  const forwarded = c.req.header("x-forwarded-for")?.split(",")[0]?.trim()
-  if (forwarded) return forwarded
-  const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)
-    ?.incoming
-  return incoming?.socket?.remoteAddress ?? "unknown"
+/**
+ * The client address, read only from the header the deploy's proxy sets. A client can send any
+ * header, so with no trusted proxy only the socket address counts. Railway appends the address
+ * it saw as the last `x-forwarded-for` hop; Cloudflare overwrites `cf-connecting-ip`.
+ */
+export function clientIpFrom(
+  headers: Headers,
+  socketAddress: string | undefined,
+  trust: TrustProxy | undefined,
+): string {
+  const fromProxy =
+    trust === "cloudflare"
+      ? headers.get("cf-connecting-ip")?.trim()
+      : trust === "railway"
+        ? // Railway's edge sets the client as the leftmost entry; a CDN hop appends after it.
+          // https://station.railway.com/questions/which-header-should-i-rely-on-for-real-c-d78a6f96
+          headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+        : undefined
+  return fromProxy || socketAddress || "unknown"
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const left = Buffer.from(a)
+  const right = Buffer.from(b)
+  return left.length === right.length && timingSafeEqual(left, right)
 }
 
 function schemaError(error: z.ZodError) {

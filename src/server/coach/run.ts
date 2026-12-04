@@ -5,13 +5,20 @@ import {
   type RunEvent,
   type RunSignal,
   type RunStatus,
+  type StepCopy,
   type StoredEvent,
   foldRun,
   isFinished,
   transition,
 } from "../../domain/coach/events.ts"
 import { PLANS } from "../../domain/coach/plans.ts"
-import { type RunId, type ToolUseId, type UserId, uuidV5 } from "../../domain/ids.ts"
+import {
+  type RunId,
+  type ToolUseId,
+  type UserId,
+  stableStringify,
+  uuidV5,
+} from "../../domain/ids.ts"
 import { toNfc } from "../../domain/text.ts"
 import {
   DEFAULT_ZONE,
@@ -39,6 +46,7 @@ import { undoneRuns } from "../paper/coach-ops.ts"
 import { pulseNotify } from "../pulse.ts"
 import type { CoachTurn, ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
+import { withLegacyText } from "./legacy-copy.ts"
 import type { RenderJobs } from "../jobs/render.ts"
 import { type Metered, type Usage, meteredCall, usageFor } from "./ledger.ts"
 import { proposalStatuses } from "./proposals.ts"
@@ -246,9 +254,14 @@ async function append(
       .returning({ next: coachRuns.nextSeq })
     if (!row) return
     const first = row.next - events.length
-    await tx
-      .insert(coachRunEvents)
-      .values(events.map((event, i) => ({ runId: run.id, seq: first + i, turn, event })))
+    await tx.insert(coachRunEvents).values(
+      events.map((event, i) => ({
+        runId: run.id,
+        seq: first + i,
+        turn,
+        event: withLegacyText(event),
+      })),
+    )
     await tx.execute(
       pulseNotify(run.userId as UserId, { kind: "run", runId: run.id, seq: row.next - 1 }),
     )
@@ -634,7 +647,13 @@ async function toolPhase(
     const stepId = `step_${id}`
     if (!tool.quiet) {
       await append(deps.db, run, turn, [
-        { t: "run_step", id: stepId, label: tool.working, status: "active", ...writing(use.input) },
+        {
+          t: "run_step",
+          id: stepId,
+          copy: { kind: "working", tool: tool.definition.name },
+          status: "active",
+          ...writing(use.input),
+        },
       ])
     }
     let outcome: ToolOutcome
@@ -671,11 +690,11 @@ async function toolPhase(
       results.push({
         type: "tool_result",
         tool_use_id: id,
-        content: `Proposed to the person: ${outcome.summary}`,
+        content: `Proposed to the person, waiting for them to approve: ${stableStringify(outcome.copy)}`,
       })
       await append(deps.db, run, turn, [
-        { t: "run_step", id: stepId, label: outcome.summary, status: "done" },
-        { t: "proposal", proposalId: outcome.proposalId, summary: outcome.summary },
+        { t: "run_step", id: stepId, copy: outcome.copy, status: "done" },
+        { t: "proposal", proposalId: outcome.proposalId, copy: outcome.copy },
       ])
       final = false
       continue
@@ -687,7 +706,7 @@ async function toolPhase(
       content: outcome.content,
       ...(outcome.isError ? { is_error: true } : {}),
     })
-    const label = outcome.step ?? { label: tool.working }
+    const copy: StepCopy = outcome.step ?? { kind: "working", tool: tool.definition.name }
     await append(deps.db, run, turn, [
       ...(tool.quiet
         ? []
@@ -695,8 +714,7 @@ async function toolPhase(
             {
               t: "run_step" as const,
               id: stepId,
-              label: label.label,
-              ...(label.detail ? { detail: label.detail } : {}),
+              copy,
               status: "done" as const,
             },
           ]),

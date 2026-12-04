@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useNavigate } from "@tanstack/react-router"
 import { ChevronRight } from "lucide-react"
 import type { UserId } from "../../../domain/ids.ts"
@@ -25,7 +26,7 @@ export function Billing({ userId, waitlistOpen }: { userId: UserId; waitlistOpen
   const data = account.data
   return (
     <SettingsPage
-      title="Billing"
+      title={t`Billing`}
       subtitle={data ? onPlan(data.plan) : null}
       aside={
         <a

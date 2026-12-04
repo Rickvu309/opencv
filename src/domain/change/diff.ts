@@ -1,8 +1,11 @@
 import type { AggregateKind, AggregateRow, Json } from "./define.ts"
 
-/** Marks a path that did not exist, such as a step that was just added. */
-export type Absent = { readonly $absent: true }
-export const ABSENT: Absent = { $absent: true }
+/**
+ * Marks a path that did not exist, such as a step that was just added. JSON has no `undefined`,
+ * so no user value can look absent, and a stored receipt records absence by leaving the key out.
+ */
+export type Absent = undefined
+export const ABSENT: Absent = undefined
 
 /**
  * "title", "closure.reason", "steps[st_9x2].done". Keyed collections use the entity id,
@@ -30,7 +33,7 @@ export type Touched = {
 type JsonObject = { readonly [key: string]: Json }
 
 export function isAbsent(value: Json | Absent): value is Absent {
-  return typeof value === "object" && value !== null && !Array.isArray(value) && "$absent" in value
+  return value === undefined
 }
 
 export function jsonEqual(a: Json | Absent, b: Json | Absent): boolean {
@@ -194,7 +197,7 @@ function writeAt(node: Json, segments: readonly Segment[], value: Json | Absent)
   return obj
 }
 
-function isObject(value: Json | Absent | undefined): value is JsonObject {
+function isObject(value: Json | Absent): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }
 

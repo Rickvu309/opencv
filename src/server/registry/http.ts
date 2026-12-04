@@ -14,6 +14,8 @@ export type ApiDeps = {
   pulses: PulseHub
   /** The person behind a request, from the session cookie, or null. */
   identify(request: Request): UserId | null | Promise<UserId | null>
+  /** A product event, scrubbed and sent to PostHog when it is configured. */
+  track?(userId: UserId, event: string, properties?: Record<string, unknown>): void
 }
 
 const STATUS: Record<Refusal["code"], 400 | 403 | 404 | 409 | 422 | 429> = {
@@ -24,6 +26,7 @@ const STATUS: Record<Refusal["code"], 400 | 403 | 404 | 409 | 422 | 429> = {
   idempotency_mismatch: 422,
   duplicate: 409,
   limit_reached: 429,
+  too_fast: 429,
   composing_hold: 409,
   schema: 400,
   not_nfc: 400,
@@ -53,6 +56,7 @@ export function registryRoutes(deps: ApiDeps): Hono {
     )
     if (!res.ok) return refuse(c, res.error)
     if (res.value.replayed) c.header("x-replayed", "true")
+    else deps.track?.(userId, "command", { command: c.req.param("name") })
     // Postgres reorders jsonb keys, so both answers are serialized with sorted keys to match byte for byte.
     return c.body(stableStringify(res.value.response), 200, { "content-type": "application/json" })
   })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { MAX_FILE_BYTES, pdfPages } from "./attachments.ts"
+import { MAX_FILE_BYTES, parseInWorker, pdfPages } from "./attachments.ts"
 
 /** A minimal valid PDF with a page tree of `count` pages and a correct xref table. */
 function pdfWithPages(count: number): Uint8Array {
@@ -65,5 +65,16 @@ describe("pdfPages", () => {
   it("reads a file over the size limit, or a parse over the time limit, as null", async () => {
     expect(await pdfPages(new Uint8Array(MAX_FILE_BYTES + 1))).toBeNull()
     expect(await pdfPages(pdfWithPages(2), { timeoutMs: 0 })).toBeNull()
+  })
+
+  it("settles once when a worker fails after it answered or after the time limit", async () => {
+    const worker = new URL("./fixtures/late-failure-worker.ts", import.meta.url)
+    const bytes = new Uint8Array([1])
+    const accept = (n: unknown) => (typeof n === "number" ? n : null)
+    expect(await parseInWorker(worker, "throw", bytes, accept)).toBe(1)
+    expect(await parseInWorker(worker, "oom", bytes, accept, 1)).toBeNull()
+    expect(await parseInWorker(worker, "oom", bytes, () => null)).toBeNull()
+    // A late error event with no listener would crash the process before this resolves.
+    await new Promise((resolve) => setTimeout(resolve, 500))
   })
 })

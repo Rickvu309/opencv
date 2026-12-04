@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import { useRouterState, useRouter } from "@tanstack/react-router"
 import { Clock3 } from "lucide-react"
@@ -24,7 +26,6 @@ import { toast } from "../../ui/toast.tsx"
 import { GoogleG } from "./layout.tsx"
 
 const CHECK_MS = 30_000
-const ACCOUNT_DELETED_COPY = "Your account is deleted. Log in to start a new one."
 const isAuthPath = (path: string) => path.startsWith("/login") || path.startsWith("/welcome")
 
 /**
@@ -87,7 +88,7 @@ export function SessionExpired() {
     if (end !== "deleted" || !onAppScreen) return
     void router.navigate({ to: "/login", replace: true }).then(() => {
       forgetLogin()
-      toast(ACCOUNT_DELETED_COPY)
+      toast(t`Your account is deleted. Log in to start a new one.`)
     })
   }, [end, onAppScreen, router])
 
@@ -127,10 +128,10 @@ export function SessionExpired() {
             <Clock3 aria-hidden className="size-5" />
           </span>
           <BaseDialog.Title className="mt-4 text-[20px] font-semibold text-ink">
-            You've been logged out
+            <Trans>You've been logged out</Trans>
           </BaseDialog.Title>
           <BaseDialog.Description className="mt-1.5 text-14 text-ink-secondary">
-            Log in again. Your work is saved.
+            <Trans>Log in again. Your work is saved.</Trans>
           </BaseDialog.Description>
           {last?.google && google && (
             <Button
@@ -140,7 +141,9 @@ export function SessionExpired() {
               onClick={() => void startGoogle(here, last.email)}
             >
               <GoogleG />
-              <span className="truncate">Continue as {last.email}</span>
+              <span className="truncate">
+                <Trans>Continue as {last.email}</Trans>
+              </span>
             </Button>
           )}
           <Button
@@ -150,7 +153,7 @@ export function SessionExpired() {
             disabled={busy}
             onClick={() => void emailCode()}
           >
-            Email me a code
+            <Trans>Email me a code</Trans>
           </Button>
           <Button
             variant="text"
@@ -158,7 +161,7 @@ export function SessionExpired() {
             className="mt-1 text-ink-muted"
             onClick={() => void logOut()}
           >
-            Log out
+            <Trans>Log out</Trans>
           </Button>
         </BaseDialog.Popup>
       </BaseDialog.Portal>

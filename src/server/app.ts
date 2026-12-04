@@ -1,6 +1,7 @@
 import { Hono } from "hono"
 import type { MiddlewareHandler } from "hono"
 import { HTTPException } from "hono/http-exception"
+import { LineFull } from "./db/user-tx.ts"
 import { APP_PREFIXES } from "../domain/routes.ts"
 import { favoritesRoutes } from "./account/favorites.ts"
 import { type AccountDeps, accountRoutes } from "./account/settings.ts"
@@ -16,6 +17,7 @@ import { importRoutes } from "./paper/import.ts"
 import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
+import type { Observability } from "./observability.ts"
 
 export type WebHost = {
   shell(url: string): Promise<string>
@@ -38,10 +40,34 @@ export type AppOptions = {
   account?: Omit<AccountDeps, keyof ApiDeps | "renders">
   /** Mounts the fixture routes `pnpm seed` writes through. Never in staging or production. */
   seedRoutes?: boolean
+  observability?: Observability
 }
 
-const NOT_FOUND_HTML =
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not found</title></head><body><h1>Not found</h1></body></html>'
+const notFoundPage = (lang: string, words: string) =>
+  `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${words}</title></head><body><h1>${words}</h1></body></html>`
+
+const NOT_FOUND_HTML = {
+  en: notFoundPage("en", "Not found"),
+  vi: notFoundPage("vi", "Không tìm thấy"),
+}
+
+/**
+ * The browser's language rule from `web/i18n/locale.ts`, read from Accept-Language: the first
+ * language opencv speaks, else English. A Language setting lives in the browser, out of reach here.
+ */
+export function notFoundLocale(acceptLanguage: string | undefined): keyof typeof NOT_FOUND_HTML {
+  const tags = (acceptLanguage ?? "")
+    .split(",")
+    .map((part) => {
+      const [tag = "", ...params] = part.trim().split(";")
+      const q = params.map((p) => /^\s*q=([\d.]+)/.exec(p)?.[1]).find(Boolean)
+      return { base: tag.toLowerCase().split("-")[0], q: q === undefined ? 1 : Number(q) }
+    })
+    .filter((t) => t.q > 0)
+    .sort((a, b) => b.q - a.q)
+  const first = tags.find((t) => t.base === "vi" || t.base === "en")
+  return first?.base === "vi" ? "vi" : "en"
+}
 
 export function createApp({
   web,
@@ -53,6 +79,7 @@ export function createApp({
   account,
   dev = false,
   seedRoutes = false,
+  observability,
 }: AppOptions): Hono {
   const app = new Hono()
 
@@ -72,6 +99,12 @@ export function createApp({
   if (api && model && coach) {
     app.route("/api", coachRoutes({ ...api, ...coach, model }, { devRoutes: seedRoutes }))
   }
+  if (seedRoutes) {
+    // Lane 6 throws here to prove an error reaches Sentry with no email or name in it.
+    app.post("/api/dev/throw", () => {
+      throw new Error("lane probe for linh.nguyen@example.test, Nguyễn Thị Linh, 0912 345 678")
+    })
+  }
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 
   app.get("/", async (c) => c.html(await web.shell(c.req.url)))
@@ -85,10 +118,16 @@ export function createApp({
   }
 
   app.use(web.assets)
-  app.notFound((c) => c.html(NOT_FOUND_HTML, 404))
+  app.notFound((c) => {
+    c.header("vary", "accept-language")
+    return c.html(NOT_FOUND_HTML[notFoundLocale(c.req.header("accept-language"))], 404)
+  })
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse()
+    // A burst past one person's write line, from any route that writes through withUserTx.
+    if (error instanceof LineFull) return c.json({ code: "too_fast", retryAfterMs: 1000 }, 429)
     console.error(`${c.req.method} ${c.req.path} failed: ${errorLabel(error)}`)
+    observability?.captureException(error, { method: c.req.method, route: c.req.routePath })
     return c.json({ error: "internal" }, 500)
   })
 

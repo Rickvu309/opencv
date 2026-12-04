@@ -1,17 +1,19 @@
-import { apiFetch } from "../../lib/session.ts"
+import { t } from "@lingui/core/macro"
+import { personFetch } from "../../lib/session.ts"
 import { toast } from "../../ui/toast.tsx"
 
 export type PaperFile = "pdf" | "docx"
 
 /** Saves the server's PDF or Word file of a Paper and says so (W4.17). */
 export async function downloadPaper(
+  personId: string,
   paperId: string,
   title: string,
   file: PaperFile,
 ): Promise<void> {
   const name = `${title.trim() || "Paper"}.${file}`
   try {
-    const res = await apiFetch(`/api/paper/${paperId}/${file}`)
+    const res = await personFetch(personId, `/api/paper/${paperId}/${file}`)
     if (!res.ok) throw new Error(String(res.status))
     const url = URL.createObjectURL(await res.blob())
     const link = document.createElement("a")
@@ -19,9 +21,9 @@ export async function downloadPaper(
     link.download = name
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 60_000)
-    toast(`${name} downloaded`)
+    toast(t`${name} downloaded`)
   } catch {
-    toast(`Couldn't download ${name}. Try again.`)
+    toast(t`Couldn't download ${name}. Try again.`)
   }
 }
 

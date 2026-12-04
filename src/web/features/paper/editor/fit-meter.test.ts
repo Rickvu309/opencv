@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest"
-import { fitLabel } from "../../../../domain/paper/fit.ts"
+import { fitLabel } from "../../../i18n/paper.ts"
 import { FitStore, tighterDesigns } from "./fit-meter.tsx"
 
 describe("Fit to one page", () => {
@@ -47,7 +47,7 @@ describe("the fit meter", () => {
 
   test("shows the server verdict once it arrives, and the hint again after any change", () => {
     const store = new FitStore()
-    store.set({ kind: "almost" })
+    store.set({ kind: "almost_full" })
     expect(store.get()?.source).toBe("hint")
     store.setServer(verdict)
     expect(store.get()?.source).toBe("server")

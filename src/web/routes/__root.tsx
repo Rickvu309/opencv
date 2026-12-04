@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { Outlet, createRootRoute } from "@tanstack/react-router"
 import { SessionExpired } from "../features/auth/session-expired.tsx"
 import { Toaster } from "../ui/toast.tsx"
@@ -10,5 +11,9 @@ export const Route = createRootRoute({
       <Toaster />
     </>
   ),
-  notFoundComponent: () => <p>Not found</p>,
+  notFoundComponent: () => (
+    <p>
+      <Trans>Not found</Trans>
+    </p>
+  ),
 })

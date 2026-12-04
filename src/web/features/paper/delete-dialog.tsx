@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { Button } from "../../ui/button.tsx"
 import {
   Dialog,
@@ -21,10 +22,16 @@ export function DeletePaperDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPopup className="w-[400px]">
-        <DialogTitle className="text-15">Delete this paper?</DialogTitle>
-        <DialogDescription>This can't be undone.</DialogDescription>
+        <DialogTitle className="text-15">
+          <Trans>Delete this paper?</Trans>
+        </DialogTitle>
+        <DialogDescription>
+          <Trans>This can't be undone.</Trans>
+        </DialogDescription>
         <DialogActions>
-          <DialogClose render={<Button variant="outline" size="sm" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="outline" size="sm" />}>
+            <Trans>Cancel</Trans>
+          </DialogClose>
           <Button
             variant="dark"
             size="sm"
@@ -33,7 +40,7 @@ export function DeletePaperDialog({
               onOpenChange(false)
             }}
           >
-            Delete
+            <Trans>Delete</Trans>
           </Button>
         </DialogActions>
       </DialogPopup>

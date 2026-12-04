@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "seed": "node scripts/seed.mjs",
-    "dev-login": "node scripts/dev-login.mjs"
+    "dev-login": "node scripts/dev-login.mjs",
+    "i18n:extract": "lingui extract --clean"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
@@ -28,6 +29,8 @@
     "@base-ui/react": "1.9.0",
     "@electric-sql/pglite": "0.6.1",
     "@hono/node-server": "2.1.11",
+    "@lingui/core": "6.12.0",
+    "@lingui/react": "6.12.0",
     "@tanstack/react-query": "5.108.4",
     "@tanstack/react-router": "1.170.46",
     "@tiptap/core": "3.35.1",
@@ -56,6 +59,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@lingui/cli": "6.12.0",
+    "@lingui/conf": "6.12.0",
+    "@lingui/format-po": "6.12.0",
+    "@lingui/message-utils": "6.12.0",
+    "@lingui/vite-plugin": "6.12.0",
     "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/router-plugin": "1.170.0",
@@ -78,5 +86,8 @@
     "typescript": "7.0.2",
     "vite": "8.4.0",
     "vitest": "5.1.2"
+  },
+  "imports": {
+    "#i18n/trans": "./src/web/i18n/trans.tsx"
   }
 }

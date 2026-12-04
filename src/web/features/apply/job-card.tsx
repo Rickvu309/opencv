@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { Calendar, CircleAlert, Clock3, FileText, Mail, Plus, RefreshCw } from "lucide-react"
 import { useNavigate } from "@tanstack/react-router"
 import {
@@ -141,7 +142,9 @@ export const JobCard = memo(function JobCard({
         <span className="sr-only">{STAGE_LABELS[card.stage]}. </span>
         <p className={cx("flex min-w-0 items-center gap-2 text-12", stampText && "pr-16")}>
           <span className="shrink-0 text-ink-muted tabular-nums">
-            <span className="sr-only">Job </span>
+            <span className="sr-only">
+              <Trans>Job</Trans>{" "}
+            </span>
             {card.number}
           </span>
           <span aria-hidden className="h-3 w-px shrink-0 bg-line" />
@@ -165,7 +168,9 @@ export const JobCard = memo(function JobCard({
             {!(closed && card.closeReason) && (
               <>
                 <RefreshCw aria-hidden className="size-3 shrink-0" />
-                <span className="sr-only">Last activity </span>
+                <span className="sr-only">
+                  <Trans>Last activity</Trans>{" "}
+                </span>
               </>
             )}
             <span className="truncate">{activityFact(card, clock)}</span>
@@ -206,7 +211,7 @@ function ReasonChip({ card }: { card: BoardCard }) {
     <Menu>
       <MenuTrigger className="mt-3 inline-flex h-7 items-center gap-1.5 rounded-full border border-line-strong px-2.5 text-13 text-ink-secondary hover:bg-chip">
         <Plus aria-hidden className="size-3.5" />
-        Add a reason
+        <Trans>Add a reason</Trans>
       </MenuTrigger>
       <MenuPopup>
         {CLOSE_REASONS.map((reason) => (
@@ -235,7 +240,7 @@ function CvChip({ card }: { card: BoardCard }) {
   const add = (
     <>
       <Plus aria-hidden className="size-3.5 shrink-0" />
-      Add a CV
+      <Trans>Add a CV</Trans>
     </>
   )
   const menu = (trigger: ReactElement<Record<string, unknown>>) => (
@@ -251,7 +256,7 @@ function CvChip({ card }: { card: BoardCard }) {
     return (
       <p className={cx(pill, "bg-chip text-ink-muted")}>
         <CircleAlert aria-hidden className="size-3.5 shrink-0" />
-        CV deleted
+        <Trans>CV deleted</Trans>
         <span aria-hidden className="h-3 w-px bg-line-strong" />
         {menu(
           <button

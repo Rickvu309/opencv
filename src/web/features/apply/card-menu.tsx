@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { useRouter } from "@tanstack/react-router"
 import { ArrowRight, ArrowUpRight, Clock3, Link2, MoreHorizontal, Pin, Trash2 } from "lucide-react"
 import { type KeyboardEvent, createContext, useContext, useSyncExternalStore } from "react"
@@ -144,7 +146,7 @@ export function CardMenu({
   return (
     <Menu open={open} onOpenChange={onOpenChange}>
       <MenuTrigger
-        aria-label={`Actions for ${card.role}`}
+        aria-label={t`Actions for ${card.role}`}
         className={cx(
           corner === "top" ? "top-3" : "bottom-3",
           "absolute right-3 flex size-7 items-center justify-center rounded-6 bg-card text-ink-secondary",
@@ -157,7 +159,9 @@ export function CardMenu({
       <MenuPopup align="start" side="bottom" className="w-57" onKeyDown={onDigit}>
         {moveOnly ? (
           <>
-            <p className="px-2 pt-1 pb-1.5 text-12 font-medium text-ink-muted">Move to</p>
+            <p className="px-2 pt-1 pb-1.5 text-12 font-medium text-ink-muted">
+              <Trans>Move to</Trans>
+            </p>
             {stageItems}
           </>
         ) : (
@@ -167,37 +171,39 @@ export function CardMenu({
               shortcut="↵"
               onClick={() => router.history.push(jobPath(card))}
             >
-              Open
+              <Trans>Open</Trans>
             </MenuItem>
             <MenuSubmenu>
-              <MenuSubmenuTrigger icon={<ArrowRight aria-hidden />}>Move to</MenuSubmenuTrigger>
+              <MenuSubmenuTrigger icon={<ArrowRight aria-hidden />}>
+                <Trans>Move to</Trans>
+              </MenuSubmenuTrigger>
               <MenuPopup side="right" align="start" className="w-48" onKeyDown={onDigit}>
                 {stageItems}
               </MenuPopup>
             </MenuSubmenu>
             <MenuItem icon={<Pin aria-hidden />} onClick={() => togglePin(card)}>
-              {pinned ? "Unpin from bottom bar" : "Pin to bottom bar"}
+              {pinned ? t`Unpin from bottom bar` : t`Pin to bottom bar`}
             </MenuItem>
             <MenuItem
               icon={<Link2 aria-hidden />}
               onClick={() => {
                 const url = new URL(jobPath(card), window.location.origin).href
                 navigator.clipboard.writeText(url).then(
-                  () => toast.success("Link copied"),
-                  () => toast("Couldn't copy the link."),
+                  () => toast.success(t`Link copied`),
+                  () => toast(t`Couldn't copy the link.`),
                 )
               }}
             >
-              Copy link
+              <Trans>Copy link</Trans>
             </MenuItem>
             <MenuSeparator />
             {card.stage !== STAGE.not_now && (
               <MenuItem icon={<Clock3 aria-hidden />} onClick={() => moveTo(STAGE.not_now)}>
-                Not now
+                <Trans>Not now</Trans>
               </MenuItem>
             )}
             <MenuItem icon={<Trash2 aria-hidden />} onClick={() => actions.remove(card)}>
-              Delete
+              <Trans>Delete</Trans>
             </MenuItem>
           </>
         )}

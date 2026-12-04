@@ -14,19 +14,20 @@ export type ToolUseId = string & z.$brand<"ToolUseId">
 const NAMESPACE_OPENCV = "dfa62fa0-03d5-4193-a5a6-2f9b6a572cad"
 
 /**
- * Ids a command creates. Each one is UUIDv5 over the command id and a counter, so the
- * browser's optimistic run, the server's run and a replay all create the same ids.
+ * Ids a command creates. Each one is UUIDv5 over the person, the command id and a counter, so
+ * the browser's optimistic run, the server's run and a replay all create the same ids, and two
+ * people who send the same command id never create the same row.
  */
 export interface IdSource {
   next<T extends string>(): T
 }
 
-export function idSourceFor(commandId: CommandId): IdSource {
+export function idSourceFor(userId: UserId, commandId: CommandId): IdSource {
   let counter = 0
   return {
     next<T extends string>() {
       counter += 1
-      return uuidV5(`${commandId}:${counter}`) as T
+      return uuidV5(`${userId}:${commandId}:${counter}`) as T
     },
   }
 }

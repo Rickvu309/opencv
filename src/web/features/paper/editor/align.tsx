@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import type { Editor } from "@tiptap/core"
 import {
   ChevronDown,
@@ -18,10 +19,10 @@ const ALIGNS: {
   shortcut: string
   Icon: typeof TextAlignStart
 }[] = [
-  { value: "left", label: "Left align", shortcut: "⌘⇧L", Icon: TextAlignStart },
-  { value: "center", label: "Center align", shortcut: "⌘⇧E", Icon: TextAlignCenter },
-  { value: "right", label: "Right align", shortcut: "⌘⇧R", Icon: TextAlignEnd },
-  { value: "justify", label: "Justify", shortcut: "⌘⇧J", Icon: TextAlignJustify },
+  { value: "left", label: t`Left align`, shortcut: "⌘⇧L", Icon: TextAlignStart },
+  { value: "center", label: t`Center align`, shortcut: "⌘⇧E", Icon: TextAlignCenter },
+  { value: "right", label: t`Right align`, shortcut: "⌘⇧R", Icon: TextAlignEnd },
+  { value: "justify", label: t`Justify`, shortcut: "⌘⇧J", Icon: TextAlignJustify },
 ]
 
 /** W4.8: one button opens four, the current one pressed. */
@@ -33,7 +34,7 @@ export function AlignTool({ editor, current }: { editor: Editor; current: AlignV
       <PopoverTrigger
         render={
           <ToolButton
-            label="Align"
+            label={t`Align`}
             icon={
               <>
                 {icon}

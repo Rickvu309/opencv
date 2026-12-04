@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { ChevronDown, ChevronRight, CircleAlert, Copy, Lightbulb } from "lucide-react"
 import { type ReactNode, useEffect, useId, useState } from "react"
 import type { ProposalStatus, RunView } from "../../../domain/coach/events.ts"
@@ -16,7 +17,7 @@ export function PersonMessage({ message }: { message: Pick<ChatMessage, "text" |
   return (
     <div className="flex flex-col items-end gap-2">
       {message.files.length > 0 && (
-        <ul className="flex flex-wrap justify-end gap-2" aria-label="Files">
+        <ul className="flex flex-wrap justify-end gap-2" aria-label={t`Files`}>
           {message.files.map((f) => (
             <li key={f.id}>
               <FileChipView name={f.name} mediaType={f.mediaType} pages={f.pages} progress={null} />
@@ -177,7 +178,7 @@ export function RunReply({
           key={p.proposalId}
           proposal={p}
           status={decisions[p.proposalId] ?? "open"}
-          closed={undoneHere}
+          closed={undoneHere || undone}
           onDecided={(status) => status === "approved" && setApproved(true)}
         />
       ))}

@@ -1,8 +1,10 @@
+import { t } from "@lingui/core/macro"
 import { ChevronDown, History, Search } from "lucide-react"
 import { useState } from "react"
 import type { Instant } from "../../../../domain/time.ts"
-import { daysBetween, localDateOf, systemClock } from "../../../../domain/time.ts"
+import { dateParts, daysBetween, localDateOf, systemClock } from "../../../../domain/time.ts"
 import { COACH, browserZone } from "../../../i18n/coach.ts"
+import { intlTag, shortDate } from "../../../i18n/format.ts"
 import { Popover, PopoverPopup, PopoverTrigger } from "../../../ui/popover.tsx"
 import { useChats } from "../../coach/api.ts"
 
@@ -12,20 +14,18 @@ const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCas
 export function relativeDay(at: string, now: Instant = systemClock().now): string {
   const zone = browserZone()
   const ms = Date.parse(now) - Date.parse(at)
-  if (ms < 120_000) return "Now"
+  if (ms < 120_000) return t`Now`
   const days = daysBetween(localDateOf(at as Instant, zone), localDateOf(now, zone))
   if (days <= 0) {
-    return new Intl.DateTimeFormat("en", {
+    return new Intl.DateTimeFormat(intlTag(), {
       hour: "numeric",
       minute: "2-digit",
       hourCycle: "h23",
       timeZone: zone,
     }).format(new Date(at))
   }
-  if (days === 1) return "Yesterday"
-  return new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: zone }).format(
-    new Date(at),
-  )
+  if (days === 1) return t`Yesterday`
+  return shortDate(dateParts(localDateOf(at as Instant, zone)))
 }
 
 /** W4.13: "Chats on this CV", the chats started on this Paper, with search. */

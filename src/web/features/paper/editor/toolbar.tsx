@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import type { Editor } from "@tiptap/core"
 import {
   Baseline,
@@ -44,7 +45,7 @@ function Swatches({
   return (
     <div className="flex items-center gap-1.5">
       <PopoverClose
-        aria-label={`No ${label.toLowerCase()}`}
+        aria-label={t`No ${label.toLowerCase()}`}
         aria-pressed={current === null}
         className={cx(cell, "paper-swatch-none")}
         onClick={() => runCommand(editor, setMark(mark, null))}
@@ -75,7 +76,7 @@ function ColorTool({
   current: string | null
   empty: boolean
 }) {
-  const label = mark === "color" ? "Text color" : "Highlight color"
+  const label = mark === "color" ? t`Text color` : t`Highlight color`
   const Icon = mark === "color" ? Baseline : Highlighter
   return (
     <Popover>
@@ -117,26 +118,31 @@ export function Toolbar({
   return (
     <div
       role="toolbar"
-      aria-label="Formatting"
+      aria-label={t`Formatting`}
       className="@container mx-4 flex h-11 min-w-0 shrink-0 items-center gap-0.5 overflow-hidden rounded-full bg-card px-3 shadow-toolbar"
     >
       <ToolButton
-        label="Undo"
+        label={t`Undo`}
         shortcut="⌘Z"
         disabled={!state.canUndo}
         icon={<Undo2 {...iconProps} />}
         onClick={() => runCommand(editor, undo)}
       />
       <ToolButton
-        label="Redo"
+        label={t`Redo`}
         shortcut="⌘⇧Z"
         disabled={!state.canRedo}
         icon={<Redo2 {...iconProps} />}
         onClick={() => runCommand(editor, redo)}
       />
-      <ToolButton label="Print" shortcut="⌘P" icon={<Printer {...iconProps} />} onClick={onPrint} />
       <ToolButton
-        label="Spelling"
+        label={t`Print`}
+        shortcut="⌘P"
+        icon={<Printer {...iconProps} />}
+        onClick={onPrint}
+      />
+      <ToolButton
+        label={t`Spelling`}
         active={spellcheck}
         icon={<SpellCheck {...iconProps} />}
         onClick={() => onSpellcheck(!spellcheck)}
@@ -148,47 +154,47 @@ export function Toolbar({
       <FontMenu editor={editor} current={state.design.font} />
       <ToolDivider />
       <ToolButton
-        label="Decrease font size"
+        label={t`Decrease font size`}
         disabled={size === SIZES[0]}
         icon={<Minus {...iconProps} />}
         onClick={() => runCommand(editor, stepSize(-1))}
       />
       <output
-        aria-label="Font size"
+        aria-label={t`Font size`}
         className="flex h-7 w-9 items-center justify-center rounded-6 border border-line-strong text-14 text-ink"
       >
         {size}
       </output>
       <ToolButton
-        label="Increase font size"
+        label={t`Increase font size`}
         disabled={size === SIZES.at(-1)}
         icon={<Plus {...iconProps} />}
         onClick={() => runCommand(editor, stepSize(1))}
       />
       <ToolDivider />
       <ToolButton
-        label="Bold"
+        label={t`Bold`}
         shortcut="⌘B"
         active={state.marks.bold}
         icon={<Bold {...iconProps} />}
         onClick={() => runCommand(editor, toggleMark("bold"))}
       />
       <ToolButton
-        label="Italic"
+        label={t`Italic`}
         shortcut="⌘I"
         active={state.marks.italic}
         icon={<Italic {...iconProps} />}
         onClick={() => runCommand(editor, toggleMark("italic"))}
       />
       <ToolButton
-        label="Underline"
+        label={t`Underline`}
         shortcut="⌘U"
         active={state.marks.underline}
         icon={<Underline {...iconProps} />}
         onClick={() => runCommand(editor, toggleMark("underline"))}
       />
       <ToolButton
-        label="Strikethrough"
+        label={t`Strikethrough`}
         shortcut="⌘⇧X"
         active={state.marks.strike}
         icon={<Strikethrough {...iconProps} />}

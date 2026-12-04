@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Link, useNavigate } from "@tanstack/react-router"
 import type { Editor } from "@tiptap/core"
 import { redo, undo } from "@tiptap/pm/history"
@@ -36,9 +38,9 @@ import { toEditor } from "./tool-button.tsx"
 import { ZOOMS } from "./zoom.tsx"
 
 const TEMPLATE_LABELS: Record<TemplateId, string> = {
-  classic: "Classic",
-  modern: "Modern",
-  compact: "Compact",
+  classic: t`Classic`,
+  modern: t`Modern`,
+  compact: t`Compact`,
 }
 
 const menuTrigger =
@@ -91,7 +93,7 @@ export function PaperHeader(props: PaperHeaderProps) {
   const run = (command: Command) => () => runCommand(editor, command)
   return (
     <header className="flex h-16 shrink-0 items-center gap-3 px-5">
-      <Link to="/paper" aria-label="Papers" className="shrink-0">
+      <Link to="/paper" aria-label={t`Papers`} className="shrink-0">
         <Mark size={24} />
       </Link>
       <div className="flex min-w-0 flex-col">
@@ -117,10 +119,10 @@ export function PaperHeader(props: PaperHeaderProps) {
               </button>
             </h1>
           )}
-          <Tooltip label={props.favorite ? "Remove from favorites" : "Add to favorites"}>
+          <Tooltip label={props.favorite ? t`Remove from favorites` : t`Add to favorites`}>
             <button
               type="button"
-              aria-label="Favorite"
+              aria-label={t`Favorite`}
               aria-pressed={props.favorite}
               onClick={() => props.onFavorite(!props.favorite)}
               className="rounded-6 p-1 text-ink-secondary hover:bg-chip hover:text-ink"
@@ -134,14 +136,18 @@ export function PaperHeader(props: PaperHeaderProps) {
             </button>
           </Tooltip>
         </div>
-        <nav aria-label="Menus" className="-ml-1.5 flex items-center">
-          <TopMenu label="File">
-            <MenuItem onClick={props.onNew}>New</MenuItem>
+        <nav aria-label={t`Menus`} className="-ml-1.5 flex items-center">
+          <TopMenu label={t`File`}>
+            <MenuItem onClick={props.onNew}>
+              <Trans>New</Trans>
+            </MenuItem>
             <MenuItem shortcut="⌘O" onClick={() => void navigate({ to: "/paper" })}>
-              Open
+              <Trans>Open</Trans>
             </MenuItem>
             <MenuSubmenu>
-              <MenuSubmenuTrigger>Template</MenuSubmenuTrigger>
+              <MenuSubmenuTrigger>
+                <Trans>Template</Trans>
+              </MenuSubmenuTrigger>
               <MenuPopup finalFocus={toEditor} side="right">
                 {TEMPLATES.map((template) => (
                   <MenuItem
@@ -155,37 +161,43 @@ export function PaperHeader(props: PaperHeaderProps) {
               </MenuPopup>
             </MenuSubmenu>
             <MenuSubmenu>
-              <MenuSubmenuTrigger>Download</MenuSubmenuTrigger>
+              <MenuSubmenuTrigger>
+                <Trans>Download</Trans>
+              </MenuSubmenuTrigger>
               <MenuPopup finalFocus={toEditor} side="right" className="min-w-56">
                 <MenuItem className="h-auto! py-1.5" onClick={() => props.onDownload("pdf")}>
-                  <FileChoice name="PDF" hint="Best for applying" />
+                  <FileChoice name="PDF" hint={t`Best for applying`} />
                 </MenuItem>
                 <MenuItem className="h-auto! py-1.5" onClick={() => props.onDownload("docx")}>
-                  <FileChoice name="Word" hint="If a form asks for .docx" />
+                  <FileChoice name="Word" hint={t`If a form asks for .docx`} />
                 </MenuItem>
               </MenuPopup>
             </MenuSubmenu>
             <MenuItem shortcut="⌘P" onClick={props.onPrint}>
-              Print
+              <Trans>Print</Trans>
             </MenuItem>
             <MenuSeparator />
-            <MenuItem disabled>Version history</MenuItem>
+            <MenuItem disabled>
+              <Trans>Version history</Trans>
+            </MenuItem>
           </TopMenu>
-          <TopMenu label="Edit">
+          <TopMenu label={t`Edit`}>
             <MenuItem shortcut="⌘Z" disabled={!state.canUndo} onClick={run(undo)}>
-              Undo
+              <Trans>Undo</Trans>
             </MenuItem>
             <MenuItem shortcut="⌘⇧Z" disabled={!state.canRedo} onClick={run(redo)}>
-              Redo
+              <Trans>Redo</Trans>
             </MenuItem>
             <MenuSeparator />
             <MenuItem shortcut="⌘A" onClick={run(selectAll)}>
-              Select all
+              <Trans>Select all</Trans>
             </MenuItem>
           </TopMenu>
-          <TopMenu label="View">
+          <TopMenu label={t`View`}>
             <MenuSubmenu>
-              <MenuSubmenuTrigger>Zoom</MenuSubmenuTrigger>
+              <MenuSubmenuTrigger>
+                <Trans>Zoom</Trans>
+              </MenuSubmenuTrigger>
               <MenuPopup finalFocus={toEditor} side="right">
                 {ZOOMS.map((z) => (
                   <MenuItem
@@ -199,39 +211,45 @@ export function PaperHeader(props: PaperHeaderProps) {
               </MenuPopup>
             </MenuSubmenu>
           </TopMenu>
-          <TopMenu label="Insert">
+          <TopMenu label={t`Insert`}>
             <MenuItem shortcut="⌘⇧9" onClick={run(toggleList("check"))}>
-              Checklist
+              <Trans>Checklist</Trans>
             </MenuItem>
             <MenuItem shortcut="⌘⇧8" onClick={run(toggleList("bullet"))}>
-              Bulleted list
+              <Trans>Bulleted list</Trans>
             </MenuItem>
             <MenuItem shortcut="⌘⇧7" onClick={run(setNumbering("1."))}>
-              Numbered list
+              <Trans>Numbered list</Trans>
             </MenuItem>
           </TopMenu>
-          <TopMenu label="Format">
-            <MenuItem onClick={run(fitToOnePage)}>Fit to one page</MenuItem>
+          <TopMenu label={t`Format`}>
+            <MenuItem onClick={run(fitToOnePage)}>
+              <Trans>Fit to one page</Trans>
+            </MenuItem>
             <MenuSeparator />
             <MenuSubmenu>
-              <MenuSubmenuTrigger>Text</MenuSubmenuTrigger>
+              <MenuSubmenuTrigger>
+                <Trans>Text</Trans>
+              </MenuSubmenuTrigger>
               <MenuPopup finalFocus={toEditor} side="right">
                 <MenuItem shortcut="⌘B" onClick={run(toggleMark("bold"))}>
-                  Bold
+                  <Trans>Bold</Trans>
                 </MenuItem>
                 <MenuItem shortcut="⌘I" onClick={run(toggleMark("italic"))}>
-                  Italic
+                  <Trans>Italic</Trans>
                 </MenuItem>
                 <MenuItem shortcut="⌘U" onClick={run(toggleMark("underline"))}>
-                  Underline
+                  <Trans>Underline</Trans>
                 </MenuItem>
                 <MenuItem shortcut="⌘⇧X" onClick={run(toggleMark("strike"))}>
-                  Strikethrough
+                  <Trans>Strikethrough</Trans>
                 </MenuItem>
               </MenuPopup>
             </MenuSubmenu>
             <MenuSubmenu>
-              <MenuSubmenuTrigger>Paragraph styles</MenuSubmenuTrigger>
+              <MenuSubmenuTrigger>
+                <Trans>Paragraph styles</Trans>
+              </MenuSubmenuTrigger>
               <MenuPopup finalFocus={toEditor} side="right">
                 {(Object.keys(STYLE_LABELS) as (keyof typeof STYLE_LABELS)[]).map((style) => (
                   <MenuItem key={style} onClick={run(setStyle(style))}>
@@ -241,44 +259,48 @@ export function PaperHeader(props: PaperHeaderProps) {
               </MenuPopup>
             </MenuSubmenu>
             <MenuSubmenu>
-              <MenuSubmenuTrigger>Align</MenuSubmenuTrigger>
+              <MenuSubmenuTrigger>
+                <Trans>Align</Trans>
+              </MenuSubmenuTrigger>
               <MenuPopup finalFocus={toEditor} side="right">
                 <MenuItem shortcut="⌘⇧L" onClick={run(setAlign("left"))}>
-                  Left
+                  <Trans>Left</Trans>
                 </MenuItem>
                 <MenuItem shortcut="⌘⇧E" onClick={run(setAlign("center"))}>
-                  Center
+                  <Trans>Center</Trans>
                 </MenuItem>
                 <MenuItem shortcut="⌘⇧R" onClick={run(setAlign("right"))}>
-                  Right
+                  <Trans>Right</Trans>
                 </MenuItem>
                 <MenuItem shortcut="⌘⇧J" onClick={run(setAlign("justify"))}>
-                  Justified
+                  <Trans>Justified</Trans>
                 </MenuItem>
               </MenuPopup>
             </MenuSubmenu>
             <MenuSeparator />
             <MenuItem shortcut="⌘\" onClick={run(clearFormatting)}>
-              Clear formatting
+              <Trans>Clear formatting</Trans>
             </MenuItem>
           </TopMenu>
-          <TopMenu label="Tools">
+          <TopMenu label={t`Tools`}>
             <MenuItem
               icon={props.spellcheck ? <Check size={14} /> : <span />}
               onClick={() => props.onSpellcheck(!props.spellcheck)}
             >
-              Spelling
+              <Trans>Spelling</Trans>
             </MenuItem>
           </TopMenu>
-          <TopMenu label="Coach">
-            <MenuItem onClick={props.onCoach}>Ask Coach</MenuItem>
+          <TopMenu label={t`Coach`}>
+            <MenuItem onClick={props.onCoach}>
+              <Trans>Ask Coach</Trans>
+            </MenuItem>
           </TopMenu>
         </nav>
       </div>
-      <Tooltip label="Coach">
+      <Tooltip label={t`Coach`}>
         <button
           type="button"
-          aria-label="Coach"
+          aria-label={t`Coach`}
           aria-pressed={props.coachOpen}
           onClick={props.onCoach}
           className="ml-auto inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink shadow-card transition-[background-color,color,transform] duration-150 ease-micro active:scale-[0.96] aria-pressed:border-action aria-pressed:bg-action aria-pressed:text-ink-on-dark motion-reduce:active:scale-100"

@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useNavigate } from "@tanstack/react-router"
 import {
   Briefcase,
@@ -22,7 +23,7 @@ import { toast } from "../../ui/toast.tsx"
 import { useSendMessage, useUsage } from "./api.ts"
 import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
-import { Composer, type ComposerSubmit } from "./composer.tsx"
+import { Composer, type ComposerSubmit, useWaitNotice } from "./composer.tsx"
 import { ChatSwitcher } from "./history-popover.tsx"
 
 const ICONS: Record<IdeaIcon, LucideIcon> = {
@@ -57,6 +58,7 @@ export function CoachHome() {
   const ids = useRef<{ chatId: string; messageId: string } | null>(null)
   const limit = usage.data?.reached ? usage.data : null
 
+  const [waitNotice, showWait] = useWaitNotice()
   const submit = async ({ text: body, fileIds }: ComposerSubmit) => {
     ids.current ??= { chatId: crypto.randomUUID(), messageId: crypto.randomUUID() }
     const { chatId, messageId } = ids.current
@@ -64,6 +66,10 @@ export function CoachHome() {
       const context = attachments.context()
       const result = await send(chatId, { messageId, text: body, fileIds, context })
       if (result.kind === "limit_reached") return false
+      if (result.kind === "too_fast") {
+        showWait(result.retryAfterMs)
+        return false
+      }
       ids.current = null
       attachments.clear()
       setText("")
@@ -105,7 +111,11 @@ export function CoachHome() {
             mode={limit ? "limit" : "idle"}
             backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
             notice={
-              limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              limit ? (
+                <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              ) : (
+                waitNotice
+              )
             }
             chips={<ContextChips chips={attachments.chips} />}
             attach={attachments.menu}
@@ -114,7 +124,7 @@ export function CoachHome() {
             ref={row}
             className="-mt-1 w-full overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none]"
           >
-            <ul className="flex w-max gap-2 pr-16" aria-label="Ideas">
+            <ul className="flex w-max gap-2 pr-16" aria-label={t`Ideas`}>
               <li>
                 <button
                   type="button"

@@ -1,30 +1,6 @@
-import { CSPProvider } from "@base-ui/react/csp-provider"
-import { QueryClientProvider } from "@tanstack/react-query"
-import { RouterProvider, createRouter } from "@tanstack/react-router"
-import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
-import { appQueryClient } from "./lib/person-query.ts"
-import { routeTree } from "./routeTree.gen.ts"
-import "./ui/theme.css"
+import { activateLocale, resolveLocale } from "./i18n/locale.ts"
 
-const router = createRouter({ routeTree })
-const queryClient = appQueryClient()
-
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router
-  }
-}
-
-const root = document.getElementById("root")
-if (!root) throw new Error("missing #root")
-
-createRoot(root).render(
-  <StrictMode>
-    <CSPProvider disableStyleElements>
-      <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
-      </QueryClientProvider>
-    </CSPProvider>
-  </StrictMode>,
-)
+// Copy constants are read when their modules load, so the app loads once the catalog is active.
+// index.html preloads the app chunk, so it downloads while the catalog does. No top-level await:
+// it makes the bundler split and wrap every module, about 11 KB gzip on each route.
+void activateLocale(resolveLocale()).then(() => import("./app.tsx"))

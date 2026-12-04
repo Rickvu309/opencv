@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { ArrowUp, Briefcase, FileText, Link2, Mail, Paperclip, Plus, Square } from "lucide-react"
 import { type ReactNode, type Ref, useEffect, useRef, useState } from "react"
 import { COACH, uploadingLine } from "../../i18n/coach.ts"
@@ -74,7 +75,7 @@ export function Composer({
   onStop,
   mode = "idle",
   placeholder = COACH.placeholder,
-  backLine = "Coach is back Monday",
+  backLine = t`Coach is back Monday`,
   notice,
   inputRef,
   autoFocus,
@@ -183,7 +184,7 @@ export function Composer({
         }}
       >
         {files.length > 0 && (
-          <ul className="flex flex-wrap gap-2" aria-label="Files">
+          <ul className="flex flex-wrap gap-2" aria-label={t`Files`}>
             {files.map((f) => (
               <li key={f.key}>
                 <FileChipView
@@ -360,4 +361,20 @@ function AttachButton({
       </MenuPopup>
     </Menu>
   )
+}
+
+/** The one-sentence wait line a composer shows after a send was refused for speed. */
+export function useWaitNotice(): [ReactNode, (retryAfterMs: number) => void] {
+  const [until, setUntil] = useState(0)
+  useEffect(() => {
+    if (!until) return
+    const timer = setTimeout(() => setUntil(0), Math.max(0, until - Date.now()))
+    return () => clearTimeout(timer)
+  }, [until])
+  const notice = until ? (
+    <p role="status" className="px-3 pb-2 text-13 text-ink-2">
+      {COACH.tooFast}
+    </p>
+  ) : null
+  return [notice, (ms) => setUntil(Date.now() + Math.max(ms, 3_000))]
 }

@@ -1,6 +1,8 @@
+import { sql } from "drizzle-orm"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 import { createApp } from "./app.ts"
-import { type Auth, createAuth } from "./auth.ts"
+import { type Auth, clientIpFrom, createAuth } from "./auth.ts"
+import { VERIFY_RATE } from "./rate-limit.ts"
 import { type Database, openDatabase } from "./db/client.ts"
 import { logMailer, type Mailer } from "./mail.ts"
 
@@ -91,6 +93,66 @@ describe("email codes", () => {
     expect(accepted.status).toBe(200)
     expect(await accepted.json()).toEqual({ next: "/welcome" })
     expect((await first.request("/api/me")).status).toBe(200)
+  })
+
+  it("keeps a person's code working when someone else asks for a code to their address", async () => {
+    const email = newEmail()
+    const person = browser()
+    const stranger = browser()
+    await person.post("/api/login/code", { email })
+    const code = lastCode(email)
+    offset += 20
+    expect((await stranger.post("/api/login/code", { email })).status).toBe(200)
+    expect(lastCode(email)).not.toBe("")
+
+    const accepted = await person.post("/api/login/verify", { email, code })
+    expect(accepted.status).toBe(200)
+    expect((await person.request("/api/me")).status).toBe(200)
+  })
+
+  // Rollback: the release before migration 0013 inserts sends without a code hash. Those inserts
+  // must succeed, and such a send must never verify, while new sends keep working.
+  it("accepts a send from the release before 0013 and never verifies it", async () => {
+    const email = newEmail()
+    const before0013 = newEmail()
+    const person = browser()
+    expect((await person.post("/api/login/code", { email })).status).toBe(200)
+    const code = lastCode(email)
+    const browserId = person.jar.get("opencv.login_browser")?.split(".")[0] ?? ""
+    await database.db.execute(
+      sql`INSERT INTO login_sends (email, ip, browser_id, sent_at) VALUES (${before0013}, '203.0.113.9', ${browserId}, ${at(offset).toISOString()})`,
+    )
+    const refused = await person.post("/api/login/verify", { email: before0013, code })
+    expect(refused.status).toBe(400)
+    expect(await refused.json()).toEqual({ code: "wrong_code" })
+    expect((await person.post("/api/login/verify", { email, code })).status).toBe(200)
+  })
+
+  it("writes the code mail in the page's language", async () => {
+    const vi = newEmail()
+    await browser().post("/api/login/code", { email: vi, locale: "vi" })
+    const mail = mailer.outbox?.filter((m) => m.to === vi).at(-1)
+    expect(mail?.subject).toBe(`Mã opencv của bạn là ${lastCode(vi)}`)
+    expect(mail?.text).toContain("Mã dùng được trong 5 phút")
+
+    const en = newEmail()
+    await browser().post("/api/login/code", { email: en })
+    expect(mailer.outbox?.filter((m) => m.to === en).at(-1)?.subject).toBe(
+      `Your opencv code is ${lastCode(en)}`,
+    )
+  })
+
+  it("spends a code on its first use", async () => {
+    const email = newEmail()
+    const person = browser()
+    await person.post("/api/login/code", { email })
+    const code = lastCode(email)
+    const again = browser()
+    again.jar.set("opencv.login_browser", person.jar.get("opencv.login_browser") ?? "")
+    expect((await person.post("/api/login/verify", { email, code })).status).toBe(200)
+    const replay = await again.post("/api/login/verify", { email, code })
+    expect(replay.status).toBe(400)
+    expect(await replay.json()).toEqual({ code: "locked" })
   })
 
   it("locks the code after three wrong attempts, even when the fourth is right", async () => {
@@ -310,5 +372,36 @@ describe("the dev routes", () => {
     }
     const open = await app.request(new URL("/api/dev/outbox", APP_URL).toString())
     expect(open.status).toBe(200)
+  })
+})
+
+describe("client address", () => {
+  const headers = new Headers({
+    "cf-connecting-ip": "203.0.113.9",
+    "x-forwarded-for": "198.51.100.1, 192.0.2.7",
+  })
+  it("ignores client-sent headers when no proxy is trusted", () => {
+    expect(clientIpFrom(headers, "10.0.0.2", undefined)).toBe("10.0.0.2")
+  })
+  it("reads only the header the trusted proxy sets", () => {
+    expect(clientIpFrom(headers, "10.0.0.2", "cloudflare")).toBe("203.0.113.9")
+    expect(clientIpFrom(headers, "10.0.0.2", "railway")).toBe("198.51.100.1")
+  })
+  it("reads the client, not the CDN edge, behind Railway's Fastly hop", () => {
+    const viaCdn = new Headers({ "x-forwarded-for": "198.51.100.1, 151.101.2.15" })
+    const direct = new Headers({ "x-forwarded-for": "198.51.100.1" })
+    expect(clientIpFrom(viaCdn, "10.0.0.2", "railway")).toBe("198.51.100.1")
+    expect(clientIpFrom(direct, "10.0.0.2", "railway")).toBe("198.51.100.1")
+  })
+
+  it("limits code checks per client address", async () => {
+    const email = newEmail()
+    const person = browser()
+    await person.post("/api/login/code", { email })
+    let last = 0
+    for (let i = 0; i <= VERIFY_RATE.max; i++) {
+      last = (await person.post("/api/login/verify", { email, code: "000000" })).status
+    }
+    expect(last).toBe(429)
   })
 })

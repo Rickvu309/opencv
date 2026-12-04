@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { CornerDownRight } from "lucide-react"
 
 /** W2.8: Follow-ups under the last reply; each one sends itself. */
@@ -12,7 +13,7 @@ export function FollowUps({
 }) {
   if (prompts.length === 0) return null
   return (
-    <ul className="flex flex-col gap-0.5" aria-label="Follow-ups">
+    <ul className="flex flex-col gap-0.5" aria-label={t`Follow-ups`}>
       {prompts.map((prompt) => (
         <li key={prompt}>
           <button

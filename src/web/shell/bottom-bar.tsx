@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Link, useRouterState } from "@tanstack/react-router"
 import { History, MessageCircle } from "lucide-react"
 import { jobPath, usePinnedJobs } from "../features/apply/card-menu.tsx"
@@ -26,14 +28,16 @@ export function BottomBar() {
           className="inline-flex h-7 max-w-56 items-center truncate rounded-6 px-2 text-13 text-ink-secondary transition-colors duration-150 ease-micro hover:bg-selected/60 hover:text-ink"
         >
           <span className="truncate">
-            {job.role} at {job.company}
+            <Trans>
+              {job.role} at {job.company}
+            </Trans>
           </span>
         </a>
       ))}
       {inCoach ? (
         <Link to="/coach" className={coachButton}>
           <MessageCircle size={16} strokeWidth={1.5} aria-hidden />
-          Coach
+          <Trans>Coach</Trans>
         </Link>
       ) : (
         <button
@@ -43,13 +47,13 @@ export function BottomBar() {
           className={coachButton}
         >
           <MessageCircle size={16} strokeWidth={1.5} aria-hidden />
-          Coach
+          <Trans>Coach</Trans>
         </button>
       )}
       <HistoryPopover
         side="top"
         align="end"
-        trigger={<IconButton label="Chats" icon={<History size={16} strokeWidth={1.5} />} />}
+        trigger={<IconButton label={t`Chats`} icon={<History size={16} strokeWidth={1.5} />} />}
       />
     </footer>
   )

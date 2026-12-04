@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import type { Editor } from "@tiptap/core"
 import { Check, ChevronDown } from "lucide-react"
 import { useState } from "react"
@@ -57,9 +59,9 @@ export function FontMenu({ editor, current }: { editor: Editor; current: FontId 
   return (
     <Menu>
       <MenuTrigger
-        aria-label="Font"
+        aria-label={t`Font`}
         onMouseDown={(e) => e.preventDefault()}
-        className="inline-flex h-8 w-[104px] shrink-0 items-center justify-between gap-1 rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
+        className="inline-flex h-8 w-[80px] shrink-0 items-center justify-between gap-1 rounded-6 px-2 text-14 text-ink hover:bg-chip data-popup-open:bg-selected"
       >
         <span className="truncate">{FONT_FACES[current].label}</span>
         <ChevronDown size={14} aria-hidden className="shrink-0 text-ink-secondary" />
@@ -68,7 +70,7 @@ export function FontMenu({ editor, current }: { editor: Editor; current: FontId 
         {recent.length > 0 && (
           <>
             <div className="px-2 pt-1.5 pb-1 text-[11.5px] font-semibold tracking-wide text-ink-meta">
-              RECENT
+              <Trans>RECENT</Trans>
             </div>
             {recent.map((font) => (
               <FontRow key={`recent-${font}`} font={font} current={current} onPick={pick} />

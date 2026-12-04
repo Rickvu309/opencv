@@ -34,7 +34,7 @@ describe("optimisticData", () => {
       created,
     )
     expect(next).toMatchObject([
-      { id: idSourceFor(commandId).next(), version: 0, deletedAt: null, title: "Lumière" },
+      { id: idSourceFor(userId, commandId).next(), version: 0, deletedAt: null, title: "Lumière" },
     ])
   })
 

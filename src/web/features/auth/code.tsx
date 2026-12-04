@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { OTPInput, REGEXP_ONLY_DIGITS, type SlotProps } from "input-otp"
 import { CircleAlert, LoaderCircle, Mail } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
@@ -6,7 +8,7 @@ import { cx } from "../../ui/cx.ts"
 import { postJson, rememberLogin, sendCode, startSession } from "../../lib/session.ts"
 import { AuthTitle, ErrorRow } from "./layout.tsx"
 
-type Phase = "typing" | "verifying" | "wrong" | "other_browser"
+type Phase = "typing" | "verifying" | "wrong" | "other_browser" | "too_fast"
 
 export type CodeProps = {
   email: string
@@ -107,7 +109,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
     // The field empties so the next digit or paste starts a fresh code; the tried digits stay drawn.
     setTried(code)
     setValue("")
-    setPhase(body.code === "other_browser" ? "other_browser" : "wrong")
+    setPhase(body.code === "other_browser" || body.code === "too_fast" ? body.code : "wrong")
   }
 
   async function resend() {
@@ -123,7 +125,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
     }
   }
 
-  const failed = phase === "wrong" || phase === "other_browser"
+  const failed = phase === "wrong" || phase === "other_browser" || phase === "too_fast"
   const openEmail = (
     <Button
       variant="outline"
@@ -132,21 +134,24 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
       onClick={() => window.open(inboxUrl(email), "_blank", "noopener")}
     >
       <Mail aria-hidden className="size-4" />
-      Open email
+      <Trans>Open email</Trans>
     </Button>
   )
 
   return (
     <>
-      <AuthTitle>Check your email</AuthTitle>
+      <AuthTitle>
+        <Trans>Check your email</Trans>
+      </AuthTitle>
       <p className="mt-2 text-15 text-ink-secondary">
-        We sent a 6-digit code to <span className="font-medium text-ink">{email}</span>{" "}
+        <Trans>We sent a 6-digit code to</Trans>{" "}
+        <span className="font-medium text-ink">{email}</span>{" "}
         <button
           type="button"
           onClick={onChangeEmail}
           className="font-medium text-ink underline-offset-2 hover:underline"
         >
-          Change
+          <Trans>Change</Trans>
         </button>
       </p>
       <OTPInput
@@ -155,7 +160,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
         inputMode="numeric"
         autoComplete="one-time-code"
         autoFocus
-        aria-label="6-digit code"
+        aria-label={t`6-digit code`}
         noScriptCSSFallback={null}
         value={value}
         onChange={(next) => {
@@ -182,7 +187,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
       {phase === "verifying" && (
         <p role="status" className="mt-5 flex items-center gap-2 text-14 font-medium text-ink">
           <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />
-          Verifying
+          <Trans>Verifying</Trans>
         </p>
       )}
 
@@ -191,8 +196,10 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
           <ErrorRow>
             <CircleAlert aria-hidden className="size-4 shrink-0" />
             {phase === "wrong"
-              ? "That code is wrong or expired."
-              : "This code was sent to another browser. Send a new code here."}
+              ? t`That code is wrong or expired.`
+              : phase === "too_fast"
+                ? t`Too many tries from this network. Wait a few minutes, then try again.`
+                : t`This code was sent to another browser. Send a new code here.`}
           </ErrorRow>
           <div className="mt-5 flex flex-col gap-2">
             <Button
@@ -202,7 +209,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
               disabled={sending || left > 0}
               onClick={() => void resend()}
             >
-              {left > 0 ? `Send a new code in ${clock(left)}` : "Send a new code"}
+              {left > 0 ? t`Send a new code in ${clock(left)}` : t`Send a new code`}
             </Button>
             {openEmail}
           </div>
@@ -213,9 +220,11 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
         <>
           <div className="mt-6">{openEmail}</div>
           <p className="mt-4 text-14 text-ink-muted">
-            Didn't get it?{" "}
+            <Trans>Didn't get it? </Trans>
             {left > 0 ? (
-              <span aria-live="polite">Resend in {clock(left)}</span>
+              <span aria-live="polite">
+                <Trans>Resend in {clock(left)}</Trans>
+              </span>
             ) : (
               <button
                 type="button"
@@ -223,7 +232,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
                 onClick={() => void resend()}
                 className="font-medium text-ink underline-offset-2 hover:underline"
               >
-                Resend
+                <Trans>Resend</Trans>
               </button>
             )}
           </p>

@@ -1,3 +1,5 @@
+import { plural, t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { CircleX, Search } from "lucide-react"
 import { useState } from "react"
 import { foldForSearch } from "../../../domain/text.ts"
@@ -22,7 +24,7 @@ export function PaperSearch({
   if (!open && value === "") {
     return (
       <IconButton
-        label="Search papers"
+        label={t`Search papers`}
         icon={<Search size={16} strokeWidth={1.75} aria-hidden />}
         onClick={() => setOpen(true)}
       />
@@ -39,8 +41,8 @@ export function PaperSearch({
       <Input
         size="sm"
         type="search"
-        aria-label="Search papers"
-        placeholder="Search"
+        aria-label={t`Search papers`}
+        placeholder={t`Search`}
         autoFocus
         autoComplete="off"
         spellCheck={false}
@@ -59,7 +61,7 @@ export function PaperSearch({
       {value !== "" && (
         <button
           type="button"
-          aria-label="Clear search"
+          aria-label={t`Clear search`}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onChange("")}
           className="absolute right-2 flex text-ink-muted transition-colors duration-150 ease-micro hover:text-ink"
@@ -74,7 +76,7 @@ export function PaperSearch({
 export function ResultCount({ count, query }: { count: number; query: string }) {
   return (
     <p className="text-12 text-ink-muted" aria-live="polite">
-      {count === 1 ? "1 result" : `${count} results`} for “{query.trim()}”
+      {plural(count, { one: "# result", other: "# results" })} <Trans>for “{query.trim()}”</Trans>
     </p>
   )
 }
@@ -89,10 +91,14 @@ export function NoResults({ query, onClear }: { query: string; onClear: () => vo
       >
         ?
       </div>
-      <p className="text-15 font-semibold text-ink">No results for “{query.trim()}”</p>
-      <p className="text-13 text-ink-secondary">Try another word, or clear the search.</p>
+      <p className="text-15 font-semibold text-ink">
+        <Trans>No results for “{query.trim()}”</Trans>
+      </p>
+      <p className="text-13 text-ink-secondary">
+        <Trans>Try another word, or clear the search.</Trans>
+      </p>
       <Button variant="text" size="sm" className="mt-1" onClick={onClear}>
-        Clear
+        <Trans>Clear</Trans>
       </Button>
     </div>
   )

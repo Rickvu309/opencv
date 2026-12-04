@@ -71,7 +71,7 @@ export function optimisticData<N extends CommandName, D>(
   if (!command) return data
   const outcome = command.run(optimistic.slice(data, input), input, {
     clock: systemClock(),
-    ids: idSourceFor(commandId),
+    ids: idSourceFor(userId, commandId),
     actor: { kind: "person", userId },
   })
   return outcome.ok

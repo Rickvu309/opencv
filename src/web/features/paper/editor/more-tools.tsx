@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import type { Editor } from "@tiptap/core"
 import {
   ArrowUpDown,
@@ -22,10 +24,10 @@ import { ToolButton, ToolDivider, iconProps, toEditor } from "./tool-button.tsx"
 import { runCommand, type ToolbarState } from "./toolbar-state.ts"
 
 const SPACING_LABELS: Record<Spacing, string> = {
-  1: "Single",
+  1: t`Single`,
   1.15: "1.15",
   1.5: "1.5",
-  2: "Double",
+  2: t`Double`,
 }
 
 /** A link needs a scheme a CV reader can open. A bare address gets https. */
@@ -48,7 +50,7 @@ function LinkTool({ editor, state }: { editor: Editor; state: ToolbarState }) {
         disabled={state.empty}
         render={
           <ToolButton
-            label="Insert link"
+            label={t`Insert link`}
             active={state.marks.link}
             icon={<Link {...iconProps} />}
           />
@@ -56,8 +58,8 @@ function LinkTool({ editor, state }: { editor: Editor; state: ToolbarState }) {
       />
       <PopoverPopup finalFocus={toEditor} className="flex w-80 flex-col gap-2 p-3">
         <Input
-          aria-label="Link"
-          placeholder="Paste a link"
+          aria-label={t`Link`}
+          placeholder={t`Paste a link`}
           value={href}
           onChange={(e) => setHref(e.target.value)}
           onKeyDown={(e) => {
@@ -71,11 +73,11 @@ function LinkTool({ editor, state }: { editor: Editor; state: ToolbarState }) {
               variant="text"
               onClick={() => runCommand(editor, setMark("link", null))}
             >
-              Remove link
+              <Trans>Remove link</Trans>
             </Button>
           )}
           <Button size="sm" variant="dark" disabled={!linkHref(href)} onClick={apply}>
-            Apply
+            <Trans>Apply</Trans>
           </Button>
         </div>
       </PopoverPopup>
@@ -87,7 +89,7 @@ function SpacingMenu({ editor, current }: { editor: Editor; current: Spacing }) 
   return (
     <Menu>
       <MenuTrigger
-        render={<ToolButton label="Line spacing" icon={<ArrowUpDown {...iconProps} />} />}
+        render={<ToolButton label={t`Line spacing`} icon={<ArrowUpDown {...iconProps} />} />}
       />
       <MenuPopup finalFocus={toEditor} className="min-w-36">
         {SPACINGS.map((spacing) => (
@@ -109,8 +111,8 @@ export function MoreTools({ editor, state }: { editor: Editor; state: ToolbarSta
   return (
     <>
       <LinkTool editor={editor} state={state} />
-      <ToolButton label="Comment" disabled icon={<MessageSquarePlus {...iconProps} />} />
-      <ToolButton label="Insert image" disabled icon={<Image {...iconProps} />} />
+      <ToolButton label={t`Comment`} disabled icon={<MessageSquarePlus {...iconProps} />} />
+      <ToolButton label={t`Insert image`} disabled icon={<Image {...iconProps} />} />
       <ToolDivider />
       <AlignTool editor={editor} current={state.align} />
       <SpacingMenu editor={editor} current={state.spacing} />
@@ -118,19 +120,19 @@ export function MoreTools({ editor, state }: { editor: Editor; state: ToolbarSta
       <BulletListTool editor={editor} list={state.list} />
       <NumberedListTool editor={editor} list={state.list} />
       <ToolButton
-        label="Decrease indent"
+        label={t`Decrease indent`}
         shortcut="⌘["
         icon={<ListIndentDecrease {...iconProps} />}
         onClick={() => runCommand(editor, indent(-1))}
       />
       <ToolButton
-        label="Increase indent"
+        label={t`Increase indent`}
         shortcut="⌘]"
         icon={<ListIndentIncrease {...iconProps} />}
         onClick={() => runCommand(editor, indent(1))}
       />
       <ToolButton
-        label="Clear formatting"
+        label={t`Clear formatting`}
         shortcut="⌘\"
         icon={<RemoveFormatting {...iconProps} />}
         onClick={() => runCommand(editor, clearFormatting)}
@@ -144,7 +146,7 @@ export function MoreToolsButton({ editor, state }: { editor: Editor; state: Tool
   return (
     <Popover>
       <PopoverTrigger
-        render={<ToolButton label="More tools" icon={<EllipsisVertical {...iconProps} />} />}
+        render={<ToolButton label={t`More tools`} icon={<EllipsisVertical {...iconProps} />} />}
       />
       <PopoverPopup
         finalFocus={toEditor}

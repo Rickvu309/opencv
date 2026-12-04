@@ -1,65 +1,73 @@
+import { plural, t } from "@lingui/core/macro"
+import type { StepCopy } from "../../domain/coach/events.ts"
+import type { WeeklyUsage } from "../../domain/coach/limit.ts"
+import { PLANS, type PlanId } from "../../domain/coach/plans.ts"
 import { type Instant, type Zone, dateParts, daysBetween, localDateOf } from "../../domain/time.ts"
+import { STAGE_LABELS } from "./stages.ts"
+import { shortDate, weekdayName } from "./format.ts"
 
 // English copy for the Coach screens. OC-17 moves these into Lingui catalogs.
 
 export const COACH = {
-  greeting: "How can I help?",
-  newChat: "New chat",
+  greeting: t`How can I help?`,
+  newChat: t`New chat`,
   newChatShortcut: "⌘ N",
-  chats: "Chats",
-  searchChats: "Search chats",
-  noChats: "No chats yet.",
-  noMatches: "No chats match.",
-  moreIdeas: "More ideas",
-  placeholder: "Ask Coach anything",
-  placeholderReply: "Reply…",
-  placeholderWorking: "Coach is working. You can keep typing.",
-  placeholderAnswer: "Or type your answer",
-  send: "Send",
-  stop: "Stop",
-  attach: "Attach a file",
-  removeFile: (name: string) => `Remove ${name}`,
-  somethingElse: "Something else",
-  stopped: "Stopped",
-  open: "Open",
-  copy: "Copy",
-  copied: "Copied",
-  undoChanges: "Undo changes",
-  undoFailed: "Couldn't undo those changes. Try again.",
-  changesUndone: "Changes undone",
-  approve: "Approve",
-  deny: "Deny",
-  proposalWaiting: "Waiting for you. Nothing changes until you approve.",
-  proposalApproved: "Approved. The job moved.",
-  proposalDenied: "Denied. Nothing changed.",
-  proposalStale: "This job changed since. Ask Coach again.",
-  proposalExpired: "Closed because you undid this run's changes.",
-  proposalFailed: "Couldn't reach Coach. Try again.",
-  keep: "Keep",
-  undo: "Undo",
-  keepAll: "Keep all",
-  chatsOnCv: "Chats on this CV",
-  chatsOnLetter: "Chats on this letter",
-  askCoach: "Ask Coach",
-  weeklyUsage: "Weekly usage",
-  seeAll: "See all",
-  closePanel: "Close Coach",
-  openPanel: "Coach",
-  addFromPaper: "Add from Paper",
-  addJob: "Add a job from Apply",
-  pasteJobLink: "Paste a job link",
-  uploadAFile: "Upload a file",
-  recent: "Recent",
-  noLinkCopied: "Copy a job link first, then paste it here.",
-  selection: "Selection",
-  removeContext: (name: string) => `Remove ${name}`,
-  capHeadline: "You've used this week's Coach chats.",
-  upgrade: "Upgrade",
-  chatMissing: "This chat isn't here. It may have been deleted.",
-  sendFailed: "Coach couldn't get that message. Try again.",
-  uploadTooLarge: (name: string) => `${name} is over 10 MB.`,
-  uploadUnsupported: (name: string) => `${name} isn't a file Coach can read.`,
-  uploadFailed: (name: string) => `${name} didn't upload. Try again.`,
+  chats: t`Chats`,
+  searchChats: t`Search chats`,
+  noChats: t`No chats yet.`,
+  noMatches: t`No chats match.`,
+  moreIdeas: t`More ideas`,
+  placeholder: t`Ask Coach anything`,
+  placeholderReply: t`Reply…`,
+  placeholderWorking: t`Coach is working. You can keep typing.`,
+  placeholderAnswer: t`Or type your answer`,
+  send: t`Send`,
+  stop: t`Stop`,
+  attach: t`Attach a file`,
+  removeFile: (name: string) => t`Remove ${name}`,
+  somethingElse: t`Something else`,
+  stopped: t`Stopped`,
+  open: t`Open`,
+  copy: t`Copy`,
+  copied: t`Copied`,
+  undoChanges: t`Undo changes`,
+  undoFailed: t`Couldn't undo those changes. Try again.`,
+  changesUndone: t`Changes undone`,
+  approve: t`Approve`,
+  deny: t`Deny`,
+  proposalWaiting: t`Waiting for you. Nothing changes until you approve.`,
+  proposalApproved: t`Approved. The job moved.`,
+  proposalUndone: t`Approved, then undone. The job moved back.`,
+  proposalDenied: t`Denied. Nothing changed.`,
+  proposalStale: t`This job changed since. Ask Coach again.`,
+  proposalExpired: t`Closed because you undid this run's changes.`,
+  proposalFailed: t`Couldn't reach Coach. Try again.`,
+  keep: t`Keep`,
+  undo: t`Undo`,
+  keepAll: t`Keep all`,
+  chatsOnCv: t`Chats on this CV`,
+  chatsOnLetter: t`Chats on this letter`,
+  askCoach: t`Ask Coach`,
+  weeklyUsage: t`Weekly usage`,
+  seeAll: t`See all`,
+  closePanel: t`Close Coach`,
+  openPanel: t`Coach`,
+  addFromPaper: t`Add from Paper`,
+  addJob: t`Add a job from Apply`,
+  pasteJobLink: t`Paste a job link`,
+  uploadAFile: t`Upload a file`,
+  recent: t`Recent`,
+  noLinkCopied: t`Copy a job link first, then paste it here.`,
+  selection: t`Selection`,
+  removeContext: (name: string) => t`Remove ${name}`,
+  capHeadline: t`You've used this week's Coach chats.`,
+  upgrade: t`Upgrade`,
+  chatMissing: t`This chat isn't here. It may have been deleted.`,
+  sendFailed: t`Coach couldn't get that message. Try again.`,
+  tooFast: t`You're sending quickly, so wait a few seconds before you send again.`,
+  uploadTooLarge: (name: string) => t`${name} is over 10 MB.`,
+  uploadUnsupported: (name: string) => t`${name} isn't a file Coach can read.`,
+  uploadFailed: (name: string) => t`${name} didn't upload. Try again.`,
 } as const
 
 export type Idea = { readonly label: string; readonly icon: IdeaIcon }
@@ -78,52 +86,53 @@ export type IdeaIcon =
 
 /** W2.1. */
 export const IDEAS: readonly Idea[] = [
-  { label: "Review my CV", icon: "file-text" },
-  { label: "Find roles", icon: "briefcase" },
-  { label: "Prep an interview", icon: "messages-square" },
-  { label: "Write a cover letter", icon: "mail" },
-  { label: "Plan my week", icon: "calendar" },
-  { label: "Negotiate an offer", icon: "handshake" },
+  { label: t`Review my CV`, icon: "file-text" },
+  { label: t`Find roles`, icon: "briefcase" },
+  { label: t`Prep an interview`, icon: "messages-square" },
+  { label: t`Write a cover letter`, icon: "mail" },
+  { label: t`Plan my week`, icon: "calendar" },
+  { label: t`Negotiate an offer`, icon: "handshake" },
 ]
 
 /** W4.2: a new CV's ideas. The first opens Import; the others are sent as messages. */
 export const CV_IDEAS = {
-  title: "Start your CV with Coach",
-  hint: "Pick one, or ask anything below.",
-  importCv: "Turn my old CV into a Paper",
+  title: t`Start your CV with Coach`,
+  hint: t`Pick one, or ask anything below.`,
+  importCv: t`Turn my old CV into a Paper`,
   prompts: [
-    "Write a first draft from my notes",
-    "Turn my LinkedIn into a CV",
-    "What should a student CV include?",
+    t`Write a first draft from my notes`,
+    t`Turn my LinkedIn into a CV`,
+    t`What should a student CV include?`,
   ],
 } as const
 
 /** Import (G1f) and its review screen. */
 export const IMPORT = {
-  reading: (name: string) => `Reading ${name}…`,
-  readingHint: "Coach copies each line into your new Paper. Nothing is added.",
-  reviewTitle: "Check your new Paper",
-  allPlaced: "Every line of your file found a place.",
-  unplaced: (n: number) => `${n} ${n === 1 ? "line" : "lines"} didn't find a place`,
-  unplacedHint: "These are left out of the Paper. Copy any you want to keep.",
-  lineNumber: (n: number) => `Line ${n}`,
-  keep: "Keep",
-  discard: "Discard",
-  discarded: "Paper discarded",
-  failed: "Coach couldn't read that file. Try again.",
-  unreadable: (name: string) => `${name} has no text Coach can read.`,
-  tooLong: (name: string) => `${name} is too long for a CV.`,
-  tooLarge: (name: string) => `${name} is over 10 MB.`,
-  unsupported: (name: string) => `${name} isn't a PDF or Word file.`,
+  reading: (name: string) => t`Reading ${name}…`,
+  readingHint: t`Coach copies each line into your new Paper. Nothing is added.`,
+  reviewTitle: t`Check your new Paper`,
+  allPlaced: t`Every line of your file found a place.`,
+  unplaced: (n: number) =>
+    plural(n, { one: "# line didn't find a place", other: "# lines didn't find a place" }),
+  unplacedHint: t`These are left out of the Paper. Copy any you want to keep.`,
+  lineNumber: (n: number) => t`Line ${n}`,
+  keep: t`Keep`,
+  discard: t`Discard`,
+  discarded: t`Paper discarded`,
+  failed: t`Coach couldn't read that file. Try again.`,
+  unreadable: (name: string) => t`${name} has no text Coach can read.`,
+  tooLong: (name: string) => t`${name} is too long for a CV.`,
+  tooLarge: (name: string) => t`${name} is over 10 MB.`,
+  unsupported: (name: string) => t`${name} isn't a PDF or Word file.`,
 } as const
 
 /** W2.3: More ideas puts these ahead of the W2.1 set. */
 export const MORE_IDEAS: readonly Idea[] = [
-  { label: "Follow up on an application", icon: "send" },
-  { label: "Compare two offers", icon: "scale" },
-  { label: "Improve my LinkedIn", icon: "circle-user" },
-  { label: "Companies hiring now", icon: "building-2" },
-  { label: "Set a weekly goal", icon: "target" },
+  { label: t`Follow up on an application`, icon: "send" },
+  { label: t`Compare two offers`, icon: "scale" },
+  { label: t`Improve my LinkedIn`, icon: "circle-user" },
+  { label: t`Companies hiring now`, icon: "building-2" },
+  { label: t`Set a weekly goal`, icon: "target" },
 ]
 
 const seconds = (ms: number) => {
@@ -131,41 +140,38 @@ const seconds = (ms: number) => {
   return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`
 }
 
-export const workedFor = (ms: number) => `Worked for ${seconds(ms)}`
-export const workingFor = (ms: number) => `Working, ${seconds(ms)}`
+export const workedFor = (ms: number) => t`Worked for ${seconds(ms)}`
+export const workingFor = (ms: number) => t`Working, ${seconds(ms)}`
 
 /** W2.8: "3 changes · fits one page". */
 export function changesLine(changes: number, fits: boolean | null): string {
-  const count = `${changes} ${changes === 1 ? "change" : "changes"}`
+  const count = plural(changes, { one: "# change", other: "# changes" })
   if (fits === null) return count
-  return `${count} · ${fits ? "fits one page" : "runs past one page"}`
+  return `${count} · ${fits ? t`fits one page` : t`runs past one page`}`
 }
 
-export const uploadingLine = (n: number) => `Uploading ${n} ${n === 1 ? "file" : "files"}`
+export const uploadingLine = (n: number) =>
+  plural(n, { one: "Uploading # file", other: "Uploading # files" })
 
 const KIND_LABELS: Record<string, string> = {
-  "application/pdf": "PDF",
-  "image/png": "PNG",
-  "image/jpeg": "JPEG",
-  "image/webp": "WEBP",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "Word",
-  "text/plain": "Text",
+  "application/pdf": t`PDF`,
+  "image/png": t`PNG`,
+  "image/jpeg": t`JPEG`,
+  "image/webp": t`WEBP`,
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": t`Word`,
+  "text/plain": t`Text`,
 }
 
 /** W2.10: "PDF · 2 pages". */
 export function fileLine(mediaType: string, pages: number | null): string {
-  const kind = KIND_LABELS[mediaType] ?? "File"
-  return pages === null ? kind : `${kind} · ${pages} ${pages === 1 ? "page" : "pages"}`
+  const kind = KIND_LABELS[mediaType] ?? t`File`
+  return pages === null ? kind : `${kind} · ${plural(pages, { one: "# page", other: "# pages" })}`
 }
 
 /** The browser's zone, which every Coach date reads in. */
 export function browserZone(): Zone {
   return Intl.DateTimeFormat().resolvedOptions().timeZone as Zone
 }
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-const LONG_WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 function clockTime(at: Instant, zone: Zone): string {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -179,8 +185,14 @@ function clockTime(at: Instant, zone: Zone): string {
   return `${hour}:${minute}`
 }
 
-export type ChatGroup = "Today" | "Yesterday" | "Last 7 days" | "Older"
-export const CHAT_GROUPS: readonly ChatGroup[] = ["Today", "Yesterday", "Last 7 days", "Older"]
+export const CHAT_GROUPS = ["Today", "Yesterday", "Last 7 days", "Older"] as const
+export type ChatGroup = (typeof CHAT_GROUPS)[number]
+export const CHAT_GROUP_LABELS: Record<ChatGroup, string> = {
+  Today: t`Today`,
+  Yesterday: t`Yesterday`,
+  "Last 7 days": t`Last 7 days`,
+  Older: t`Older`,
+}
 
 /** W2.2: which group a chat sits in, by the local date it was last touched. */
 export function chatGroup(at: Instant, now: Instant, zone: Zone): ChatGroup {
@@ -195,24 +207,23 @@ export function chatGroup(at: Instant, now: Instant, zone: Zone): ChatGroup {
 export function chatTime(at: Instant, now: Instant, zone: Zone): string {
   const group = chatGroup(at, now, zone)
   if (group === "Today") return clockTime(at, zone)
-  const { month, day, weekday } = dateParts(localDateOf(at, zone))
-  if (group === "Older") return `${MONTHS[month - 1]} ${day}`
-  return WEEKDAYS[weekday - 1] ?? ""
+  const parts = dateParts(localDateOf(at, zone))
+  if (group === "Older") return shortDate(parts)
+  return weekdayName(parts.weekday)
 }
 
 /** The stamp over a chat: "Today 9:41". */
 export function chatStamp(at: Instant, now: Instant, zone: Zone): string {
   const group = chatGroup(at, now, zone)
   const time = clockTime(at, zone)
-  if (group === "Today" || group === "Yesterday") return `${group} ${time}`
-  const { month, day } = dateParts(localDateOf(at, zone))
-  return `${MONTHS[month - 1]} ${day} ${time}`
+  if (group === "Today" || group === "Yesterday") return `${CHAT_GROUP_LABELS[group]} ${time}`
+  return `${shortDate(dateParts(localDateOf(at, zone)))} ${time}`
 }
 
 /** W2.6: "Resets Monday at 7:00." */
 export function resetsLine(resetsAt: Instant, zone: Zone): string {
   const { weekday } = dateParts(localDateOf(resetsAt, zone))
-  return `Resets ${LONG_WEEKDAYS[weekday - 1]} at ${clockTime(resetsAt, zone)}.`
+  return t`Resets ${weekdayName(weekday, "long")} at ${clockTime(resetsAt, zone)}.`
 }
 
 /**
@@ -221,28 +232,130 @@ export function resetsLine(resetsAt: Instant, zone: Zone): string {
  */
 export function limitStopLine(resetsAt: Instant, zone: Zone, reached: boolean): string {
   const { weekday } = dateParts(localDateOf(resetsAt, zone))
-  const when = `${LONG_WEEKDAYS[weekday - 1]} at ${clockTime(resetsAt, zone)}`
+  const day = weekdayName(weekday, "long")
+  const time = clockTime(resetsAt, zone)
   return reached
-    ? `Stopped because your Weekly limit is used up; it resets ${when}.`
-    : `Stopped because your Weekly limit is nearly used; it resets ${when}.`
+    ? t`Stopped because your Weekly limit is used up; it resets ${day} at ${time}.`
+    : t`Stopped because your Weekly limit is nearly used; it resets ${day} at ${time}.`
+}
+
+/**
+ * Under a Coach reply that stopped at its cap. The run's event says only `limit`, so the cause
+ * comes from the week: with room left for another full run, the reply hit the per-run ceiling.
+ */
+export function runStopLine(
+  usage: Pick<WeeklyUsage, "usedMicros" | "limitMicros" | "reached" | "resetsAt"> & {
+    readonly plan: PlanId
+  },
+  zone: Zone,
+): string {
+  const room = usage.limitMicros - usage.usedMicros
+  if (!usage.reached && room >= PLANS[usage.plan].perRunCeilingMicros) {
+    return t`This reply reached the most one reply can use. Send another message to continue.`
+  }
+  return limitStopLine(usage.resetsAt, zone, usage.reached)
 }
 
 /** W2.6's composer: "Coach is back Monday". */
 export function backLine(resetsAt: Instant, zone: Zone): string {
   const { weekday } = dateParts(localDateOf(resetsAt, zone))
-  return `Coach is back ${LONG_WEEKDAYS[weekday - 1]}`
+  return t`Coach is back ${weekdayName(weekday, "long")}`
 }
 
 /** After "Undo changes": how many came back and how many were already kept. */
 export function undoneLine(undone: number, kept: number): string {
-  if (undone === 0 && kept === 0) return "Nothing left to undo."
+  if (undone === 0 && kept === 0) return t`Nothing left to undo.`
   const base =
-    undone === 0 ? "Nothing undone." : undone === 1 ? "Undid 1 change." : `Undid ${undone} changes.`
+    undone === 0
+      ? t`Nothing undone.`
+      : plural(undone, { one: "Undid # change.", other: "Undid # changes." })
   if (kept === 0) return base
-  return `${base} ${kept === 1 ? "1 was" : `${kept} were`} already kept or undone.`
+  return `${base} ${plural(kept, { one: "# was already kept or undone.", other: "# were already kept or undone." })}`
 }
 
 /** The pending changes on the Paper, over the Coach panel. */
 export function pendingLine(n: number): string {
-  return n === 1 ? "1 change" : `${n} changes`
+  return plural(n, { one: "# change", other: "# changes" })
 }
+
+/** What each tool shows as the active Run step while it works. Built per call, like the locale. */
+const working = (): Record<string, string> => ({
+  read_paper: t`Reading your Paper`,
+  read_board: t`Reading your Apply board`,
+  read_job: t`Reading a job`,
+  capture_job_post: t`Reading the job post`,
+  check_fit: t`Checking it still fits one page`,
+  replace_text: t`Editing your Paper`,
+  insert_block: t`Editing your Paper`,
+  delete_block: t`Editing your Paper`,
+  move_block: t`Editing your Paper`,
+  job_add: t`Adding jobs to your board`,
+  job_linkCv: t`Linking a CV to a job`,
+  job_move: t`Moving a job`,
+  paper_duplicate: t`Making a Tailored copy`,
+})
+
+const opDone = (): Record<Extract<StepCopy, { kind: "op_done" }>["op"], string> => ({
+  replace_text: t`Rewrote a line`,
+  insert_block: t`Added a line`,
+  delete_block: t`Removed a line`,
+  move_block: t`Moved a block`,
+})
+
+/** W2.5: a Run step's words, from the data the server sends. */
+export function stepLine(copy: StepCopy): { readonly label: string; readonly detail?: string } {
+  switch (copy.kind) {
+    case "working":
+      return { label: working()[copy.tool] ?? t`Working` }
+    case "op_done":
+      return { label: opDone()[copy.op] }
+    case "read_paper": {
+      const label = t`Read ${copy.title}`
+      if (!copy.cv) return { label }
+      const roles = plural(copy.cv.roles, { one: "# role", other: "# roles" })
+      const bullets = plural(copy.cv.bullets, { one: "# bullet", other: "# bullets" })
+      return { label, detail: t`${roles}, ${bullets}` }
+    }
+    case "read_board":
+      return {
+        label: t`Read your Apply board`,
+        detail: plural(copy.jobs, { one: "# job", other: "# jobs" }),
+      }
+    case "read_job":
+      return { label: t`Read the ${copy.company} job`, ...(copy.role ? { detail: copy.role } : {}) }
+    case "read_post":
+      return { label: t`Read the job post` }
+    case "checked_fit": {
+      const label = t`Check it still fits one page`
+      if (copy.pages === null) return { label }
+      return {
+        label,
+        detail:
+          copy.pages <= 1
+            ? t`Fits one page`
+            : plural(copy.pages, { one: "# page", other: "# pages" }),
+      }
+    }
+    case "jobs_added":
+      return {
+        label: plural(copy.count, {
+          one: "Added a job to Maybe?",
+          other: "Added # jobs to Maybe?",
+        }),
+      }
+    case "cv_linked":
+      return { label: copy.linked ? t`Linked the CV to the job` : t`Unlinked the CV` }
+    case "job_moved":
+      return { label: t`Moved a job to ${STAGE_LABELS[copy.to]}` }
+    case "tailored_copy":
+      return { label: t`Made a Tailored copy` }
+    case "move_job": {
+      const stage = STAGE_LABELS[copy.to]
+      return { label: copy.job ? t`Move ${copy.job} to ${stage}` : t`Move this job to ${stage}` }
+    }
+  }
+}
+
+/** A Question card's deadline note: "Closes today", "Closes in 3 days". */
+export const closesInLine = (days: number) =>
+  days === 0 ? t`Closes today` : plural(days, { one: "Closes in # day", other: "Closes in # days" })

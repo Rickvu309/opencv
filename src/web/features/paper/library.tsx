@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { useNavigate } from "@tanstack/react-router"
 import { useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
@@ -39,7 +41,7 @@ function usePaperCommands(userId: UserId) {
     try {
       await sent
     } catch {
-      toast("Couldn't save that change. Try again.")
+      toast(t`Couldn't save that change. Try again.`)
     } finally {
       await Promise.all([cache.invalidate(PAPERS), cache.invalidate(FAVORITES)])
     }
@@ -91,7 +93,7 @@ export function PaperLibrary({
     },
     duplicate: (id) => void commands.duplicate(id),
     askDelete: setDeleting,
-    download: (card) => void downloadPaper(card.id, card.title, "pdf"),
+    download: (card) => void downloadPaper(userId, card.id, card.title, "pdf"),
   }
 
   const searching = text.trim() !== ""
@@ -100,7 +102,7 @@ export function PaperLibrary({
 
   return (
     <MainPanel
-      title="Paper"
+      title={t`Paper`}
       actions={
         <>
           <PaperSearch value={text} onChange={search} />
@@ -110,20 +112,22 @@ export function PaperLibrary({
             onClick={() => void commands.create()}
             disabled={commands.creating}
           >
-            New
+            <Trans>New</Trans>
           </Button>
         </>
       }
     >
       {papers.isError ? (
-        <PanelEmpty>Your papers didn't load. Reload the page to try again.</PanelEmpty>
+        <PanelEmpty>
+          <Trans>Your papers didn't load. Reload the page to try again.</Trans>
+        </PanelEmpty>
       ) : papers.isPending ? null : searching && cards.length === 0 ? (
         <NoResults query={text} onClear={() => search("")} />
       ) : (
         <div className="flex flex-col gap-4 px-8 py-6">
           {searching && <ResultCount count={cards.length} query={text} />}
           <ul
-            aria-label="Papers"
+            aria-label={t`Papers`}
             className="grid grid-cols-[repeat(auto-fill,199px)] gap-x-6 gap-y-7"
           >
             {!searching && (

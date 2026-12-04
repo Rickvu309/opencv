@@ -1,7 +1,7 @@
 import { ChevronRight, Pencil } from "lucide-react"
 import { type KeyboardEvent, useEffect, useRef, useState } from "react"
 import type { QuestionOption } from "../../../domain/coach/events.ts"
-import { COACH } from "../../i18n/coach.ts"
+import { COACH, closesInLine } from "../../i18n/coach.ts"
 import { cx } from "../../ui/cx.ts"
 
 export type QuestionCardsProps = {
@@ -93,14 +93,14 @@ export function QuestionCards({
             {option.eyebrow && <Eyebrow text={option.eyebrow} />}
             <span className="truncate text-15 font-semibold text-ink">{option.label}</span>
           </span>
-          {option.detail && (
+          {(option.detail || option.closesIn !== undefined) && (
             <span
               className={cx(
                 "shrink-0 text-13",
                 option.urgent ? "font-medium text-urgent" : "text-ink-muted",
               )}
             >
-              {option.detail}
+              {option.closesIn !== undefined ? closesInLine(option.closesIn) : option.detail}
             </span>
           )}
           <ChevronRight

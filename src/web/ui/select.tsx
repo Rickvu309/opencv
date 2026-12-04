@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { Select as BaseSelect } from "@base-ui/react/select"
 import { Check, ChevronDown } from "lucide-react"
 import { cx } from "./cx.ts"
@@ -20,7 +21,7 @@ export function Select({
   value,
   defaultValue,
   onValueChange,
-  placeholder = "Select",
+  placeholder = t`Select`,
   disabled,
   className,
   ...props

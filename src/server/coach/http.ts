@@ -9,6 +9,7 @@ import { uuidV5 } from "../../domain/ids.ts"
 import { systemClock } from "../../domain/time.ts"
 import { usageLedger } from "../db/schema/coach.ts"
 import { userClock } from "../db/schema/core.ts"
+import { COACH_SEND_RATE, slidingWindow, uploads } from "../rate-limit.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import { MAX_FILE_BYTES, fileChips, isMediaType, saveFile } from "./attachments.ts"
 import { decideProposal } from "./proposals.ts"
@@ -57,6 +58,7 @@ export function coachRoutes(
 ): Hono {
   const api = new Hono()
   const json = bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ code: "too_large" }, 413) })
+  const sendLimited = slidingWindow(COACH_SEND_RATE)
 
   api.get("/coach/chats", async (c) => {
     const userId = await deps.identify(c.req.raw)
@@ -90,6 +92,9 @@ export function coachRoutes(
     const chatId = ChatId.safeParse(c.req.param("chatId"))
     const body = SendBody.safeParse(await c.req.json().catch(() => null))
     if (!chatId.success || !body.success) return c.json({ code: "schema" }, 400)
+    const now = Date.now()
+    const retryAt = sendLimited(userId, now)
+    if (retryAt) return c.json({ kind: "too_fast", retryAfterMs: retryAt - now }, 429)
     const res = await sendMessage(deps, userId, chatId.data, body.data)
     if (res.kind === "not_found") return c.json({ code: "not_found" }, 404)
     if (res.kind === "limit_reached") return c.json(res, 429)
@@ -211,7 +216,7 @@ export function coachRoutes(
     onError: (c) => c.json({ code: "too_large" }, 413),
   })
 
-  api.post("/coach/files", upload, async (c) => {
+  api.post("/coach/files", uploads, upload, async (c) => {
     const userId = await deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
     const form = await c.req.parseBody().catch(() => null)

@@ -10,6 +10,7 @@ import { type Database, openDatabase } from "../db/client.ts"
 import { user } from "../db/schema/account.ts"
 import { usageLedger } from "../db/schema/coach.ts"
 import { userClock } from "../db/schema/core.ts"
+import { LineFull } from "../db/user-tx.ts"
 import { importCv } from "../paper/import.ts"
 import { dispatch } from "../registry/dispatch.ts"
 import type {
@@ -292,7 +293,9 @@ describe("the Weekly limit holds when many calls start at once", () => {
           : { micros: CEILING, until: "2000-01-01T00:00:00.000Z" }
       await database.db.insert(userClock).values({ userId, limitHolds: { killed: hold } })
     }
-    await Promise.all(Array.from({ length: n }, () => start(userId)))
+    const settled = await Promise.allSettled(Array.from({ length: n }, () => start(userId)))
+    // Past MAX_IN_LINE waiting writes a call is refused before it holds anything.
+    for (const s of settled) if (s.status === "rejected") expect(s.reason).toBeInstanceOf(LineFull)
     const total = await spent(userId)
     expect(total).toBeLessThanOrEqual(LIMIT + CEILING)
     expect(calls()).toBeGreaterThan(0)

@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { useEffect, useId, useState } from "react"
 import { Button } from "../../ui/button.tsx"
 import { Input } from "../../ui/input.tsx"
@@ -32,7 +34,7 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
     const result = await sendCode(email).catch(() => null)
     setSending(false)
     if (!result)
-      return setProblem("We couldn't send the code. Check your connection and try again.")
+      return setProblem(t`We couldn't send the code. Check your connection and try again.`)
     if (!result.ok && result.code === "schema") return setProblem(result.message)
     // A code sent moments ago is still good, so a refused resend still goes to the code screen.
     onCodeSent(email.trim().toLowerCase())
@@ -41,10 +43,10 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
   return (
     <>
       <AuthTitle>
-        Log in to
+        <Trans>Log in to</Trans>
         <span className="flex items-center gap-1.5">
           <Mark size={26} />
-          opencv
+          <Trans>opencv</Trans>
         </span>
       </AuthTitle>
       {google && (
@@ -56,18 +58,18 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
             onClick={() => void startGoogle(next ?? null)}
           >
             <GoogleG />
-            Continue with Google
+            <Trans>Continue with Google</Trans>
           </Button>
           <div className="my-5 flex items-center gap-3 text-13 text-ink-muted">
             <span className="h-px flex-1 bg-line" />
-            or
+            <Trans>or</Trans>
             <span className="h-px flex-1 bg-line" />
           </div>
         </>
       )}
       <form onSubmit={(event) => void submit(event)} className={google ? "" : "mt-8"} noValidate>
         <label htmlFor={inputId} className="text-13 font-medium text-ink-secondary">
-          Email
+          <Trans>Email</Trans>
         </label>
         <Input
           id={inputId}
@@ -77,7 +79,7 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
-          placeholder="name@example.com"
+          placeholder={t`name@example.com`}
           className="mt-1.5 w-full"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -92,7 +94,7 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
           className="mt-4 w-full"
           disabled={sending || email.trim() === ""}
         >
-          Continue with email
+          <Trans>Continue with email</Trans>
         </Button>
       </form>
     </>

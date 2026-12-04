@@ -23,8 +23,9 @@ import {
   wasDeleted,
 } from "../jobs/delete-account.ts"
 import type { RenderJobs } from "../jobs/render.ts"
-import type { Mailer } from "../mail.ts"
+import { type Mailer, emailChangeCodeMail, mailLocale } from "../mail.ts"
 import { dispatch } from "../registry/dispatch.ts"
+import { uploads } from "../rate-limit.ts"
 import type { ApiDeps } from "../registry/http.ts"
 
 /** What Settings shows: the person, their Plan, their preferences and their Waitlist spot. */
@@ -125,7 +126,8 @@ export function accountRoutes(deps: AccountDeps): Hono {
   api.post("/account/email/code", json, async (c) => {
     const userId = await deps.identify(c.req.raw)
     if (!userId) return c.json({ code: "unauthenticated" }, 401)
-    const email = WaitlistEmail.safeParse((await c.req.json().catch(() => null))?.email)
+    const input = await c.req.json().catch(() => null)
+    const email = WaitlistEmail.safeParse(input?.email)
     if (!email.success) return c.json({ code: "schema" }, 400)
     const next = email.data.toLowerCase()
     const adapter = await internal()
@@ -150,11 +152,7 @@ export function accountRoutes(deps: AccountDeps): Hono {
       value: JSON.stringify({ email: next, hash: hashCode(code), attempts: 0, sentAt: now }),
       expiresAt: new Date(now + CODE_TTL_MS),
     })
-    await deps.mailer.send({
-      to: next,
-      subject: `Your opencv code is ${code}`,
-      text: `Enter ${code} in Settings to make this your opencv email. It works for 5 minutes.\n\nIf you didn't ask for it, you can ignore this email.`,
-    })
+    await deps.mailer.send(emailChangeCodeMail(next, code, mailLocale(input?.locale)))
     return c.json({ sentTo: next })
   })
 
@@ -193,6 +191,7 @@ export function accountRoutes(deps: AccountDeps): Hono {
 
   api.post(
     "/account/photo",
+    uploads,
     bodyLimit({
       maxSize: PHOTO_BYTES + 64 * 1024,
       onError: (c) => c.json({ code: "too_large" }, 413),

@@ -1,3 +1,5 @@
+import { plural } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { ChevronDown } from "lucide-react"
 import { type ReactNode, useState } from "react"
 import type { BoardCard } from "../../../domain/apply/job.ts"
@@ -60,7 +62,7 @@ export function Column({
         <button
           type="button"
           aria-expanded
-          aria-label={`${label}, ${cards.length} ${cards.length === 1 ? "job" : "jobs"}`}
+          aria-label={`${label}, ${plural(cards.length, { one: "# job", other: "# jobs" })}`}
           onClick={onCollapse}
           className={cx(
             "flex h-7 w-full items-center justify-center gap-2 rounded-6 text-12 font-semibold tracking-[0.14em] uppercase",
@@ -101,7 +103,7 @@ export function Column({
           onClick={() => setShowAll(true)}
           className="mx-auto mt-3 flex h-8 items-center gap-1 rounded-6 px-2 text-13 text-ink-secondary hover:bg-chip hover:text-ink"
         >
-          {hidden} more
+          <Trans>{hidden} more</Trans>
           <ChevronDown aria-hidden className="size-3.5" />
         </button>
       )}

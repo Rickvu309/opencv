@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { useNavigate } from "@tanstack/react-router"
 import type { Editor } from "@tiptap/core"
 import { getVersion } from "prosemirror-collab"
@@ -9,7 +10,7 @@ import type { PaperDocJson } from "../../../../domain/paper/json.ts"
 import type { PaperId } from "../../../../domain/paper/ids.ts"
 import { DEFAULT_DESIGN, Design, type PaperKind } from "../../../../domain/paper/templates.ts"
 import { type DataKey, usePersonCache } from "../../../lib/person-query.ts"
-import { apiFetch, postJson } from "../../../lib/session.ts"
+import { personFetch, postJson } from "../../../lib/session.ts"
 import { AskCoachPill } from "./ask-coach-pill.tsx"
 import { ChangePopover } from "./changes.tsx"
 import { EditorCoachPanel } from "./coach-panel.tsx"
@@ -59,7 +60,7 @@ function typingIds(editor: Editor | null): string[] {
   return ids
 }
 
-function transportFor(paperId: string, typing: () => string[]): Transport {
+function transportFor(personId: string, paperId: string, typing: () => string[]): Transport {
   const path = `/api/paper/${encodeURIComponent(paperId)}/steps`
   return {
     async post(batch) {
@@ -75,7 +76,7 @@ function transportFor(paperId: string, typing: () => string[]): Transport {
       return answer as AppendAnswer
     },
     async since(version) {
-      const res = await apiFetch(`${path}?since=${version}`)
+      const res = await personFetch(personId, `${path}?since=${version}`)
       if (!res.ok) throw new Error(`steps ${res.status}`)
       return (await res.json()) as StepsSince
     },
@@ -134,7 +135,7 @@ const SHEET_ONLY_EVENTS = [
 ] as const
 
 /** Builds the editor and its sync for one Paper, and tears both down on leave. */
-function usePaperEditor(current: EditablePaper, fit: FitStore) {
+function usePaperEditor(userId: UserId, current: EditablePaper, fit: FitStore) {
   const mount = useRef<HTMLDivElement>(null)
   // The editor owns the text once open, so a refetch after a rename never rebuilds it.
   // The route keys this component by Paper id, so another Paper mounts a fresh one.
@@ -181,22 +182,22 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
         },
         paperId: paper.id,
         clientId,
-        transport: transportFor(paper.id, () => typingIds(created)),
+        transport: transportFor(userId, paper.id, () => typingIds(created)),
         store,
         gate,
         doc: created.schema.nodeFromJSON(record?.doc ?? paper.doc),
         confirmed: record?.confirmed ?? 0,
         ...(record?.refused !== undefined && { refused: record.refused }),
         lastInput: () => lastInput,
-        onGap: () => reloadSoon("This Paper changed in another tab. Reloading it."),
+        onGap: () => reloadSoon(t`This Paper changed in another tab. Reloading it.`),
         onRefused: () => showRefused(),
       })
       const showRefused = () =>
-        toast("Couldn't save your changes. They're kept in this browser.", {
+        toast(t`Couldn't save your changes. They're kept in this browser.`, {
           id: `paper-unsaved-${paper.id}`,
           duration: Number.POSITIVE_INFINITY,
           action: {
-            label: "Discard",
+            label: t`Discard`,
             onClick: () => void sync.discard().finally(() => window.location.reload()),
           },
         })
@@ -226,7 +227,7 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
       setEditor(null)
       setSync(null)
     }
-  }, [opened, fit])
+  }, [userId, opened, fit])
 
   return { mount, editor, sync }
 }
@@ -241,6 +242,7 @@ const FIT_DEBOUNCE_MS = 1200
 function useServerFit(
   editor: Editor | null,
   sync: PaperSync | null,
+  userId: UserId,
   paperId: string,
   fit: FitStore,
 ) {
@@ -253,7 +255,7 @@ function useServerFit(
         timer = setTimeout(() => void ask(), FIT_DEBOUNCE_MS)
         return
       }
-      const res = await apiFetch(`/api/paper/${paperId}/fit`).catch(() => null)
+      const res = await personFetch(userId, `/api/paper/${paperId}/fit`).catch(() => null)
       if (stopped || !res?.ok) return
       const verdict = (await res.json()) as FitVerdict
       if (verdict.version === getVersion(editor.state) && sync.settled) fit.setServer(verdict)
@@ -270,7 +272,7 @@ function useServerFit(
       clearTimeout(timer)
       editor.off("transaction", onChange)
     }
-  }, [editor, sync, paperId, fit])
+  }, [editor, sync, userId, paperId, fit])
 }
 
 /** Waits up to about five seconds for this tab's steps to reach the server. */
@@ -311,8 +313,8 @@ function useSpellcheck(editor: Editor | null): [boolean, (on: boolean) => void] 
 /** W4.1 to W4.10 with the Coach panel closed (W4.3): header, toolbar and the sheet. */
 export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: UserId }) {
   const [fit] = useState(() => new FitStore())
-  const { mount, editor, sync } = usePaperEditor(paper, fit)
-  useServerFit(editor, sync, paper.id, fit)
+  const { mount, editor, sync } = usePaperEditor(userId, paper, fit)
+  useServerFit(editor, sync, userId, paper.id, fit)
   const design = useDesign(editor, paper)
   const [zoom, setZoom] = useZoom()
   const [spellcheck, setSpellcheck] = useSpellcheck(editor)
@@ -350,12 +352,12 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
   const download = (file: PaperFile) => {
     const go = async () => {
       if (!(await saved(sync)))
-        toast("Couldn't save your latest changes, so the file leaves them out.")
-      await downloadPaper(paper.id, paper.title, file)
+        toast(t`Couldn't save your latest changes, so the file leaves them out.`)
+      await downloadPaper(userId, paper.id, paper.title, file)
     }
     if (editor && hasPendingChanges(editor.state.doc)) {
-      toast("Coach changes are still pending. The file leaves them out.", {
-        action: { label: "Download", onClick: () => void go() },
+      toast(t`Coach changes are still pending. The file leaves them out.`, {
+        action: { label: t`Download`, onClick: () => void go() },
       })
     } else void go()
   }
@@ -364,7 +366,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
     try {
       await sent
     } catch {
-      toast("Couldn't save that change. Try again.")
+      toast(t`Couldn't save that change. Try again.`)
     }
     await Promise.all(keys.map((key) => cache.invalidate(key)))
   }
@@ -400,7 +402,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
                   const { paperId } = res.result as { paperId: string }
                   void navigate({ to: "/paper/$id", params: { id: paperId } })
                 })
-                .catch(() => toast("Couldn't make a new paper. Try again."))
+                .catch(() => toast(t`Couldn't make a new Paper. Try again.`))
             }
             onZoom={setZoom}
             onSpellcheck={setSpellcheck}
@@ -410,7 +412,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
         </>
       )}
       <div className="flex min-h-0 flex-1">
-        <div className="flex min-w-0 flex-1 flex-col">
+        <main className="flex min-w-0 flex-1 flex-col">
           {editor && (
             <Toolbar
               editor={editor}
@@ -421,16 +423,16 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
               onPrint={() => printPaper(paper.id)}
             />
           )}
-          <main data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
+          <div data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
             <div className="mx-auto w-fit">
               <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
                 {editor && <FitMeter store={fit} />}
               </Sheet>
             </div>
-          </main>
-        </div>
+          </div>
+        </main>
         {editor && coachOpen && (
-          <div className="shrink-0 pr-4 pb-4">
+          <aside aria-label={t`Coach`} className="shrink-0 pr-4 pb-4">
             <EditorCoachPanel
               editor={editor}
               paper={{ id: paper.id, title: paper.title, kind: paper.kind }}
@@ -438,7 +440,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
               onSelectionUsed={() => setSelection(null)}
               inputRef={coachInput}
             />
-          </div>
+          </aside>
         )}
       </div>
       {editor && <ChangePopover editor={editor} paperId={paper.id} />}

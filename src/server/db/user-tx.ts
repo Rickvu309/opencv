@@ -37,7 +37,17 @@ export async function withUserTx<T>(
   )
 }
 
-const lines = new Map<UserId, Promise<unknown>>()
+/** One person's writes waiting on this replica. Past this, a burst is refused, not queued. */
+export const MAX_IN_LINE = 32
+
+/** Thrown when a person already has `MAX_IN_LINE` writes waiting on this replica. */
+export class LineFull extends Error {
+  constructor() {
+    super("too many writes waiting for one person")
+  }
+}
+
+const lines = new Map<UserId, { tail: Promise<unknown>; waiting: number }>()
 
 /**
  * Runs one person's transactions on this replica one at a time, in arrival order. Every command
@@ -46,14 +56,19 @@ const lines = new Map<UserId, Promise<unknown>>()
  * row lock still orders writers across replicas.
  */
 function inLine<T>(userId: UserId, run: () => Promise<T>): Promise<T> {
-  const turn = (lines.get(userId) ?? Promise.resolve()).then(run)
+  const line = lines.get(userId) ?? { tail: Promise.resolve(), waiting: 0 }
+  if (line.waiting >= MAX_IN_LINE) return Promise.reject(new LineFull())
+  line.waiting += 1
+  const turn = line.tail.then(run)
   const done = turn.then(
     () => undefined,
     () => undefined,
   )
-  lines.set(userId, done)
+  line.tail = done
+  lines.set(userId, line)
   void done.then(() => {
-    if (lines.get(userId) === done) lines.delete(userId)
+    line.waiting -= 1
+    if (line.waiting === 0 && lines.get(userId) === line) lines.delete(userId)
   })
   return turn
 }

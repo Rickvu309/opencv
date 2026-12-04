@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 import type { Instant } from "../time.ts"
 import { DEFAULT_ZONE, clockAt } from "../time.ts"
+import type { AggregateKind, Json } from "./define.ts"
+import { type FieldChange, diffFields } from "./diff.ts"
 import {
   type AggregateRow,
   ABSENT,
@@ -104,5 +106,34 @@ describe("planUndo", () => {
       clock,
     )
     expect(touched.ok).toBe(false)
+  })
+})
+
+describe("absent values", () => {
+  const base = { id: "r1", deletedAt: null }
+  it("keeps a user value shaped like the old absent marker through a stored receipt", () => {
+    type Row = AggregateRow & { notes: Json }
+    const kind = {
+      name: "probe",
+      volatile: ["version"],
+      keyed: [],
+    } as unknown as AggregateKind<Row>
+    const before: Row = { ...base, version: 1, notes: { $absent: true } }
+    const after: Row = { ...base, version: 2, notes: "plain" }
+    const stored = JSON.parse(JSON.stringify(diffFields(kind, before, after))) as FieldChange[]
+    expect(writePaths(after, stored, "back").notes).toEqual({ $absent: true })
+  })
+
+  it("removes a field that did not exist before, after a stored round trip", () => {
+    type Row = AggregateRow & { extra?: Json }
+    const kind = {
+      name: "probe",
+      volatile: ["version"],
+      keyed: [],
+    } as unknown as AggregateKind<Row>
+    const stored = JSON.parse(
+      JSON.stringify(diffFields(kind, { ...base, version: 1 }, { ...base, version: 2, extra: 3 })),
+    ) as FieldChange[]
+    expect("extra" in writePaths({ ...base, version: 2, extra: 3 }, stored, "back")).toBe(false)
   })
 })

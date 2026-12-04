@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import { ArrowUpRight, CircleAlert, Clipboard, FileText, X } from "lucide-react"
 import {
   type FormEvent,
@@ -15,7 +16,7 @@ import { toNfc } from "../../../domain/text.ts"
 import { Instant, LocalDate, formatDayMonthYear, parseDayMonthYear } from "../../../domain/time.ts"
 import { ADD_JOB, STAGE_LABELS } from "../../i18n/apply.ts"
 import { browserZone, limitStopLine } from "../../i18n/coach.ts"
-import { apiFetch } from "../../lib/session.ts"
+import { personFetch } from "../../lib/session.ts"
 import { Button } from "../../ui/button.tsx"
 import { cx } from "../../ui/cx.ts"
 import { Input } from "../../ui/input.tsx"
@@ -44,12 +45,15 @@ const Capture = z.discriminatedUnion("status", [
 ])
 type Capture = z.infer<typeof Capture>
 
-/** A capture the Weekly limit stopped: 429 `limit_reached`. */
-const CaptureLimit = z.object({
-  code: z.literal("limit_reached"),
-  resetsAt: Instant,
-  reached: z.boolean().default(false),
-})
+/** A 429 from capture: the Weekly limit stopped it, or too many reads in a row. */
+const CaptureLimit = z.discriminatedUnion("code", [
+  z.object({
+    code: z.literal("limit_reached"),
+    resetsAt: Instant,
+    reached: z.boolean().default(false),
+  }),
+  z.object({ code: z.literal("rate_limited") }),
+])
 type CaptureLimit = z.infer<typeof CaptureLimit>
 
 /** How the board answers Add job. */
@@ -71,12 +75,12 @@ const looksLikeLink = (text: string) => {
   )
 }
 
-async function requestCapture(body: {
-  link?: string
-  text?: string
-}): Promise<Capture | CaptureLimit | null> {
+async function requestCapture(
+  personId: string,
+  body: { link?: string; text?: string },
+): Promise<Capture | CaptureLimit | null> {
   try {
-    const res = await apiFetch("/api/apply/capture", {
+    const res = await personFetch(personId, "/api/apply/capture", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ captureId: crypto.randomUUID(), ...body }),
@@ -96,6 +100,7 @@ async function requestCapture(body: {
  * W5.10 shows a link already on the board, and W5.11 blocks Add job until there is a role.
  */
 export function AddJob({
+  personId,
   open,
   onOpen,
   onClose,
@@ -103,6 +108,7 @@ export function AddJob({
   onOpenJob,
   findJob,
 }: {
+  personId: string
   open: boolean
   onOpen: () => void
   onClose: () => void
@@ -123,15 +129,25 @@ export function AddJob({
       </div>
     )
   }
-  return <AddJobForm onClose={onClose} onAdd={onAdd} onOpenJob={onOpenJob} findJob={findJob} />
+  return (
+    <AddJobForm
+      personId={personId}
+      onClose={onClose}
+      onAdd={onAdd}
+      onOpenJob={onOpenJob}
+      findJob={findJob}
+    />
+  )
 }
 
 function AddJobForm({
+  personId,
   onClose,
   onAdd,
   onOpenJob,
   findJob,
 }: {
+  personId: string
   onClose: () => void
   onAdd: (input: JobDraft) => Promise<AddOutcome>
   onOpenJob: (jobId: string, stage: StageId) => void
@@ -175,11 +191,15 @@ function AddJobForm({
     const run = ++latest.current
     setReading("reading")
     setLimitLine(null)
-    const res = await requestCapture(body)
+    const res = await requestCapture(personId, body)
     if (run !== latest.current) return
     if (res && "code" in res) {
       // The fields stay as they are, so the person can still type the job in.
-      setLimitLine(limitStopLine(res.resetsAt, browserZone(), res.reached))
+      setLimitLine(
+        res.code === "limit_reached"
+          ? limitStopLine(res.resetsAt, browserZone(), res.reached)
+          : ADD_JOB.tooFast,
+      )
       setReading("read")
       return
     }
@@ -459,7 +479,7 @@ function AddJobForm({
             id={`${ids}-deadline`}
             autoComplete="off"
             inputMode="numeric"
-            placeholder="DD/MM/YYYY"
+            placeholder={t`DD/MM/YYYY`}
             value={fields.deadline}
             aria-invalid={deadlineBad || undefined}
             aria-describedby={deadlineBad ? deadlineError : undefined}

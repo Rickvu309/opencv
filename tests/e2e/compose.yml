@@ -2,7 +2,7 @@ name: opencv-e2e
 
 services:
   postgres:
-    image: postgres:17
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
     environment:
       POSTGRES_USER: opencv
       POSTGRES_PASSWORD: opencv
@@ -28,6 +28,7 @@ services:
       MAIL_TRANSPORT: log
       MOCK_OIDC: "true"
       DEPLOY_ENV: preview
+      TRUST_PROXY: cloudflare
       APP_URL: http://localhost:${PORT:-8080}
     ports:
       - "${PORT:-8080}:${PORT:-8080}"

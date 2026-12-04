@@ -14,6 +14,7 @@ export const REFUSAL_CODES = [
   "idempotency_mismatch",
   "duplicate",
   "limit_reached",
+  "too_fast",
   "composing_hold",
   "schema",
   "not_nfc",
@@ -32,6 +33,8 @@ type RefusalDetails = {
   idempotency_mismatch: object
   duplicate: { readonly existing: { readonly id: string } }
   limit_reached: { readonly resetsAt: string }
+  /** A rate limit or a full line. Try again after this many milliseconds. */
+  too_fast: { readonly retryAfterMs: number }
   composing_hold: object
   schema: { readonly path: string; readonly message: string }
   not_nfc: { readonly path: string }

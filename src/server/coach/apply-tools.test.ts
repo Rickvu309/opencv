@@ -101,7 +101,7 @@ describe("the Coach's Apply tools", () => {
       jobId,
       ...moveTo(STAGE.not_now),
     })
-    expect(out).toMatchObject({ kind: "result", step: { label: "Moved a job to Not now" } })
+    expect(out).toMatchObject({ kind: "result", step: { kind: "job_moved", to: "not_now" } })
     expect((await job(jobId!)).stage).toBe(STAGE.not_now)
   })
 
@@ -112,7 +112,7 @@ describe("the Coach's Apply tools", () => {
     const before = await job(jobId!)
     const out = await call(userId, runId, "tu_1", "job_move", { jobId, ...applied })
     if (out.kind !== "proposal") throw new Error(out.kind)
-    expect(out.summary).toBe("Move Lumière · Marketing intern to Applied")
+    expect(out.copy).toEqual({ kind: "move_job", job: "Lumière · Marketing intern", to: "applied" })
     const again = await call(userId, runId, "tu_1", "job_move", { jobId, ...applied })
     expect(again).toEqual(out)
     const [row] = await database.db

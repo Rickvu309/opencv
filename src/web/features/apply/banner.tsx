@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { Clock3, X } from "lucide-react"
 import { QUIET_MOVES_DETAIL, quietMovesTitle } from "../../i18n/apply.ts"
 import { Button, IconButton } from "../../ui/button.tsx"
@@ -23,9 +25,9 @@ export function QuietMovesBanner({
         <span className="ml-2.5 text-ink-muted">{QUIET_MOVES_DETAIL}</span>
       </p>
       <Button size="sm" onClick={onSee}>
-        See them
+        <Trans>See them</Trans>
       </Button>
-      <IconButton label="Dismiss" icon={<X className="size-3.5" />} onClick={onDismiss} />
+      <IconButton label={t`Dismiss`} icon={<X className="size-3.5" />} onClick={onDismiss} />
     </div>
   )
 }

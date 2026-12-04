@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro"
+import { Trans } from "@lingui/react/macro"
 import { useMutation } from "@tanstack/react-query"
 import { Outlet, getRouteApi, useMatch } from "@tanstack/react-router"
 import { useCallback, useEffect, useMemo, useState } from "react"
@@ -295,21 +297,21 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
       })
       announce(undone)
     } else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
-      toast("This job changed since. Undo skipped.")
-    else toast("Couldn't undo. Try again.")
+      toast(t`This job changed since. Undo skipped.`)
+    else toast(t`Couldn't undo. Try again.`)
   }
 
   const run = async (card: BoardCard, entry: StageEntry) => {
     const closing = entry.to === STAGE.closed && card.stage !== STAGE.closed
     const done = send({ kind: "move", commandId: newCommandId(), jobId: card.id, entry })
     if (card.stage !== entry.to) {
-      announce(`${card.role} moved to ${STAGE_LABELS[entry.to]}.`)
+      announce(t`${card.role} moved to ${STAGE_LABELS[entry.to]}.`)
       land(card.id)
     }
     if (closing) {
-      toast.success(`Moved to ${STAGE_LABELS[STAGE.closed]}`, {
+      toast.success(t`Moved to ${STAGE_LABELS[STAGE.closed]}`, {
         action: {
-          label: "Undo",
+          label: t`Undo`,
           onClick: () =>
             void done.then((res) =>
               res.ok ? undo(receiptOf(res.response.receiptId, "Move")) : undefined,
@@ -320,14 +322,14 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     const res = await done
     if (res.ok) remember(res.response.receiptId, "Move")
     if (res.ok || res.error.message === "unauthenticated") return
-    const retry = { action: { label: "Retry", onClick: () => void run(card, entry) } }
+    const retry = { action: { label: t`Retry`, onClick: () => void run(card, entry) } }
     if (card.stage === entry.to) {
-      toast(`Couldn't add the close reason to ${card.role}.`, retry)
+      toast(t`Couldn't add the close reason to ${card.role}.`, retry)
       return
     }
     land(card.id)
-    announce(`${card.role} couldn't move. It's back in ${STAGE_LABELS[card.stage]}.`)
-    toast(`Couldn't move ${card.role}.`, retry)
+    announce(t`${card.role} couldn't move. It's back in ${STAGE_LABELS[card.stage]}.`)
+    toast(t`Couldn't move ${card.role}.`, retry)
   }
 
   const actions: BoardActions = {
@@ -386,7 +388,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     const res = await send({ kind: "add", commandId: newCommandId(), input: { jobs: [draft] } })
     if (res.ok) {
       const [jobId] = (res.response.result as { jobIds: string[] }).jobIds
-      announce(`${draft.role} added to ${STAGE_LABELS[STAGE.maybe]}.`)
+      announce(t`${draft.role} added to ${STAGE_LABELS[STAGE.maybe]}.`)
       if (jobId) land(jobId)
       return { kind: "added" }
     }
@@ -440,7 +442,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     if (res.ok) {
       remember(res.response.receiptId, "Delete")
       announce(`${card.role} deleted.`)
-    } else toast(`Couldn't delete ${card.role}.`)
+    } else toast(t`Couldn't delete ${card.role}.`)
   }
 
   // A card dropped on a folded stage opens it, so the person sees where it landed.
@@ -482,7 +484,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
         {region}
         <div inert={detailOpen} className="flex min-h-0 min-w-0 flex-1 flex-col">
           <MainPanel
-            title="Apply"
+            title={t`Apply`}
             actions={
               <FilterButton
                 open={showFilters || filtering}
@@ -502,7 +504,9 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
               />
             )}
             {board.isError ? (
-              <PanelEmpty>Your board didn't load. Reload the page to try again.</PanelEmpty>
+              <PanelEmpty>
+                <Trans>Your board didn't load. Reload the page to try again.</Trans>
+              </PanelEmpty>
             ) : board.isPending ? null : (
               <>
                 {moves.length > 0 && (
@@ -529,6 +533,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
                           id === STAGE.maybe && !filtering ? (
                             <div data-add-job>
                               <AddJob
+                                personId={actor.userId}
                                 open={adding}
                                 onOpen={openAdd}
                                 onClose={closeAdd}

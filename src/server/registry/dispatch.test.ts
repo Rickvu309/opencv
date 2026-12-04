@@ -130,4 +130,36 @@ describe("dispatch", () => {
     )
     expect(res).toEqual({ ok: false, error: { code: "forbidden", reason: "coach_never" } })
   })
+
+  it("gives two people who send the same command id their own new rows", async () => {
+    const commandId = newId()
+    const mine = await run({ commandId, input: { kind: "cv", title: "Linh's" } }, linh)
+    const theirs = await run({ commandId, input: { kind: "cv", title: "Theirs" } }, other)
+    expect([mine, theirs]).toMatchObject([{ ok: true }, { ok: true }])
+    if (!mine.ok || !theirs.ok) return
+    expect(theirs.value.response.result).not.toEqual(mine.value.response.result)
+    const titles = await queryRows<{ title: string }>(
+      database.db,
+      sql`select title from papers where user_id in (${linh}, ${other}) and title in ('Linh''s', 'Theirs')`,
+    )
+    expect(titles.map((r) => r.title).sort()).toEqual(["Linh's", "Theirs"])
+
+    const jobId = newId()
+    for (const userId of [linh, other]) {
+      const added = await run(
+        {
+          commandId: jobId,
+          input: { jobs: [{ role: "Designer", company: "Lumière", deadline: null, url: null }] },
+        },
+        userId,
+        "job.add",
+      )
+      expect(added).toMatchObject({ ok: true })
+    }
+    const [jobs] = await queryRows<{ n: number }>(
+      database.db,
+      sql`select count(distinct id)::int as n from jobs where user_id in (${linh}, ${other}) and company = 'Lumière'`,
+    )
+    expect(jobs?.n).toBe(2)
+  })
 })

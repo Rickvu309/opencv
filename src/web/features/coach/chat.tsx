@@ -9,7 +9,7 @@ import {
 } from "react"
 import { type RunView, isFinished } from "../../../domain/coach/events.ts"
 import { systemClock } from "../../../domain/time.ts"
-import { COACH, backLine, browserZone, chatStamp, limitStopLine } from "../../i18n/coach.ts"
+import { COACH, backLine, browserZone, chatStamp, runStopLine } from "../../i18n/coach.ts"
 import { usePersonCache } from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { cx } from "../../ui/cx.ts"
@@ -28,7 +28,7 @@ import {
 } from "./api.ts"
 import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
-import { Composer, type ComposerMode, type ComposerSubmit } from "./composer.tsx"
+import { Composer, type ComposerMode, type ComposerSubmit, useWaitNotice } from "./composer.tsx"
 import { FollowUps } from "./follow-ups.tsx"
 import { ChatSwitcher } from "./history-popover.tsx"
 import { PersonMessage, RunReply } from "./message.tsx"
@@ -91,6 +91,7 @@ export function ChatThread({
   const chat = useChat(chatId)
   const usage = useUsage()
   const send = useSendMessage()
+  const [waitNotice, showWait] = useWaitNotice()
   const [text, setText] = useState("")
   const [pending, setPending] = useState<Pending[]>([])
   const [answered, setAnswered] = useState<string | null>(null)
@@ -118,9 +119,7 @@ export function ChatThread({
     liveView?.question && liveView.question.id !== answered ? liveView.question : null
   const working = liveView?.end.kind === "working" || shownPending.length > 0
   const limit = usage.data?.reached ? usage.data : null
-  const limitLine = usage.data
-    ? limitStopLine(usage.data.resetsAt, browserZone(), usage.data.reached)
-    : undefined
+  const limitLine = usage.data ? runStopLine(usage.data, browserZone()) : undefined
   const writing =
     liveView?.end.kind === "working"
       ? (liveView.steps.findLast(
@@ -147,6 +146,11 @@ export function ChatThread({
       onSelectionUsed?.()
       if (result.kind === "limit_reached") {
         drop()
+        return false
+      }
+      if (result.kind === "too_fast") {
+        drop()
+        showWait(result.retryAfterMs)
         return false
       }
       await cache.invalidate(chatKey(chatId))
@@ -278,7 +282,11 @@ export function ChatThread({
             inputRef={input}
             backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
             notice={
-              limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              limit ? (
+                <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+              ) : (
+                waitNotice
+              )
             }
             chips={<ContextChips chips={chips} />}
             attach={attachments.menu}

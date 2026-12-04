@@ -177,17 +177,21 @@ async function hold(db: Db, userId: UserId, purpose: UsagePurpose, now: Instant,
   })
 }
 
-/** Ends a hold, recording the call's real spend in the same transaction when there is one. */
+/**
+ * Ends a hold, recording the call's real spend in the same transaction when there is one. It
+ * runs outside the person's write line, which refuses a burst: a hold must always end. The
+ * update takes the `user_clock` row lock itself.
+ */
 async function settle(
   db: Db,
   userId: UserId,
   holdId: string,
   row: typeof usageLedger.$inferInsert | null,
 ): Promise<void> {
-  await withUserTx(db, userId, CommandId.parse(crypto.randomUUID()), async (tx) => {
+  await db.transaction(async (tx) => {
     if (row)
-      await tx.db.insert(usageLedger).values(row).onConflictDoNothing({ target: usageLedger.id })
-    await tx.db
+      await tx.insert(usageLedger).values(row).onConflictDoNothing({ target: usageLedger.id })
+    await tx
       .update(userClock)
       .set({ limitHolds: sql`${userClock.limitHolds} - ${holdId}::text` })
       .where(eq(userClock.userId, userId))

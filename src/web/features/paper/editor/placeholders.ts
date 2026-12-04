@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro"
 import type { Node } from "@tiptap/pm/model"
 import { Plugin, PluginKey, type Transaction } from "@tiptap/pm/state"
 import { isTextOnlyChange } from "../../../../domain/paper/schema.ts"
@@ -13,18 +14,18 @@ export function placeholderFor(node: Node, ancestors: readonly Node[]): string |
   const inList = ancestors.some((a) => a.type.name === "listItem")
   switch (node.type.name) {
     case "name":
-      return "Your name"
+      return t`Your name`
     case "contact":
-      return "Email  |  Phone  |  City"
+      return t`Email  |  Phone  |  City`
     case "sectionTitle":
-      return "Section title"
+      return t`Section title`
     case "entryTitle":
-      return section === "education" ? "School, degree" : "Role, company"
+      return section === "education" ? t`School, degree` : t`Role, company`
     case "entryDate":
-      return section === "education" ? "Years" : "Dates"
+      return section === "education" ? t`Years` : t`Dates`
     case "paragraph":
-      if (inEntry && inList) return "What you did, and what changed because of it"
-      if (section === "skills" && !inEntry) return "Tools, software and languages"
+      if (inEntry && inList) return t`What you did, and what changed because of it`
+      if (section === "skills" && !inEntry) return t`Tools, software and languages`
       return null
     default:
       return null
