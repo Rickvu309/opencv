@@ -56,10 +56,10 @@ describe("W2.9 Question cards", () => {
     expect(card(/Marketing intern/).tabIndex).toBe(-1)
   })
 
-  test("Enter answers with the card's label", async () => {
+  test("Enter answers with the card's label and its id", async () => {
     const { onAnswer } = setup()
     await userEvent.keyboard("{ArrowDown}{Enter}")
-    expect(onAnswer).toHaveBeenCalledExactlyOnceWith("Growth analyst intern")
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith("Growth analyst intern", "14")
   })
 
   test("Something else hands over to the composer", async () => {

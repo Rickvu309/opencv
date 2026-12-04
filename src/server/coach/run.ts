@@ -1,5 +1,6 @@
-import { and, asc, desc, eq, gte, inArray, isNull, lt, or, sql } from "drizzle-orm"
+import { and, asc, desc, eq, gte, inArray, isNull, lt, ne, or, sql } from "drizzle-orm"
 import {
+  type ProposalStatus,
   type RunEvent,
   type RunSignal,
   type RunStatus,
@@ -34,12 +35,15 @@ import {
   usageLedger,
 } from "../db/schema/coach.ts"
 import type { MessageContext } from "../db/schema/coach.ts"
+import { receipts } from "../db/schema/core.ts"
 import { papers } from "../db/schema/paper.ts"
+import { undoneRuns } from "../paper/coach-ops.ts"
 import { pulseNotify } from "../pulse.ts"
 import type { ModelClient } from "./anthropic.ts"
 import { type FileStore, expandFiles } from "./attachments.ts"
 import type { RenderJobs } from "../jobs/render.ts"
 import { recordModelCall } from "./ledger.ts"
+import { proposalStatuses } from "./proposals.ts"
 import { SYSTEM_PROMPT, firstMessage } from "./prompt.ts"
 import { type Catalog, type ToolOutcome, toolDefinitions } from "./tools.ts"
 
@@ -750,7 +754,7 @@ export async function answerQuestion(
   deps: CoachDeps,
   userId: UserId,
   runId: string,
-  answer: { readonly questionId: string; readonly text: string },
+  answer: { readonly questionId: string; readonly text: string; readonly optionId?: string },
 ): Promise<boolean> {
   const [run] = await deps.db
     .select()
@@ -759,12 +763,14 @@ export async function answerQuestion(
   if (!run || run.status !== "awaiting" || run.awaiting?.questionId !== answer.questionId)
     return false
   const text = toNfc(answer.text.trim())
+  // A job card answers with its board number too, so the model need not match the label.
+  const job = answer.optionId?.match(/^job_(\d+)$/u)?.[1]
   const results = [
     ...(run.awaiting.results ?? []),
     {
       type: "tool_result",
       tool_use_id: run.awaiting.toolUseId,
-      content: JSON.stringify({ answer: text }),
+      content: JSON.stringify({ answer: text, ...(job ? { jobNumber: Number(job) } : {}) }),
     },
   ]
   const [moved] = await deps.db
@@ -818,6 +824,12 @@ export type ChatItem = {
     readonly id: string
     readonly status: RunStatus
     readonly view: ReturnType<typeof foldRun>
+    /** Each Proposal's decision, so a reloaded card shows it. */
+    readonly decisions: Record<string, ProposalStatus>
+    /** The run wrote a job, a Paper or a change, so "Undo changes" has something to revert. */
+    readonly changed: boolean
+    /** "Undo changes" already reverted everything the run wrote. */
+    readonly undone: boolean
   } | null
 }
 
@@ -839,14 +851,50 @@ export async function readChat(db: Db, userId: UserId, chatId: string) {
         .from(coachRuns)
         .where(inArray(coachRuns.id, runIds))
     : []
+  const changed = new Set(
+    runIds.length
+      ? (
+          await db
+            .selectDistinct({ runId: receipts.runId })
+            .from(receipts)
+            .where(
+              and(
+                eq(receipts.userId, userId),
+                inArray(receipts.runId, runIds),
+                ne(receipts.command, "coach.undo_run"),
+              ),
+            )
+        ).map((r) => r.runId)
+      : [],
+  )
+  const undone = await undoneRuns(
+    db,
+    userId,
+    [...changed].flatMap((id) => (id ? [id] : [])),
+  )
   const items: ChatItem[] = []
   for (const m of messages) {
     const run = runs.find((r) => r.id === m.runId)
+    if (!run) {
+      items.push({ message: messageOf(m), run: null })
+      continue
+    }
+    const view = foldRun(await runEvents(db, run.id))
+    const decisions = await proposalStatuses(
+      db,
+      userId,
+      view.proposals.map((p) => p.proposalId),
+    )
     items.push({
-      message: { id: m.id, text: m.text, fileIds: m.fileIds, createdAt: m.createdAt.toISOString() },
-      run: run
-        ? { id: run.id, status: run.status, view: foldRun(await runEvents(db, run.id)) }
-        : null,
+      message: messageOf(m),
+      run: {
+        id: run.id,
+        status: run.status,
+        view,
+        decisions,
+        changed: changed.has(run.id),
+        undone: undone.has(run.id),
+      },
     })
   }
   return {
@@ -854,6 +902,13 @@ export async function readChat(db: Db, userId: UserId, chatId: string) {
     items,
   }
 }
+
+const messageOf = (m: typeof coachMessages.$inferSelect): ChatItem["message"] => ({
+  id: m.id,
+  text: m.text,
+  fileIds: m.fileIds,
+  createdAt: m.createdAt.toISOString(),
+})
 
 /** The Paper open in the editor when the message was sent, as the run's first message names it. */
 async function openPaper(db: Db, userId: UserId, paperId: string, selection?: string) {

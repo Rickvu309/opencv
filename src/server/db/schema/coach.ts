@@ -12,7 +12,12 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core"
-import { RUN_STATUSES, type RunEvent, UNFINISHED_STATUSES } from "../../../domain/coach/events.ts"
+import {
+  PROPOSAL_STATUSES,
+  RUN_STATUSES,
+  type RunEvent,
+  UNFINISHED_STATUSES,
+} from "../../../domain/coach/events.ts"
 
 /** Why a model was called. The weekly Coach limit sums every purpose. */
 export const USAGE_PURPOSES = ["coach", "capture", "import"] as const
@@ -140,8 +145,6 @@ export const coachRunEvents = pgTable(
   },
   (t) => [primaryKey({ columns: [t.runId, t.seq] })],
 )
-
-export const PROPOSAL_STATUSES = ["open", "approved", "denied"] as const
 
 /** A `confirm` tool call waiting on the person. Approve dispatches `input` with `expect`. */
 export const coachProposals = pgTable(

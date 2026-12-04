@@ -11,6 +11,9 @@ import {
 } from "../../../domain/time.ts"
 import { JOB_PAGE, dateTile, roundTime } from "../../i18n/apply.ts"
 import { Button, IconButton } from "../../ui/button.tsx"
+import { toast } from "../../ui/toast.tsx"
+import { coachPanel } from "../../shell/coach-panel.tsx"
+import { useSendMessage } from "../coach/api.ts"
 import type { SendJob } from "./job-detail.tsx"
 
 /** The round the page shows: the next one ahead, else the latest. */
@@ -22,12 +25,34 @@ function shownRound(rounds: readonly InterviewRound[], now: Instant): InterviewR
   return ahead[0] ?? timed.at(-1) ?? rounds.at(-1) ?? null
 }
 
+/**
+ * Opens the Coach panel on a new chat about one job, with the job attached, for Prep with
+ * Coach (W5.12) and Draft a reply (W5.17).
+ */
+export function useAskAboutJob(): (job: Pick<Job, "number">, text: string) => Promise<void> {
+  const send = useSendMessage()
+  return async (job, text) => {
+    const chatId = crypto.randomUUID()
+    const sent = await send(chatId, {
+      messageId: crypto.randomUUID(),
+      text,
+      context: { jobNumbers: [job.number] },
+    }).catch(() => null)
+    if (!sent) {
+      toast(JOB_PAGE.coachFailed)
+      return
+    }
+    coachPanel.show(chatId)
+  }
+}
+
 /** The dark band at the top of an Interview or Offer job, with the Coach's button. */
 export function EventBand({
   tile,
   title,
   detail,
   coach,
+  onCoach,
   onEdit,
   editLabel,
 }: {
@@ -35,6 +60,7 @@ export function EventBand({
   title: string
   detail: string
   coach: string
+  onCoach: () => void
   onEdit: () => void
   editLabel: string
 }) {
@@ -54,8 +80,7 @@ export function EventBand({
         icon={<Pencil aria-hidden className="size-3.5" />}
         className="text-ink-on-dark/75 hover:bg-white/10 hover:text-ink-on-dark"
       />
-      {/* The Coach acts on the board from OC-15. */}
-      <Button size="sm" disabled className="bg-card disabled:bg-card disabled:text-ink-muted">
+      <Button size="sm" onClick={onCoach}>
         <MessageCircle aria-hidden className="size-3.5" />
         {coach}
       </Button>
@@ -144,6 +169,7 @@ export const formDate = (data: FormData, key: string) => {
 /** W5.12: the next interview round, and the form to add or change it. */
 export function InterviewBlock({ job, clock, send }: { job: Job; clock: Clock; send: SendJob }) {
   const [editing, setEditing] = useState(false)
+  const ask = useAskAboutJob()
   const round = shownRound(job.interviews, clock.now)
 
   if (editing) {
@@ -211,6 +237,7 @@ export function InterviewBlock({ job, clock, send }: { job: Job; clock: Clock; s
       title={`${name}, ${roundTime(round.startsAt, round.endsAt, clock)}`}
       detail={[round.place, round.with && `with ${round.with}`].filter(Boolean).join(" · ")}
       coach={JOB_PAGE.prepWithCoach}
+      onCoach={() => void ask(job, JOB_PAGE.prepMessage(job))}
       onEdit={() => setEditing(true)}
       editLabel={JOB_PAGE.editTime}
     />

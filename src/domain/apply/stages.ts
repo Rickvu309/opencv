@@ -5,17 +5,26 @@ import { z } from "zod"
  * the stage tone all come from this array. Labels live in `web/i18n`.
  */
 export const STAGES = [
-  { id: "not_now", tone: "neutral", quietTracked: false, datedBy: null, seed: [] },
+  { id: "not_now", name: "Not now", tone: "neutral", quietTracked: false, datedBy: null, seed: [] },
   {
     id: "maybe",
+    name: "Maybe?",
     tone: "purple",
     quietTracked: true,
     datedBy: "deadline",
     seed: ["save_post", "tailor_cv", "send_application", "follow_up"],
   },
-  { id: "applied", tone: "blue", quietTracked: true, datedBy: "follow_up", seed: [] },
+  {
+    id: "applied",
+    name: "Applied",
+    tone: "blue",
+    quietTracked: true,
+    datedBy: "follow_up",
+    seed: [],
+  },
   {
     id: "interview",
+    name: "Interview",
     tone: "teal",
     quietTracked: false,
     datedBy: "next_round",
@@ -23,12 +32,13 @@ export const STAGES = [
   },
   {
     id: "offer",
+    name: "Offer",
     tone: "green",
     quietTracked: false,
     datedBy: "reply_by",
     seed: ["read_offer", "ask_start_date", "reply"],
   },
-  { id: "closed", tone: "neutral", quietTracked: false, datedBy: null, seed: [] },
+  { id: "closed", name: "Closed", tone: "neutral", quietTracked: false, datedBy: null, seed: [] },
 ] as const
 
 export type StageSpec = (typeof STAGES)[number]

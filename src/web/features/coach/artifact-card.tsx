@@ -34,9 +34,18 @@ export function ArtifactCard({ artifact }: { artifact: Artifact }) {
 }
 
 /** Reverts every change and job move of one run, the Apply half through receipt undo (W2.8). */
-export function UndoChanges({ runId }: { runId: string }) {
+export function UndoChanges({
+  runId,
+  undone = false,
+  onUndone,
+}: {
+  runId: string
+  /** Everything the run wrote is already reverted. */
+  undone?: boolean
+  onUndone?: () => void
+}) {
   const [busy, setBusy] = useState(false)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState(undone)
   const undo = async () => {
     setBusy(true)
     const res = await undoRun(runId).catch(() => null)
@@ -46,6 +55,7 @@ export function UndoChanges({ runId }: { runId: string }) {
       return
     }
     setDone(true)
+    onUndone?.()
     toast(undoneLine(res.undone, res.alreadyResolved))
   }
   return (

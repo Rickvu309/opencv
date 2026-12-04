@@ -1,0 +1,37 @@
+{
+  "name": "apply-undo-two",
+  "match": ["Mark both jobs as applied."],
+  "firstEventMs": 0,
+  "turns": [
+    { "script": [], "tools": [{ "name": "read_board", "input": {} }] },
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "job_move",
+          "input": {
+            "jobId": "$jobId:12",
+            "entry": {
+              "to": "applied",
+              "application": { "appliedOn": "$today", "sentPaperId": null }
+            }
+          }
+        },
+        {
+          "name": "job_move",
+          "input": {
+            "jobId": "$jobId:14",
+            "entry": {
+              "to": "applied",
+              "application": { "appliedOn": "$today", "sentPaperId": null }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "script": [{ "text": "I proposed moving both jobs to Applied. Approve each below." }],
+      "tools": []
+    }
+  ]
+}

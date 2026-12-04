@@ -21,9 +21,14 @@ async function send(name: string, input: unknown) {
   return res.value.response.result as Record<string, string>
 }
 
+async function addJob(draft: Record<string, string | null>) {
+  const res = await send("job.add", { jobs: [draft] })
+  return (res as unknown as { jobIds: string[] }).jobIds[0] as string
+}
+
 describe("job.read", () => {
   it("reads a job by number with its steps, note, CV and activity from receipts", async () => {
-    const { jobId } = await send("job.add", {
+    const jobId = await addJob({
       role: "Associate PM intern",
       company: "Orchard Pay",
       deadline: null,
@@ -73,7 +78,7 @@ describe("job.read", () => {
   })
 
   it("finds nothing for another person's number or a deleted job", async () => {
-    const { jobId } = await send("job.add", {
+    const jobId = await addJob({
       role: "Teller trainee",
       company: "Lotus Bank",
       deadline: null,

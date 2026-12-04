@@ -1,0 +1,32 @@
+{
+  "name": "apply-undo-mixed",
+  "match": ["Tidy my board."],
+  "firstEventMs": 0,
+  "turns": [
+    { "script": [], "tools": [{ "name": "read_board", "input": {} }] },
+    {
+      "script": [],
+      "tools": [
+        { "name": "job_move", "input": { "jobId": "$jobId:14", "entry": { "to": "not_now" } } },
+        {
+          "name": "job_move",
+          "input": {
+            "jobId": "$jobId:12",
+            "entry": {
+              "to": "applied",
+              "application": { "appliedOn": "$today", "sentPaperId": null }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "text": "I moved Nami Labs to Not now and proposed moving Lumière to Applied. Approve it below."
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

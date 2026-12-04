@@ -1,0 +1,35 @@
+{
+  "name": "apply-prep",
+  "match": [],
+  "startsWith": ["Help me prep for my interview"],
+  "firstEventMs": 0,
+  "turns": [
+    {
+      "script": [],
+      "tools": [
+        {
+          "name": "read_job",
+          "input": {
+            "jobNumber": "$attached.jobNumber"
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 1200,
+          "text": "Your $job.company interview for $job.role is on $job.interview. Three things to prep: why $job.company, one story about a result you can count, and two questions to ask them."
+        }
+      ],
+      "tools": [
+        {
+          "name": "offer_follow_ups",
+          "input": {
+            "prompts": ["Practise three questions with me"]
+          }
+        }
+      ]
+    }
+  ]
+}

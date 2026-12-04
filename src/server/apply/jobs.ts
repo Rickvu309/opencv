@@ -152,6 +152,8 @@ export const jobRepository: Repository<Job> = {
   },
   refuseNext: refuseDuplicate,
   writes(tx, before, next) {
+    // The writes go out as one statement, so each new job of a batch adds its place in it.
+    let added = 0
     return [...next.values()].flatMap((row) => {
       const values = jobValues(row)
       return [
@@ -161,7 +163,7 @@ export const jobRepository: Repository<Job> = {
             id: row.id,
             userId: tx.userId,
             version: 1,
-            number: row.number > 0 ? row.number : nextNumber(tx),
+            number: row.number > 0 ? row.number : nextNumber(tx, added++),
             createdAt: dateFromInstant(row.createdAt),
             ...values,
           })
@@ -179,14 +181,23 @@ export const jobRepository: Repository<Job> = {
 }
 
 /** The person's next job number. Numbers are never reused, so retired jobs count. */
-const nextNumber = (tx: Tx) =>
-  sql<number>`(select coalesce(max(${jobs.number}), 0) + 1 from ${jobs} where ${jobs.userId} = ${tx.userId})`
+const nextNumber = (tx: Tx, offset: number) =>
+  sql<number>`(select coalesce(max(${jobs.number}), 0) + ${1 + offset} from ${jobs} where ${jobs.userId} = ${tx.userId})`
 
 /** W5.10: a new job whose link is already on the board refuses with the existing job. */
 async function refuseDuplicate(tx: Tx, before: Slice<Job>, next: Slice<Job>) {
+  const added = new Set<string>()
   for (const row of next.values()) {
     const key = before.has(row.id) ? null : canonicalKeyOf(row.url)
     if (!key) continue
+    if (added.has(key)) {
+      return {
+        code: "schema",
+        path: "input.jobs",
+        message: "Two jobs in one add share a link.",
+      } as const
+    }
+    added.add(key)
     const existing = await findByKey(tx, key)
     if (existing) return { code: "duplicate", existing: { id: existing.id } } as const
   }

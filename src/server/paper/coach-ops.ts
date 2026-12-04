@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { and, desc, eq, inArray, isNull } from "drizzle-orm"
+import { and, desc, eq, inArray, isNull, ne, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Step } from "prosemirror-transform"
 import { z } from "zod"
@@ -23,6 +23,7 @@ import {
 import { PaperId } from "../../domain/paper/ids.ts"
 import { type Result, err, ok } from "../../domain/result.ts"
 import { type Clock, systemClock } from "../../domain/time.ts"
+import { coachProposals } from "../db/schema/coach.ts"
 import { receipts } from "../db/schema/core.ts"
 import { type PaperOpStatus, paperOps, papers } from "../db/schema/paper.ts"
 import { type LockedTx, userRead, withUserTx } from "../db/user-tx.ts"
@@ -347,9 +348,57 @@ class Rollback extends Error {
   }
 }
 
+const UNDO_RUN = "coach.undo_run"
+
+/** A run's own writes, without the receipts of its "Undo changes". */
+const runChanges = (userId: UserId, runIds: readonly string[]) =>
+  and(
+    eq(receipts.userId, userId),
+    inArray(receipts.runId, [...runIds]),
+    ne(receipts.command, UNDO_RUN),
+  )
+
+/**
+ * One "Undo changes" is keyed on the run and the receipts it reverts. A retry of the same undo
+ * replays; an undo after the run wrote something new is a new command.
+ */
+export const undoRunCommandId = (userId: UserId, runId: string, receiptIds: readonly string[]) =>
+  deriveCommandId({ kind: "undo_run", userId, runId, receipts: [...receiptIds].sort().join(",") })
+
+/** The runs whose writes so far were all reverted by one "Undo changes". */
+export async function undoneRuns(
+  db: Db,
+  userId: UserId,
+  runIds: readonly string[],
+): Promise<Set<string>> {
+  if (runIds.length === 0) return new Set()
+  const rows = await db
+    .select({ id: receipts.id, runId: receipts.runId })
+    .from(receipts)
+    .where(runChanges(userId, runIds))
+  const byRun = Map.groupBy(rows, (r) => r.runId ?? "")
+  const ids = new Map(
+    [...byRun].map(([runId, rs]) => [
+      undoRunCommandId(
+        userId,
+        runId,
+        rs.map((r) => r.id),
+      ) as string,
+      runId,
+    ]),
+  )
+  if (ids.size === 0) return new Set()
+  const done = await db
+    .select({ commandId: receipts.commandId })
+    .from(receipts)
+    .where(and(eq(receipts.userId, userId), inArray(receipts.commandId, [...ids.keys()])))
+  return new Set(done.flatMap((r) => ids.get(r.commandId) ?? []))
+}
+
 /**
  * "Undo changes" for one run: every Paper change and every row change the run made, newest
- * first, in one transaction. A kept change is skipped. Any other refusal undoes nothing.
+ * first, in one transaction. A kept change is skipped. Any other refusal undoes nothing. The
+ * run's waiting Proposals expire with it, so nothing joins the run after its undo.
  */
 export async function undoRun(
   db: Db,
@@ -357,11 +406,29 @@ export async function undoRun(
   runId: RunId,
   clock: Clock,
 ): Promise<Result<RunUndone, { readonly code: string; readonly [key: string]: unknown }>> {
-  const commandId = deriveCommandId({ kind: "undo_run", userId, runId })
+  const targets = await userRead(db, userId)
+    .db.select({ id: receipts.id })
+    .from(receipts)
+    .where(runChanges(userId, [runId]))
+  const commandId = undoRunCommandId(
+    userId,
+    runId,
+    targets.map((r) => r.id),
+  )
   const now = new Date(clock.now)
   try {
     return await withUserTx(db, userId, commandId, async (tx, prior) => {
       if (prior) return ok((prior.response as { result: RunUndone }).result)
+      await tx.db
+        .update(coachProposals)
+        .set({ status: "expired" })
+        .where(
+          and(
+            eq(coachProposals.userId, userId),
+            eq(coachProposals.runId, runId),
+            eq(coachProposals.status, "open"),
+          ),
+        )
       const rows = await tx.db
         .select({
           id: receipts.id,
@@ -370,8 +437,15 @@ export async function undoRun(
           createdAt: receipts.createdAt,
         })
         .from(receipts)
-        .where(and(eq(receipts.userId, userId), eq(receipts.runId, runId)))
-        .orderBy(desc(receipts.createdAt), desc(receipts.id))
+        .where(runChanges(userId, [runId]))
+        // A row write bumps the board version and a Paper change keeps it, so at one version
+        // the Paper changes came after the row write.
+        .orderBy(
+          desc(receipts.boardVersion),
+          sql`${receipts.handle} is null`,
+          desc(receipts.createdAt),
+          desc(receipts.id),
+        )
       const ids = rows.map((r) => r.id)
       const undoneAlready = new Set(
         ids.length === 0
@@ -386,15 +460,34 @@ export async function undoRun(
       let undone = 0
       let skipped = 0
       const person: Actor = { kind: "person", userId }
-      const changesByPaper = new Map<string, string[]>()
+      // Newest first, so a change on a Tailored copy reverts before the copy itself is retired.
+      // Neighbouring changes on one Paper resolve together, as one batch of steps.
+      const batch: { paperId: string; changeIds: string[] }[] = []
+      const flush = async () => {
+        const open = batch.pop()
+        if (!open) return
+        const { paperId, changeIds } = open
+        const res = await resolveOnPaper(tx, paperId, changeIds, "undo", now)
+        if (!res.ok) {
+          if (res.error === "not_found") {
+            skipped += changeIds.length
+            return
+          }
+          throw new Rollback({ code: res.error })
+        }
+        undone += res.value.resolved.length
+        skipped += res.value.alreadyResolved.length
+      }
       for (const row of rows) {
         if (row.undoes || undoneAlready.has(row.id)) continue
         if (row.handle) {
-          const list = changesByPaper.get(row.handle.paperId) ?? []
-          list.push(row.handle.changeId)
-          changesByPaper.set(row.handle.paperId, list)
+          if (batch[0]?.paperId !== row.handle.paperId) await flush()
+          const open = batch[0] ?? { paperId: row.handle.paperId, changeIds: [] }
+          if (batch.length === 0) batch.push(open)
+          open.changeIds.push(row.handle.changeId)
           continue
         }
+        await flush()
         const res = await dispatchInTx(
           tx,
           "receipt.undo",
@@ -408,25 +501,14 @@ export async function undoRun(
         if (!res.ok) throw new Rollback(res.error)
         undone += 1
       }
-      for (const [paperId, changeIds] of changesByPaper) {
-        const res = await resolveOnPaper(tx, paperId, changeIds, "undo", now)
-        if (!res.ok) {
-          if (res.error === "not_found") {
-            skipped += changeIds.length
-            continue
-          }
-          throw new Rollback({ code: res.error })
-        }
-        undone += res.value.resolved.length
-        skipped += res.value.alreadyResolved.length
-      }
+      await flush()
       const result: RunUndone = { undone, alreadyResolved: skipped }
       const receiptId = receiptIdFor(userId, commandId)
       await tx.db.insert(receipts).values({
         id: receiptId,
         userId,
         commandId,
-        command: "coach.undo_run",
+        command: UNDO_RUN,
         inputHash: hashOf({ runId }),
         actor: person,
         runId,

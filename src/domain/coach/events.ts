@@ -1,5 +1,12 @@
 import { z } from "zod"
 
+/**
+ * A Proposal's state. `stale` is an Approve refused because the job changed after the Coach read
+ * it. `expired` is a Proposal closed because the person undid its run.
+ */
+export const PROPOSAL_STATUSES = ["open", "approved", "denied", "stale", "expired"] as const
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number]
+
 export const RUN_STATUSES = [
   "queued",
   "running",

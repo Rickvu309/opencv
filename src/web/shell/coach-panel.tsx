@@ -6,13 +6,23 @@ import { useChats } from "../features/coach/api.ts"
 import { ChatThread } from "../features/coach/chat.tsx"
 
 let open = false
+/** A chat another page opened the panel on, such as Prep with Coach (W5.12). */
+let shown: string | null = null
 const listeners = new Set<() => void>()
+const notify = () => {
+  for (const fn of listeners) fn()
+}
 
 /** Whether the floating Coach panel is open, shared by the bottom bar and the panel. */
 export const coachPanel = {
   toggle: (next = !open) => {
     open = next
-    for (const fn of listeners) fn()
+    notify()
+  },
+  show: (chatId: string) => {
+    open = true
+    shown = chatId
+    notify()
   },
   subscribe: (fn: () => void) => {
     listeners.add(fn)
@@ -21,6 +31,7 @@ export const coachPanel = {
     }
   },
   read: () => open,
+  readShown: () => shown,
 }
 
 export function useCoachPanelOpen(): boolean {
@@ -34,7 +45,13 @@ export function useCoachPanelOpen(): boolean {
 export function FloatingCoachPanel() {
   const isOpen = useCoachPanelOpen()
   const chats = useChats(isOpen)
+  const shownChat = useSyncExternalStore(coachPanel.subscribe, coachPanel.readShown)
   const [picked, setPicked] = useState<string | null>(null)
+  const [seen, setSeen] = useState(shownChat)
+  if (shownChat !== seen) {
+    setSeen(shownChat)
+    if (shownChat) setPicked(shownChat)
+  }
   const [fresh] = useState(() => crypto.randomUUID())
   if (!isOpen) return null
   const latest = chats.data?.[0]
@@ -47,7 +64,7 @@ export function FloatingCoachPanel() {
     >
       <header className="flex h-12 shrink-0 items-center gap-1 pr-2 pl-4">
         <span className="min-w-0 flex-1 truncate text-13 text-ink-secondary">
-          {(picked === null && title) || COACH.newChat}
+          {title ?? COACH.newChat}
         </span>
         <IconButton
           label={COACH.newChat}

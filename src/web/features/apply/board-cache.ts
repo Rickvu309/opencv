@@ -1,6 +1,6 @@
 import type { Actor } from "../../../domain/change/index.ts"
 import { type CommandId, type ReceiptId, idSourceFor } from "../../../domain/ids.ts"
-import { type JobAddInput, addedJob } from "../../../domain/apply/commands/job-add.ts"
+import { type JobAddInput, addedJobs } from "../../../domain/apply/commands/job-add.ts"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { type StageEntry, moveCard } from "../../../domain/apply/reduce.ts"
 import {
@@ -62,32 +62,35 @@ function runOp(board: Board, op: BoardOp, clock: Clock, actor: Actor): Board {
       })
     }
     case "add": {
-      const job = addedJob(op.input, { clock, ids: idSourceFor(op.commandId) })
-      if (!job || board.cards.some((c) => c.id === job.id)) return board
-      // The server numbers the job; until the next fetch the card shows the likely number.
-      const number = board.cards.reduce((max, c) => Math.max(max, c.number), 0) + 1
-      const card: BoardCard = {
-        id: job.id,
-        version: 1,
-        number,
-        stage: job.stage,
-        role: job.role,
-        company: job.company,
-        deadline: job.deadline,
-        cvPaperId: null,
-        appliedOn: null,
-        followUpOn: null,
-        replyBy: null,
-        closedOn: null,
-        closeReason: null,
-        notNowSince: null,
-        createdAt: job.createdAt,
-        stageEnteredAt: job.stageEnteredAt,
-        lastActivityAt: job.lastActivityAt,
-        rounds: [],
-        cv: null,
-      }
-      return { ...board, cards: [...board.cards, card] }
+      const added = addedJobs(op.input, { clock, ids: idSourceFor(op.commandId) })
+      if ("missingRole" in added) return board
+      const fresh = added.jobs.filter((job) => !board.cards.some((c) => c.id === job.id))
+      // The server numbers the jobs; until the next fetch the cards show the likely numbers.
+      const last = board.cards.reduce((max, c) => Math.max(max, c.number), 0)
+      const cards = fresh.map(
+        (job, i): BoardCard => ({
+          id: job.id,
+          version: 1,
+          number: last + i + 1,
+          stage: job.stage,
+          role: job.role,
+          company: job.company,
+          deadline: job.deadline,
+          cvPaperId: null,
+          appliedOn: null,
+          followUpOn: null,
+          replyBy: null,
+          closedOn: null,
+          closeReason: null,
+          notNowSince: null,
+          createdAt: job.createdAt,
+          stageEnteredAt: job.stageEnteredAt,
+          lastActivityAt: job.lastActivityAt,
+          rounds: [],
+          cv: null,
+        }),
+      )
+      return { ...board, cards: [...board.cards, ...cards] }
     }
     case "delete":
       return { ...board, cards: board.cards.filter((c) => c.id !== op.jobId) }

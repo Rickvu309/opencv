@@ -7,7 +7,6 @@ import {
   type UserId,
   deriveCommandId,
   stableStringify,
-  uuidV5,
 } from "../../domain/ids.ts"
 import { ID_NODE_TYPES, TEXT_BLOCK_TYPES } from "../../domain/paper/ids.ts"
 import type { PaperDocJson } from "../../domain/paper/json.ts"
@@ -21,17 +20,19 @@ import {
 } from "../../domain/paper/ops.ts"
 import { schemaFor } from "../../domain/paper/schema.ts"
 import { ALL_COMMANDS } from "../../domain/registry.ts"
+import { columnsOf } from "../../domain/apply/order.ts"
+import { STAGE_IDS } from "../../domain/apply/stages.ts"
 import { type Clock, LocalDate, daysBetween } from "../../domain/time.ts"
 import { CaptureInput, captureJob } from "../apply/capture/capture.ts"
 import { readBoard, readJob } from "../apply/read.ts"
 import type { Db } from "../db/client.ts"
-import { coachProposals } from "../db/schema/coach.ts"
 import { userRead } from "../db/user-tx.ts"
 import type { RenderJobs } from "../jobs/render.ts"
 import { refusalText, writeCoachOp } from "../paper/coach-ops.ts"
 import { listPapers, readPaper, readPrintable } from "../paper/papers.ts"
 import { dispatch } from "../registry/dispatch.ts"
 import type { ModelClient, ToolDefinition } from "./anthropic.ts"
+import { propose } from "./proposals.ts"
 
 /** The API refuses a request with 16 or more strict tools ("compiled grammar is too large"), per gate G3. */
 export const MAX_STRICT_TOOLS = 15
@@ -148,21 +149,12 @@ function commandTool(command: AnyCommand): CatalogTool | null {
         toolUseId: ctx.toolUseId,
       })
       if (exposure.policy(parsed.data) === "confirm") {
-        const proposalId = uuidV5(`proposal:${commandId}`)
-        await ctx.db
-          .insert(coachProposals)
-          .values({
-            id: proposalId,
-            userId: ctx.userId,
-            runId: ctx.runId,
-            toolUseId: ctx.toolUseId,
-            command: command.name,
-            input: parsed.data as object,
-            expect: [],
-            summary: exposure.describe,
-          })
-          .onConflictDoNothing()
-        return { kind: "proposal", proposalId, summary: exposure.describe }
+        const cause = { userId: ctx.userId, runId: ctx.runId, toolUseId: ctx.toolUseId }
+        const proposal = await propose(ctx.db, cause, command, parsed.data)
+        if (!proposal) {
+          return { kind: "result", content: stableStringify({ code: "not_found" }), isError: true }
+        }
+        return { kind: "proposal", ...proposal }
       }
       const res = await dispatch(
         ctx.db,
@@ -175,7 +167,7 @@ function commandTool(command: AnyCommand): CatalogTool | null {
       return {
         kind: "result",
         content: stableStringify(res.value.response.result),
-        step: { label: exposure.describe },
+        step: { label: exposure.step?.(parsed.data) ?? exposure.describe },
       }
     },
   }
@@ -354,12 +346,14 @@ const READ_TOOLS: readonly CatalogTool[] = [
   readTool({
     name: "read_board",
     description:
-      "Read the person's Apply board: every job with its number, company, role, stage and deadline.",
+      "Read the person's Apply board: every job with its id, number, company, role, stage and deadline, in the order the board shows them. Job tools name a job by its id.",
     working: "Reading your Apply board",
     input: z.strictObject({}),
     async run(ctx) {
       const board = await readBoard(ctx.db, ctx.userId)
-      const jobs = board.cards.map((card) => ({
+      const columns = columnsOf(board.cards, ctx.clock)
+      const jobs = STAGE_IDS.flatMap((stage) => columns[stage]).map((card) => ({
+        id: card.id,
         number: card.number,
         company: card.company,
         role: card.role,

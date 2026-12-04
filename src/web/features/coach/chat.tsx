@@ -169,10 +169,10 @@ export function ChatThread({
     return taken
   }
 
-  const answer = async (label: string) => {
+  const answer = async (label: string, optionId: string) => {
     if (!question || !liveRunId) return
     setAnswered(question.id)
-    if (!(await answerQuestion(liveRunId, question.id, label)).ok) {
+    if (!(await answerQuestion(liveRunId, question.id, label, optionId)).ok) {
       setAnswered(null)
       toast(COACH.sendFailed)
     }
@@ -219,6 +219,9 @@ export function ChatThread({
                   <RunReply
                     view={view}
                     runId={item.run?.id}
+                    decisions={item.run?.decisions}
+                    changed={item.run?.changed}
+                    undone={item.run?.undone}
                     paperId={paper?.id}
                     startedAt={item.message.createdAt}
                   >
@@ -232,7 +235,7 @@ export function ChatThread({
                           prompt={question.prompt}
                           options={question.options}
                           allowOther={question.allowOther}
-                          onAnswer={(label) => void answer(label)}
+                          onAnswer={(label, optionId) => void answer(label, optionId)}
                           onSomethingElse={() => input.current?.focus()}
                         />
                       </>

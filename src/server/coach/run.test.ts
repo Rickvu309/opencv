@@ -255,7 +255,7 @@ describe("a Coach run", () => {
     if (res.kind !== "started") throw new Error(res.kind)
     expect(await until(res.runId, (s) => s === "awaiting")).toBe("awaiting")
     const question = (await view(res.runId)).question
-    expect(question?.prompt).toBe("Which job should I tailor it for? You have three in Maybe.")
+    expect(question?.prompt).toBe("Which job in Maybe? should I tailor it for?")
     if (!question) return
     expect(
       await answerQuestion(d, userId, res.runId, { questionId: question.id, text: "Nami Labs" }),
@@ -263,7 +263,9 @@ describe("a Coach run", () => {
     expect(await until(res.runId, isFinished)).toBe("done")
     const shown = await view(res.runId)
     expect(shown.question).toBeNull()
-    expect(shown.text).toBe("Got it: Nami Labs. I'll tailor your CV for that job next.")
+    expect(shown.text).toMatch(
+      /^Got it: Nami Labs\. I'll tailor a copy, so your CV stays as it is\./,
+    )
   })
 
   it("queues a message sent while a run works and starts it when that run ends", async () => {

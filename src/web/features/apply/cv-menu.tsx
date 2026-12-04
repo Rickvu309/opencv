@@ -5,6 +5,9 @@ import { systemClock } from "../../../domain/time.ts"
 import { JOB_PAGE, editedAgo } from "../../i18n/apply.ts"
 import { type DataKey, type PersonRequest, usePersonQuery } from "../../lib/person-query.ts"
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../../ui/menu.tsx"
+import { toast } from "../../ui/toast.tsx"
+import { coachPanel } from "../../shell/coach-panel.tsx"
+import { tailorForJob } from "../coach/api.ts"
 import { useBoardActions } from "./card-menu.tsx"
 
 const CVS: DataKey = ["cvs"]
@@ -17,25 +20,45 @@ async function readCvs(request: PersonRequest): Promise<CvChoice[]> {
 
 /**
  * W5.15: the person's CVs, most recently edited first, to link one to a job. "Tailor a copy
- * with Coach" waits for the Coach on the board (OC-15).
+ * with Coach" copies the linked CV, or the latest one, links the copy and opens a chat on it.
  */
 export function CvMenu({
+  jobId,
   role,
   linkedId,
   trigger,
   onPick,
+  onTailored,
 }: {
+  jobId: string
   /** The job's role, for the tailored copy's line. */
   role: string
   linkedId: string | null
   /** The element that opens the menu, rendered as the menu's trigger. */
   trigger: ReactElement<Record<string, unknown>>
   onPick: (cv: CvChoice) => void
+  onTailored?: () => void
 }) {
   const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
   const { personId } = useBoardActions()
   const cvs = usePersonQuery(personId, CVS, readCvs, { enabled: open, staleTime: 30_000 })
   const clock = systemClock()
+  const source = cvs.data?.find((cv) => cv.id === linkedId) ?? cvs.data?.[0]
+
+  const tailor = async () => {
+    if (!source) return
+    setBusy(true)
+    const chatId = crypto.randomUUID()
+    const res = await tailorForJob({ chatId, jobId, paperId: source.id }).catch(() => null)
+    setBusy(false)
+    if (!res) {
+      toast(JOB_PAGE.coachFailed)
+      return
+    }
+    onTailored?.()
+    coachPanel.show(chatId)
+  }
 
   return (
     <Menu open={open} onOpenChange={setOpen}>
@@ -66,7 +89,11 @@ export function CvMenu({
           </MenuItem>
         ))}
         <MenuSeparator />
-        <MenuItem disabled className="h-auto py-1.5">
+        <MenuItem
+          disabled={!source || busy}
+          onClick={() => void tailor()}
+          className="h-auto py-1.5"
+        >
           <span className="flex items-center gap-2.5">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-action text-ink-on-dark">
               <MessageCircle aria-hidden className="size-3.5" />

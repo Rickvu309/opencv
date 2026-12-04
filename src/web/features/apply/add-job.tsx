@@ -9,7 +9,7 @@ import {
   useState,
 } from "react"
 import { z } from "zod"
-import type { JobAddInput } from "../../../domain/apply/commands/job-add.ts"
+import type { JobDraft } from "../../../domain/apply/commands/job-add.ts"
 import { StageId } from "../../../domain/apply/stages.ts"
 import { toNfc } from "../../../domain/text.ts"
 import { LocalDate, formatDayMonthYear, parseDayMonthYear } from "../../../domain/time.ts"
@@ -93,7 +93,7 @@ export function AddJob({
   open: boolean
   onOpen: () => void
   onClose: () => void
-  onAdd: (input: JobAddInput) => Promise<AddOutcome>
+  onAdd: (input: JobDraft) => Promise<AddOutcome>
   onOpenJob: (jobId: string, stage: StageId) => void
   /** A job on the board by id, for W5.10 when Add job itself finds the duplicate. */
   findJob: (jobId: string) => DuplicateJob | null
@@ -120,7 +120,7 @@ function AddJobForm({
   findJob,
 }: {
   onClose: () => void
-  onAdd: (input: JobAddInput) => Promise<AddOutcome>
+  onAdd: (input: JobDraft) => Promise<AddOutcome>
   onOpenJob: (jobId: string, stage: StageId) => void
   findJob: (jobId: string) => DuplicateJob | null
 }) {

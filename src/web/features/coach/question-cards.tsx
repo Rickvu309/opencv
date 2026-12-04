@@ -8,7 +8,7 @@ export type QuestionCardsProps = {
   prompt: string
   options: readonly QuestionOption[]
   allowOther: boolean
-  onAnswer: (label: string) => void
+  onAnswer: (label: string, optionId: string) => void
   onSomethingElse: () => void
 }
 
@@ -60,7 +60,7 @@ export function QuestionCards({
 
   const choose = (index: number) => {
     const option = options[index]
-    if (option) onAnswer(option.label)
+    if (option) onAnswer(option.label, option.id)
     else onSomethingElse()
   }
 

@@ -1,0 +1,22 @@
+{
+  "name": "apply-not-now",
+  "match": ["Move the Nami Labs job to Not now."],
+  "firstEventMs": 0,
+  "turns": [
+    { "script": [], "tools": [{ "name": "read_board", "input": {} }] },
+    {
+      "script": [],
+      "tools": [
+        { "name": "job_move", "input": { "jobId": "$jobId:14", "entry": { "to": "not_now" } } }
+      ]
+    },
+    {
+      "script": [
+        {
+          "text": "Done. Nami Labs is in Not now. Undo changes puts it back in Maybe?."
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

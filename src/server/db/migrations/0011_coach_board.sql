@@ -1,0 +1,2 @@
+ALTER TABLE "coach_proposals" DROP CONSTRAINT "coach_proposals_status";--> statement-breakpoint
+ALTER TABLE "coach_proposals" ADD CONSTRAINT "coach_proposals_status" CHECK (status in ('open', 'approved', 'denied', 'stale', 'expired'));
