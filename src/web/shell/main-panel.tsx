@@ -23,7 +23,7 @@ export function BackLink({ href, label }: PanelBack) {
 
 /**
  * The rounded panel right of the sidebar, with the 44 px header when it has a title. On phones
- * it fills the screen and the header is the page's bar: a larger title under the status bar,
+ * it fills the screen below the status bar, and the header is the page's bar: a larger title,
  * and `back` as a chevron. Desktop never shows `back`, since its sidebar is the way back.
  */
 export function MainPanel({
@@ -38,12 +38,12 @@ export function MainPanel({
   children: ReactNode
 }) {
   return (
-    <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-8 border-[0.5px] border-line-soft bg-panel max-sm:rounded-none max-sm:border-0">
+    <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-8 border-[0.5px] border-line-soft bg-panel max-sm:rounded-none max-sm:border-0 max-sm:pt-[env(safe-area-inset-top,0px)]">
       {(title !== undefined || back) && (
         <header
           className={cx(
             "flex h-11 shrink-0 items-center gap-2 border-b border-rule px-4",
-            "max-sm:box-content max-sm:h-13 max-sm:pt-[env(safe-area-inset-top,0px)] max-sm:pr-2",
+            "max-sm:h-13 max-sm:pr-2",
             title === undefined && "sm:hidden",
           )}
         >

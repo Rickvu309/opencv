@@ -80,7 +80,7 @@ export function TabBar({ name }: { name: string }) {
   return (
     <nav
       aria-label={t`App`}
-      className="grid shrink-0 grid-cols-4 border-t-[0.5px] border-line bg-panel/86 px-2 pt-1 pb-[calc(4px+env(safe-area-inset-bottom,0px))] backdrop-blur-xl backdrop-saturate-[1.8] [@media(prefers-reduced-transparency:reduce)]:bg-panel [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+      className="grid shrink-0 grid-cols-4 border-t-[0.5px] border-line bg-panel px-2 pt-1 pb-[calc(4px+env(safe-area-inset-bottom,0px))]"
     >
       {APP_TABS.map((tab) => {
         const active = tab === current
@@ -89,11 +89,12 @@ export function TabBar({ name }: { name: string }) {
           <HrefLink
             key={tab}
             href={active ? TAB_ROOTS[tab] : memory[tab]}
-            aria-current={active ? "page" : undefined}
+            // "page" only on the tab's first page; below it, the tab is the current section.
+            aria-current={active ? (pathname === TAB_ROOTS[tab] ? "page" : "true") : undefined}
             className={cx(
-              "group flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-10 text-11 font-medium text-ink-muted select-none [-webkit-touch-callout:none]",
+              "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-10 text-11 font-medium select-none [-webkit-touch-callout:none]",
               "transition-[color,scale] duration-(--duration-micro) ease-micro active:scale-[0.96] motion-reduce:active:scale-100",
-              "aria-[current=page]:text-ink",
+              active ? "text-ink" : "text-ink-muted",
             )}
           >
             {Icon ? (
@@ -101,7 +102,10 @@ export function TabBar({ name }: { name: string }) {
             ) : (
               <span
                 aria-hidden
-                className="inline-flex size-[22px] items-center justify-center rounded-full bg-selected text-[9px] font-semibold text-ink group-aria-[current=page]:bg-action group-aria-[current=page]:text-ink-on-dark"
+                className={cx(
+                  "inline-flex size-[22px] items-center justify-center rounded-full text-[9px] font-semibold",
+                  active ? "bg-action text-ink-on-dark" : "bg-selected text-ink",
+                )}
               >
                 {initials(name)}
               </span>

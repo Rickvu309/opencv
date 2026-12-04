@@ -38,7 +38,9 @@ test("the tab bar moves between Coach, Paper, Apply and You and keeps each tab's
   await expect(page.getByRole("heading", { name: "Linh Nguyen" })).toBeVisible()
 
   // You lists every Settings page; one opens with a way back.
-  const settings = page.getByRole("region", { name: "Settings" })
+  const settings = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Settings" }) })
   await expect(settings.getByRole("link")).toHaveText([
     "Preferences",
     "Usage & limits",
@@ -48,7 +50,8 @@ test("the tab bar moves between Coach, Paper, Apply and You and keeps each tab's
   await settings.getByRole("link", { name: "Billing" }).tap()
   await expect(page).toHaveURL(/\/settings\/billing$/)
   await expect(page.getByRole("heading", { name: "Billing" })).toBeVisible()
-  await expect(tabs.getByRole("link", { name: "You" })).toHaveAttribute("aria-current", "page")
+  // Below its first page the tab is the current section, not the current page.
+  await expect(tabs.getByRole("link", { name: "You" })).toHaveAttribute("aria-current", "true")
 
   // Another tab and back: You reopens on Billing.
   await tabs.getByRole("link", { name: "Apply" }).tap()

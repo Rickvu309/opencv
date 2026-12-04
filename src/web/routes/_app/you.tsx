@@ -3,11 +3,11 @@ import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
 import { ChevronRight, MessageCircle } from "lucide-react"
 import { type ReactNode, useEffect } from "react"
 import { systemClock } from "../../../domain/time.ts"
-import { useChats } from "../../features/coach/api.ts"
+import { type ChatSummary, useChats } from "../../features/coach/api.ts"
 import { browserZone, chatTime } from "../../i18n/coach.ts"
 import { useCompact } from "../../lib/compact.ts"
 import { titled } from "../../lib/page-title.ts"
-import { FavoriteList, useFavorites } from "../../shell/favorites.tsx"
+import { FavoriteList, type FavoriteView, useFavorites } from "../../shell/favorites.tsx"
 import { navItemClass } from "../../shell/nav-item.tsx"
 import { SETTINGS_SECTIONS } from "../../shell/settings-nav.tsx"
 import { initials } from "../../shell/sidebar.tsx"
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_app/you")({
 
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section aria-label={label} className="px-3">
+    <section className="px-3">
       <h2 className="mx-1 mt-5 mb-1 text-12 font-medium text-ink-muted">{label}</h2>
       <div className="flex flex-col rounded-14 border-[0.5px] border-line bg-card p-1">
         {children}
@@ -42,8 +42,6 @@ function YouRoute() {
     if (!compact) void router.navigate({ href: me.startPath, replace: true })
   }, [compact, me.startPath, router])
   if (!compact) return null
-  const now = systemClock().now
-  const zone = browserZone()
   const recent = (chats.data ?? []).slice(0, RECENT_CHATS)
   return (
     <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-surface pt-[env(safe-area-inset-top,0px)] pb-6">
@@ -59,6 +57,23 @@ function YouRoute() {
           <p className="truncate text-13 text-ink-muted">{me.email}</p>
         </div>
       </header>
+      {/* The groups appear together once chats arrive, so no row moves under a thumb. */}
+      {!chats.isPending && <YouGroups favorites={favorites} recent={recent} />}
+    </main>
+  )
+}
+
+function YouGroups({
+  favorites,
+  recent,
+}: {
+  favorites: readonly FavoriteView[]
+  recent: readonly ChatSummary[]
+}) {
+  const now = systemClock().now
+  const zone = browserZone()
+  return (
+    <>
       {favorites.length > 0 && (
         <Group label={t`Favorites`}>
           <FavoriteList favorites={favorites} />
@@ -91,6 +106,6 @@ function YouRoute() {
           </Link>
         ))}
       </Group>
-    </main>
+    </>
   )
 }
