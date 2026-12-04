@@ -63,7 +63,7 @@ describe("block ids", () => {
       doc.check()
       expect(unique(ids(doc))).toBe(true)
     }
-    expect(ids(createPaperDoc("cv", counter()))).toHaveLength(3)
+    expect(ids(createPaperDoc("cv", counter()))).toHaveLength(19)
   })
 
   it("gives the second half of a split paragraph and list item new ids", () => {

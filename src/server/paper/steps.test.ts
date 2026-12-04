@@ -5,12 +5,13 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { type CommandId, UserId } from "../../domain/ids.ts"
 import { PaperId } from "../../domain/paper/ids.ts"
 import { cvSchema } from "../../domain/paper/schema.ts"
+import { MAX_STEP_BATCH_BYTES } from "../../domain/paper/step-limits.ts"
 import { systemClock } from "../../domain/time.ts"
 import { type Database, openDatabase, queryRows } from "../db/client.ts"
 import { paperSnapshots, paperSteps, papers } from "../db/schema/paper.ts"
 import { dispatch } from "../registry/dispatch.ts"
 import type { PulseHub } from "../pulse.ts"
-import { MAX_STEP_BATCH_BYTES, paperRoutes } from "./papers.ts"
+import { paperRoutes } from "./papers.ts"
 import { KEEP_STEPS_MS } from "./snapshot.ts"
 import { type StepBatch, appendSteps, readSteps } from "./steps.ts"
 
@@ -129,6 +130,24 @@ describe("the step log", () => {
 
     expect(await stepCount(id)).toBe(1)
     expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Linh")
+  })
+
+  it("checks NFC on the batch's result, so a word composed over two steps is kept", async () => {
+    const id = await newCv()
+    const { doc } = await stored(id)
+    const nfd = "Tuấn".normalize("NFD")
+    const typed = new Transform(doc).insert(2, cvSchema.text(nfd))
+    typed.replaceWith(2, 2 + nfd.length, cvSchema.text("Tuấn"))
+    const res = await append(
+      id,
+      batch(
+        0,
+        "tab-a",
+        typed.steps.map((s) => s.toJSON()),
+      ),
+    )
+    expect(res.ok && res.value).toEqual({ status: "accepted", version: 2 })
+    expect((await stored(id)).doc.child(0).child(0).textContent).toBe("Tuấn")
   })
 
   it("refuses NFD text as not_nfc and a change mark as refused, and changes nothing", async () => {

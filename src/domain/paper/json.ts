@@ -10,19 +10,40 @@ export type PaperDocJson = {
   readonly text?: string
 }
 
-/** A new Paper: an empty header for a CV, one empty paragraph for a Letter. */
+/**
+ * A new Paper. A CV starts as the W4.2 skeleton: an empty header, then Experience with one
+ * empty entry and bullet, Education with one empty entry, and Skills. A Letter starts as one
+ * empty paragraph. Placeholders such as "Your name" are decorations, never text.
+ */
 export function blankPaperJson(
   kind: PaperKind,
   newId: NewBlockId,
   design: Design = DEFAULT_DESIGN,
 ): PaperDocJson {
-  const block = (type: string, content?: PaperDocJson[]): PaperDocJson => ({
+  const block = (
+    type: string,
+    content?: PaperDocJson[],
+    attrs: Record<string, unknown> = {},
+  ): PaperDocJson => ({
     type,
-    attrs: { id: newId() },
+    attrs: { id: newId(), ...attrs },
     ...(content ? { content } : {}),
   })
+  const section = (kind: string, title: string, body: PaperDocJson[]) =>
+    block("section", [block("sectionTitle", [{ type: "text", text: title }]), ...body], { kind })
+  const entry = (body: PaperDocJson[] = []) =>
+    block("entry", [block("entryTitle"), block("entryDate"), ...body])
   const body =
-    kind === "cv" ? [block("header", [block("name"), block("contact")])] : [block("paragraph")]
+    kind === "cv"
+      ? [
+          block("header", [block("name"), block("contact")]),
+          section("experience", "Experience", [
+            entry([block("list", [block("listItem", [block("paragraph")])])]),
+          ]),
+          section("education", "Education", [entry()]),
+          section("skills", "Skills", [block("paragraph")]),
+        ]
+      : [block("paragraph")]
   return { type: "doc", attrs: { design }, content: body }
 }
 
