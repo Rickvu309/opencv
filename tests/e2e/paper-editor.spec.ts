@@ -31,7 +31,7 @@ test("a CV typed with bold, a list and a heading saves through the step log", as
   const id = await openNewCv(page, baseURL!)
   await caretIn(page, ".p-para[data-style=title]", 0)
   await page.keyboard.type("Linh Nguyen")
-  await caretIn(page, ".paper-editable > .p-para:last-child", 0)
+  await caretIn(page, ".paper-editable > .p-para[data-style=normal]", 0)
   await page.getByRole("button", { name: "Text style" }).click()
   await page.getByRole("menuitem", { name: "Heading 2" }).click()
   await expect(page.getByRole("menu")).toBeHidden()
@@ -240,7 +240,7 @@ for (const keys of [1100, 5000]) {
   test(`${keys} keys typed offline save when the connection returns`, async ({ page, baseURL }) => {
     test.setTimeout(240_000)
     const id = await openNewCv(page, baseURL!)
-    const skills = ".paper-editable > .p-para:last-child"
+    const skills = ".paper-editable > .p-para[data-style=normal]"
     const refused: number[] = []
     page.on("response", (res) => {
       if (res.url().endsWith("/steps") && res.status() >= 400) refused.push(res.status())
