@@ -192,8 +192,8 @@ export function Composer({
       <form
         className={cx(
           "flex flex-col gap-2 px-3.5 pt-3 pb-2.5",
-          "max-sm:flex-row max-sm:flex-wrap max-sm:items-end max-sm:gap-x-1 max-sm:gap-y-2 max-sm:p-1.5",
-          "max-sm:[&>ul]:basis-full max-sm:[&>ul]:px-1.5 max-sm:[&>ul]:pt-1",
+          "max-sm:flex-row max-sm:flex-wrap max-sm:items-end max-sm:gap-x-1 max-sm:gap-y-0 max-sm:p-1.5",
+          "max-sm:[&>ul]:basis-full max-sm:[&>ul]:px-1.5 max-sm:[&>ul]:pt-1 max-sm:[&>ul]:pb-2",
         )}
         onSubmit={(e) => {
           e.preventDefault()
@@ -272,7 +272,7 @@ export function Composer({
           <span
             role="status"
             aria-live="polite"
-            className="ml-auto text-13 text-ink-muted max-sm:order-4 max-sm:basis-full max-sm:px-2 max-sm:empty:-mt-2"
+            className="ml-auto text-13 text-ink-muted max-sm:order-4 max-sm:basis-full max-sm:px-2 max-sm:not-empty:pt-1"
           >
             {uploading > 0 && uploadingLine(uploading)}
           </span>

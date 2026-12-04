@@ -273,7 +273,7 @@ export function ChatThread({
             ))}
           </div>
         </div>
-        <JumpToLatest shown={follow.away} onJump={follow.jump} />
+        {follow.away && <JumpToLatest onJump={follow.jump} />}
       </div>
       <div className={cx("shrink-0 pb-4", page ? "px-6" : "px-3", "max-sm:px-3 max-sm:pb-2")}>
         <div className={column}>
@@ -311,12 +311,14 @@ const NEAR_END = 80
 /**
  * Keeps a chat at its newest message while it grows, as Coach streams or the keyboard shortens
  * the view, until the person scrolls up. A ResizeObserver sees every growth, rendered or not.
+ * Only scrolling up stops following, so the smooth scroll of Jump to latest never does.
  */
 function useFollowLatest(
   scroller: RefObject<HTMLDivElement | null>,
   content: RefObject<HTMLDivElement | null>,
 ) {
   const following = useRef(true)
+  const lastTop = useRef(0)
   const [away, setAway] = useState(false)
   useEffect(() => {
     const el = scroller.current
@@ -334,7 +336,10 @@ function useFollowLatest(
     onScroll: () => {
       const el = scroller.current
       if (!el) return
-      following.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_END
+      const top = el.scrollTop
+      const atEnd = el.scrollHeight - top - el.clientHeight < NEAR_END
+      following.current = atEnd || (following.current && top >= lastTop.current)
+      lastTop.current = top
       setAway(!following.current)
     },
     /** Follow again, as sending a message does. */
@@ -345,25 +350,29 @@ function useFollowLatest(
       const el = scroller.current
       if (!el) return
       following.current = true
+      setAway(false)
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "instant" : "smooth" })
     },
   }
 }
 
-/** Phones: shown once the person scrolled up from the newest message. */
-function JumpToLatest({ shown, onJump }: { shown: boolean; onJump: () => void }) {
+/**
+ * Phones: shown while the person is scrolled up from the newest message. It rises in, and
+ * only fades under reduced motion; it leaves at once, since the jump itself is the feedback.
+ */
+function JumpToLatest({ onJump }: { onJump: () => void }) {
   return (
     <button
       type="button"
+      // Focus stays in the composer, so the keyboard stays up and nothing moves under the tap.
+      onMouseDown={(e) => e.preventDefault()}
       onClick={onJump}
-      inert={!shown}
-      data-shown={shown || undefined}
       className={cx(
         "absolute bottom-3 left-1/2 inline-flex h-9 -translate-x-1/2 items-center gap-1.5 rounded-full border border-line bg-card px-3.5 text-14 font-medium text-ink shadow-float select-none sm:hidden",
         "after:absolute after:-inset-1 after:content-['']",
-        "translate-y-2 opacity-0 data-shown:translate-y-0 data-shown:opacity-100 motion-reduce:translate-y-0",
-        "transition-[opacity,translate,scale] duration-(--duration-micro) ease-micro active:scale-[0.96] motion-reduce:active:scale-100",
+        "transition-[opacity,translate,scale] duration-(--duration-micro) ease-micro starting:translate-y-2 starting:opacity-0 motion-reduce:starting:translate-y-0",
+        "active:scale-[0.96] motion-reduce:active:scale-100",
       )}
     >
       <ArrowDown aria-hidden size={15} strokeWidth={1.75} />
