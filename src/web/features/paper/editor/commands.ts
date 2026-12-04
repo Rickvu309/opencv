@@ -1,4 +1,4 @@
-import { toggleMark as pmToggleMark, splitBlock } from "@tiptap/pm/commands"
+import { joinTextblockBackward, toggleMark as pmToggleMark, splitBlock } from "@tiptap/pm/commands"
 import { Fragment, type MarkType, type Node, type ResolvedPos } from "@tiptap/pm/model"
 import { type Command, type EditorState, TextSelection, type Transaction } from "@tiptap/pm/state"
 import { type ListStyle, MAX_INDENT, type Numbering } from "../../../../domain/paper/lists.ts"
@@ -316,4 +316,31 @@ export const enter: Command = (state, dispatch) => {
     dispatch(tr.scrollIntoView())
   }
   return true
+}
+
+/**
+ * Shift+Enter. Outside a list it starts a new line in the same style, as a second contact
+ * line under the first. In a list it starts the next item, as Enter does.
+ */
+export const softEnter: Command = (state, dispatch) => {
+  const { $from } = state.selection
+  if (findAncestor($from, "listItem")) return enter(state, dispatch)
+  if (dispatch) {
+    const tr = state.tr.deleteSelection()
+    const para = tr.selection.$from.parent
+    tr.split(tr.selection.from, 1, [{ type: para.type, attrs: { ...para.attrs, id: null } }])
+    dispatch(tr.scrollIntoView())
+  }
+  return true
+}
+
+/**
+ * Backspace at the start of a line right after a list joins the line onto the list's last
+ * item, as Word and Docs do. Everywhere else ProseMirror's own Backspace runs.
+ */
+export const joinAfterList: Command = (state, dispatch, view) => {
+  const { $from, empty } = state.selection
+  if (!empty || $from.parentOffset !== 0 || $from.depth !== 1) return false
+  if ($from.index(0) === 0 || state.doc.child($from.index(0) - 1).type.name !== "list") return false
+  return joinTextblockBackward(state, dispatch, view)
 }

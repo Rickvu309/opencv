@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro"
 import { Editor, Extension } from "@tiptap/core"
-import { baseKeymap } from "@tiptap/pm/commands"
+import { baseKeymap, chainCommands } from "@tiptap/pm/commands"
 import { closeHistory, history, redo, undo } from "@tiptap/pm/history"
 import { keymap } from "@tiptap/pm/keymap"
 import { Plugin } from "@tiptap/pm/state"
@@ -13,10 +13,12 @@ import type { PaperKind } from "../../../../domain/paper/templates.ts"
 import {
   clearFormatting,
   enter,
+  joinAfterList,
   indent,
   setAlign,
   setNumbering,
   setStyle,
+  softEnter,
   toggleList,
   toggleMark,
 } from "./commands.ts"
@@ -33,14 +35,16 @@ const NEW_GROUP_DELAY_MS = 2000
 const newBlockId = () => crypto.randomUUID()
 
 /**
- * The shortcuts the editor binds. Backspace keeps ProseMirror's own commands, which act only
- * at a block boundary, so a Backspace inside a word always reaches the browser untouched
+ * The shortcuts the editor binds. Backspace keeps ProseMirror's own commands, plus a join onto
+ * a list above; all of them act only at a block boundary, so a Backspace inside a word always reaches the browser untouched
  * (Vietnamese input rule 2). Undoing an input rule on Backspace is not bound for the same reason.
  */
 export function paperKeymap() {
   return {
     ...baseKeymap,
     Enter: enter,
+    "Shift-Enter": softEnter,
+    Backspace: chainCommands(joinAfterList, baseKeymap.Backspace!),
     "Mod-z": undo,
     "Mod-y": redo,
     "Shift-Mod-z": redo,

@@ -10,6 +10,7 @@ import {
   clearFormatting,
   designOf,
   enter,
+  joinAfterList,
   indent,
   setAlign,
   setCheckStrike,
@@ -18,6 +19,7 @@ import {
   setNumbering,
   setSpacing,
   setStyle,
+  softEnter,
   stepSize,
   toggleChecked,
   toggleList,
@@ -274,5 +276,52 @@ describe("Enter", () => {
     expect(findNode(state.doc, "list").childCount).toBe(1)
     expect(state.selection.$from.parent.type.name).toBe("paragraph")
     expect(state.selection.$from.node(-1).type.name).toBe("doc")
+  })
+})
+
+/** Each top-level line as `style:text`, list items as `li:text`. */
+const linesOf = (doc: Node) => {
+  const out: string[] = []
+  doc.forEach((block) => {
+    if (block.type.name === "list") block.forEach((i) => out.push(`li:${i.textContent}`))
+    else out.push(`${block.attrs.style as string}:${block.textContent}`)
+  })
+  return out
+}
+
+describe("Shift+Enter", () => {
+  it("starts a second line in the same style outside a list", () => {
+    const start = select(cv([]), "linh@example.test", undefined, 0)
+    const end = start.selection.from + "linh@example.test".length
+    const atEnd = start.apply(start.tr.setSelection(TextSelection.create(start.doc, end)))
+    const state = run(atEnd, softEnter)
+    expect(linesOf(state.doc)).toEqual([
+      "title:Linh Nguyen",
+      "subtitle:linh@example.test",
+      "subtitle:",
+      "h1:Experience",
+    ])
+    expect(state.selection.$from.parent.attrs.style).toBe("subtitle")
+  })
+
+  it("starts the next item in a list", () => {
+    const listed = cv([{ type: "list", attrs: { id: "l" }, content: [item("i1", "One")] }])
+    expect(findNode(run(select(listed, "One"), softEnter).doc, "list").childCount).toBe(2)
+  })
+})
+
+describe("Backspace after a list", () => {
+  it("joins the line onto the list's last item", () => {
+    const doc = cv([
+      { type: "list", attrs: { id: "l" }, content: [item("i1", "Ran 12 campaigns. ")] },
+      p("ed", "Education", { style: "h1" }),
+    ])
+    const state = run(select(doc, "Education", undefined, 0), joinAfterList)
+    expect(linesOf(state.doc).slice(3)).toEqual(["li:Ran 12 campaigns. Education"])
+  })
+
+  it("leaves every other line to ProseMirror's own Backspace", () => {
+    expect(joinAfterList(select(cv([]), "Experience", undefined, 0))).toBe(false)
+    expect(joinAfterList(select(cv([]), "Experience", undefined, 2))).toBe(false)
   })
 })
