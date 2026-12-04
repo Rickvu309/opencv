@@ -15,6 +15,8 @@ export type Database = {
   kind: "pglite" | "postgres"
   db: Db
   migrate(): Promise<{ applied: number }>
+  /** Runs `onPayload` for every NOTIFY on `channel`. Resolves to a function that stops listening. */
+  listen(channel: string, onPayload: (payload: string) => void): Promise<() => Promise<void>>
   close(): Promise<void>
 }
 
@@ -57,6 +59,7 @@ export function openDatabase({ url, pgliteDir }: OpenOptions = {}): Database {
         await migratePglite(db, { migrationsFolder: MIGRATIONS_FOLDER })
         return { applied: (await appliedCount(db)) - before }
       },
+      listen: (channel, onPayload) => client.listen(channel, onPayload),
       close: () => client.close(),
     }
   }
@@ -82,6 +85,46 @@ export function openDatabase({ url, pgliteDir }: OpenOptions = {}): Database {
         session.release()
       }
     },
+    listen: (channel, onPayload) => listenPostgres(url, channel, onPayload),
     close: () => pool.end(),
+  }
+}
+
+const RECONNECT_MS = 1000
+
+/** A dedicated connection, outside the pool, that reconnects after it drops. */
+async function listenPostgres(
+  url: string,
+  channel: string,
+  onPayload: (payload: string) => void,
+): Promise<() => Promise<void>> {
+  let stopped = false
+  let client: pg.Client | null = null
+  let retry: ReturnType<typeof setTimeout> | undefined
+
+  const connect = async () => {
+    const next = new pg.Client({ connectionString: url })
+    next.on("notification", (message) => {
+      if (message.channel === channel && message.payload !== undefined) onPayload(message.payload)
+    })
+    next.on("error", (error) => {
+      console.error(`listen ${channel}: ${error.message}`)
+      void next.end().catch(() => undefined)
+      if (!stopped) retry = setTimeout(() => void connect().catch(scheduleRetry), RECONNECT_MS)
+    })
+    await next.connect()
+    await next.query(`LISTEN ${next.escapeIdentifier(channel)}`)
+    client = next
+  }
+  const scheduleRetry = (error: Error) => {
+    console.error(`listen ${channel}: ${error.message}`)
+    if (!stopped) retry = setTimeout(() => void connect().catch(scheduleRetry), RECONNECT_MS)
+  }
+
+  await connect()
+  return async () => {
+    stopped = true
+    clearTimeout(retry)
+    await client?.end()
   }
 }

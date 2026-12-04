@@ -26,6 +26,8 @@ jobs:
             run: pnpm format:check
           - check: typecheck
             run: pnpm typecheck
+          - check: domain
+            run: pnpm typecheck:domain
           - check: vitest
             run: pnpm test
           - check: build

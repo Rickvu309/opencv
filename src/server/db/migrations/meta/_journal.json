@@ -8,6 +8,13 @@
       "when": 1795969868877,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795974419064,
+      "tag": "0001_real_thunderbird",
+      "breakpoints": true
     }
   ]
 }

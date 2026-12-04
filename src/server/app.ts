@@ -1,6 +1,8 @@
 import { Hono } from "hono"
 import type { MiddlewareHandler } from "hono"
+import { HTTPException } from "hono/http-exception"
 import { APP_PREFIXES } from "../domain/routes.ts"
+import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
 
 export type WebHost = {
@@ -10,18 +12,20 @@ export type WebHost = {
 
 export type AppOptions = {
   web: WebHost
+  api?: ApiDeps
   dev?: boolean
 }
 
 const NOT_FOUND_HTML =
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not found</title></head><body><h1>Not found</h1></body></html>'
 
-export function createApp({ web, dev = false }: AppOptions): Hono {
+export function createApp({ web, api, dev = false }: AppOptions): Hono {
   const app = new Hono()
 
   app.use(securityHeaders({ dev }))
 
   app.get("/health", (c) => c.text("ok"))
+  if (api) app.route("/api", registryRoutes(api))
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 
   app.get("/", async (c) => c.html(await web.shell(c.req.url)))
@@ -36,6 +40,17 @@ export function createApp({ web, dev = false }: AppOptions): Hono {
 
   app.use(web.assets)
   app.notFound((c) => c.html(NOT_FOUND_HTML, 404))
+  app.onError((error, c) => {
+    if (error instanceof HTTPException) return error.getResponse()
+    console.error(`${c.req.method} ${c.req.path} failed: ${errorLabel(error)}`)
+    return c.json({ error: "internal" }, 500)
+  })
 
   return app
+}
+
+/** Names the error without its message: a failed query's message carries its params, which hold user content. */
+function errorLabel(error: Error): string {
+  const cause = error.cause as { code?: unknown } | undefined
+  return typeof cause?.code === "string" ? `${error.name} (${cause.code})` : error.name
 }
