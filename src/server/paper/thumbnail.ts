@@ -6,7 +6,8 @@ import { DEFAULT_DESIGN, Design, type PaperKind } from "../../domain/paper/templ
 /** About what one A4 page holds. Past it the sheet clips anyway, so the library skips the rest. */
 const PAGE_ONE_CHARS = 4000
 
-type Budget = { left: number }
+/** `print` makes links real anchors and keeps hyphenated words on one line, for the PDF text layer. */
+type Budget = { left: number; readonly print: boolean }
 
 /**
  * The read-only page as HTML, in the kept view: pending Coach insertions are left out and
@@ -16,11 +17,14 @@ type Budget = { left: number }
 export function renderPageHtml(
   kind: PaperKind,
   doc: PaperDocJson,
-  options: { readonly pageOne?: boolean } = {},
+  options: { readonly pageOne?: boolean; readonly print?: boolean } = {},
 ): string {
   const parsed = Design.safeParse(doc.attrs?.design)
   const design = parsed.success ? parsed.data : DEFAULT_DESIGN
-  const budget: Budget = { left: options.pageOne ? PAGE_ONE_CHARS : Number.POSITIVE_INFINITY }
+  const budget: Budget = {
+    left: options.pageOne ? PAGE_ONE_CHARS : Number.POSITIVE_INFINITY,
+    print: options.print === true,
+  }
   const body = children(doc, budget)
   return (
     `<article class="paper-sheet" lang="vi" data-kind="${kind}" data-template="${design.template}"` +
@@ -87,7 +91,8 @@ function listItems(list: PaperDocJson, budget: Budget): string {
   for (const [i, item] of items.entries()) {
     if (budget.left <= 0) break
     const checked = style === "check" ? ` data-checked="${item.attrs?.checked === true}"` : ""
-    out += `<div class="p-item" data-indent="${indentOf(item)}"${checked}><span class="p-marker">${markers[i]}</span><div>${children(item, budget)}</div></div>`
+    const fill = budget.print ? `<span class="p-fill">${" ".repeat(12)}</span>` : ""
+    out += `<div class="p-item" data-indent="${indentOf(item)}"${checked}><span class="p-marker">${markers[i]}${fill}</span><div>${children(item, budget)}</div></div>`
   }
   return out
 }
@@ -120,16 +125,27 @@ function text(node: PaperDocJson, budget: Budget): string {
   const value = node.text ?? ""
   budget.left -= value.length
   let html = escapeHtml(value)
+  // A line break after a hyphen makes pdftotext drop the hyphen (G1d), so print keeps such words whole.
+  if (budget.print) html = html.replace(/\S*-\S*/g, (word) => `<span class="p-nb">${word}</span>`)
   for (const mark of marks) {
     const tag = MARK_TAGS[mark.type]
     if (tag) html = `<${tag}>${html}</${tag}>`
-    else if (mark.type === "link") html = `<span class="p-link">${html}</span>`
+    else if (mark.type === "link") html = link(html, mark.attrs, budget.print)
     else if (mark.type === "color" || mark.type === "highlight") {
       const value = token((mark.attrs as { token?: unknown } | undefined)?.token)
       html = `<span data-${mark.type}="${value}">${html}</span>`
     }
   }
   return html
+}
+
+/** On the page a link is styled text. In print it is an anchor, so the PDF link is clickable. */
+function link(html: string, attrs: object | undefined, print: boolean): string {
+  const href = (attrs as { href?: unknown } | undefined)?.href
+  if (!print || typeof href !== "string" || !/^(https?:|mailto:)/i.test(href)) {
+    return `<span class="p-link">${html}</span>`
+  }
+  return `<a class="p-link" href="${escapeHtml(href)}">${html}</a>`
 }
 
 /** Attribute values from stored JSON reach HTML only as lowercase words. */

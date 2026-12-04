@@ -103,12 +103,14 @@ export function Toolbar({
   onZoom,
   spellcheck,
   onSpellcheck,
+  onPrint,
 }: {
   editor: Editor
   zoom: number
   onZoom: (zoom: number) => void
   spellcheck: boolean
   onSpellcheck: (on: boolean) => void
+  onPrint: () => void
 }) {
   const state = useToolbarState(editor)
   const size = state.design.size
@@ -132,12 +134,7 @@ export function Toolbar({
         icon={<Redo2 {...iconProps} />}
         onClick={() => runCommand(editor, redo)}
       />
-      <ToolButton
-        label="Print"
-        shortcut="⌘P"
-        icon={<Printer {...iconProps} />}
-        onClick={() => window.print()}
-      />
+      <ToolButton label="Print" shortcut="⌘P" icon={<Printer {...iconProps} />} onClick={onPrint} />
       <ToolButton
         label="Spelling"
         active={spellcheck}

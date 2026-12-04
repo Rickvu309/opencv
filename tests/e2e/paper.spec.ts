@@ -29,10 +29,13 @@ test("the library creates, renames, finds, duplicates and deletes Papers", async
   for (const item of ["Open", "Rename", "Duplicate", "Download PDF", "Delete"]) {
     await expect(menu.getByRole("menuitem", { name: item })).toBeVisible()
   }
-  await expect(menu.getByRole("menuitem", { name: "Download PDF" })).toHaveAttribute(
-    "aria-disabled",
-    "true",
-  )
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    menu.getByRole("menuitem", { name: "Download PDF" }).click(),
+  ])
+  expect(download.suggestedFilename()).toBe("Untitled paper.pdf")
+  await expect(page.getByText("Untitled paper.pdf downloaded")).toBeVisible()
+  await papers.getByRole("button", { name: "More for Untitled paper" }).click()
   await menu.getByRole("menuitem", { name: "Rename" }).click()
   const title = papers.getByRole("textbox", { name: "Paper title" })
   await title.fill("CV Thực tập Nguyễn")

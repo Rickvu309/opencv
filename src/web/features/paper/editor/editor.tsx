@@ -1,7 +1,10 @@
 import { useNavigate } from "@tanstack/react-router"
 import type { Editor } from "@tiptap/core"
+import { getVersion } from "prosemirror-collab"
+import type { Node } from "@tiptap/pm/model"
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import type { UserId } from "../../../../domain/ids.ts"
+import type { FitVerdict } from "../../../../domain/paper/fit.ts"
 import type { PaperDocJson } from "../../../../domain/paper/json.ts"
 import type { PaperId } from "../../../../domain/paper/ids.ts"
 import { DEFAULT_DESIGN, Design, type PaperKind } from "../../../../domain/paper/templates.ts"
@@ -16,6 +19,7 @@ import "../templates/classic.css"
 import "../templates/modern.css"
 import "../templates/compact.css"
 import "./editor.css"
+import { type PaperFile, downloadPaper, printPaper } from "../download.ts"
 import { PAPERS } from "../library.tsx"
 import { type AppendAnswer, PaperSync, type StepsSince, type Transport } from "./collab.ts"
 
@@ -120,6 +124,7 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
   // The route keys this component by Paper id, so another Paper mounts a fresh one.
   const [opened] = useState(current)
   const [editor, setEditor] = useState<Editor | null>(null)
+  const [sync, setSync] = useState<PaperSync | null>(null)
 
   useEffect(() => {
     const element = mount.current
@@ -187,6 +192,7 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
       }
       document.addEventListener("visibilitychange", onHide)
       setEditor(created)
+      setSync(sync)
       cleanup = () => {
         clearInterval(timer)
         document.removeEventListener("visibilitychange", onHide)
@@ -202,10 +208,75 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
       disposed = true
       cleanup()
       setEditor(null)
+      setSync(null)
     }
   }, [opened, fit])
 
-  return { mount, editor }
+  return { mount, editor, sync }
+}
+
+/** How long typing must pause before the server measures the fit. */
+const FIT_DEBOUNCE_MS = 1200
+
+/**
+ * After a pause with every step saved, asks the server for the FitVerdict. The meter shows it
+ * only while it is still about this tab's version.
+ */
+function useServerFit(
+  editor: Editor | null,
+  sync: PaperSync | null,
+  paperId: string,
+  fit: FitStore,
+) {
+  useEffect(() => {
+    if (!editor || !sync) return
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let stopped = false
+    const ask = async () => {
+      if (!sync.settled) {
+        timer = setTimeout(() => void ask(), FIT_DEBOUNCE_MS)
+        return
+      }
+      const res = await apiFetch(`/api/paper/${paperId}/fit`).catch(() => null)
+      if (stopped || !res?.ok) return
+      const verdict = (await res.json()) as FitVerdict
+      if (verdict.version === getVersion(editor.state) && sync.settled) fit.setServer(verdict)
+    }
+    const onChange = ({ transaction }: { transaction: { docChanged: boolean } }) => {
+      if (!transaction.docChanged) return
+      clearTimeout(timer)
+      timer = setTimeout(() => void ask(), FIT_DEBOUNCE_MS)
+    }
+    editor.on("transaction", onChange)
+    timer = setTimeout(() => void ask(), 0)
+    return () => {
+      stopped = true
+      clearTimeout(timer)
+      editor.off("transaction", onChange)
+    }
+  }, [editor, sync, paperId, fit])
+}
+
+/** Waits up to about five seconds for this tab's steps to reach the server. */
+async function saved(sync: PaperSync | null): Promise<boolean> {
+  for (let i = 0; i < 25 && sync && !sync.settled; i++) {
+    await sync.tick()
+    if (!sync.settled) await new Promise((resolve) => setTimeout(resolve, 200))
+  }
+  return sync?.settled ?? false
+}
+
+/** A Coach change still waiting to be kept or undone. */
+function hasPendingChanges(doc: Node): boolean {
+  let found = false
+  doc.descendants((node) => {
+    if (found) return false
+    found =
+      Boolean(node.attrs.suggest) ||
+      node.marks.some((m) => m.type.name === "insertion" || m.type.name === "deletion")
+    return !found
+  })
+  return found
 }
 
 function useSpellcheck(editor: Editor | null): [boolean, (on: boolean) => void] {
@@ -224,7 +295,8 @@ function useSpellcheck(editor: Editor | null): [boolean, (on: boolean) => void] 
 /** W4.1 to W4.10 with the Coach panel closed (W4.3): header, toolbar and the sheet. */
 export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: UserId }) {
   const [fit] = useState(() => new FitStore())
-  const { mount, editor } = usePaperEditor(paper, fit)
+  const { mount, editor, sync } = usePaperEditor(paper, fit)
+  useServerFit(editor, sync, paper.id, fit)
   const design = useDesign(editor, paper)
   const [zoom, setZoom] = useZoom()
   const [spellcheck, setSpellcheck] = useSpellcheck(editor)
@@ -238,14 +310,31 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key === "o") {
+      if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey) return
+      if (e.key === "o") {
         e.preventDefault()
         void navigate({ to: "/paper" })
+      } else if (e.key === "p") {
+        e.preventDefault()
+        printPaper(paper.id)
       }
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [navigate])
+  }, [navigate, paper.id])
+
+  const download = (file: PaperFile) => {
+    const go = async () => {
+      if (!(await saved(sync)))
+        toast("Couldn't save your latest changes, so the file leaves them out.")
+      await downloadPaper(paper.id, paper.title, file)
+    }
+    if (editor && hasPendingChanges(editor.state.doc)) {
+      toast("Coach changes are still pending. The file leaves them out.", {
+        action: { label: "Download", onClick: () => void go() },
+      })
+    } else void go()
+  }
 
   const settled = async (sent: Promise<unknown>, keys: readonly DataKey[]) => {
     try {
@@ -289,6 +378,8 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
             }
             onZoom={setZoom}
             onSpellcheck={setSpellcheck}
+            onDownload={download}
+            onPrint={() => printPaper(paper.id)}
           />
           <Toolbar
             editor={editor}
@@ -296,6 +387,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
             onZoom={setZoom}
             spellcheck={spellcheck}
             onSpellcheck={setSpellcheck}
+            onPrint={() => printPaper(paper.id)}
           />
         </>
       )}

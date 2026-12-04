@@ -17,6 +17,7 @@ import {
 } from "../../../ui/menu.tsx"
 import { Tooltip } from "../../../ui/tooltip.tsx"
 import { Mark } from "../../auth/layout.tsx"
+import type { PaperFile } from "../download.ts"
 import { RenameInput } from "../rename.tsx"
 import {
   type Command,
@@ -28,6 +29,7 @@ import {
   toggleList,
   toggleMark,
 } from "./commands.ts"
+import { fitToOnePage } from "./fit-meter.tsx"
 import { STYLE_LABELS } from "./style-menu.tsx"
 import { runCommand, useToolbarState } from "./toolbar-state.ts"
 import { toEditor } from "./tool-button.tsx"
@@ -64,6 +66,18 @@ export type PaperHeaderProps = {
   readonly onNew: () => void
   readonly onZoom: (zoom: number) => void
   readonly onSpellcheck: (on: boolean) => void
+  readonly onDownload: (file: PaperFile) => void
+  readonly onPrint: () => void
+}
+
+/** W4.16: each file type with the line that says when to pick it. */
+function FileChoice({ name, hint }: { name: string; hint: string }) {
+  return (
+    <span className="flex flex-col">
+      <span>{name}</span>
+      <span className="text-12 text-ink-muted">{hint}</span>
+    </span>
+  )
 }
 
 /** W4.1's header: the mark, the title and its star, the menus, and the Coach button. */
@@ -138,8 +152,18 @@ export function PaperHeader(props: PaperHeaderProps) {
                 ))}
               </MenuPopup>
             </MenuSubmenu>
-            <MenuItem disabled>Download</MenuItem>
-            <MenuItem shortcut="⌘P" onClick={() => window.print()}>
+            <MenuSubmenu>
+              <MenuSubmenuTrigger>Download</MenuSubmenuTrigger>
+              <MenuPopup finalFocus={toEditor} side="right" className="min-w-56">
+                <MenuItem className="h-auto! py-1.5" onClick={() => props.onDownload("pdf")}>
+                  <FileChoice name="PDF" hint="Best for applying" />
+                </MenuItem>
+                <MenuItem className="h-auto! py-1.5" onClick={() => props.onDownload("docx")}>
+                  <FileChoice name="Word" hint="If a form asks for .docx" />
+                </MenuItem>
+              </MenuPopup>
+            </MenuSubmenu>
+            <MenuItem shortcut="⌘P" onClick={props.onPrint}>
               Print
             </MenuItem>
             <MenuSeparator />
@@ -185,6 +209,8 @@ export function PaperHeader(props: PaperHeaderProps) {
             </MenuItem>
           </TopMenu>
           <TopMenu label="Format">
+            <MenuItem onClick={run(fitToOnePage)}>Fit to one page</MenuItem>
+            <MenuSeparator />
             <MenuSubmenu>
               <MenuSubmenuTrigger>Text</MenuSubmenuTrigger>
               <MenuPopup finalFocus={toEditor} side="right">

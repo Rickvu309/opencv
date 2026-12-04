@@ -1,0 +1,4227 @@
+[
+  {
+    "id": "cv-01",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 10.5,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Nguyễn Thuỳ Linh",
+        "contact": [
+          {
+            "text": "linh.nguyen@example.test",
+            "href": "mailto:linh.nguyen@example.test"
+          },
+          " · ",
+          "091 100 4000",
+          " · ",
+          "Quận Bình Thạnh, TP. Hồ Chí Minh",
+          " · ",
+          {
+            "text": "portfolio.example.com/nguyen-thuy-linh",
+            "href": "https://portfolio.example.com/nguyen-thuy-linh"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Cử nhân Marketing yêu thích kể chuyện thương hiệu bằng dữ liệu, có kinh nghiệm vận hành kênh mạng xã hội và nội dung ngắn. Làm việc tốt trong môi trường thay đổi nhanh, quen phối."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Thực tập sinh Marketing, Lumière Việt Nam",
+              "date": "06/2025 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Lên kế hoạch và triển khai 6 chiến dịch mạng xã hội, tăng 18% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban.",
+                    "Viết kịch bản TikTok hằng tuần; 3 video đạt hơn 100.000 lượt xem, trong đó một video được đối tác thương hiệu chia sẻ lại.",
+                    "Phối hợp với đội thiết kế và bán hàng để chuẩn bị nội dung ra mắt bộ sưu tập thu đông, đảm bảo đúng tiến độ và ngân sách được duyệt."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên nội dung, Nami Labs",
+              "date": "09/2024 – 05/2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Biên tập hơn 2 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu.",
+                    "Xây dựng quy trình kiểm duyệt nội dung giúp giảm thời gian xuất bản trung bình từ năm ngày xuống còn hai ngày."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Trợ lý sự kiện, Kite Studio",
+              "date": "06/2024 – 08/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ.",
+                    "Thu thập phản hồi của khách bằng biểu mẫu trực tuyến và tổng hợp thành báo cáo một trang cho trưởng nhóm."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Kinh tế TP. Hồ Chí Minh, Cử nhân Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,2/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4)."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-02",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 10,
+        "density": "compact",
+        "margins": "narrow",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Trần Minh Anh",
+        "contact": [
+          {
+            "text": "anh.tran@example.test",
+            "href": "mailto:anh.tran@example.test"
+          },
+          " · ",
+          "092 107 4137",
+          " · ",
+          "Quận Cầu Giấy, Hà Nội",
+          " · ",
+          {
+            "text": "portfolio.example.com/tran-minh-anh",
+            "href": "https://portfolio.example.com/tran-minh-anh"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Kỹ sư phần mềm, Orchard Pay",
+              "date": "03/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 25% sau hai tháng triển khai.",
+                    "Viết API Node.js xử lý trung bình 5.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms.",
+                    "Thiết lập kiểm thử tích hợp chạy trong CI, bắt được 14 lỗi hồi quy trước khi lên môi trường thật.",
+                    "Review mã hằng ngày cho hai thành viên mới và viết hướng dẫn cài đặt môi trường phát triển."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Lập trình viên thực tập, Bamboo Cloud",
+              "date": "07/2023 – 02/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính.",
+                    "Tối ưu truy vấn PostgreSQL cho trang báo cáo, giảm thời gian tải từ chín giây xuống hai giây.",
+                    "Tham gia trực hỗ trợ sản phẩm luân phiên và xử lý 11 yêu cầu từ khách hàng nội bộ.",
+                    "Ghi lại quy trình triển khai bằng Docker để cả nhóm có thể lặp lại mà không cần người hướng dẫn."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên mã nguồn mở, Mekong Analytics",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản.",
+                    "Viết thêm ví dụ và tài liệu bằng tiếng Việt, được người bảo trì gộp vào bản phát hành chính.",
+                    "Trả lời câu hỏi của người dùng mới trên kênh thảo luận mỗi tuần."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Dự án",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Ứng dụng quản lý chi tiêu cá nhân",
+              "date": "2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Làm một mình phần giao diện, API và cơ sở dữ liệu; có 500 người dùng thử trong ba tháng đầu.",
+                    [
+                      "Mã nguồn và bản chạy thử: ",
+                      {
+                        "text": "portfolio.example.com/tran-minh-anh",
+                        "href": "https://portfolio.example.com/tran-minh-anh"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Công cụ kiểm tra chính tả tiếng Việt",
+              "date": "2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Phát hiện thiếu hoặc sai dấu thanh bằng quy tắc âm tiết, đạt độ chính xác 91% trên 500 câu thử.",
+                    "Đóng gói thành tiện ích dòng lệnh chạy được trên macOS và Windows."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Bách khoa Hà Nội, Kỹ sư Công nghệ thông tin",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,3/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-03",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 12,
+        "density": "compact",
+        "margins": "narrow",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Lê Hoàng Nam",
+        "contact": [
+          {
+            "text": "nam.le@example.test",
+            "href": "mailto:nam.le@example.test"
+          },
+          " · ",
+          "093 114 4274",
+          " · ",
+          "Quận Hải Châu, Đà Nẵng",
+          " · ",
+          {
+            "text": "portfolio.example.com/le-hoang-nam",
+            "href": "https://portfolio.example.com/le-hoang-nam"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Nhà thiết kế sản phẩm quan tâm đến chi tiết nhỏ, từ khoảng cách chữ đến cách một thông báo lỗi nói với người dùng. Quen làm từ nghiên cứu, phác thảo đến bàn giao cho."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế sản phẩm, Copperline Software",
+              "date": "05/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 32% theo số liệu A/B trong sáu tuần.",
+                    "Xây dựng bộ thành phần dùng chung trong Figma với 80 thành phần và quy ước đặt tên, được kỹ sư dùng làm nguồn chuẩn."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Thực tập sinh thiết kế, Sông Hương Retail",
+              "date": "08/2023 – 04/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm.",
+                    "Viết lại nội dung các thông báo lỗi bằng giọng văn thân thiện, giảm số yêu cầu hỗ trợ liên quan 16%."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế tự do, Harbor Light Studio",
+              "date": "2021 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Làm bộ nhận diện cho 8 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Dự án",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nghiên cứu lại bản đồ xe buýt thành phố",
+              "date": "2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Đề xuất bản đồ tuyến theo màu và ký hiệu đơn giản, thử với 20 người đi xe buýt thường xuyên.",
+                    [
+                      "Bài viết quá trình làm việc: ",
+                      {
+                        "text": "portfolio.example.com/le-hoang-nam",
+                        "href": "https://portfolio.example.com/le-hoang-nam"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Bộ chữ Việt hoá cho áp phích",
+              "date": "2022",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Điều chỉnh vị trí dấu thanh cho bảy kiểu chữ mở để áp phích không bị cắt dấu.",
+                    "Chia sẻ tệp và hướng dẫn sử dụng miễn phí cho cộng đồng thiết kế."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Duy Tân, Cử nhân Thiết kế đồ hoạ",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,4/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-04",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 10,
+        "density": "compact",
+        "margins": "narrow",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Phạm Quỳnh Chi",
+        "contact": [
+          {
+            "text": "chi.pham@example.test",
+            "href": "mailto:chi.pham@example.test"
+          },
+          " · ",
+          "094 121 4411",
+          " · ",
+          "Quận 3, TP. Hồ Chí Minh",
+          " · ",
+          {
+            "text": "portfolio.example.com/pham-quynh-chi",
+            "href": "https://portfolio.example.com/pham-quynh-chi"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Nhân viên phân tích tài chính chú trọng sự chính xác, quen làm báo cáo hằng tháng và mô hình dự báo trên Excel. Giải thích số liệu bằng ngôn ngữ đơn giản cho người không làm tài chính. Quan tâm đến vai trò phân tích kế hoạch."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nhân viên phân tích tài chính, Lotus Bank",
+              "date": "02/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Lập báo cáo ngân sách hằng tháng cho 8 phòng ban, rút ngắn thời gian chốt số từ sáu ngày xuống bốn ngày.",
+                    "Xây dựng mô hình dự báo dòng tiền 12 tháng trên Excel, sai số trung bình dưới 39% so với thực tế.",
+                    "Đối chiếu sổ phụ với sổ cái, tìm ra ba khoản bút toán trùng tổng cộng 420 triệu đồng."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Thực tập sinh kế toán, Saigon Loom",
+              "date": "06/2023 – 01/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Nhập và kiểm tra hơn 300 chứng từ mỗi tháng, tỷ lệ sai sót giảm còn dưới 1%.",
+                    "Hỗ trợ lập tờ khai thuế giá trị gia tăng và theo dõi hạn nộp trên bảng tính chung.",
+                    "Chuẩn hoá danh mục tài khoản trong bảng tính để các bạn sau dùng lại."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Trợ giảng môn Nguyên lý kế toán, Cầu Vồng Media",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Hướng dẫn nhóm 35 sinh viên làm bài tập tình huống và chấm bài giữa kỳ.",
+                    "Soạn bộ câu hỏi ôn tập kèm đáp án giải thích từng bước.",
+                    "Tổ chức buổi giải đáp trước kỳ thi, có 80% sinh viên tham dự."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Dự án",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Mô hình định giá cổ phiếu cho cuộc thi sinh viên",
+              "date": "2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Xây dựng mô hình chiết khấu dòng tiền cho một doanh nghiệp bán lẻ, đạt giải ba toàn trường.",
+                    [
+                      "Bảng tính và báo cáo: ",
+                      {
+                        "text": "portfolio.example.com/pham-quynh-chi",
+                        "href": "https://portfolio.example.com/pham-quynh-chi"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Bảng theo dõi chi tiêu cho hộ kinh doanh",
+              "date": "2022",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế bảng tính phân loại chi tiêu và cảnh báo khi vượt ngân sách, dùng thử tại ba cửa hàng.",
+                    "Viết hướng dẫn một trang cho chủ cửa hàng không quen dùng Excel."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Ngoại thương cơ sở II, Cử nhân Tài chính",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,5/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Excel nâng cao, Power BI, SQL cơ bản, mô hình tài chính, kế toán quản trị; chứng chỉ ACCA hoàn thành năm môn; tiếng Anh IELTS 7.0."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Thủ quỹ câu lạc bộ Tài chính, quản lý ngân sách 90 triệu đồng cho 14 sự kiện.",
+                "Tình nguyện viên hướng dẫn người cao tuổi dùng ví điện tử an toàn.",
+                "Thành viên đội thi phân tích tình huống đầu tư cấp thành phố."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-05",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 10.5,
+        "density": "compact",
+        "margins": "narrow",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Đặng Thành Đạt",
+        "contact": [
+          {
+            "text": "dat.dang@example.test",
+            "href": "mailto:dat.dang@example.test"
+          },
+          " · ",
+          "095 128 4548",
+          " · ",
+          "Quận Đống Đa, Hà Nội",
+          " · ",
+          {
+            "text": "portfolio.example.com/dang-thanh-dat",
+            "href": "https://portfolio.example.com/dang-thanh-dat"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Cử nhân Marketing yêu thích kể chuyện thương hiệu bằng dữ liệu, có kinh nghiệm vận hành kênh mạng xã hội và nội dung ngắn. Làm việc tốt trong môi trường thay đổi nhanh, quen phối hợp với đội thiết kế, bán hàng và đối tác bên ngoài. Đang tìm vị trí Marketing Executive tại một thương hiệu tiêu dùng."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Thực tập sinh Marketing, Northwind Row",
+              "date": "06/2025 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Lên kế hoạch và triển khai 13 chiến dịch mạng xã hội, tăng 46% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban.",
+                    "Viết kịch bản TikTok hằng tuần; 3 video đạt hơn 100.000 lượt xem, trong đó một video được đối tác thương hiệu chia sẻ lại.",
+                    "Phối hợp với đội thiết kế và bán hàng để chuẩn bị nội dung ra mắt bộ sưu tập thu đông, đảm bảo đúng tiến độ và ngân sách được duyệt."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên nội dung, Tre Xanh Logistics",
+              "date": "09/2024 – 05/2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Biên tập hơn 6 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu.",
+                    "Xây dựng quy trình kiểm duyệt nội dung giúp giảm thời gian xuất bản trung bình từ năm ngày xuống còn hai ngày.",
+                    "Hướng dẫn ba cộng tác viên mới về giọng văn thương hiệu, bảng từ khoá và cách ghi nguồn số liệu."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Trợ lý sự kiện, Kite Studio",
+              "date": "06/2024 – 08/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ.",
+                    "Thu thập phản hồi của khách bằng biểu mẫu trực tuyến và tổng hợp thành báo cáo một trang cho trưởng nhóm."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Công nghệ, ĐHQG Hà Nội, Cử nhân Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,6/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4)."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Chủ nhiệm câu lạc bộ Truyền thông Sáng tạo của trường, điều phối 24 thành viên và sáu hoạt động mỗi học kỳ.",
+                "Trưởng ban tổ chức chương trình “Ngày hội việc làm” với hơn 2.000 sinh viên và 45 doanh nghiệp tham dự.",
+                "Tình nguyện viên Mùa hè xanh tại Bến Tre, phụ trách truyền thông và gây quỹ được 85 triệu đồng."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-06",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 10,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Võ Ngọc Hân",
+        "contact": [
+          {
+            "text": "han.vo@example.test",
+            "href": "mailto:han.vo@example.test"
+          },
+          " · ",
+          "096 135 4685",
+          " · ",
+          "TP. Thủ Đức, TP. Hồ Chí Minh",
+          " · ",
+          {
+            "text": "portfolio.example.com/vo-ngoc-han",
+            "href": "https://portfolio.example.com/vo-ngoc-han"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Kỹ sư phần mềm, Pho Pixel",
+              "date": "03/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 53% sau hai tháng triển khai.",
+                    "Viết API Node.js xử lý trung bình 9.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms.",
+                    "Thiết lập kiểm thử tích hợp chạy trong CI, bắt được 14 lỗi hồi quy trước khi lên môi trường thật."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Lập trình viên thực tập, Alder & Finch",
+              "date": "07/2023 – 02/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính.",
+                    "Tối ưu truy vấn PostgreSQL cho trang báo cáo, giảm thời gian tải từ chín giây xuống hai giây."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên mã nguồn mở, Nami Labs",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản.",
+                    "Viết thêm ví dụ và tài liệu bằng tiếng Việt, được người bảo trì gộp vào bản phát hành chính."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Khoa học Tự nhiên TP. Hồ Chí Minh, Kỹ sư Công nghệ thông tin",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,7/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-07",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 11,
+        "density": "normal",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Bùi Gia Bảo",
+        "contact": [
+          {
+            "text": "bao.bui@example.test",
+            "href": "mailto:bao.bui@example.test"
+          },
+          " · ",
+          "097 142 4822",
+          " · ",
+          "Quận Ngô Quyền, Hải Phòng",
+          " · ",
+          {
+            "text": "portfolio.example.com/bui-gia-bao",
+            "href": "https://portfolio.example.com/bui-gia-bao"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Nhà thiết kế sản phẩm quan tâm đến chi tiết nhỏ, từ khoảng cách chữ đến cách một thông báo lỗi nói với người dùng. Quen làm từ nghiên cứu, phác thảo đến bàn giao cho kỹ sư, và kiểm tra lại bản dựng thật. Mong muốn tham gia nhóm sản phẩm nhỏ, nơi thiết kế và kỹ thuật cùng."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế sản phẩm, Hanoi Harbor Foods",
+              "date": "05/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 60% theo số liệu A/B trong sáu tuần."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Thực tập sinh thiết kế, Meridian Co-op",
+              "date": "08/2023 – 04/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế tự do, Copperline Software",
+              "date": "2021 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Làm bộ nhận diện cho 4 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Hàng hải Việt Nam, Cử nhân Thiết kế đồ hoạ",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,8/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Thành viên câu lạc bộ thiết kế, tổ chức triển lãm tác phẩm sinh viên với 400 lượt tham quan.",
+                "Cố vấn thiết kế cho hai dự án tình nguyện của tổ chức phi lợi nhuận địa phương."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-08",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "compact",
+        "margins": "narrow",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Hoàng Thị Mỹ Duyên",
+        "contact": [
+          {
+            "text": "duyen.hoang@example.test",
+            "href": "mailto:duyen.hoang@example.test"
+          },
+          " · ",
+          "098 149 4959",
+          " · ",
+          "Quận Ninh Kiều, Cần Thơ",
+          " · ",
+          {
+            "text": "portfolio.example.com/hoang-thi-my-duyen",
+            "href": "https://portfolio.example.com/hoang-thi-my-duyen"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Nhân viên phân tích tài chính chú trọng sự chính xác, quen làm báo cáo hằng tháng và mô hình dự báo trên Excel. Giải thích số liệu bằng ngôn ngữ đơn giản cho người không làm tài chính. Quan tâm đến vai trò phân tích kế hoạch và ngân sách tại doanh nghiệp vừa và nhỏ."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nhân viên phân tích tài chính, Fernhill Foods",
+              "date": "02/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Lập báo cáo ngân sách hằng tháng cho 15 phòng ban, rút ngắn thời gian chốt số từ sáu ngày xuống bốn ngày."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Thực tập sinh kế toán, Brightwater Health",
+              "date": "06/2023 – 01/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Nhập và kiểm tra hơn 700 chứng từ mỗi tháng, tỷ lệ sai sót giảm còn dưới 1%."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Trợ giảng môn Nguyên lý kế toán, Lumière Việt Nam",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Hướng dẫn nhóm 35 sinh viên làm bài tập tình huống và chấm bài giữa kỳ."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Cần Thơ, Cử nhân Tài chính",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,9/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Excel nâng cao, Power BI, SQL cơ bản, mô hình tài chính, kế toán quản trị; chứng chỉ ACCA hoàn thành năm môn; tiếng Anh IELTS 7.0."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Thủ quỹ câu lạc bộ Tài chính, quản lý ngân sách 90 triệu đồng cho 14 sự kiện."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-09",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 10.5,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Phan Quốc Khánh",
+        "contact": [
+          {
+            "text": "khanh.phan@example.test",
+            "href": "mailto:khanh.phan@example.test"
+          },
+          " · ",
+          "091 156 5096",
+          " · ",
+          "Quận 7, TP. Hồ Chí Minh",
+          " · ",
+          {
+            "text": "portfolio.example.com/phan-quoc-khanh",
+            "href": "https://portfolio.example.com/phan-quoc-khanh"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Thực tập sinh Marketing, Orchard Pay",
+              "date": "06/2025 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Lên kế hoạch và triển khai 7 chiến dịch mạng xã hội, tăng 31% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên nội dung, Tre Xanh Logistics",
+              "date": "09/2024 – 05/2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Biên tập hơn 2 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Trợ lý sự kiện, Bamboo Cloud",
+              "date": "06/2024 – 08/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Tôn Đức Thắng, Cử nhân Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,2/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4)."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Chủ nhiệm câu lạc bộ Truyền thông Sáng tạo của trường, điều phối 24 thành viên và sáu hoạt động mỗi học kỳ.",
+                "Trưởng ban tổ chức chương trình “Ngày hội việc làm” với hơn 2.000 sinh viên và 45 doanh nghiệp tham dự.",
+                "Tình nguyện viên Mùa hè xanh tại Bến Tre, phụ trách truyền thông và gây quỹ được 85 triệu đồng."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-10",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 10,
+        "density": "normal",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Đỗ Thảo Nguyên",
+        "contact": [
+          {
+            "text": "nguyen.do@example.test",
+            "href": "mailto:nguyen.do@example.test"
+          },
+          " · ",
+          "092 163 5233",
+          " · ",
+          "Quận Hai Bà Trưng, Hà Nội",
+          " · ",
+          {
+            "text": "portfolio.example.com/do-thao-nguyen",
+            "href": "https://portfolio.example.com/do-thao-nguyen"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Kỹ sư phần mềm, Saigon Loom",
+              "date": "03/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 38% sau hai tháng triển khai.",
+                    "Viết API Node.js xử lý trung bình 5.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Lập trình viên thực tập, Cầu Vồng Media",
+              "date": "07/2023 – 02/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên mã nguồn mở, Lotus Bank",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Kinh tế Quốc dân, Kỹ sư Công nghệ thông tin",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,3/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Mentor nhóm sinh viên năm nhất về lập trình web, tổ chức buổi workshop cho 60 bạn.",
+                "Tham gia ban kỹ thuật cuộc thi hackathon của trường, hỗ trợ 18 đội hoàn thành bản demo."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-11",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Ngô Đức Trung",
+        "contact": [
+          {
+            "text": "trung.ngo@example.test",
+            "href": "mailto:trung.ngo@example.test"
+          },
+          " · ",
+          "093 170 5370",
+          " · ",
+          "Quận Thanh Khê, Đà Nẵng",
+          " · ",
+          {
+            "text": "portfolio.example.com/ngo-duc-trung",
+            "href": "https://portfolio.example.com/ngo-duc-trung"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế sản phẩm, Mekong Analytics",
+              "date": "05/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 45% theo số liệu A/B trong sáu tuần.",
+                    "Xây dựng bộ thành phần dùng chung trong Figma với 80 thành phần và quy ước đặt tên, được kỹ sư dùng làm nguồn chuẩn.",
+                    "Thực hiện 18 buổi phỏng vấn người dùng và tổng hợp thành bản đồ vấn đề cho cả nhóm."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Thực tập sinh thiết kế, Harbor Light Studio",
+              "date": "08/2023 – 04/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm.",
+                    "Viết lại nội dung các thông báo lỗi bằng giọng văn thân thiện, giảm số yêu cầu hỗ trợ liên quan 17%."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế tự do, Northwind Row",
+              "date": "2021 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Làm bộ nhận diện cho 8 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản.",
+                    "Thống nhất phạm vi và mốc thanh toán bằng văn bản trước mỗi dự án, không phát sinh tranh chấp nào."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Bách khoa, ĐH Đà Nẵng, Cử nhân Thiết kế đồ hoạ",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,4/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Thành viên câu lạc bộ thiết kế, tổ chức triển lãm tác phẩm sinh viên với 400 lượt tham quan.",
+                "Cố vấn thiết kế cho hai dự án tình nguyện của tổ chức phi lợi nhuận địa phương.",
+                "Diễn giả buổi chia sẻ về dấu tiếng Việt trong thiết kế chữ."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-12",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Dương Hà My",
+        "contact": [
+          {
+            "text": "my.duong@example.test",
+            "href": "mailto:my.duong@example.test"
+          },
+          " · ",
+          "094 177 5507",
+          " · ",
+          "Quận Phú Nhuận, TP. Hồ Chí Minh",
+          " · ",
+          {
+            "text": "portfolio.example.com/duong-ha-my",
+            "href": "https://portfolio.example.com/duong-ha-my"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Nhân viên phân tích tài chính chú trọng sự chính xác, quen làm báo cáo hằng tháng và mô hình dự báo trên Excel. Giải thích số liệu bằng ngôn ngữ đơn giản cho người không làm tài chính. Quan tâm đến vai trò phân tích kế hoạch và ngân sách tại doanh nghiệp vừa và nhỏ."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nhân viên phân tích tài chính, Alder & Finch",
+              "date": "02/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Lập báo cáo ngân sách hằng tháng cho 9 phòng ban, rút ngắn thời gian chốt số từ sáu ngày xuống bốn ngày.",
+                    "Xây dựng mô hình dự báo dòng tiền 12 tháng trên Excel, sai số trung bình dưới 52% so với thực tế.",
+                    "Đối chiếu sổ phụ với sổ cái, tìm ra ba khoản bút toán trùng tổng cộng 420 triệu đồng."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Thực tập sinh kế toán, Pho Pixel",
+              "date": "06/2023 – 01/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Nhập và kiểm tra hơn 300 chứng từ mỗi tháng, tỷ lệ sai sót giảm còn dưới 1%.",
+                    "Hỗ trợ lập tờ khai thuế giá trị gia tăng và theo dõi hạn nộp trên bảng tính chung.",
+                    "Chuẩn hoá danh mục tài khoản trong bảng tính để các bạn sau dùng lại."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Trợ giảng môn Nguyên lý kế toán, Fernhill Foods",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Hướng dẫn nhóm 35 sinh viên làm bài tập tình huống và chấm bài giữa kỳ.",
+                    "Soạn bộ câu hỏi ôn tập kèm đáp án giải thích từng bước.",
+                    "Tổ chức buổi giải đáp trước kỳ thi, có 80% sinh viên tham dự."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Hoa Sen, Cử nhân Tài chính",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,5/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Excel nâng cao, Power BI, SQL cơ bản, mô hình tài chính, kế toán quản trị; chứng chỉ ACCA hoàn thành năm môn; tiếng Anh IELTS 7.0."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-13",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 12,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Lý Tuấn Kiệt",
+        "contact": [
+          {
+            "text": "kiet.ly@example.test",
+            "href": "mailto:kiet.ly@example.test"
+          },
+          " · ",
+          "095 184 5644",
+          " · ",
+          "Quận Nam Từ Liêm, Hà Nội",
+          " · ",
+          {
+            "text": "portfolio.example.com/ly-tuan-kiet",
+            "href": "https://portfolio.example.com/ly-tuan-kiet"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Cử nhân Marketing yêu thích kể chuyện thương hiệu bằng dữ liệu, có kinh nghiệm vận hành kênh mạng xã hội và nội dung ngắn. Làm việc tốt trong môi trường thay đổi nhanh, quen phối."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Thực tập sinh Marketing, Meridian Co-op",
+              "date": "06/2025 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Lên kế hoạch và triển khai 14 chiến dịch mạng xã hội, tăng 59% lượt theo dõi trong bốn tháng, vượt chỉ tiêu quý của phòng ban."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên nội dung, Brightwater Health",
+              "date": "09/2024 – 05/2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Biên tập hơn 6 bài viết chuẩn SEO về khởi nghiệp và tài chính cá nhân, đưa 6 bài lên trang nhất Google cho từ khoá mục tiêu."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Trợ lý sự kiện, Sông Hương Retail",
+              "date": "06/2024 – 08/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Hỗ trợ tổ chức hai sự kiện trải nghiệm sản phẩm với khoảng 600 khách mời, kiểm soát danh sách và quà tặng tại chỗ."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Dự án",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Chiến dịch “Mùa hè xanh” cho cửa hàng địa phương",
+              "date": "2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế bộ nhận diện đơn giản và lịch đăng bài bốn tuần, tăng lượng đơn nhắn tin qua trang cửa hàng thêm 27%.",
+                    [
+                      "Báo cáo kết quả và bài học tại: ",
+                      {
+                        "text": "portfolio.example.com/ly-tuan-kiet",
+                        "href": "https://portfolio.example.com/ly-tuan-kiet"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Học viện Công nghệ Bưu chính Viễn thông, Cử nhân Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,6/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, Excel nâng cao; tiếng Anh IELTS 7.5; tiếng Nhật giao tiếp cơ bản (JLPT N4)."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Chủ nhiệm câu lạc bộ Truyền thông Sáng tạo của trường, điều phối 24 thành viên và sáu hoạt động mỗi học kỳ.",
+                "Trưởng ban tổ chức chương trình “Ngày hội việc làm” với hơn 2.000 sinh viên và 45 doanh nghiệp tham dự."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-14",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Vũ Phương Thảo",
+        "contact": [
+          {
+            "text": "thao.vu@example.test",
+            "href": "mailto:thao.vu@example.test"
+          },
+          " · ",
+          "096 191 5781",
+          " · ",
+          "Quận 10, TP. Hồ Chí Minh",
+          " · ",
+          {
+            "text": "portfolio.example.com/vu-phuong-thao",
+            "href": "https://portfolio.example.com/vu-phuong-thao"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Giới thiệu",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Lập trình viên web có {y} năm kinh nghiệm với TypeScript, React và Node.js, quen làm việc theo sprint hai tuần. Ưu tiên mã nguồn dễ đọc, kiểm thử tự động và tài liệu ngắn gọn để người đến sau tiếp quản nhanh. Đang tìm vị trí kỹ sư phần mềm tại sản phẩm có người dùng thật và quy."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Kỹ sư phần mềm, Kite Studio",
+              "date": "03/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Xây dựng màn hình thanh toán bằng React và TypeScript, giảm tỷ lệ bỏ giỏ hàng 23% sau hai tháng triển khai.",
+                    "Viết API Node.js xử lý trung bình 9.000 yêu cầu mỗi giờ, thêm bộ nhớ đệm giúp giảm thời gian phản hồi từ 420 ms xuống 160 ms.",
+                    "Thiết lập kiểm thử tích hợp chạy trong CI, bắt được 14 lỗi hồi quy trước khi lên môi trường thật."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Lập trình viên thực tập, Lumière Việt Nam",
+              "date": "07/2023 – 02/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Chuyển 30 màn hình quản trị từ jQuery sang React, giữ nguyên hành vi và bổ sung kiểm thử cho các biểu mẫu chính.",
+                    "Tối ưu truy vấn PostgreSQL cho trang báo cáo, giảm thời gian tải từ chín giây xuống hai giây.",
+                    "Tham gia trực hỗ trợ sản phẩm luân phiên và xử lý 6 yêu cầu từ khách hàng nội bộ."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Cộng tác viên mã nguồn mở, Orchard Pay",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Đóng góp 11 pull request cho một thư viện biểu mẫu, gồm sửa lỗi nhập tiếng Việt có dấu trong ô văn bản.",
+                    "Viết thêm ví dụ và tài liệu bằng tiếng Việt, được người bảo trì gộp vào bản phát hành chính."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh, Kỹ sư Công nghệ thông tin",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,7/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; tiếng Anh đọc hiểu tài liệu kỹ thuật tốt."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-15",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "vi",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Trịnh Hải Yến",
+        "contact": [
+          {
+            "text": "yen.trinh@example.test",
+            "href": "mailto:yen.trinh@example.test"
+          },
+          " · ",
+          "097 198 5918",
+          " · ",
+          "TP. Huế, Thừa Thiên Huế",
+          " · ",
+          {
+            "text": "portfolio.example.com/trinh-hai-yen",
+            "href": "https://portfolio.example.com/trinh-hai-yen"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "Kinh nghiệm làm việc",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế sản phẩm, Nami Labs",
+              "date": "05/2024 – nay",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế lại luồng đăng ký ba bước còn hai bước, tăng tỷ lệ hoàn tất thêm 30% theo số liệu A/B trong sáu tuần.",
+                    "Xây dựng bộ thành phần dùng chung trong Figma với 40 thành phần và quy ước đặt tên, được kỹ sư dùng làm nguồn chuẩn."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Thực tập sinh thiết kế, Hanoi Harbor Foods",
+              "date": "08/2023 – 04/2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Thiết kế bảy màn hình cho ứng dụng đặt lịch, từ khung dây đến bản mẫu có thể bấm.",
+                    "Viết lại nội dung các thông báo lỗi bằng giọng văn thân thiện, giảm số yêu cầu hỗ trợ liên quan 11%."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Nhà thiết kế tự do, Copperline Software",
+              "date": "2021 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Làm bộ nhận diện cho 4 cửa hàng nhỏ, gồm logo, bảng màu, bao bì và trang giới thiệu đơn giản.",
+                    "Thống nhất phạm vi và mốc thanh toán bằng văn bản trước mỗi dự án, không phát sinh tranh chấp nào."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Dự án",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Nghiên cứu lại bản đồ xe buýt thành phố",
+              "date": "2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Đề xuất bản đồ tuyến theo màu và ký hiệu đơn giản, thử với 20 người đi xe buýt thường xuyên.",
+                    [
+                      "Bài viết quá trình làm việc: ",
+                      {
+                        "text": "portfolio.example.com/trinh-hai-yen",
+                        "href": "https://portfolio.example.com/trinh-hai-yen"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Bộ chữ Việt hoá cho áp phích",
+              "date": "2022",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Điều chỉnh vị trí dấu thanh cho bảy kiểu chữ mở để áp phích không bị cắt dấu.",
+                    "Chia sẻ tệp và hướng dẫn sử dụng miễn phí cho cộng đồng thiết kế."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Học vấn",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Đại học Khoa học, Đại học Huế, Cử nhân Thiết kế đồ hoạ",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "Điểm trung bình 3,8/4,0. Học bổng khuyến khích học tập ba học kỳ liên tiếp."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Kỹ năng",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Figma, Illustrator, Photoshop, prototyping, nghiên cứu người dùng, thiết kế hệ thống, kiểm thử khả năng sử dụng, HTML và CSS cơ bản."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Hoạt động",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Thành viên câu lạc bộ thiết kế, tổ chức triển lãm tác phẩm sinh viên với 400 lượt tham quan.",
+                "Cố vấn thiết kế cho hai dự án tình nguyện của tổ chức phi lợi nhuận địa phương.",
+                "Diễn giả buổi chia sẻ về dấu tiếng Việt trong thiết kế chữ."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-16",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "normal",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Linh Nguyen",
+        "contact": [
+          {
+            "text": "nguyen.linh@example.test",
+            "href": "mailto:nguyen.linh@example.test"
+          },
+          " · ",
+          "091 100 4000",
+          " · ",
+          "Ho Chi Minh City",
+          " · ",
+          {
+            "text": "portfolio.example.com/linh-nguyen",
+            "href": "https://portfolio.example.com/linh-nguyen"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Financial analyst who values accuracy, used to monthly reporting and forecast models in Excel. Explains numbers in plain language to people who do not work in finance. Interested in planning and budgeting roles at small and mid-sized companies."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Financial Analyst, Lumière",
+              "date": "Feb 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Prepared monthly budget reports for 6 departments and shortened the close from six days to four.",
+                    "Built a 12-month cash-flow forecast in Excel with an average error under 18% against actuals."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Accounting Intern, Nami Labs",
+              "date": "Jun 2023 – Jan 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Entered and checked more than 200 vouchers a month and brought the error rate below 1%.",
+                    "Helped prepare VAT returns and tracked filing deadlines on a shared sheet."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Teaching Assistant, Principles of Accounting, Kite Studio",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Guided a group of 35 students through case exercises and marked midterm papers.",
+                    "Wrote a revision question set with step-by-step answers."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "University of Economics Ho Chi Minh City, BA in Finance",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.2/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-17",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 10,
+        "density": "normal",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Mai Tran",
+        "contact": [
+          {
+            "text": "tran.mai@example.test",
+            "href": "mailto:tran.mai@example.test"
+          },
+          " · ",
+          "092 107 4137",
+          " · ",
+          "Hanoi",
+          " · ",
+          {
+            "text": "portfolio.example.com/mai-tran",
+            "href": "https://portfolio.example.com/mai-tran"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Marketing graduate who likes telling brand stories with data, with hands-on experience running social channels and short-form content. Comfortable in fast-changing teams and used to working with designers, sales and outside partners. Looking for a Marketing Executive role at a consumer brand where results are measured and owned."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Marketing Intern, Orchard Pay",
+              "date": "Jun 2025 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Planned and ran 11 social campaigns and grew followers by 25% in four months, beating the department's quarterly target."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Content Contributor, Bamboo Cloud",
+              "date": "Sep 2024 – May 2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Edited more than 5 SEO articles on startups and personal finance and moved six to page one for their target keywords."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Events Assistant, Mekong Analytics",
+              "date": "Jun 2024 – Aug 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Helped run two product experience events with about 600 guests, managing the guest list and gifts on site."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Projects",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Summer campaign for a local shop",
+              "date": "2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Designed a simple identity and a four-week posting plan that raised order messages through the shop page by 27%.",
+                    [
+                      "Results and lessons: ",
+                      {
+                        "text": "portfolio.example.com/mai-tran",
+                        "href": "https://portfolio.example.com/mai-tran"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Student career podcast",
+              "date": "2023 – 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Produced 12 interviews with working people, averaging 800 listens per episode across platforms.",
+                    "Ran recording, editing and publishing with three classmates."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Hanoi University of Science and Technology, BA in Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.3/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4)."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Activities",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "President of the university creative media club, coordinating 24 members and six activities each semester.",
+                "Led the organising committee of a campus job fair with more than 2,000 students and 45 employers."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-18",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 10,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Daniel Pham",
+        "contact": [
+          {
+            "text": "pham.daniel@example.test",
+            "href": "mailto:pham.daniel@example.test"
+          },
+          " · ",
+          "093 114 4274",
+          " · ",
+          "Da Nang",
+          " · ",
+          {
+            "text": "portfolio.example.com/daniel-pham",
+            "href": "https://portfolio.example.com/daniel-pham"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents so the next person can take over quickly. Looking for a software."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Software Engineer, Copperline Software",
+              "date": "Mar 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Built the checkout screens in React and TypeScript, cutting cart abandonment by 32% within two months of release.",
+                    "Wrote a Node.js API handling about 8,000 requests an hour and added caching that cut response time from 420 ms to 160 ms.",
+                    "Set up integration tests in CI that caught 14 regressions before they reached production.",
+                    "Reviewed code daily for two new teammates and wrote the setup guide for the development environment."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Developer Intern, Harbor Light Studio",
+              "date": "Jul 2023 – Feb 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+                    "Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two.",
+                    "Joined the support rotation and resolved 16 internal customer requests."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Open-source Contributor, Northwind Row",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.",
+                    "Added examples and Vietnamese documentation that the maintainer merged into the main release.",
+                    "Answered questions from new users on the discussion channel every week."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Duy Tan University, BEng in Information Technology",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.4/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-19",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 12,
+        "density": "compact",
+        "margins": "narrow",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Hana Le",
+        "contact": [
+          {
+            "text": "le.hana@example.test",
+            "href": "mailto:le.hana@example.test"
+          },
+          " · ",
+          "094 121 4411",
+          " · ",
+          "Ho Chi Minh City",
+          " · ",
+          {
+            "text": "portfolio.example.com/hana-le",
+            "href": "https://portfolio.example.com/hana-le"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to join a small product team where design and engineering sit at the."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Product Designer, Lotus Bank",
+              "date": "May 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Redesigned a three-step sign-up flow into two steps and raised completion by 39% in a six-week A/B test.",
+                    "Built a shared Figma component set of 30 components with naming rules that engineers now use as the source of truth.",
+                    "Ran 18 user interviews and turned them into a problem map for the whole team."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Design Intern, Saigon Loom",
+              "date": "Aug 2023 – Apr 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Designed seven screens for a booking app, from wireframes to a clickable prototype.",
+                    "Rewrote error messages in a friendlier voice and cut related support requests by 8%."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Freelance Designer, Alder & Finch",
+              "date": "2021 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Created identities for 3 small shops, including logo, palette, packaging and a simple landing page.",
+                    "Agreed scope and payment milestones in writing before each project and had no disputes."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Projects",
+          "children": [
+            {
+              "type": "entry",
+              "title": "City bus map study",
+              "date": "2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Proposed a colour-coded route map with simple symbols and tested it with 20 regular riders.",
+                    [
+                      "Write-up of the process: ",
+                      {
+                        "text": "portfolio.example.com/hana-le",
+                        "href": "https://portfolio.example.com/hana-le"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Foreign Trade University, Campus II, BA in Graphic Design",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.5/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-20",
+    "class": "near",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 10.5,
+        "density": "normal",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Kevin Vo",
+        "contact": [
+          {
+            "text": "vo.kevin@example.test",
+            "href": "mailto:vo.kevin@example.test"
+          },
+          " · ",
+          "095 128 4548",
+          " · ",
+          "Hanoi",
+          " · ",
+          {
+            "text": "portfolio.example.com/kevin-vo",
+            "href": "https://portfolio.example.com/kevin-vo"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Financial analyst who values accuracy, used to monthly reporting and forecast models in Excel. Explains numbers in plain language to people who do not work in finance. Interested in planning and budgeting roles at small and."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Financial Analyst, Tre Xanh Logistics",
+              "date": "Feb 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Prepared monthly budget reports for 13 departments and shortened the close from six days to four.",
+                    "Built a 12-month cash-flow forecast in Excel with an average error under 46% against actuals.",
+                    "Matched the subledger to the general ledger and found three duplicate entries worth 420 million VND.",
+                    "Presented the quarter to the board with a one-page summary and two charts."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Accounting Intern, Kite Studio",
+              "date": "Jun 2023 – Jan 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Entered and checked more than 600 vouchers a month and brought the error rate below 1%.",
+                    "Helped prepare VAT returns and tracked filing deadlines on a shared sheet.",
+                    "Standardised the chart of accounts in the workbook so later interns could reuse it."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Teaching Assistant, Principles of Accounting, Meridian Co-op",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Guided a group of 35 students through case exercises and marked midterm papers.",
+                    "Wrote a revision question set with step-by-step answers.",
+                    "Ran a Q&A session before the exam that 80% of students attended."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "VNU University of Engineering and Technology, BA in Finance",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.6/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Activities",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Treasurer of the Finance Club, managing a 90 million VND budget across 14 events.",
+                "Volunteer teaching older adults to use e-wallets safely.",
+                "Member of a city-level investment case competition team."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-21",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 10.5,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Sophie Dang",
+        "contact": [
+          {
+            "text": "dang.sophie@example.test",
+            "href": "mailto:dang.sophie@example.test"
+          },
+          " · ",
+          "096 135 4685",
+          " · ",
+          "Thu Duc City",
+          " · ",
+          {
+            "text": "portfolio.example.com/sophie-dang",
+            "href": "https://portfolio.example.com/sophie-dang"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Marketing graduate who likes telling brand stories with data, with hands-on experience running social channels and short-form content. Comfortable in fast-changing teams and used to working with designers, sales and outside partners. Looking for a Marketing Executive role at a consumer brand where results are measured and owned."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Marketing Intern, Pho Pixel",
+              "date": "Jun 2025 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Planned and ran 18 social campaigns and grew followers by 53% in four months, beating the department's quarterly target.",
+                    "Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Content Contributor, Nami Labs",
+              "date": "Sep 2024 – May 2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Edited more than 9 SEO articles on startups and personal finance and moved six to page one for their target keywords.",
+                    "Built a review workflow that cut average publishing time from five days to two."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Events Assistant, Brightwater Health",
+              "date": "Jun 2024 – Aug 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Helped run two product experience events with about 600 guests, managing the guest list and gifts on site.",
+                    "Collected guest feedback through online forms and turned it into a one-page report for the team lead."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "University of Science, VNU-HCM, BA in Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.7/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4)."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-22",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 10,
+        "density": "normal",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Jonas Weber",
+        "contact": [
+          {
+            "text": "weber.jonas@example.test",
+            "href": "mailto:weber.jonas@example.test"
+          },
+          " · ",
+          "097 142 4822",
+          " · ",
+          "Ho Chi Minh City",
+          " · ",
+          {
+            "text": "portfolio.example.com/jonas-weber",
+            "href": "https://portfolio.example.com/jonas-weber"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents so the next person can take over quickly. Looking for a software engineer role on a product with real users and a serious code."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Software Engineer, Northwind Row",
+              "date": "Mar 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Built the checkout screens in React and TypeScript, cutting cart abandonment by 60% within two months of release.",
+                    "Wrote a Node.js API handling about 4,000 requests an hour and added caching that cut response time from 420 ms to 160 ms."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Developer Intern, Fernhill Foods",
+              "date": "Jul 2023 – Feb 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+                    "Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Open-source Contributor, Orchard Pay",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "RMIT University Vietnam, BEng in Information Technology",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.8/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Activities",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Mentored first-year students in web development and ran a workshop for 60 of them.",
+                "Joined the engineering team of the campus hackathon and helped 18 teams finish a demo."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-23",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 11,
+        "density": "compact",
+        "margins": "narrow",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Amelia Brooks",
+        "contact": [
+          {
+            "text": "brooks.amelia@example.test",
+            "href": "mailto:brooks.amelia@example.test"
+          },
+          " · ",
+          "098 149 4959",
+          " · ",
+          "Hanoi",
+          " · ",
+          {
+            "text": "portfolio.example.com/amelia-brooks",
+            "href": "https://portfolio.example.com/amelia-brooks"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Product Designer, Alder & Finch",
+              "date": "May 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Redesigned a three-step sign-up flow into two steps and raised completion by 24% in a six-week A/B test.",
+                    "Built a shared Figma component set of 70 components with naming rules that engineers now use as the source of truth."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Design Intern, Lumière",
+              "date": "Aug 2023 – Apr 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Designed seven screens for a booking app, from wireframes to a clickable prototype."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Freelance Designer, Hanoi Harbor Foods",
+              "date": "2021 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Created identities for 7 small shops, including logo, palette, packaging and a simple landing page."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Projects",
+          "children": [
+            {
+              "type": "entry",
+              "title": "City bus map study",
+              "date": "2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Proposed a colour-coded route map with simple symbols and tested it with 20 regular riders.",
+                    [
+                      "Write-up of the process: ",
+                      {
+                        "text": "portfolio.example.com/amelia-brooks",
+                        "href": "https://portfolio.example.com/amelia-brooks"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Vietnamese poster type kit",
+              "date": "2022",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Adjusted tone-mark positions in seven open typefaces so posters do not clip diacritics.",
+                    "Shared the files and a usage guide for free with the design community."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "British University Vietnam, BA in Graphic Design",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.9/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-24",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Rahul Menon",
+        "contact": [
+          {
+            "text": "menon.rahul@example.test",
+            "href": "mailto:menon.rahul@example.test"
+          },
+          " · ",
+          "091 156 5096",
+          " · ",
+          "Ho Chi Minh City",
+          " · ",
+          {
+            "text": "portfolio.example.com/rahul-menon",
+            "href": "https://portfolio.example.com/rahul-menon"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Financial Analyst, Bamboo Cloud",
+              "date": "Feb 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Prepared monthly budget reports for 7 departments and shortened the close from six days to four."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Accounting Intern, Copperline Software",
+              "date": "Jun 2023 – Jan 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Entered and checked more than 200 vouchers a month and brought the error rate below 1%."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Teaching Assistant, Principles of Accounting, Lotus Bank",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Guided a group of 35 students through case exercises and marked midterm papers."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Fulbright University Vietnam, BA in Finance",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.2/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-25",
+    "class": "fit",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 10.5,
+        "density": "normal",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Chloe Martin",
+        "contact": [
+          {
+            "text": "martin.chloe@example.test",
+            "href": "mailto:martin.chloe@example.test"
+          },
+          " · ",
+          "092 163 5233",
+          " · ",
+          "Da Nang",
+          " · ",
+          {
+            "text": "portfolio.example.com/chloe-martin",
+            "href": "https://portfolio.example.com/chloe-martin"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Marketing graduate who likes telling brand stories with data, with hands-on experience running social channels and short-form content. Comfortable in fast-changing teams and used to working with designers, sales and outside partners. Looking for a Marketing Executive role at a consumer brand where results are measured and owned."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Marketing Intern, Harbor Light Studio",
+              "date": "Jun 2025 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Planned and ran 12 social campaigns and grew followers by 38% in four months, beating the department's quarterly target."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Content Contributor, Saigon Loom",
+              "date": "Sep 2024 – May 2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Edited more than 5 SEO articles on startups and personal finance and moved six to page one for their target keywords."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Events Assistant, Mekong Analytics",
+              "date": "Jun 2024 – Aug 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Helped run two product experience events with about 600 guests, managing the guest list and gifts on site."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "FPT University Da Nang, BA in Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.3/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4)."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Activities",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "President of the university creative media club, coordinating 24 members and six activities each semester.",
+                "Led the organising committee of a campus job fair with more than 2,000 students and 45 employers."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-26",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Tomás Rivera",
+        "contact": [
+          {
+            "text": "rivera.tomas@example.test",
+            "href": "mailto:rivera.tomas@example.test"
+          },
+          " · ",
+          "093 170 5370",
+          " · ",
+          "Ho Chi Minh City",
+          " · ",
+          {
+            "text": "portfolio.example.com/tomas-rivera",
+            "href": "https://portfolio.example.com/tomas-rivera"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Software Engineer, Meridian Co-op",
+              "date": "Mar 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Built the checkout screens in React and TypeScript, cutting cart abandonment by 45% within two months of release.",
+                    "Wrote a Node.js API handling about 8,000 requests an hour and added caching that cut response time from 420 ms to 160 ms."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Developer Intern, Kite Studio",
+              "date": "Jul 2023 – Feb 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Open-source Contributor, Pho Pixel",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "International University, VNU-HCM, BEng in Information Technology",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.4/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Activities",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Mentored first-year students in web development and ran a workshop for 60 of them.",
+                "Joined the engineering team of the campus hackathon and helped 18 teams finish a demo.",
+                "Wrote a technical blog on handling Vietnamese in forms, with more than 5,000 reads."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-27",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Priya Nair",
+        "contact": [
+          {
+            "text": "nair.priya@example.test",
+            "href": "mailto:nair.priya@example.test"
+          },
+          " · ",
+          "094 177 5507",
+          " · ",
+          "Hanoi",
+          " · ",
+          {
+            "text": "portfolio.example.com/priya-nair",
+            "href": "https://portfolio.example.com/priya-nair"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Product designer who cares about small details, from letter spacing to how an error message talks to the user. Used to working from research and sketches through hand-off, and checking the real build afterwards. Wants to join a small product team where design and engineering sit at the."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Product Designer, Brightwater Health",
+              "date": "May 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Redesigned a three-step sign-up flow into two steps and raised completion by 52% in a six-week A/B test.",
+                    "Built a shared Figma component set of 30 components with naming rules that engineers now use as the source of truth.",
+                    "Ran 18 user interviews and turned them into a problem map for the whole team.",
+                    "Checked builds on real phones, logged 23 differences and followed each one until it was fixed."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Design Intern, Orchard Pay",
+              "date": "Aug 2023 – Apr 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Designed seven screens for a booking app, from wireframes to a clickable prototype.",
+                    "Rewrote error messages in a friendlier voice and cut related support requests by 9%.",
+                    "Prepared assets and clear hand-off notes for the engineering team."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Freelance Designer, Tre Xanh Logistics",
+              "date": "2021 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Created identities for 3 small shops, including logo, palette, packaging and a simple landing page.",
+                    "Agreed scope and payment milestones in writing before each project and had no disputes.",
+                    "Stayed in regular contact with clients and delivered revisions within two working days."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "National Economics University, BA in Graphic Design",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.5/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Figma, Illustrator, Photoshop, prototyping, user research, design systems, usability testing, basic HTML and CSS."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-28",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "roomy",
+        "margins": "wide",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Oliver Hughes",
+        "contact": [
+          {
+            "text": "hughes.oliver@example.test",
+            "href": "mailto:hughes.oliver@example.test"
+          },
+          " · ",
+          "095 184 5644",
+          " · ",
+          "Ho Chi Minh City",
+          " · ",
+          {
+            "text": "portfolio.example.com/oliver-hughes",
+            "href": "https://portfolio.example.com/oliver-hughes"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Financial Analyst, Fernhill Foods",
+              "date": "Feb 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Prepared monthly budget reports for 14 departments and shortened the close from six days to four.",
+                    "Built a 12-month cash-flow forecast in Excel with an average error under 59% against actuals."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Accounting Intern, Nami Labs",
+              "date": "Jun 2023 – Jan 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Entered and checked more than 600 vouchers a month and brought the error rate below 1%.",
+                    "Helped prepare VAT returns and tracked filing deadlines on a shared sheet."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Teaching Assistant, Principles of Accounting, Northwind Row",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Guided a group of 35 students through case exercises and marked midterm papers."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Projects",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Equity valuation model for a student contest",
+              "date": "2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Built a discounted cash flow model for a retailer and won third prize university-wide.",
+                    [
+                      "Workbook and report: ",
+                      {
+                        "text": "portfolio.example.com/oliver-hughes",
+                        "href": "https://portfolio.example.com/oliver-hughes"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Spending tracker for small shops",
+              "date": "2022",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Designed a sheet that sorts spending and warns when the budget is passed, tested in three shops.",
+                    "Wrote a one-page guide for owners who are new to Excel."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Ton Duc Thang University, BA in Finance",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.6/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Advanced Excel, Power BI, basic SQL, financial modelling, management accounting; ACCA five papers passed; English IELTS 7.0."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-29",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "inter",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Yuki Tanaka",
+        "contact": [
+          {
+            "text": "tanaka.yuki@example.test",
+            "href": "mailto:tanaka.yuki@example.test"
+          },
+          " · ",
+          "096 191 5781",
+          " · ",
+          "Hanoi",
+          " · ",
+          {
+            "text": "portfolio.example.com/yuki-tanaka",
+            "href": "https://portfolio.example.com/yuki-tanaka"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Marketing Intern, Lumière",
+              "date": "Jun 2025 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Planned and ran 6 social campaigns and grew followers by 23% in four months, beating the department's quarterly target.",
+                    "Wrote weekly TikTok scripts; three videos passed 100,000 views and one was reshared by a brand partner.",
+                    "Worked with design and sales to prepare the autumn collection launch content on schedule and within the approved budget.",
+                    "Tracked weekly reports in Google Analytics and Meta Business Suite and proposed two posting-time changes that lifted engagement 15%."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Content Contributor, Hanoi Harbor Foods",
+              "date": "Sep 2024 – May 2025",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Edited more than 9 SEO articles on startups and personal finance and moved six to page one for their target keywords.",
+                    "Built a review workflow that cut average publishing time from five days to two.",
+                    "Coached three new contributors on brand voice, keyword sheets and how to cite figures."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Events Assistant, Alder & Finch",
+              "date": "Jun 2024 – Aug 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Helped run two product experience events with about 600 guests, managing the guest list and gifts on site.",
+                    "Collected guest feedback through online forms and turned it into a one-page report for the team lead.",
+                    "Matched supplier invoices against the budget and flagged two discrepancies in time."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Hanoi University, BA in Marketing",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.7/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Google Analytics, Meta Business Suite, Canva, CapCut, Notion, advanced Excel; English IELTS 7.5; basic conversational Japanese (JLPT N4)."
+            }
+          ]
+        },
+        {
+          "kind": "activities",
+          "title": "Activities",
+          "children": [
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "President of the university creative media club, coordinating 24 members and six activities each semester.",
+                "Led the organising committee of a campus job fair with more than 2,000 students and 45 employers.",
+                "Summer volunteer in Ben Tre, in charge of communications and raising 85 million VND."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv-30",
+    "class": "over",
+    "doc": {
+      "v": 1,
+      "lang": "en",
+      "design": {
+        "template": "classic",
+        "font": "be-vietnam-pro",
+        "size": 12,
+        "density": "roomy",
+        "margins": "normal",
+        "page": "A4"
+      },
+      "header": {
+        "name": "Fatima Haddad",
+        "contact": [
+          {
+            "text": "haddad.fatima@example.test",
+            "href": "mailto:haddad.fatima@example.test"
+          },
+          " · ",
+          "097 198 5918",
+          " · ",
+          "Ho Chi Minh City",
+          " · ",
+          {
+            "text": "portfolio.example.com/fatima-haddad",
+            "href": "https://portfolio.example.com/fatima-haddad"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "kind": "custom",
+          "title": "Summary",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "Web developer with {y} years of experience in TypeScript, React and Node.js, used to two-week sprints. Favours readable code, automated tests and short documents."
+            }
+          ]
+        },
+        {
+          "kind": "experience",
+          "title": "Experience",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Software Engineer, Copperline Software",
+              "date": "Mar 2024 – now",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Built the checkout screens in React and TypeScript, cutting cart abandonment by 30% within two months of release.",
+                    "Wrote a Node.js API handling about 4,000 requests an hour and added caching that cut response time from 420 ms to 160 ms.",
+                    "Set up integration tests in CI that caught 14 regressions before they reached production.",
+                    "Reviewed code daily for two new teammates and wrote the setup guide for the development environment."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Developer Intern, Lotus Bank",
+              "date": "Jul 2023 – Feb 2024",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Moved 30 admin screens from jQuery to React, kept behaviour identical and added tests for the main forms.",
+                    "Tuned PostgreSQL queries behind the reports page and cut load time from nine seconds to two.",
+                    "Joined the support rotation and resolved 11 internal customer requests.",
+                    "Documented the Docker deployment so the team could repeat it without a guide."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "entry",
+              "title": "Open-source Contributor, Bamboo Cloud",
+              "date": "2022 – 2023",
+              "blocks": [
+                {
+                  "type": "list",
+                  "style": "bullet",
+                  "items": [
+                    "Contributed 11 pull requests to a forms library, including a fix for typing accented Vietnamese in text inputs.",
+                    "Added examples and Vietnamese documentation that the maintainer merged into the main release.",
+                    "Answered questions from new users on the discussion channel every week."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "education",
+          "title": "Education",
+          "children": [
+            {
+              "type": "entry",
+              "title": "Hoa Sen University, BEng in Information Technology",
+              "date": "2020 – 2024",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "inline": "GPA 3.8/4.0. Merit scholarship for three terms in a row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "skills",
+          "title": "Skills",
+          "children": [
+            {
+              "type": "paragraph",
+              "inline": "TypeScript, React, Node.js, PostgreSQL, Docker, Git, Playwright, Vitest; reads technical documentation in English with ease."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

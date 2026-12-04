@@ -26,12 +26,12 @@ export const FONTS = [
   "lexend",
   "lobster",
   "lora",
+  "mali",
   "merriweather",
   "montserrat",
-  "noto-sans",
   "nunito",
+  "open-sans",
   "patrick-hand",
-  "playpen-sans",
   "tinos",
 ] as const
 export const FontId = z.enum(FONTS)
