@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url"
+import tailwindcss from "@tailwindcss/vite"
 import { tanstackRouter } from "@tanstack/router-plugin/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
@@ -13,6 +14,7 @@ export default defineConfig({
       generatedRouteTree: fileURLToPath(new URL("./src/web/routeTree.gen.ts", import.meta.url)),
     }),
     react(),
+    tailwindcss(),
   ],
   build: {
     outDir: fileURLToPath(new URL("./dist/web", import.meta.url)),
