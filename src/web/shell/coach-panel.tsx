@@ -61,7 +61,7 @@ export function FloatingCoachPanel() {
   return (
     <aside
       aria-label={t`Coach`}
-      className="fixed right-5 bottom-12 z-30 flex h-[600px] max-h-[calc(100dvh-96px)] w-[400px] flex-col overflow-hidden rounded-18 border border-line bg-card shadow-menu"
+      className="fixed right-[calc(1.25rem+env(safe-area-inset-right))] bottom-[calc(3rem+env(safe-area-inset-bottom))] z-30 flex h-[600px] max-h-[calc(100dvh-96px-env(safe-area-inset-bottom))] w-[400px] flex-col overflow-hidden rounded-18 border border-line bg-card shadow-menu"
     >
       <header className="flex h-12 shrink-0 items-center gap-1 pr-2 pl-4">
         <span className="min-w-0 flex-1 truncate text-13 text-ink-secondary">

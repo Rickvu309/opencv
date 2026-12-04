@@ -131,6 +131,10 @@ msgstr "Justify"
 msgid "Notes"
 msgstr "Notes"
 
+#: src/web/features/auth/login.tsx
+msgid "Enter your email."
+msgstr "Enter your email."
+
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Classic"
 msgstr "Classic"
@@ -174,6 +178,10 @@ msgstr "Fit to one page"
 #: src/web/i18n/settings.ts
 msgid "Free"
 msgstr "Free"
+
+#: src/web/features/auth/welcome.tsx
+msgid "We couldn’t finish setting up. Reload the page to try again."
+msgstr "We couldn’t finish setting up. Reload the page to try again."
 
 #: src/web/features/paper/import.tsx
 msgid "Unplaced lines"
@@ -522,10 +530,6 @@ msgstr "Job link"
 msgid "opencv"
 msgstr "opencv"
 
-#: src/web/features/auth/welcome.tsx
-msgid "We couldn't finish setting up. Reload the page to try again."
-msgstr "We couldn't finish setting up. Reload the page to try again."
-
 #: src/web/features/apply/mark-applied-dialog.tsx
 msgid "Mark as applied"
 msgstr "Mark as applied"
@@ -547,6 +551,10 @@ msgstr "Review my CV"
 #: src/web/i18n/apply.ts
 msgid "Add the role to save this job."
 msgstr "Add the role to save this job."
+
+#: src/web/features/auth/code.tsx
+msgid "Didn’t get it? "
+msgstr "Didn’t get it? "
 
 #: src/web/i18n/coach.ts
 msgid "Working"
@@ -595,10 +603,6 @@ msgstr "This Paper changed in another tab. Reloading it."
 #: src/web/features/auth/code.tsx
 msgid "Verifying"
 msgstr "Verifying"
-
-#: src/web/features/auth/name.tsx
-msgid "What's your name?"
-msgstr "What's your name?"
 
 #. placeholder {0}: planLabel(plan)
 #: src/web/i18n/settings.ts
@@ -837,6 +841,10 @@ msgstr "No CV"
 msgid "Word"
 msgstr "Word"
 
+#: src/web/features/auth/name.tsx
+msgid "Enter your name."
+msgstr "Enter your name."
+
 #: src/web/features/apply/delete-dialog.tsx
 msgid "Delete this job?"
 msgstr "Delete this job?"
@@ -862,10 +870,6 @@ msgstr "Interview {weekday}, {0}"
 msgid "Set a weekly goal"
 msgstr "Set a weekly goal"
 
-#: src/web/features/auth/session-expired.tsx
-msgid "You've been logged out"
-msgstr "You've been logged out"
-
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Heading 2"
 msgstr "Heading 2"
@@ -881,6 +885,10 @@ msgstr "Edit"
 #: src/web/i18n/apply.ts
 msgid "Marketing intern"
 msgstr "Marketing intern"
+
+#: src/web/features/auth/name.tsx
+msgid "We couldn’t save your name. Try again."
+msgstr "We couldn’t save your name. Try again."
 
 #: src/web/features/paper/paper-card.tsx
 msgid "Duplicate"
@@ -1160,10 +1168,6 @@ msgstr "This chat isn't here. It may have been deleted."
 msgid "Copy a job link first, then paste it here."
 msgstr "Copy a job link first, then paste it here."
 
-#: src/web/features/auth/name.tsx
-msgid "We couldn't save your name. Try again."
-msgstr "We couldn't save your name. Try again."
-
 #: src/web/i18n/coach.ts
 msgid "Added a line"
 msgstr "Added a line"
@@ -1295,6 +1299,10 @@ msgstr "Too many tries from this network. Wait a few minutes, then try again."
 msgid "JPEG"
 msgstr "JPEG"
 
+#: src/web/features/auth/login.tsx
+msgid "Google didn’t finish logging you in. Try again or use your email."
+msgstr "Google didn’t finish logging you in. Try again or use your email."
+
 #: src/web/features/apply/board.tsx
 msgid "Couldn't undo. Try again."
 msgstr "Couldn't undo. Try again."
@@ -1406,6 +1414,10 @@ msgstr "Applied on"
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Heading 1"
 msgstr "Heading 1"
+
+#: src/web/features/auth/login.tsx
+msgid "Google sign-in isn’t ready yet. Use your email for now."
+msgstr "Google sign-in isn’t ready yet. Use your email for now."
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
@@ -1617,6 +1629,10 @@ msgstr "Edit the offer"
 #: src/web/i18n/coach.ts
 msgid "Follow up on an application"
 msgstr "Follow up on an application"
+
+#: src/web/features/auth/login.tsx
+msgid "We couldn’t send the code. Check your connection and try again."
+msgstr "We couldn’t send the code. Check your connection and try again."
 
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Decrease indent"
@@ -1880,6 +1896,10 @@ msgstr "{name} downloaded"
 msgid "Pro has three times the weekly limit. It’s full right now."
 msgstr "Pro has three times the weekly limit. It’s full right now."
 
+#: src/web/features/auth/name.tsx
+msgid "What’s your name?"
+msgstr "What’s your name?"
+
 #: src/web/i18n/apply.ts
 msgid "yesterday"
 msgstr "yesterday"
@@ -1921,6 +1941,10 @@ msgstr "Insert"
 msgid "Type DELETE to confirm"
 msgstr "Type DELETE to confirm"
 
+#: src/web/features/auth/session-expired.tsx
+msgid "You’ve been logged out"
+msgstr "You’ve been logged out"
+
 #: src/web/i18n/coach.ts
 msgid "{name} isn't a file Coach can read."
 msgstr "{name} isn't a file Coach can read."
@@ -1957,10 +1981,6 @@ msgstr "Role, company"
 #: src/web/features/auth/layout.tsx
 msgid "By continuing, you agree to the "
 msgstr "By continuing, you agree to the "
-
-#: src/web/features/auth/login.tsx
-msgid "We couldn't send the code. Check your connection and try again."
-msgstr "We couldn't send the code. Check your connection and try again."
 
 #: src/web/i18n/apply.ts
 msgid "This job is already on your board"
@@ -2322,10 +2342,6 @@ msgstr "Resets {0} at {1}."
 msgid "Copy link"
 msgstr "Copy link"
 
-#: src/web/features/auth/login.tsx
-msgid "Google sign-in isn't ready yet. Use your email for now."
-msgstr "Google sign-in isn't ready yet. Use your email for now."
-
 #: src/web/i18n/apply.ts
 msgid "Tailor a copy with Coach"
 msgstr "Tailor a copy with Coach"
@@ -2445,10 +2461,6 @@ msgstr "with {name}"
 #: src/web/i18n/settings.ts
 msgid "Couldn’t save that. Try again."
 msgstr "Couldn’t save that. Try again."
-
-#: src/web/features/auth/code.tsx
-msgid "Didn't get it? "
-msgstr "Didn't get it? "
 
 #: src/web/features/apply/add-job.tsx
 msgid "DD/MM/YYYY"

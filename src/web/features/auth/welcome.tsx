@@ -87,7 +87,7 @@ export function Welcome({ onReady }: { onReady: (startPath: string) => void }) {
       </ol>
       {failed && (
         <ErrorRow>
-          <Trans>We couldn't finish setting up. Reload the page to try again.</Trans>
+          <Trans>We couldn’t finish setting up. Reload the page to try again.</Trans>
         </ErrorRow>
       )}
     </>

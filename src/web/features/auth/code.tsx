@@ -220,7 +220,7 @@ export function Code({ email, next, onChangeEmail, onLoggedIn }: CodeProps) {
         <>
           <div className="mt-6">{openEmail}</div>
           <p className="mt-4 text-14 text-ink-muted">
-            <Trans>Didn't get it? </Trans>
+            <Trans>Didn’t get it? </Trans>
             {left > 0 ? (
               <span aria-live="polite">
                 <Trans>Resend in {clock(left)}</Trans>

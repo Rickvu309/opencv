@@ -45,7 +45,7 @@ export function GoogleG() {
 /** W1's frame: the form column on the left and the photo stage on the right. */
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="grid min-h-dvh bg-card lg:grid-cols-2">
+    <div className="grid min-h-dvh bg-card pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] lg:grid-cols-2">
       <div className="flex min-w-0 flex-col px-4 py-6 sm:px-10 sm:py-8">
         <header className="flex items-center gap-2 text-15 font-semibold text-action">
           <Mark />
@@ -56,11 +56,17 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             {children}
             <p className="mt-8 text-12 text-ink-muted">
               <Trans>By continuing, you agree to the </Trans>
-              <a href="/terms" className="underline-offset-2 hover:underline">
+              <a
+                href="/terms"
+                className="py-1 whitespace-nowrap text-ink-secondary underline underline-offset-2 hover:text-ink"
+              >
                 <Trans>Terms of Service</Trans>
               </a>
               <Trans> and </Trans>
-              <a href="/privacy" className="underline-offset-2 hover:underline">
+              <a
+                href="/privacy"
+                className="py-1 whitespace-nowrap text-ink-secondary underline underline-offset-2 hover:text-ink"
+              >
                 <Trans>Privacy Policy</Trans>
               </a>
               .

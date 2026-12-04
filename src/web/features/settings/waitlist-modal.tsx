@@ -147,7 +147,7 @@ export function WaitlistModal({
                   setEmail(e.target.value)
                   setError(null)
                 }}
-                className="h-11 w-full rounded-10 border border-line bg-card pr-3.5 pl-10 text-14 text-ink outline-none transition-[border-color,box-shadow] duration-150 ease-micro focus:border-focus focus:ring-2 focus:ring-focus/25"
+                className="h-11 w-full rounded-10 border border-line bg-card pr-3.5 pl-10 text-16 text-ink outline-none sm:text-14 transition-[border-color,box-shadow] duration-150 ease-micro focus:border-focus focus:ring-2 focus:ring-focus/25"
               />
             </div>
             {error && (

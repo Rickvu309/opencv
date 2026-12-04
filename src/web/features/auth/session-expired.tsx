@@ -128,7 +128,7 @@ export function SessionExpired() {
             <Clock3 aria-hidden className="size-5" />
           </span>
           <BaseDialog.Title className="mt-4 text-[20px] font-semibold text-ink">
-            <Trans>You've been logged out</Trans>
+            <Trans>You’ve been logged out</Trans>
           </BaseDialog.Title>
           <BaseDialog.Description className="mt-1.5 text-14 text-ink-secondary">
             <Trans>Log in again. Your work is saved.</Trans>

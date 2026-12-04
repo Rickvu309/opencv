@@ -4,8 +4,8 @@ import { cx } from "./cx.ts"
 export type InputSize = "lg" | "md" | "sm" | "xs"
 
 const sizes: Record<InputSize, string> = {
-  lg: "h-11 px-3.5 text-15",
-  md: "h-9 px-3 text-14",
+  lg: "h-11 px-3.5 text-16 sm:text-15",
+  md: "h-9 px-3 text-16 sm:text-14",
   sm: "h-8 px-2.5 text-13",
   /** In place of a 13 px line of text, such as a card title being renamed. */
   xs: "h-6 px-1.5 text-13",
