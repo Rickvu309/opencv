@@ -1,13 +1,7 @@
 import { LandingFooter } from "../landing-footer.tsx"
 import { LandingNav } from "../landing-nav.tsx"
+import { formatSiteDate } from "../site-date.ts"
 import type { LegalDoc } from "./legal.ts"
-
-const effectiveFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-})
 
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
@@ -20,10 +14,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               {doc.title}
             </h1>
             <p className="legal-effective">
-              Effective{" "}
-              <time dateTime={doc.effective}>
-                {effectiveFormat.format(new Date(`${doc.effective}T00:00:00Z`))}
-              </time>
+              Effective <time dateTime={doc.effective}>{formatSiteDate(doc.effective)}</time>
             </p>
           </header>
           {doc.sections.map((section) => (

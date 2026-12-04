@@ -40,6 +40,7 @@
   --card: oklch(1 0 0);
   --primary: #294b70;
   --muted: oklch(0.955 0 0);
+  --secondary: oklch(0.97 0 0);
   --muted-foreground: #5e6877;
   --border: #e1e5eb;
   --ring: var(--primary);
@@ -228,6 +229,20 @@ body:has(> .site) {
   }
   .site-icon-button:hover {
     background: color-mix(in oklch, var(--foreground) 5%, transparent);
+  }
+}
+
+/* Press feedback: a small scale-down on press, so a tap is answered before the page moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-button {
+    transition-property: background-color, filter, box-shadow, transform;
+  }
+  .site-icon-button {
+    transition: transform var(--duration-micro) var(--ease-micro);
+  }
+  .site-button:active,
+  .site-icon-button:active {
+    transform: scale(0.97);
   }
 }
 

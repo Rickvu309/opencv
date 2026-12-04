@@ -1,5 +1,5 @@
 import { BoardFigure } from "./figures/board-figure.tsx"
-import { LANDING_PRODUCT_LINK, LANDING_PRODUCTS } from "./landing-copy.ts"
+import { LANDING_PRODUCTS } from "./landing-copy.ts"
 import { LandingSectionHeader } from "./landing-section-header.tsx"
 
 export function LandingProducts() {
@@ -16,7 +16,7 @@ export function LandingProducts() {
             id={`${product.id}-title`}
             title={product.title}
             body={product.body}
-            link={LANDING_PRODUCT_LINK}
+            link={product.link}
           />
           <div className="landing-panel landing-gradient" data-crop="product">
             <BoardFigure id={product.figure} />

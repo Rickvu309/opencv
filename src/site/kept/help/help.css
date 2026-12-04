@@ -119,15 +119,6 @@
   padding-block-start: clamp(2.25rem, 4vw, 3.25rem);
 }
 
-.help-topic-heading {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  font-weight: 500;
-  letter-spacing: -0.022em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
 .help-faq {
   inline-size: min(100%, 44rem);
   interpolate-size: allow-keywords;

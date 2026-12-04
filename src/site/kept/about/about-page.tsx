@@ -26,7 +26,7 @@ export function AboutPage() {
           <p className="landing-section-body about-lede">{ABOUT_LEDE}</p>
         </section>
         <section aria-labelledby="about-why" className="landing-section landing-stack">
-          <h2 id="about-why" className="landing-section-title">
+          <h2 id="about-why" className="landing-section-heading">
             {ABOUT_STORY.title}
           </h2>
           <div className="about-prose">
@@ -36,7 +36,7 @@ export function AboutPage() {
           </div>
         </section>
         <section aria-labelledby="about-believe" className="landing-section landing-stack">
-          <h2 id="about-believe" className="landing-section-title">
+          <h2 id="about-believe" className="landing-section-heading">
             {ABOUT_BELIEFS_TITLE}
           </h2>
           <div className="about-principles">
@@ -50,7 +50,7 @@ export function AboutPage() {
           </div>
         </section>
         <section aria-labelledby="about-how" className="landing-section landing-stack">
-          <h2 id="about-how" className="landing-section-title">
+          <h2 id="about-how" className="landing-section-heading">
             {ABOUT_HOW_TITLE}
           </h2>
           <ul className="about-rows">

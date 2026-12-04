@@ -73,7 +73,7 @@ export function HelpPage() {
                 className="landing-section help-topic-section"
                 aria-labelledby={`help-${topic.id}`}
               >
-                <h2 id={`help-${topic.id}`} className="help-topic-heading">
+                <h2 id={`help-${topic.id}`} className="landing-section-heading">
                   {topic.title}
                 </h2>
                 <div className="help-faq">

@@ -2,16 +2,10 @@ import { ArrowLeft, ArrowRight } from "lucide-react"
 
 import { LandingFooter } from "../landing-footer.tsx"
 import { LandingNav } from "../landing-nav.tsx"
+import { formatSiteDate } from "../site-date.ts"
 import { BlogAuthor } from "./blog-author.tsx"
 import { BlogCoverArt } from "./blog-covers.tsx"
-import {
-  type BlogBlock,
-  type BlogPost,
-  findBlogPost,
-  formatBlogDate,
-  morePosts,
-  readLabel,
-} from "./blog-copy.ts"
+import { type BlogBlock, type BlogPost, findBlogPost, morePosts, readLabel } from "./blog-copy.ts"
 
 function BlogBody({ body }: { body: readonly BlogBlock[] }) {
   return (
@@ -50,7 +44,7 @@ function KeepReading({ post }: { post: BlogPost }) {
         {others.map((item) => (
           <a key={item.slug} href={`/blog/${item.slug}`} className="blog-more-card">
             <time className="blog-more-date" dateTime={item.date}>
-              {formatBlogDate(item.date)}
+              {formatSiteDate(item.date)}
             </time>
             <h3 className="blog-more-card-title">{item.title}</h3>
             <p className="blog-more-card-dek">{item.moreDek ?? item.dek}</p>
@@ -77,7 +71,7 @@ function BlogArticle({ post }: { post: BlogPost }) {
             <p className="blog-post-dek">{post.subtitle ?? post.dek}</p>
             <p className="blog-meta" data-large>
               <BlogAuthor />
-              <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+              <time dateTime={post.date}>{formatSiteDate(post.date)}</time>
               <span>{readLabel(post.body)}</span>
             </p>
             <div className="blog-cover" data-compact>

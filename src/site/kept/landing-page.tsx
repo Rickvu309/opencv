@@ -6,7 +6,7 @@ import { LandingBenefits, LandingClose, LandingStatement } from "./landing-secti
 
 export function LandingPage() {
   return (
-    <div className="landing-root landing-home">
+    <div className="landing-root">
       <LandingNav />
       <main className="landing-grid">
         <LandingHero />
