@@ -3,7 +3,14 @@ import { foldForSearch } from "../text.ts"
 import { type Clock, daysBetween } from "../time.ts"
 import type { BoardCard } from "./job.ts"
 import { quietDays } from "./stamps.ts"
-import { CLOSES_IN_DAYS, QUIET_STAMP_DAYS, STAGE, stageSpec } from "./stages.ts"
+import {
+  CLOSES_IN_DAYS,
+  DEFAULT_STAGE,
+  QUIET_STAMP_DAYS,
+  STAGE,
+  StageId,
+  stageSpec,
+} from "./stages.ts"
 
 /**
  * The W5.9 filter chips as they sit in the URL. Each chip narrows the board, so chips
@@ -16,6 +23,17 @@ export const BoardFilter = z.object({
   quiet: z.boolean().optional().catch(undefined),
 })
 export type BoardFilter = z.infer<typeof BoardFilter>
+
+/**
+ * The Apply URL: the filter chips, and the stage a phone shows. Desktop shows every stage and
+ * ignores `stage`. A missing or unknown stage reads as the stage the board opens on.
+ */
+export const ApplySearch = BoardFilter.extend({
+  stage: StageId.optional().catch(undefined),
+})
+export type ApplySearch = z.infer<typeof ApplySearch>
+
+export const shownStage = (search: ApplySearch): StageId => search.stage ?? DEFAULT_STAGE
 
 export function isFiltering(filter: BoardFilter): boolean {
   return Boolean(filter.deadline || filter.company || filter.cv || filter.quiet)

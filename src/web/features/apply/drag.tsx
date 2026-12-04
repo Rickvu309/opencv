@@ -12,18 +12,22 @@ import { type StageId, StageId as StageIdSchema } from "../../../domain/apply/st
 
 const JOB = "opencv-job"
 
-/** Makes a card draggable. While dragged it carries `data-dragging`. */
-export function useDraggableJob(ref: RefObject<HTMLElement | null>, jobId: string) {
+/** Makes a card draggable while `enabled`. While dragged it carries `data-dragging`. */
+export function useDraggableJob(
+  ref: RefObject<HTMLElement | null>,
+  jobId: string,
+  enabled: boolean,
+) {
   useEffect(() => {
     const element = ref.current
-    if (!element) return
+    if (!element || !enabled) return
     return draggable({
       element,
       getInitialData: () => ({ [JOB]: jobId }),
       onDragStart: () => element.setAttribute("data-dragging", ""),
       onDrop: () => element.removeAttribute("data-dragging"),
     })
-  }, [ref, jobId])
+  }, [ref, jobId, enabled])
 }
 
 /** Makes an expanded column or a collapsed pill a drop target. While hovered it carries `data-over`. */

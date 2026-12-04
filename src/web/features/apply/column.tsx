@@ -1,4 +1,4 @@
-import { plural } from "@lingui/core/macro"
+import { plural, t } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
 import { ChevronDown } from "lucide-react"
 import { type ReactNode, useState } from "react"
@@ -19,7 +19,10 @@ import { TONES } from "./tones.ts"
 /** The card that last landed, and a count so a second landing flashes again. */
 export type Landing = { readonly jobId: string; readonly n: number }
 
-/** An open column, 340 px wide, and a drop target. Its header folds it back into a pill. */
+/**
+ * An open column, 340 px wide, and a drop target. Its header folds it back into a pill. A
+ * column with no `onCollapse` is a phone's full-width page, named by the stage strip above it.
+ */
 export function Column({
   stage,
   cards,
@@ -32,7 +35,7 @@ export function Column({
   cards: readonly BoardCard[]
   clock: Clock
   landing: Landing | null
-  onCollapse: () => void
+  onCollapse?: () => void
   /** Maybe? holds the Add a job box above its cards. */
   top?: ReactNode
 }) {
@@ -48,7 +51,10 @@ export function Column({
     <section
       ref={target}
       aria-label={label}
-      className="group/col relative flex min-h-145 w-85 shrink-0 flex-col pb-3"
+      className={cx(
+        "group/col relative flex shrink-0 flex-col pb-3",
+        onCollapse ? "min-h-145 w-85" : "w-full",
+      )}
     >
       <span
         aria-hidden
@@ -58,22 +64,24 @@ export function Column({
           tone.text,
         )}
       />
-      <h2>
-        <button
-          type="button"
-          aria-expanded
-          aria-label={`${label}, ${plural(cards.length, { one: "# job", other: "# jobs" })}`}
-          onClick={onCollapse}
-          className={cx(
-            "flex h-7 w-full items-center justify-center gap-2 rounded-6 text-12 font-semibold tracking-[0.14em] uppercase",
-            "transition-colors duration-150 ease-micro hover:bg-chip motion-reduce:transition-none",
-            tone.text,
-          )}
-        >
-          <span aria-hidden className={cx("size-2 rounded-full", tone.dot)} />
-          {label}
-        </button>
-      </h2>
+      {onCollapse && (
+        <h2>
+          <button
+            type="button"
+            aria-expanded
+            aria-label={`${label}, ${plural(cards.length, { one: "# job", other: "# jobs" })}`}
+            onClick={onCollapse}
+            className={cx(
+              "flex h-7 w-full items-center justify-center gap-2 rounded-6 text-12 font-semibold tracking-[0.14em] uppercase",
+              "transition-colors duration-150 ease-micro hover:bg-chip motion-reduce:transition-none",
+              tone.text,
+            )}
+          >
+            <span aria-hidden className={cx("size-2 rounded-full", tone.dot)} />
+            {label}
+          </button>
+        </h2>
+      )}
       {note && <p className="mt-1 text-center text-12 text-ink-muted">{note}</p>}
       {top && <div className="mt-3.5">{top}</div>}
       {cards.length === 0 && stage === DEFAULT_STAGE ? (
@@ -84,6 +92,10 @@ export function Column({
           )}
         >
           {EMPTY_HINT}
+        </p>
+      ) : cards.length === 0 && !onCollapse ? (
+        <p className="mt-3.5 rounded-14 border border-line bg-card px-6 py-5 text-center text-13 text-ink-muted">
+          {t`No jobs in ${label}.`}
         </p>
       ) : (
         <ul className="mt-3.5 flex flex-col gap-3.5">

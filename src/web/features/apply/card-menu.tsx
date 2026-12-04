@@ -8,6 +8,7 @@ import type { CommandId, UserId } from "../../../domain/ids.ts"
 import type { CommandName } from "../../../domain/registry.ts"
 import { type CloseReason, STAGE, STAGES, type StageId } from "../../../domain/apply/stages.ts"
 import { STAGE_LABELS } from "../../i18n/apply.ts"
+import { useCompact } from "../../lib/compact.ts"
 import { cx } from "../../ui/cx.ts"
 import {
   Menu,
@@ -103,13 +104,17 @@ export function usePinnedJobs(): readonly PinnedJob[] {
   return useSyncExternalStore(subscribePins, readPins, () => [])
 }
 
-/** A card's "…" menu (W5.8). `S` on a focused card opens it on Move to alone. */
+/**
+ * A card's "…" menu (W5.8). `S` on a focused card opens it on Move to alone. On a phone the
+ * button always shows, and Move to hands over to the card's sheet in place of the submenu.
+ */
 export function CardMenu({
   card,
   corner,
   open,
   moveOnly,
   onOpenChange,
+  onMoveOnly,
 }: {
   card: BoardCard
   /** A card with a stamp keeps its top corner for the stamp. */
@@ -117,8 +122,11 @@ export function CardMenu({
   open: boolean
   moveOnly: boolean
   onOpenChange: (open: boolean) => void
+  /** Opens Move to alone, which a phone shows as the sheet. */
+  onMoveOnly: () => void
 }) {
   const actions = useBoardActions()
+  const compact = useCompact()
   const router = useRouter()
   const pinned = usePinnedJobs().some((p) => p.id === card.id)
   const targets = STAGES.filter((s) => s.id !== card.stage)
@@ -152,6 +160,8 @@ export function CardMenu({
           "absolute right-3 flex size-7 items-center justify-center rounded-6 bg-card text-ink-secondary",
           "opacity-0 transition-opacity duration-150 ease-micro group-hover/card:opacity-100 group-focus-within/card:opacity-100",
           "hover:bg-chip focus-visible:opacity-100 data-popup-open:bg-chip data-popup-open:opacity-100",
+          // Touch has no hover to reveal it, so a phone always shows it, with a 44 px target.
+          "max-sm:opacity-100 max-sm:before:absolute max-sm:before:-inset-2 max-sm:active:bg-pressed",
         )}
       >
         <MoreHorizontal aria-hidden className="size-4" />
@@ -173,14 +183,20 @@ export function CardMenu({
             >
               <Trans>Open</Trans>
             </MenuItem>
-            <MenuSubmenu>
-              <MenuSubmenuTrigger icon={<ArrowRight aria-hidden />}>
+            {compact ? (
+              <MenuItem icon={<ArrowRight aria-hidden />} closeOnClick={false} onClick={onMoveOnly}>
                 <Trans>Move to</Trans>
-              </MenuSubmenuTrigger>
-              <MenuPopup side="right" align="start" className="w-48" onKeyDown={onDigit}>
-                {stageItems}
-              </MenuPopup>
-            </MenuSubmenu>
+              </MenuItem>
+            ) : (
+              <MenuSubmenu>
+                <MenuSubmenuTrigger icon={<ArrowRight aria-hidden />}>
+                  <Trans>Move to</Trans>
+                </MenuSubmenuTrigger>
+                <MenuPopup side="right" align="start" className="w-48" onKeyDown={onDigit}>
+                  {stageItems}
+                </MenuPopup>
+              </MenuSubmenu>
+            )}
             <MenuItem icon={<Pin aria-hidden />} onClick={() => togglePin(card)}>
               {pinned ? t`Unpin from bottom bar` : t`Pin to bottom bar`}
             </MenuItem>

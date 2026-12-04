@@ -79,7 +79,6 @@ msgstr "Browser"
 msgid "Plan my week"
 msgstr "Plan my week"
 
-#. placeholder {0}: STAGE_LABELS[STAGE.closed]
 #. placeholder {0}: STAGE_LABELS[entry.to]
 #: src/web/features/apply/board.tsx
 #: src/web/i18n/apply.ts
@@ -215,6 +214,10 @@ msgstr "Reading your Paper"
 #: src/web/i18n/coach.ts
 msgid "runs past one page"
 msgstr "runs past one page"
+
+#: src/web/i18n/apply.ts
+msgid "Stage"
+msgstr "Stage"
 
 #: src/web/routes/_app/you.tsx
 msgid "Recent chats"
@@ -875,6 +878,10 @@ msgstr "Edit"
 #: src/web/i18n/apply.ts
 msgid "Marketing intern"
 msgstr "Marketing intern"
+
+#: src/web/features/apply/stage-strip.tsx
+msgid "Stages"
+msgstr "Stages"
 
 #: src/web/features/auth/name.tsx
 msgid "We couldn’t save your name. Try again."
@@ -1972,6 +1979,10 @@ msgstr "{undone, plural, one {Undid # change.} other {Undid # changes.}}"
 msgid "Heading 3"
 msgstr "Heading 3"
 
+#: src/web/features/apply/column.tsx
+msgid "No jobs in {label}."
+msgstr "No jobs in {label}."
+
 #: src/web/features/auth/welcome.tsx
 msgid "Setting up your space."
 msgstr "Setting up your space."
@@ -2330,6 +2341,8 @@ msgid "New email"
 msgstr "New email"
 
 #: src/web/features/apply/collapsed-column.tsx
+#: src/web/features/apply/move-sheet.tsx
+#: src/web/features/apply/stage-strip.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
 msgstr "{count, plural, one {# job} other {# jobs}}"
 

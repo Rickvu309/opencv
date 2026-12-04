@@ -22,6 +22,7 @@ import {
   stageFact,
   stampCopy,
 } from "../../i18n/apply.ts"
+import { useCompact } from "../../lib/compact.ts"
 import { usePersonCache } from "../../lib/person-query.ts"
 import { cx } from "../../ui/cx.ts"
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../../ui/menu.tsx"
@@ -30,6 +31,7 @@ import { CardMenu, useBoardActions } from "./card-menu.tsx"
 import { CvMenu } from "./cv-menu.tsx"
 import { useDraggableJob } from "./drag.tsx"
 import { JOB_STALE_MS, jobKey, readJob } from "./job-detail.tsx"
+import { MoveSheet } from "./move-sheet.tsx"
 import { TONES } from "./tones.ts"
 
 /** The board sends this to a focused card when `S` is pressed. */
@@ -54,7 +56,8 @@ const STAMP_SPOTS = {
 
 /**
  * One job on the board (W5.3). Screen readers hear the stage, company, role and stamp as
- * text. It drags by pointer, and `S` or the "…" menu moves it by keyboard.
+ * text. It drags by pointer, and `S` or the "…" menu moves it by keyboard. A phone moves it
+ * only through the menu.
  */
 export const JobCard = memo(function JobCard({
   card,
@@ -70,9 +73,13 @@ export const JobCard = memo(function JobCard({
   const flash = useRef<HTMLSpanElement>(null)
   const [menu, setMenu] = useState<"all" | "move" | null>(null)
   const navigate = useNavigate()
-  const { personId } = useBoardActions()
-  const cache = usePersonCache(personId)
-  useDraggableJob(ref, card.id)
+  const actions = useBoardActions()
+  const cache = usePersonCache(actions.personId)
+  const compact = useCompact()
+  // A phone moves a job through Move to, never by drag: a held card would fight the swipe.
+  useDraggableJob(ref, card.id, !compact)
+  // A phone shows Move to alone as a sheet, not as the menu.
+  const sheet = compact && menu === "move"
 
   const open = () =>
     void navigate({
@@ -140,7 +147,13 @@ export const JobCard = memo(function JobCard({
           )}
         />
         <span className="sr-only">{STAGE_LABELS[card.stage]}. </span>
-        <p className={cx("flex min-w-0 items-center gap-2 text-12", stampText && "pe-19")}>
+        {/* Without a stamp, a phone keeps the corner for the "…" button it always shows. */}
+        <p
+          className={cx(
+            "flex min-w-0 items-center gap-2 text-12",
+            stampText ? "pe-19" : "max-sm:pe-9",
+          )}
+        >
           <span className="shrink-0 text-ink-muted tabular-nums">
             <span className="sr-only">
               <Trans>Job</Trans>{" "}
@@ -195,10 +208,19 @@ export const JobCard = memo(function JobCard({
         <CardMenu
           card={card}
           corner={stampText ? "bottom" : "top"}
-          open={menu !== null}
+          open={menu !== null && !sheet}
           moveOnly={menu === "move"}
           onOpenChange={(open) => setMenu((m) => (open ? (m ?? "all") : null))}
+          onMoveOnly={() => setMenu("move")}
         />
+        {compact && (
+          <MoveSheet
+            card={card}
+            open={sheet}
+            onOpenChange={(open) => !open && setMenu(null)}
+            onMove={(to) => actions.move(card, to)}
+          />
+        )}
       </article>
     </li>
   )

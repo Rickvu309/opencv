@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
-import { Link, getRouteApi } from "@tanstack/react-router"
-import { ChevronRight, FileText, Link2, X } from "lucide-react"
-import { type RefObject, createContext, useContext, useEffect, useRef } from "react"
+import { Link, getRouteApi, useRouter } from "@tanstack/react-router"
+import { ChevronDown, ChevronRight, FileText, Link2, X } from "lucide-react"
+import { type RefObject, useContext, useEffect, useRef, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
 import type { BoardCard, CvChoice, Job, JobDetail, JobId } from "../../../domain/apply/job.ts"
 import { STAGE, stageSpec } from "../../../domain/apply/stages.ts"
@@ -10,7 +10,15 @@ import { detailStamp } from "../../../domain/apply/stamps.ts"
 import { type CommandId, type UserId, idSourceFor } from "../../../domain/ids.ts"
 import { type CommandName, type InputOf, commandByName } from "../../../domain/registry.ts"
 import type { Clock } from "../../../domain/time.ts"
-import { JOB_PAGE, detailFacts, linkLabel, monthDay, stampCopy } from "../../i18n/apply.ts"
+import {
+  JOB_PAGE,
+  STAGE_LABELS,
+  detailFacts,
+  linkLabel,
+  monthDay,
+  stampCopy,
+} from "../../i18n/apply.ts"
+import { useCompact } from "../../lib/compact.ts"
 import {
   type DataKey,
   type PersonRequest,
@@ -22,10 +30,12 @@ import { Button, IconButton, buttonClass } from "../../ui/button.tsx"
 import { cx } from "../../ui/cx.ts"
 import { Stamp } from "../../ui/stamp.tsx"
 import { Activity } from "./activity.tsx"
+import { BoardViewContext } from "./board-view.ts"
 import { useBoardActions } from "./card-menu.tsx"
 import { CvMenu } from "./cv-menu.tsx"
 import { InterviewBlock } from "./interview-block.tsx"
 import { MoveRail } from "./move-rail.tsx"
+import { MoveSheet } from "./move-sheet.tsx"
 import { Notes } from "./notes.tsx"
 import { OfferBlock } from "./offer-block.tsx"
 import { Steps } from "./steps.tsx"
@@ -46,14 +56,6 @@ export const readJob =
     if (!res.ok) throw new Error(`job.read ${res.status}`)
     return (await res.json()) as JobDetail
   }
-
-/** What the board shows, for the page that lies over it: the same cards and the same clock. */
-export type BoardView = {
-  readonly cards: readonly BoardCard[]
-  readonly clock: Clock
-  readonly status: "pending" | "error" | "success"
-}
-export const BoardViewContext = createContext<BoardView | null>(null)
 
 /**
  * Sends a command about this job through the board's queue, with the page updated before it
@@ -121,6 +123,9 @@ export function JobDetailPage() {
     staleTime: JOB_STALE_MS,
   })
   const heading = useRef<HTMLHeadingElement>(null)
+  const compact = useCompact()
+  // The phone header's chevron goes back to the board on the stage it showed.
+  const board = useRouter().buildLocation({ to: "/apply", search: (prev) => prev }).href
 
   const close = () => {
     void navigate({ to: "/apply", search: (prev) => prev, resetScroll: false })
@@ -142,8 +147,8 @@ export function JobDetailPage() {
 
   return (
     <div className="absolute inset-0 flex min-h-0 min-w-0 flex-col">
-      <MainPanel>
-        <header className="sticky top-0 z-10 flex h-11 shrink-0 items-center gap-2 border-b border-rule bg-panel px-4">
+      <MainPanel back={{ href: board, label: t`Apply` }}>
+        <header className="sticky top-0 z-10 flex h-11 shrink-0 items-center gap-2 border-b border-rule bg-panel px-4 max-sm:hidden">
           <nav aria-label={t`Breadcrumb`} className="min-w-0 flex-1">
             <ol className="flex min-w-0 items-center gap-2 text-13">
               <li>
@@ -183,7 +188,7 @@ export function JobDetailPage() {
             </Link>
           </div>
         ) : card && view ? (
-          <div className="flex items-start justify-center gap-6 px-6 pt-5 pb-10">
+          <div className="flex items-start justify-center gap-6 px-6 pt-5 pb-10 max-sm:px-4 max-sm:pt-4">
             <JobSheet
               card={card}
               detail={detail.data ?? null}
@@ -191,7 +196,7 @@ export function JobDetailPage() {
               number={card.number}
               headingRef={heading}
             />
-            <MoveRail card={card} />
+            {!compact && <MoveRail card={card} />}
           </div>
         ) : null}
       </MainPanel>
@@ -213,6 +218,7 @@ function JobSheet({
   headingRef: RefObject<HTMLHeadingElement | null>
 }) {
   const send = useSendJob(number, clock)
+  const compact = useCompact()
   const stamp = detailStamp(card, clock)
   const stampText = stamp ? stampCopy(stamp) : null
   const tone = TONES[stageSpec(card.stage).tone]
@@ -220,8 +226,8 @@ function JobSheet({
   const url = job?.url ?? null
 
   return (
-    <article className="relative w-160 max-w-full min-w-0 rounded-18 border border-line bg-card px-7.5 pt-6 pb-7 shadow-card">
-      <p className="flex items-center gap-2 text-12">
+    <article className="relative w-160 max-w-full min-w-0 rounded-18 border border-line bg-card px-7.5 pt-6 pb-7 shadow-card max-sm:px-5 max-sm:pt-5 max-sm:pb-6">
+      <p className="flex items-center gap-2 text-12 max-sm:items-baseline">
         <span className="text-ink-muted tabular-nums">
           <span className="sr-only">
             <Trans>Job</Trans>{" "}
@@ -229,7 +235,9 @@ function JobSheet({
           {card.number}
         </span>
         <span aria-hidden className="h-3 w-px bg-line" />
-        <span className={cx("font-semibold tracking-wide uppercase", tone.text)}>
+        <span
+          className={cx("min-w-0 font-semibold tracking-wide break-words uppercase", tone.text)}
+        >
           {card.company}
         </span>
       </p>
@@ -237,7 +245,7 @@ function JobSheet({
         ref={headingRef}
         tabIndex={-1}
         className={cx(
-          "mt-3 text-28 font-bold break-words text-ink outline-none",
+          "mt-3 text-28 font-bold break-words text-ink outline-none max-sm:text-24",
           stampText && "pr-20",
         )}
       >
@@ -278,6 +286,7 @@ function JobSheet({
         <>
           {card.stage === STAGE.interview && <InterviewBlock job={job} clock={clock} send={send} />}
           {card.stage === STAGE.offer && <OfferBlock job={job} clock={clock} send={send} />}
+          {compact && <StageRow card={card} />}
           <CvRow card={card} detail={detail} clock={clock} />
           <Steps job={job} today={clock.today} send={send} />
           <Notes key={job.id} job={job} send={send} />
@@ -287,6 +296,38 @@ function JobSheet({
         <div aria-hidden className="mt-5 h-48 animate-pulse rounded-14 bg-chip/60" />
       )}
     </article>
+  )
+}
+
+/** A phone's stage control in place of the Move to rail: the stage now, and the sheet to move. */
+function StageRow({ card }: { card: BoardCard }) {
+  const actions = useBoardActions()
+  const [open, setOpen] = useState(false)
+  const label = STAGE_LABELS[card.stage]
+  return (
+    <div className="mt-5">
+      <h2 className="text-14 font-semibold text-ink">{JOB_PAGE.stage}</h2>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`${JOB_PAGE.stage}: ${label}`}
+        onClick={() => setOpen(true)}
+        className="mt-2 flex h-12 w-full items-center gap-2.5 rounded-10 border border-line-strong bg-card px-4 text-15 text-ink transition-[background-color] duration-(--duration-micro) ease-micro select-none active:bg-pressed"
+      >
+        <span
+          aria-hidden
+          className={cx("size-2 shrink-0 rounded-full", TONES[stageSpec(card.stage).tone].dot)}
+        />
+        <span className="min-w-0 flex-1 truncate text-left">{label}</span>
+        <ChevronDown aria-hidden className="size-4 shrink-0 text-ink-secondary" />
+      </button>
+      <MoveSheet
+        card={card}
+        open={open}
+        onOpenChange={setOpen}
+        onMove={(to) => actions.move(card, to)}
+      />
+    </div>
   )
 }
 
@@ -339,7 +380,12 @@ function CvRow({ card, detail, clock }: { card: BoardCard; detail: JobDetail; cl
         <FileText aria-hidden className="size-4 text-ink-secondary" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className={cx("truncate text-15 font-medium", open ? "text-ink" : "text-ink-muted")}>
+        <p
+          className={cx(
+            "truncate text-15 font-medium max-sm:whitespace-normal",
+            open ? "text-ink" : "text-ink-muted",
+          )}
+        >
           {title}
         </p>
         {line && <p className="truncate text-13 text-ink-muted">{line}</p>}

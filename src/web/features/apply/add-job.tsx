@@ -120,9 +120,9 @@ export function AddJob({
   if (!open) {
     return (
       <div className="rounded-14 border border-line bg-card px-6 py-5">
-        <Button variant="dark" size="md" className="mx-auto flex" onClick={onOpen}>
+        <Button variant="dark" size="md" className="mx-auto flex max-sm:h-11" onClick={onOpen}>
           {ADD_JOB.open}
-          <kbd className="ml-1 inline-flex size-5 items-center justify-center rounded-4 border border-white/40 font-sans text-11">
+          <kbd className="ml-1 inline-flex size-5 max-sm:hidden items-center justify-center rounded-4 border border-white/40 font-sans text-11">
             N
           </kbd>
         </Button>

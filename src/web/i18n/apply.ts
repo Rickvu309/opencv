@@ -242,6 +242,7 @@ export const JOB_PAGE = {
   notePlaceholder: t`Add a note`,
   activity: t`Activity`,
   moveTo: t`Move to`,
+  stage: t`Stage`,
   close: t`Close`,
   openCv: t`Open CV`,
   addCv: t`Add a CV`,

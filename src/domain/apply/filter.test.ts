@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest"
 import { BOARD_DAY, fixtureCards } from "../../../tests/fixtures/apply.ts"
 import w54 from "../../../tests/fixtures/apply-w5-4.json" with { type: "json" }
 import w57 from "../../../tests/fixtures/apply-w5-7.json" with { type: "json" }
-import { BoardFilter, companiesOf, filterCards, isFiltering } from "./filter.ts"
+import {
+  ApplySearch,
+  BoardFilter,
+  companiesOf,
+  filterCards,
+  isFiltering,
+  shownStage,
+} from "./filter.ts"
 import type { BoardCard } from "./job.ts"
 
 const board = fixtureCards(w54)
@@ -70,5 +77,29 @@ describe("board filters (W5.9)", () => {
       company: "Nami Labs",
     })
     expect(BoardFilter.parse({ deadline: "soon", company: "" })).toEqual({})
+  })
+})
+
+describe("the Apply URL's stage", () => {
+  it("opens on Maybe? when the URL names no stage", () => {
+    const search = ApplySearch.parse({})
+    expect(search.stage).toBeUndefined()
+    expect(shownStage(search)).toBe("maybe")
+  })
+
+  it("keeps a known stage", () => {
+    expect(shownStage(ApplySearch.parse({ stage: "interview" }))).toBe("interview")
+  })
+
+  it("drops an unknown or malformed stage and keeps the filter chips", () => {
+    for (const stage of ["Interview", "nope", 3, ["offer"]]) {
+      const search = ApplySearch.parse({ stage, quiet: true })
+      expect(search).toEqual({ stage: undefined, quiet: true })
+      expect(shownStage(search)).toBe("maybe")
+    }
+  })
+
+  it("is not a filter", () => {
+    expect(isFiltering(ApplySearch.parse({ stage: "offer" }))).toBe(false)
   })
 })

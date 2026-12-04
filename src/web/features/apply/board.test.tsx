@@ -11,7 +11,7 @@ import {
 import { act, cleanup, render, screen } from "@testing-library/react"
 import { useEffect, useState } from "react"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
-import { BoardFilter } from "../../../domain/apply/filter.ts"
+import { ApplySearch } from "../../../domain/apply/filter.ts"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { fetchMe, onPersonChange } from "../../lib/session.ts"
 import { ApplyBoard } from "./board.tsx"
@@ -93,7 +93,7 @@ function renderBoard(client: QueryClient) {
   const apply = createRoute({
     getParentRoute: () => app,
     path: "apply",
-    validateSearch: (search): BoardFilter => BoardFilter.parse(search),
+    validateSearch: (search): ApplySearch => ApplySearch.parse(search),
     component: Shell,
   })
   const job = createRoute({ getParentRoute: () => apply, path: "$jobNumber" })
