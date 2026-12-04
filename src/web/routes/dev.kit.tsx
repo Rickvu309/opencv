@@ -46,7 +46,7 @@ export const Route = createFileRoute("/dev/kit")({
 const STAGES = ["Not now", "Maybe?", "Applied", "Interview", "Offer", "Closed"]
 const VI_SAMPLE = "Nguyễn Thị Thuỳ Linh, Đại học Bách khoa"
 const TYPE_SIZES = [
-  "text-8",
+  "text-10",
   "text-11",
   "text-12",
   "text-13",

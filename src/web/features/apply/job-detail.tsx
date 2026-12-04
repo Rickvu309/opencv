@@ -18,7 +18,7 @@ import {
   usePersonQuery,
 } from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
-import { Button, IconButton } from "../../ui/button.tsx"
+import { Button, IconButton, buttonClass } from "../../ui/button.tsx"
 import { cx } from "../../ui/cx.ts"
 import { Stamp } from "../../ui/stamp.tsx"
 import { Activity } from "./activity.tsx"
@@ -176,7 +176,12 @@ export function JobDetailPage() {
         {failed ? (
           <PanelEmpty>{JOB_PAGE.didntLoad}</PanelEmpty>
         ) : missing ? (
-          <PanelEmpty>{JOB_PAGE.notFound}</PanelEmpty>
+          <div className="flex h-full min-h-40 flex-col items-center justify-center gap-4 p-6 text-center text-14 text-ink-muted">
+            <p>{JOB_PAGE.notFound}</p>
+            <Link to="/apply" search={(prev) => prev} className={buttonClass("dark", "lg")}>
+              {JOB_PAGE.backToApply}
+            </Link>
+          </div>
         ) : card && view ? (
           <div className="flex items-start justify-center gap-6 px-6 pt-5 pb-10">
             <JobSheet

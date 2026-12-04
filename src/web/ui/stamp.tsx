@@ -43,15 +43,15 @@ export function Stamp({ tone, label, value, unit, className }: StampProps) {
       role="img"
       aria-label={spoken.toLowerCase()}
       className={cx(
-        "flex size-18 shrink-0 items-center justify-center rounded-full bg-card shadow-raised",
+        "flex size-21 shrink-0 items-center justify-center rounded-full bg-card shadow-raised",
         rings[tone],
         className,
       )}
     >
       <div className="flex -rotate-8 flex-col items-center text-center leading-none">
-        <span className="text-8 font-bold tracking-wider uppercase">{label}</span>
-        {value !== undefined && <span className="mt-0.5 text-24 font-bold">{value}</span>}
-        {unit && <span className="mt-0.5 text-8 font-bold tracking-wider uppercase">{unit}</span>}
+        <span className="text-10 font-bold tracking-[0.06em] uppercase">{label}</span>
+        {value !== undefined && <span className="text-24 leading-[0.85] font-bold">{value}</span>}
+        {unit && <span className="text-10 font-bold tracking-[0.06em] uppercase">{unit}</span>}
       </div>
     </div>
   )

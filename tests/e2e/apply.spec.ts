@@ -197,9 +197,9 @@ test("Mark as applied is announced, and its failure names the stage the job went
   await moveByKeyboard(page, ROLES[1], "3")
   await page.getByRole("button", { name: "Mark as applied" }).click()
   await expect(liveRegion(page)).toHaveText(
-    "Growth analyst intern couldn't move. It's back in Maybe?.",
+    "Growth analyst intern couldn’t move. It’s back in Maybe?.",
   )
-  await expect(page.getByText("Couldn't move Growth analyst intern.")).toBeVisible()
+  await expect(page.getByText("Couldn’t move Growth analyst intern.")).toBeVisible()
   expect(await stageOf(page.request, headers, jobIds[1]!)).toBe("maybe")
 })
 
@@ -230,4 +230,14 @@ test("Z undoes the last receipt, and refuses once the job changed since", async 
   await page.keyboard.press("z")
   await expect(page.getByText("This job changed since. Undo skipped.")).toBeVisible()
   expect(await stageOf(page.request, headers, jobId)).toBe("offer")
+})
+
+test("a job that isn’t on the board says so and leads back to Apply", async ({ page, baseURL }) => {
+  await seedBoard(page, baseURL!)
+  await page.goto("/apply/999")
+
+  await expect(page.getByText("This job isn’t on your board.")).toBeVisible()
+  await page.getByRole("link", { name: "Back to Apply" }).click()
+  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page.getByRole("article", { name: `${ROLES[0]}, Lumière` })).toBeVisible()
 })

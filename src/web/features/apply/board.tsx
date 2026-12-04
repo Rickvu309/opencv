@@ -298,7 +298,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
       announce(undone)
     } else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
       toast(t`This job changed since. Undo skipped.`)
-    else toast(t`Couldn't undo. Try again.`)
+    else toast(t`Couldn’t undo. Try again.`)
   }
 
   const run = async (card: BoardCard, entry: StageEntry) => {
@@ -324,12 +324,12 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     if (res.ok || res.error.message === "unauthenticated") return
     const retry = { action: { label: t`Retry`, onClick: () => void run(card, entry) } }
     if (card.stage === entry.to) {
-      toast(t`Couldn't add the close reason to ${card.role}.`, retry)
+      toast(t`Couldn’t add the close reason to ${card.role}.`, retry)
       return
     }
     land(card.id)
-    announce(t`${card.role} couldn't move. It's back in ${STAGE_LABELS[card.stage]}.`)
-    toast(t`Couldn't move ${card.role}.`, retry)
+    announce(t`${card.role} couldn’t move. It’s back in ${STAGE_LABELS[card.stage]}.`)
+    toast(t`Couldn’t move ${card.role}.`, retry)
   }
 
   const actions: BoardActions = {
@@ -442,7 +442,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     if (res.ok) {
       remember(res.response.receiptId, "Delete")
       announce(`${card.role} deleted.`)
-    } else toast(t`Couldn't delete ${card.role}.`)
+    } else toast(t`Couldn’t delete ${card.role}.`)
   }
 
   // A card dropped on a folded stage opens it, so the person sees where it landed.
@@ -505,7 +505,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
             )}
             {board.isError ? (
               <PanelEmpty>
-                <Trans>Your board didn't load. Reload the page to try again.</Trans>
+                <Trans>Your board didn’t load. Reload the page to try again.</Trans>
               </PanelEmpty>
             ) : board.isPending ? null : (
               <>

@@ -190,7 +190,7 @@ export function CardMenu({
                 const url = new URL(jobPath(card), window.location.origin).href
                 navigator.clipboard.writeText(url).then(
                   () => toast.success(t`Link copied`),
-                  () => toast(t`Couldn't copy the link.`),
+                  () => toast(t`Couldn’t copy the link.`),
                 )
               }}
             >

@@ -22,6 +22,10 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# page} other {# pages}}"
 
 #: src/web/i18n/apply.ts
+msgid "This link can’t be read here. Paste the job text and the fields fill in."
+msgstr "This link can’t be read here. Paste the job text and the fields fill in."
+
+#: src/web/i18n/apply.ts
 msgid "{n, plural, one {day} other {days}}"
 msgstr "{n, plural, one {day} other {days}}"
 
@@ -54,10 +58,6 @@ msgstr "All plans"
 msgid "Denied. Nothing changed."
 msgstr "Denied. Nothing changed."
 
-#: src/web/i18n/apply.ts
-msgid "Couldn't start Coach. Try again."
-msgstr "Couldn't start Coach. Try again."
-
 #: src/web/i18n/coach.ts
 msgid "Keep all"
 msgstr "Keep all"
@@ -70,10 +70,6 @@ msgstr "That email belongs to another account."
 #: src/web/features/apply/job-detail.tsx
 msgid "Sent {0}"
 msgstr "Sent {0}"
-
-#: src/web/i18n/apply.ts
-msgid "This job isn't on your board."
-msgstr "This job isn't on your board."
 
 #: src/web/i18n/settings.ts
 msgid "Browser"
@@ -327,11 +323,6 @@ msgid "Favorite"
 msgstr "Favorite"
 
 #. placeholder {0}: card.role
-#: src/web/features/apply/board.tsx
-msgid "Couldn't add the close reason to {0}."
-msgstr "Couldn't add the close reason to {0}."
-
-#. placeholder {0}: card.role
 #. placeholder {1}: card.company
 #: src/web/features/apply/delete-dialog.tsx
 msgid "{0} at {1}, its steps and notes will be gone. Your CV stays in Paper."
@@ -356,10 +347,6 @@ msgstr "Name"
 #: src/web/i18n/apply.ts
 msgid "Company"
 msgstr "Company"
-
-#: src/web/i18n/apply.ts
-msgid "Couldn't add this job. Try again."
-msgstr "Couldn't add this job. Try again."
 
 #: src/web/i18n/settings.ts
 msgid "Confirm"
@@ -474,6 +461,14 @@ msgstr "Read the {0} job"
 #: src/web/features/auth/welcome.tsx
 msgid "Workspace ready"
 msgstr "Workspace ready"
+
+#: src/web/i18n/apply.ts
+msgid "This job isn’t on your board."
+msgstr "This job isn’t on your board."
+
+#: src/web/features/apply/board.tsx
+msgid "Your board didn’t load. Reload the page to try again."
+msgstr "Your board didn’t load. Reload the page to try again."
 
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/zoom.tsx
@@ -774,10 +769,6 @@ msgstr "Cancel"
 msgid "Approved, then undone. The job moved back."
 msgstr "Approved, then undone. The job moved back."
 
-#: src/web/features/apply/card-menu.tsx
-msgid "Couldn't copy the link."
-msgstr "Couldn't copy the link."
-
 #: src/web/i18n/coach.ts
 msgid "{roles}, {bullets}"
 msgstr "{roles}, {bullets}"
@@ -806,12 +797,6 @@ msgstr "Draft a reply"
 #: src/web/i18n/apply.ts
 msgid "Not selected"
 msgstr "Not selected"
-
-#. placeholder {0}: card.role
-#. placeholder {1}: STAGE_LABELS[card.stage]
-#: src/web/features/apply/board.tsx
-msgid "{0} couldn't move. It's back in {1}."
-msgstr "{0} couldn't move. It's back in {1}."
 
 #: src/web/i18n/coach.ts
 msgid "What should a student CV include?"
@@ -910,11 +895,6 @@ msgstr "Couldn't undo those changes. Try again."
 msgid "Add from Paper"
 msgstr "Add from Paper"
 
-#. placeholder {0}: card.role
-#: src/web/features/apply/board.tsx
-msgid "Couldn't delete {0}."
-msgstr "Couldn't delete {0}."
-
 #: src/web/i18n/settings.ts
 msgid "While opencv is open"
 msgstr "While opencv is open"
@@ -934,6 +914,10 @@ msgstr "We sent a 6-digit code to"
 #: src/web/i18n/apply.ts
 msgid "Your CVs"
 msgstr "Your CVs"
+
+#: src/web/i18n/apply.ts
+msgid "This job didn’t load. Reload the page to try again."
+msgstr "This job didn’t load. Reload the page to try again."
 
 #: src/web/i18n/settings.ts
 msgid "Change email"
@@ -968,9 +952,17 @@ msgstr "{pages, plural, one {# page} other {# pages}}"
 msgid "Log in to"
 msgstr "Log in to"
 
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t undo. Try again."
+msgstr "Couldn’t undo. Try again."
+
 #: src/web/i18n/coach.ts
 msgid "Editing your Paper"
 msgstr "Editing your Paper"
+
+#: src/web/i18n/apply.ts
+msgid "Couldn’t save that change. Try again."
+msgstr "Couldn’t save that change. Try again."
 
 #: src/web/i18n/coach.ts
 msgid "Nothing left to undo."
@@ -1021,10 +1013,6 @@ msgstr "Role"
 msgid "Reading a job"
 msgstr "Reading a job"
 
-#: src/web/features/apply/board.tsx
-msgid "Your board didn't load. Reload the page to try again."
-msgstr "Your board didn't load. Reload the page to try again."
-
 #: src/web/i18n/settings.ts
 msgid "Interface"
 msgstr "Interface"
@@ -1042,10 +1030,6 @@ msgstr "If a form asks for .docx"
 #: src/web/i18n/coach.ts
 msgid "Chats on this letter"
 msgstr "Chats on this letter"
-
-#: src/web/i18n/apply.ts
-msgid "You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
-msgstr "You've read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
 
 #: src/web/i18n/settings.ts
 msgid "Export"
@@ -1084,11 +1068,6 @@ msgstr "That code is wrong or expired."
 #: src/web/i18n/settings.ts
 msgid "Deleting…"
 msgstr "Deleting…"
-
-#. placeholder {0}: card.role
-#: src/web/features/apply/board.tsx
-msgid "Couldn't move {0}."
-msgstr "Couldn't move {0}."
 
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/toolbar.tsx
@@ -1148,10 +1127,6 @@ msgstr "Remove {name}"
 msgid "Closes in"
 msgstr "Closes in"
 
-#: src/web/features/apply/mark-applied-dialog.tsx
-msgid "We keep a copy of the CV you sent, so later edits don't change it."
-msgstr "We keep a copy of the CV you sent, so later edits don't change it."
-
 #: src/web/shell/dead-end.tsx
 msgid "Reload"
 msgstr "Reload"
@@ -1167,6 +1142,14 @@ msgstr "This chat isn't here. It may have been deleted."
 #: src/web/i18n/coach.ts
 msgid "Copy a job link first, then paste it here."
 msgstr "Copy a job link first, then paste it here."
+
+#: src/web/features/auth/name.tsx
+msgid "We couldn't save your name. Try again."
+msgstr "We couldn't save your name. Try again."
+
+#: src/web/i18n/apply.ts
+msgid "Couldn’t add this job. Try again."
+msgstr "Couldn’t add this job. Try again."
 
 #: src/web/i18n/coach.ts
 msgid "Added a line"
@@ -1279,7 +1262,6 @@ msgstr "Turn my old CV into a Paper"
 
 #: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/library.tsx
-#: src/web/i18n/apply.ts
 msgid "Couldn't save that change. Try again."
 msgstr "Couldn't save that change. Try again."
 
@@ -1318,6 +1300,10 @@ msgstr "This paper isn't here. It may have been deleted."
 #: src/web/i18n/settings.ts
 msgid "Coach usage"
 msgstr "Coach usage"
+
+#: src/web/features/apply/mark-applied-dialog.tsx
+msgid "We keep a copy of the CV you sent, so later edits don’t change it."
+msgstr "We keep a copy of the CV you sent, so later edits don’t change it."
 
 #. placeholder {0}: monthDay(dayOf(card.stageEnteredAt, clock), clock.today)
 #: src/web/i18n/apply.ts
@@ -1418,6 +1404,9 @@ msgstr "Heading 1"
 #: src/web/features/auth/login.tsx
 msgid "Google sign-in isn’t ready yet. Use your email for now."
 msgstr "Google sign-in isn’t ready yet. Use your email for now."
+#: src/web/i18n/apply.ts
+msgid "You’ve read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
+msgstr "You’ve read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
@@ -1502,6 +1491,11 @@ msgstr "Removed a line"
 msgid "Back to Papers"
 msgstr "Back to Papers"
 
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t add the close reason to {0}."
+msgstr "Couldn’t add the close reason to {0}."
+
 #: src/web/i18n/settings.ts
 msgid "We’ll email you once, when your spot is ready."
 msgstr "We’ll email you once, when your spot is ready."
@@ -1556,9 +1550,10 @@ msgstr "Section title"
 msgid "Tailor my CV"
 msgstr "Tailor my CV"
 
-#: src/web/i18n/apply.ts
-msgid "This link can't be read here. Paste the job text and the fields fill in."
-msgstr "This link can't be read here. Paste the job text and the fields fill in."
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t delete {0}."
+msgstr "Couldn’t delete {0}."
 
 #: src/web/shell/dead-end.tsx
 msgid "Reload to try again."
@@ -1937,6 +1932,10 @@ msgstr "Single"
 msgid "Insert"
 msgstr "Insert"
 
+#: src/web/features/apply/card-menu.tsx
+msgid "Couldn’t copy the link."
+msgstr "Couldn’t copy the link."
+
 #: src/web/i18n/settings.ts
 msgid "Type DELETE to confirm"
 msgstr "Type DELETE to confirm"
@@ -2043,6 +2042,10 @@ msgstr "Filter jobs"
 #: src/web/i18n/apply.ts
 msgid "Add a CV"
 msgstr "Add a CV"
+
+#: src/web/i18n/apply.ts
+msgid "Back to Apply"
+msgstr "Back to Apply"
 
 #: src/web/i18n/coach.ts
 msgid "Compare two offers"
@@ -2191,6 +2194,11 @@ msgstr "Your email is now {email}."
 msgid "Linked to this job"
 msgstr "Linked to this job"
 
+#. placeholder {0}: card.role
+#: src/web/features/apply/board.tsx
+msgid "Couldn’t move {0}."
+msgstr "Couldn’t move {0}."
+
 #: src/web/features/auth/login.tsx
 msgid "name@example.com"
 msgstr "name@example.com"
@@ -2215,6 +2223,10 @@ msgstr "{name} has no text Coach can read."
 #: src/web/i18n/coach.ts
 msgid "Closed because you undid this run's changes."
 msgstr "Closed because you undid this run's changes."
+
+#: src/web/i18n/apply.ts
+msgid "Couldn’t start Coach. Try again."
+msgstr "Couldn’t start Coach. Try again."
 
 #: src/web/i18n/stages.ts
 msgid "Applied"
@@ -2252,10 +2264,6 @@ msgstr "Favorites"
 msgid "Approved. The job moved."
 msgstr "Approved. The job moved."
 
-#: src/web/i18n/apply.ts
-msgid "This job didn't load. Reload the page to try again."
-msgstr "This job didn't load. Reload the page to try again."
-
 #: src/web/features/paper/search.tsx
 #: src/web/i18n/apply.ts
 msgid "Clear"
@@ -2269,6 +2277,12 @@ msgstr "Tools"
 #: src/web/i18n/coach.ts
 msgid "Text"
 msgstr "Text"
+
+#. placeholder {0}: card.role
+#. placeholder {1}: STAGE_LABELS[card.stage]
+#: src/web/features/apply/board.tsx
+msgid "{0} couldn’t move. It’s back in {1}."
+msgstr "{0} couldn’t move. It’s back in {1}."
 
 #: src/web/features/auth/name.tsx
 msgid "Continue"

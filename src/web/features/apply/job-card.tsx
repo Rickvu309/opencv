@@ -140,7 +140,7 @@ export const JobCard = memo(function JobCard({
           )}
         />
         <span className="sr-only">{STAGE_LABELS[card.stage]}. </span>
-        <p className={cx("flex min-w-0 items-center gap-2 text-12", stampText && "pr-16")}>
+        <p className={cx("flex min-w-0 items-center gap-2 text-12", stampText && "pe-19")}>
           <span className="shrink-0 text-ink-muted tabular-nums">
             <span className="sr-only">
               <Trans>Job</Trans>{" "}
@@ -156,7 +156,7 @@ export const JobCard = memo(function JobCard({
           className={cx(
             "mt-2 line-clamp-2 text-18 font-bold break-words",
             closed ? "text-ink-muted" : "text-ink",
-            stampText && "pr-14",
+            stampText && "pe-18",
           )}
         >
           {card.role}

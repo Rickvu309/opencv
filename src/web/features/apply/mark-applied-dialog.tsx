@@ -88,7 +88,7 @@ function ApplicationForm({
         <Trans>Applied to {card.company}?</Trans>
       </DialogTitle>
       <DialogDescription className="mt-1.5">
-        <Trans>We keep a copy of the CV you sent, so later edits don't change it.</Trans>
+        <Trans>We keep a copy of the CV you sent, so later edits don’t change it.</Trans>
       </DialogDescription>
 
       <p id="sent-cv-label" className="mt-5 text-13 font-medium text-ink-secondary">
