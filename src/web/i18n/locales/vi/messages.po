@@ -1143,10 +1143,6 @@ msgstr "Không tìm thấy đoạn chat này. Có thể nó đã bị xóa."
 msgid "Copy a job link first, then paste it here."
 msgstr "Hãy sao chép liên kết việc làm trước, rồi dán vào đây."
 
-#: src/web/features/auth/name.tsx
-msgid "We couldn't save your name. Try again."
-msgstr "Chưa lưu được tên của bạn. Hãy thử lại."
-
 #: src/web/i18n/apply.ts
 msgid "Couldn’t add this job. Try again."
 msgstr "Không thêm được việc làm này. Hãy thử lại."
@@ -1285,10 +1281,6 @@ msgstr "JPEG"
 msgid "Google didn’t finish logging you in. Try again or use your email."
 msgstr "Google chưa đăng nhập xong cho bạn. Hãy thử lại hoặc dùng email."
 
-#: src/web/features/apply/board.tsx
-msgid "Couldn't undo. Try again."
-msgstr "Không hoàn tác được. Hãy thử lại."
-
 #: src/web/i18n/coach.ts
 msgid "{n, plural, one {# change} other {# changes}}"
 msgstr "{n, plural, other {# thay đổi}}"
@@ -1404,6 +1396,7 @@ msgstr "Tiêu đề 1"
 #: src/web/features/auth/login.tsx
 msgid "Google sign-in isn’t ready yet. Use your email for now."
 msgstr "Đăng nhập bằng Google chưa sẵn sàng. Tạm thời hãy dùng email của bạn."
+
 #: src/web/i18n/apply.ts
 msgid "You’ve read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
 msgstr "Bạn vừa đọc nhiều tin tuyển dụng. Hãy tự điền các ô, hoặc thử lại sau vài phút."
