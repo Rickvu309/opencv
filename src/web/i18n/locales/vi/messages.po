@@ -25,10 +25,6 @@ msgstr "{0, plural, other {# trang}}"
 msgid "{n, plural, one {day} other {days}}"
 msgstr "{n, plural, other {ngày}}"
 
-#: src/web/i18n/settings.ts
-msgid "You're on the waitlist. We'll email {email} when your spot is ready."
-msgstr "Bạn đã vào danh sách chờ. Khi có chỗ, chúng tôi sẽ email cho {email}."
-
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Text style"
 msgstr "Kiểu chữ"
@@ -67,10 +63,6 @@ msgid "Keep all"
 msgstr "Giữ tất cả"
 
 #: src/web/i18n/settings.ts
-msgid "We'll email you once, when your spot is ready."
-msgstr "Chúng tôi chỉ email bạn một lần, khi có chỗ cho bạn."
-
-#: src/web/i18n/settings.ts
 msgid "That email belongs to another account."
 msgstr "Email này thuộc về một tài khoản khác."
 
@@ -86,10 +78,6 @@ msgstr "Việc làm này không có trên bảng của bạn."
 #: src/web/i18n/settings.ts
 msgid "Browser"
 msgstr "Trình duyệt"
-
-#: src/web/i18n/settings.ts
-msgid "Three times the Weekly limit"
-msgstr "Gấp ba hạn mức tuần"
 
 #: src/web/i18n/coach.ts
 msgid "Plan my week"
@@ -252,10 +240,6 @@ msgstr "Tìm hiểu công ty"
 msgid "Need more?"
 msgstr "Cần thêm?"
 
-#: src/web/i18n/settings.ts
-msgid "Sorry, we're full"
-msgstr "Rất tiếc, đã hết chỗ"
-
 #: src/web/i18n/stages.ts
 msgid "Maybe?"
 msgstr "Có thể?"
@@ -293,17 +277,13 @@ msgstr "Phông chữ"
 msgid "Missed the deadline"
 msgstr "Lỡ hạn nộp"
 
-#: src/web/i18n/settings.ts
-msgid "Pro has three times the Weekly limit."
-msgstr "Pro có hạn mức tuần gấp ba."
-
-#: src/web/i18n/settings.ts
-msgid "$0 a month. Limited Coach chats on the basic model."
-msgstr "0 $ mỗi tháng. Số lượt chat với Coach có giới hạn, dùng mô hình cơ bản."
-
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Normal text"
 msgstr "Văn bản thường"
+
+#: src/web/i18n/settings.ts
+msgid "Pro filled up faster than we planned. Join the waitlist and we’ll save you the next spot."
+msgstr "Gói Pro đã kín chỗ nhanh hơn dự kiến. Hãy vào danh sách chờ, chúng tôi sẽ giữ chỗ tiếp theo cho bạn."
 
 #: src/web/i18n/apply.ts
 msgid "Add a note"
@@ -620,6 +600,11 @@ msgstr "Đang kiểm tra"
 msgid "What's your name?"
 msgstr "Bạn tên là gì?"
 
+#. placeholder {0}: planLabel(plan)
+#: src/web/i18n/settings.ts
+msgid "You’re on the {0} plan."
+msgstr "Bạn đang dùng gói {0}."
+
 #. placeholder {0}: job.role
 #. placeholder {1}: job.company
 #: src/web/i18n/apply.ts
@@ -685,6 +670,10 @@ msgstr "Từ chối"
 #: src/web/features/paper/editor/chat-list.tsx
 msgid "Now"
 msgstr "Vừa xong"
+
+#: src/web/i18n/settings.ts
+msgid "You’re on the waitlist. We’ll email {email} when your spot is ready."
+msgstr "Bạn đã vào danh sách chờ. Khi có chỗ, chúng tôi sẽ email cho {email}."
 
 #: src/web/features/paper/delete-dialog.tsx
 msgid "This can't be undone."
@@ -922,6 +911,10 @@ msgstr "Không xóa được {0}."
 msgid "While opencv is open"
 msgstr "Khi opencv đang mở"
 
+#: src/web/i18n/settings.ts
+msgid "Join the waitlist"
+msgstr "Vào danh sách chờ"
+
 #: src/web/features/paper/editor/list-styles.tsx
 msgid "Checklist style"
 msgstr "Kiểu danh sách kiểm"
@@ -1007,10 +1000,6 @@ msgstr "Chưa tải lên được {name}. Hãy thử lại."
 #: src/web/i18n/coach.ts
 msgid "Paper discarded"
 msgstr "Đã bỏ Paper"
-
-#: src/web/i18n/settings.ts
-msgid "$9 a month. Cancel anytime."
-msgstr "9 $ mỗi tháng. Hủy bất cứ lúc nào."
 
 #: src/web/i18n/coach.ts
 msgid "Coach couldn't read that file. Try again."
@@ -1192,10 +1181,6 @@ msgstr "Dùng cho menu, nút và thông báo"
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: src/web/i18n/settings.ts
-msgid "Upgrade to Pro"
-msgstr "Nâng cấp lên Pro"
-
 #. placeholder {0}: cards.length
 #. placeholder {0}: copy.jobs
 #: src/web/features/apply/column.tsx
@@ -1241,10 +1226,6 @@ msgstr "Hiện đại"
 msgid "Breadcrumb"
 msgstr "Đường dẫn"
 
-#: src/web/i18n/settings.ts
-msgid "Upgrade now"
-msgstr "Nâng cấp ngay"
-
 #: src/web/features/coach/home.tsx
 #: src/web/features/paper/import.tsx
 msgid "Ideas"
@@ -1267,6 +1248,10 @@ msgstr "Mã 6 chữ số"
 #: src/web/i18n/coach.ts
 msgid "Stopped because your Weekly limit is used up; it resets {day} at {time}."
 msgstr "Đã dừng vì hạn mức tuần của bạn đã hết; hạn mức đặt lại vào {day} lúc {time}."
+
+#: src/web/i18n/settings.ts
+msgid "$9 a month when a spot opens"
+msgstr "9 $ mỗi tháng khi có chỗ"
 
 #: src/web/i18n/coach.ts
 msgid "Negotiate an offer"
@@ -1313,10 +1298,6 @@ msgstr "JPEG"
 #: src/web/features/apply/board.tsx
 msgid "Couldn't undo. Try again."
 msgstr "Không hoàn tác được. Hãy thử lại."
-
-#: src/web/i18n/settings.ts
-msgid "Priority support"
-msgstr "Hỗ trợ ưu tiên"
 
 #: src/web/i18n/coach.ts
 msgid "{n, plural, one {# change} other {# changes}}"
@@ -1431,6 +1412,10 @@ msgstr "Tiêu đề 1"
 msgid "Numbered list"
 msgstr "Danh sách đánh số"
 
+#: src/web/i18n/settings.ts
+msgid "$9 a month. A higher weekly Coach limit."
+msgstr "9 $ mỗi tháng. Hạn mức Coach mỗi tuần cao hơn."
+
 #: src/web/features/coach/attachments.tsx
 msgid "Context"
 msgstr "Ngữ cảnh"
@@ -1504,6 +1489,10 @@ msgstr "Đã xóa một dòng"
 #: src/web/routes/paper.$id.tsx
 msgid "Back to Papers"
 msgstr "Quay lại danh sách Paper"
+
+#: src/web/i18n/settings.ts
+msgid "We’ll email you once, when your spot is ready."
+msgstr "Chúng tôi chỉ email bạn một lần, khi có chỗ cho bạn."
 
 #: src/web/features/paper/paper-card.tsx
 msgid "New paper"
@@ -1586,6 +1575,9 @@ msgstr "Hãy đăng nhập lại. Công việc của bạn đã được lưu."
 #: src/web/shell/dead-end.tsx
 msgid "Go to Apply"
 msgstr "Đến Ứng tuyển"
+#: src/web/i18n/settings.ts
+msgid "$0 a month. A weekly Coach limit."
+msgstr "0 $ mỗi tháng. Có hạn mức Coach mỗi tuần."
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Menus"
@@ -1668,10 +1660,6 @@ msgstr "Đã chuyển {0} sang {1}."
 msgid "Continue with Google"
 msgstr "Tiếp tục với Google"
 
-#: src/web/i18n/settings.ts
-msgid "Stronger Coach model"
-msgstr "Mô hình Coach mạnh hơn"
-
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Insert link"
 msgstr "Chèn liên kết"
@@ -1714,10 +1702,6 @@ msgstr "Bỏ ghim khỏi thanh dưới"
 #: src/web/i18n/settings.ts
 msgid "Send code"
 msgstr "Gửi mã"
-
-#: src/web/i18n/settings.ts
-msgid "Join waitlist"
-msgstr "Vào danh sách chờ"
 
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Line spacing"
@@ -1796,11 +1780,6 @@ msgstr "Trang này không tồn tại"
 #: src/web/shell/bottom-bar.tsx
 msgid "{0} at {1}"
 msgstr "{0} tại {1}"
-
-#. placeholder {0}: planLabel(plan)
-#: src/web/i18n/settings.ts
-msgid "You're on the {0} plan."
-msgstr "Bạn đang dùng gói {0}."
 
 #: src/web/i18n/apply.ts
 msgid "Change CV"
@@ -1888,10 +1867,6 @@ msgstr "Viết thư xin việc"
 msgid "Actions for {0}"
 msgstr "Thao tác cho {0}"
 
-#: src/web/i18n/settings.ts
-msgid "$9 a month. A higher Weekly limit and the stronger Coach model."
-msgstr "9 $ mỗi tháng. Hạn mức tuần cao hơn và mô hình Coach mạnh hơn."
-
 #: src/web/i18n/coach.ts
 msgid "Upload a file"
 msgstr "Tải tệp lên"
@@ -1899,6 +1874,10 @@ msgstr "Tải tệp lên"
 #: src/web/features/paper/download.ts
 msgid "{name} downloaded"
 msgstr "Đã tải xuống {name}"
+
+#: src/web/i18n/settings.ts
+msgid "Pro has three times the weekly limit. It’s full right now."
+msgstr "Pro có hạn mức tuần gấp ba. Hiện gói này đã kín chỗ."
 
 #: src/web/i18n/apply.ts
 msgid "yesterday"
@@ -1986,6 +1965,10 @@ msgstr "Chưa gửi được mã. Hãy kiểm tra kết nối rồi thử lại.
 msgid "This job is already on your board"
 msgstr "Việc làm này đã có trên bảng của bạn"
 
+#: src/web/i18n/settings.ts
+msgid "A higher weekly Coach limit"
+msgstr "Hạn mức Coach mỗi tuần cao hơn"
+
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Remove from favorites"
 msgstr "Bỏ khỏi yêu thích"
@@ -1998,6 +1981,10 @@ msgstr "Đã đóng {0}"
 #: src/web/i18n/coach.ts
 msgid "Companies hiring now"
 msgstr "Công ty đang tuyển"
+
+#: src/web/i18n/settings.ts
+msgid "Sorry, we’re full"
+msgstr "Rất tiếc, đã hết chỗ"
 
 #: src/web/i18n/coach.ts
 msgid "Attach a file"
@@ -2092,10 +2079,6 @@ msgstr "CV bạn đã gửi"
 msgid "Check your new Paper"
 msgstr "Kiểm tra Paper mới của bạn"
 
-#: src/web/i18n/settings.ts
-msgid "Pro filled up faster than we planned. Join the waitlist and we'll save you the next spot."
-msgstr "Gói Pro đã kín chỗ nhanh hơn dự kiến. Hãy vào danh sách chờ, chúng tôi sẽ giữ chỗ tiếp theo cho bạn."
-
 #: src/web/i18n/apply.ts
 msgid "Clear the link"
 msgstr "Xóa liên kết"
@@ -2141,10 +2124,6 @@ msgstr "Địa điểm"
 #: src/web/features/paper/delete-dialog.tsx
 msgid "Delete this paper?"
 msgstr "Xóa Paper này?"
-
-#: src/web/i18n/settings.ts
-msgid "Couldn't save that. Try again."
-msgstr "Không lưu được. Hãy thử lại."
 
 #. placeholder {0}: card.title
 #: src/web/features/paper/paper-card.tsx
@@ -2461,6 +2440,10 @@ msgstr "Chưa hoàn tác gì."
 #: src/web/i18n/apply.ts
 msgid "with {name}"
 msgstr "với {name}"
+
+#: src/web/i18n/settings.ts
+msgid "Couldn’t save that. Try again."
+msgstr "Không lưu được. Hãy thử lại."
 
 #: src/web/features/auth/code.tsx
 msgid "Didn't get it? "

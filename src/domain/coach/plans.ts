@@ -12,6 +12,12 @@ export const PLANS = {
 export type PlanId = keyof typeof PLANS
 export type Plan = (typeof PLANS)[PlanId]
 
+/**
+ * What Pro adds over Free, in English. The pricing page renders this list; the app's
+ * translated copy (web/i18n/settings.ts) has a test that keeps it equal.
+ */
+export const PRO_PERKS = ["A higher weekly Coach limit"] as const
+
 /** The plan stored on the person, read at the edge. Anything unknown is Free. */
 export function planOf(stored: string | null | undefined): PlanId {
   return stored === "pro" ? "pro" : "free"

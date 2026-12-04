@@ -25,10 +25,6 @@ msgstr "{0, plural, one {# page} other {# pages}}"
 msgid "{n, plural, one {day} other {days}}"
 msgstr "{n, plural, one {day} other {days}}"
 
-#: src/web/i18n/settings.ts
-msgid "You're on the waitlist. We'll email {email} when your spot is ready."
-msgstr "You're on the waitlist. We'll email {email} when your spot is ready."
-
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Text style"
 msgstr "Text style"
@@ -67,10 +63,6 @@ msgid "Keep all"
 msgstr "Keep all"
 
 #: src/web/i18n/settings.ts
-msgid "We'll email you once, when your spot is ready."
-msgstr "We'll email you once, when your spot is ready."
-
-#: src/web/i18n/settings.ts
 msgid "That email belongs to another account."
 msgstr "That email belongs to another account."
 
@@ -86,10 +78,6 @@ msgstr "This job isn't on your board."
 #: src/web/i18n/settings.ts
 msgid "Browser"
 msgstr "Browser"
-
-#: src/web/i18n/settings.ts
-msgid "Three times the Weekly limit"
-msgstr "Three times the Weekly limit"
 
 #: src/web/i18n/coach.ts
 msgid "Plan my week"
@@ -252,10 +240,6 @@ msgstr "Research the company"
 msgid "Need more?"
 msgstr "Need more?"
 
-#: src/web/i18n/settings.ts
-msgid "Sorry, we're full"
-msgstr "Sorry, we're full"
-
 #: src/web/i18n/stages.ts
 msgid "Maybe?"
 msgstr "Maybe?"
@@ -293,17 +277,13 @@ msgstr "Font"
 msgid "Missed the deadline"
 msgstr "Missed the deadline"
 
-#: src/web/i18n/settings.ts
-msgid "Pro has three times the Weekly limit."
-msgstr "Pro has three times the Weekly limit."
-
-#: src/web/i18n/settings.ts
-msgid "$0 a month. Limited Coach chats on the basic model."
-msgstr "$0 a month. Limited Coach chats on the basic model."
-
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Normal text"
 msgstr "Normal text"
+
+#: src/web/i18n/settings.ts
+msgid "Pro filled up faster than we planned. Join the waitlist and we’ll save you the next spot."
+msgstr "Pro filled up faster than we planned. Join the waitlist and we’ll save you the next spot."
 
 #: src/web/i18n/apply.ts
 msgid "Add a note"
@@ -620,6 +600,11 @@ msgstr "Verifying"
 msgid "What's your name?"
 msgstr "What's your name?"
 
+#. placeholder {0}: planLabel(plan)
+#: src/web/i18n/settings.ts
+msgid "You’re on the {0} plan."
+msgstr "You’re on the {0} plan."
+
 #. placeholder {0}: job.role
 #. placeholder {1}: job.company
 #: src/web/i18n/apply.ts
@@ -685,6 +670,10 @@ msgstr "Deny"
 #: src/web/features/paper/editor/chat-list.tsx
 msgid "Now"
 msgstr "Now"
+
+#: src/web/i18n/settings.ts
+msgid "You’re on the waitlist. We’ll email {email} when your spot is ready."
+msgstr "You’re on the waitlist. We’ll email {email} when your spot is ready."
 
 #: src/web/features/paper/delete-dialog.tsx
 msgid "This can't be undone."
@@ -922,6 +911,10 @@ msgstr "Couldn't delete {0}."
 msgid "While opencv is open"
 msgstr "While opencv is open"
 
+#: src/web/i18n/settings.ts
+msgid "Join the waitlist"
+msgstr "Join the waitlist"
+
 #: src/web/features/paper/editor/list-styles.tsx
 msgid "Checklist style"
 msgstr "Checklist style"
@@ -1007,10 +1000,6 @@ msgstr "{name} didn't upload. Try again."
 #: src/web/i18n/coach.ts
 msgid "Paper discarded"
 msgstr "Paper discarded"
-
-#: src/web/i18n/settings.ts
-msgid "$9 a month. Cancel anytime."
-msgstr "$9 a month. Cancel anytime."
 
 #: src/web/i18n/coach.ts
 msgid "Coach couldn't read that file. Try again."
@@ -1192,10 +1181,6 @@ msgstr "Used for menus, buttons and messages"
 msgid "Notifications"
 msgstr "Notifications"
 
-#: src/web/i18n/settings.ts
-msgid "Upgrade to Pro"
-msgstr "Upgrade to Pro"
-
 #. placeholder {0}: cards.length
 #. placeholder {0}: copy.jobs
 #: src/web/features/apply/column.tsx
@@ -1241,10 +1226,6 @@ msgstr "Modern"
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
-#: src/web/i18n/settings.ts
-msgid "Upgrade now"
-msgstr "Upgrade now"
-
 #: src/web/features/coach/home.tsx
 #: src/web/features/paper/import.tsx
 msgid "Ideas"
@@ -1267,6 +1248,10 @@ msgstr "6-digit code"
 #: src/web/i18n/coach.ts
 msgid "Stopped because your Weekly limit is used up; it resets {day} at {time}."
 msgstr "Stopped because your Weekly limit is used up; it resets {day} at {time}."
+
+#: src/web/i18n/settings.ts
+msgid "$9 a month when a spot opens"
+msgstr "$9 a month when a spot opens"
 
 #: src/web/i18n/coach.ts
 msgid "Negotiate an offer"
@@ -1313,10 +1298,6 @@ msgstr "JPEG"
 #: src/web/features/apply/board.tsx
 msgid "Couldn't undo. Try again."
 msgstr "Couldn't undo. Try again."
-
-#: src/web/i18n/settings.ts
-msgid "Priority support"
-msgstr "Priority support"
 
 #: src/web/i18n/coach.ts
 msgid "{n, plural, one {# change} other {# changes}}"
@@ -1431,6 +1412,10 @@ msgstr "Heading 1"
 msgid "Numbered list"
 msgstr "Numbered list"
 
+#: src/web/i18n/settings.ts
+msgid "$9 a month. A higher weekly Coach limit."
+msgstr "$9 a month. A higher weekly Coach limit."
+
 #: src/web/features/coach/attachments.tsx
 msgid "Context"
 msgstr "Context"
@@ -1504,6 +1489,10 @@ msgstr "Removed a line"
 #: src/web/routes/paper.$id.tsx
 msgid "Back to Papers"
 msgstr "Back to Papers"
+
+#: src/web/i18n/settings.ts
+msgid "We’ll email you once, when your spot is ready."
+msgstr "We’ll email you once, when your spot is ready."
 
 #: src/web/features/paper/paper-card.tsx
 msgid "New paper"
@@ -1586,6 +1575,9 @@ msgstr "Log in again. Your work is saved."
 #: src/web/shell/dead-end.tsx
 msgid "Go to Apply"
 msgstr "Go to Apply"
+#: src/web/i18n/settings.ts
+msgid "$0 a month. A weekly Coach limit."
+msgstr "$0 a month. A weekly Coach limit."
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Menus"
@@ -1668,10 +1660,6 @@ msgstr "{0} moved to {1}."
 msgid "Continue with Google"
 msgstr "Continue with Google"
 
-#: src/web/i18n/settings.ts
-msgid "Stronger Coach model"
-msgstr "Stronger Coach model"
-
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Insert link"
 msgstr "Insert link"
@@ -1714,10 +1702,6 @@ msgstr "Unpin from bottom bar"
 #: src/web/i18n/settings.ts
 msgid "Send code"
 msgstr "Send code"
-
-#: src/web/i18n/settings.ts
-msgid "Join waitlist"
-msgstr "Join waitlist"
 
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Line spacing"
@@ -1796,11 +1780,6 @@ msgstr "This page doesn’t exist"
 #: src/web/shell/bottom-bar.tsx
 msgid "{0} at {1}"
 msgstr "{0} at {1}"
-
-#. placeholder {0}: planLabel(plan)
-#: src/web/i18n/settings.ts
-msgid "You're on the {0} plan."
-msgstr "You're on the {0} plan."
 
 #: src/web/i18n/apply.ts
 msgid "Change CV"
@@ -1888,10 +1867,6 @@ msgstr "Write a cover letter"
 msgid "Actions for {0}"
 msgstr "Actions for {0}"
 
-#: src/web/i18n/settings.ts
-msgid "$9 a month. A higher Weekly limit and the stronger Coach model."
-msgstr "$9 a month. A higher Weekly limit and the stronger Coach model."
-
 #: src/web/i18n/coach.ts
 msgid "Upload a file"
 msgstr "Upload a file"
@@ -1899,6 +1874,10 @@ msgstr "Upload a file"
 #: src/web/features/paper/download.ts
 msgid "{name} downloaded"
 msgstr "{name} downloaded"
+
+#: src/web/i18n/settings.ts
+msgid "Pro has three times the weekly limit. It’s full right now."
+msgstr "Pro has three times the weekly limit. It’s full right now."
 
 #: src/web/i18n/apply.ts
 msgid "yesterday"
@@ -1986,6 +1965,10 @@ msgstr "We couldn't send the code. Check your connection and try again."
 msgid "This job is already on your board"
 msgstr "This job is already on your board"
 
+#: src/web/i18n/settings.ts
+msgid "A higher weekly Coach limit"
+msgstr "A higher weekly Coach limit"
+
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Remove from favorites"
 msgstr "Remove from favorites"
@@ -1998,6 +1981,10 @@ msgstr "Closed {0}"
 #: src/web/i18n/coach.ts
 msgid "Companies hiring now"
 msgstr "Companies hiring now"
+
+#: src/web/i18n/settings.ts
+msgid "Sorry, we’re full"
+msgstr "Sorry, we’re full"
 
 #: src/web/i18n/coach.ts
 msgid "Attach a file"
@@ -2092,10 +2079,6 @@ msgstr "CV you sent"
 msgid "Check your new Paper"
 msgstr "Check your new Paper"
 
-#: src/web/i18n/settings.ts
-msgid "Pro filled up faster than we planned. Join the waitlist and we'll save you the next spot."
-msgstr "Pro filled up faster than we planned. Join the waitlist and we'll save you the next spot."
-
 #: src/web/i18n/apply.ts
 msgid "Clear the link"
 msgstr "Clear the link"
@@ -2141,10 +2124,6 @@ msgstr "Place"
 #: src/web/features/paper/delete-dialog.tsx
 msgid "Delete this paper?"
 msgstr "Delete this paper?"
-
-#: src/web/i18n/settings.ts
-msgid "Couldn't save that. Try again."
-msgstr "Couldn't save that. Try again."
 
 #. placeholder {0}: card.title
 #: src/web/features/paper/paper-card.tsx
@@ -2461,6 +2440,10 @@ msgstr "Nothing undone."
 #: src/web/i18n/apply.ts
 msgid "with {name}"
 msgstr "with {name}"
+
+#: src/web/i18n/settings.ts
+msgid "Couldn’t save that. Try again."
+msgstr "Couldn’t save that. Try again."
 
 #: src/web/features/auth/code.tsx
 msgid "Didn't get it? "

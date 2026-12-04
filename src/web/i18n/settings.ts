@@ -2,13 +2,11 @@ import { t } from "@lingui/core/macro"
 import type { StartPage } from "../../domain/routes.ts"
 
 // English copy for Settings (W6). OC-17 moves these into Lingui catalogs.
-// Pro has a Weekly limit too, so no line here promises unlimited use.
+// Pro has a weekly limit too, so no line here promises unlimited use. Pro is waitlist-only,
+// so no line offers it as something you can buy today.
 
-export const PRO_PERKS = [
-  t`Three times the Weekly limit`,
-  t`Stronger Coach model`,
-  t`Priority support`,
-] as const
+/** Translated `PRO_PERKS` from domain/coach/plans.ts, which the pricing page shows. */
+export const PRO_PERKS = [t`A higher weekly Coach limit`] as const
 
 export const START_PAGE_LABELS: Record<StartPage, string> = {
   coach: t`Coach`,
@@ -17,10 +15,10 @@ export const START_PAGE_LABELS: Record<StartPage, string> = {
 }
 
 export const planLabel = (plan: "free" | "pro") => (plan === "pro" ? t`Pro` : t`Free`)
-export const onPlan = (plan: "free" | "pro") => t`You're on the ${planLabel(plan)} plan.`
+export const onPlan = (plan: "free" | "pro") => t`You’re on the ${planLabel(plan)} plan.`
 
 export const SETTINGS = {
-  saveFailed: t`Couldn't save that. Try again.`,
+  saveFailed: t`Couldn’t save that. Try again.`,
   preferences: {
     interface: t`Interface`,
     language: t`Language`,
@@ -42,31 +40,28 @@ export const SETTINGS = {
     thisWeek: t`This week`,
     used: (percent: number) => t`${percent}% used`,
     needMore: t`Need more?`,
-    needMoreHint: t`Pro has three times the Weekly limit.`,
-    upgradeToPro: t`Upgrade to Pro`,
+    needMoreHint: t`Pro has three times the weekly limit. It’s full right now.`,
   },
   billing: {
     allPlans: t`All plans`,
     freePlan: t`Free plan`,
-    freeHint: t`$0 a month. Limited Coach chats on the basic model.`,
+    freeHint: t`$0 a month. A weekly Coach limit.`,
     proPlan: t`Pro plan`,
-    proHint: t`$9 a month. A higher Weekly limit and the stronger Coach model.`,
-    upgradeToPro: t`Upgrade to Pro`,
-    proPrice: t`$9 a month. Cancel anytime.`,
-    upgradeNow: t`Upgrade now`,
+    proHint: t`$9 a month. A higher weekly Coach limit.`,
     full: t`Pro is full right now`,
+    proPrice: t`$9 a month when a spot opens`,
     onWaitlist: t`On the waitlist`,
     waitingFor: (email: string) =>
-      t`You're on the waitlist. We'll email ${email} when your spot is ready.`,
+      t`You’re on the waitlist. We’ll email ${email} when your spot is ready.`,
     joinedToast: t`Thanks for waiting. Keep using Free until your spot is ready.`,
   },
   waitlist: {
     badge: t`PRO`,
-    title: t`Sorry, we're full`,
-    body: t`Pro filled up faster than we planned. Join the waitlist and we'll save you the next spot.`,
+    title: t`Sorry, we’re full`,
+    body: t`Pro filled up faster than we planned. Join the waitlist and we’ll save you the next spot.`,
     email: t`Email`,
-    join: t`Join waitlist`,
-    foot: t`We'll email you once, when your spot is ready.`,
+    join: t`Join the waitlist`,
+    foot: t`We’ll email you once, when your spot is ready.`,
     notNow: t`Not now`,
     invalid: t`Enter an email address like name@example.com.`,
   },
