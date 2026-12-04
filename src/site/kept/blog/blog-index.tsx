@@ -1,14 +1,9 @@
 import { LandingFooter } from "../landing-footer.tsx"
 import { LandingNav } from "../landing-nav.tsx"
+import { formatSiteDate } from "../site-date.ts"
 import { BlogAuthor } from "./blog-author.tsx"
 import { BlogCoverArt } from "./blog-covers.tsx"
-import {
-  BLOG_DESCRIPTION,
-  BLOG_POSTS,
-  type BlogPost,
-  formatBlogDate,
-  readLabel,
-} from "./blog-copy.ts"
+import { BLOG_DESCRIPTION, BLOG_POSTS, type BlogPost, readLabel } from "./blog-copy.ts"
 
 function FeaturedPost({ post }: { post: BlogPost }) {
   return (
@@ -26,7 +21,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
             <p className="blog-featured-dek">{post.dek}</p>
             <p className="blog-meta">
               <BlogAuthor />
-              <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+              <time dateTime={post.date}>{formatSiteDate(post.date)}</time>
               <span>{readLabel(post.body)}</span>
             </p>
           </div>
@@ -40,7 +35,7 @@ function PostRow({ post }: { post: BlogPost }) {
   return (
     <a href={`/blog/${post.slug}`} className="blog-row">
       <time className="blog-row-date" dateTime={post.date}>
-        {formatBlogDate(post.date)}
+        {formatSiteDate(post.date)}
       </time>
       <span className="blog-row-copy">
         <h3 className="blog-row-title">{post.title}</h3>

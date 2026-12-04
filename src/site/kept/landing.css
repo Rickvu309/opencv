@@ -9,10 +9,6 @@ html:has(.landing-root) {
   touch-action: manipulation;
 }
 
-.landing-home {
-  --muted-foreground: color-mix(in oklch, var(--foreground) 57%, var(--background));
-}
-
 .landing-root {
   font-family: Inter, sans-serif;
   overflow-x: clip;
@@ -196,8 +192,9 @@ html:has(.landing-root) {
 .landing-subhead {
   max-inline-size: 45rem;
   color: var(--muted-foreground);
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  font-size: clamp(1.0625rem, 0.9rem + 0.5vw, 1.25rem);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .landing-hero,
@@ -244,6 +241,23 @@ html:has(.landing-root) {
 
   .landing-panel[data-crop="product"] {
     max-block-size: 47.5rem;
+  }
+}
+
+/* On a phone the whole board shrinks past reading, so the hero shows the Maybe? column of
+   the 1440 board (x 345 to 785, y 61 to 520) at a size you can read. The crop is physical
+   image geometry, so it uses margin-left. */
+.landing-panel[data-crop="hero"] {
+  container-type: inline-size;
+}
+
+@container (width < 32rem) {
+  .landing-panel[data-crop="hero"] .landing-board {
+    inline-size: calc(100% * 1440 / 440);
+    max-inline-size: none;
+    margin-left: calc(-100% * 345 / 440);
+    margin-block-start: calc(-100% * 61 / 440);
+    margin-block-end: calc(-100% * 380 / 440);
   }
 }
 
@@ -398,6 +412,15 @@ html:has(.landing-root) {
   font-weight: 500;
   letter-spacing: -0.022em;
   line-height: 1;
+  text-wrap: balance;
+}
+
+/* One step below the page title, for the sections of a page that already has an h1. */
+.landing-section-heading {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 

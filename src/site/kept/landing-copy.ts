@@ -1,4 +1,4 @@
-import { type Cta, STAGE, stage } from "../product.ts"
+import { STAGE, stage } from "../product.ts"
 
 export const LANDING_HEADLINE_LINES = ["Get your butt", "in your dream seat."] as const
 
@@ -58,7 +58,7 @@ export const LANDING_BENEFITS = {
 export type LandingSectionHeader = {
   title: string
   body: string
-  link: { label: string; cta: Cta }
+  link: NavLink
 }
 
 export type LandingProduct = {
@@ -66,6 +66,7 @@ export type LandingProduct = {
   title: string
   body: string
   figure: LandingFigureId
+  link: NavLink
 }
 
 export const LANDING_PRODUCTS: readonly LandingProduct[] = [
@@ -74,22 +75,23 @@ export const LANDING_PRODUCTS: readonly LandingProduct[] = [
     title: "Paper",
     body: "Write your CV and letters in a clean editor. Coach tailors them to each job and keeps it to one page.",
     figure: "paper",
+    link: { label: "Learn more about Paper", href: "/help#paper" },
   },
   {
     id: "apply",
     title: "Apply",
     body: `Save a job from a link, move it from ${stage(STAGE.maybe)} to ${stage(STAGE.offer)}, and see every interview and deadline.`,
     figure: "apply-board",
+    link: { label: "Learn more about Apply", href: "/help#apply" },
   },
   {
     id: "coach",
     title: "Coach",
     body: "Ask in plain words. Coach reads your CV and the job, then does the work while you watch.",
     figure: "coach",
+    link: { label: "Learn more about Coach", href: "/help#coach" },
   },
 ]
-
-export const LANDING_PRODUCT_LINK = { label: "Learn more", cta: "log-in" } as const
 
 export type FooterColumn = { heading: string; links: readonly NavLink[] }
 

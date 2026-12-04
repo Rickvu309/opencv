@@ -48,17 +48,6 @@ export function readLabel(body: readonly BlogBlock[]): string {
   return `${readMinutes(body)} min read`
 }
 
-const blogDateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-})
-
-export function formatBlogDate(isoDate: string): string {
-  return blogDateFormat.format(new Date(`${isoDate}T00:00:00Z`))
-}
-
 export function blogPostTitle(title: string): string {
   return `opencv. ${title}`
 }

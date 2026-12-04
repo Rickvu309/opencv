@@ -336,6 +336,18 @@
   font-family: inherit;
 }
 
+/* In a phone-width cover the 600-unit drawing scales to about half, so labels drawn at
+   16 to 20 units land near 9px. Fill the cover and draw them at 21 units: about 12px at 390. */
+@container (width < 30rem) {
+  .blog-cover-story {
+    inline-size: 100cqi;
+  }
+
+  .blog-cover-label {
+    font-size: 21px;
+  }
+}
+
 .blog-list-section {
   padding-block-start: 7rem;
 }

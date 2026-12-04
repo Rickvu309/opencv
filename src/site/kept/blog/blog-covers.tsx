@@ -24,6 +24,7 @@ function Label({
       y={y}
       fontSize={size}
       fontWeight={weight}
+      className={size < 24 ? "blog-cover-label" : undefined}
       fill={muted ? "var(--muted-foreground)" : "currentColor"}
     >
       {children}
@@ -99,7 +100,7 @@ function Story({ story }: { story: BlogCoverStory }) {
     case "result":
       return (
         <>
-          <Paper x={28} y={102} width={208} height={110}>
+          <Paper x={28} y={102} width={226} height={110}>
             <Label x={48} y={130} size={16} muted>
               DUTY
             </Label>
@@ -108,7 +109,7 @@ function Story({ story }: { story: BlogCoverStory }) {
             </Label>
             <Rules x={48} y={185} width={130} rows={1} />
           </Paper>
-          <Arrow x={249} y={157} width={30} />
+          <Arrow x={262} y={157} width={22} />
           <Paper x={294} y={64} width={278} height={192}>
             <Label x={316} y={94} size={16} muted>
               RESULT
@@ -124,7 +125,7 @@ function Story({ story }: { story: BlogCoverStory }) {
               {story.measure}
             </Label>
             <path
-              d="M318 230v-18h36v18m22 0v-30h36v30m22 0v-46h36v46m22 0v-64h36v64"
+              d="M318 230v-14h36v14m22 0v-24h36v24m22 0v-34h36v34m22 0v-46h36v46"
               fill="var(--secondary)"
               stroke="currentColor"
               strokeWidth={1.25}
@@ -277,7 +278,7 @@ function Story({ story }: { story: BlogCoverStory }) {
           <rect
             x={28}
             y={134}
-            width={158}
+            width={178}
             height={42}
             rx={21}
             fill="var(--secondary)"
@@ -287,7 +288,7 @@ function Story({ story }: { story: BlogCoverStory }) {
           <Label x={63} y={160} size={18} muted>
             {story.status}
           </Label>
-          <Arrow x={207} y={155} width={40} />
+          <Arrow x={220} y={155} width={34} />
           <Label x={275} y={45} size={18}>
             {story.artifact}
           </Label>
