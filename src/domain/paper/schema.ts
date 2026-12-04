@@ -10,6 +10,26 @@ import { DEFAULT_DESIGN, Design, type PaperKind } from "./templates.ts"
 
 const id = { id: { default: null } }
 
+/**
+ * A pending Coach change on a whole block: inserted, deleted or moved. Inline marks cannot wrap
+ * a block boundary, so block changes live here. Only the server writes it.
+ */
+const suggest = {
+  suggest: {
+    default: null,
+    validate: (value: unknown) => {
+      if (value === null) return
+      const s = value as { kind?: unknown; changeId?: unknown; runId?: unknown }
+      if (
+        !["insert", "delete", "move"].includes(s.kind as string) ||
+        typeof s.changeId !== "string" ||
+        typeof s.runId !== "string"
+      )
+        throw new RangeError("unexpected suggest")
+    },
+  },
+}
+
 /** An attribute whose value must be one of `values`, so a posted step cannot store another. */
 const required = (values: readonly unknown[]) => ({
   validate: (value: unknown) => {
@@ -37,15 +57,19 @@ export const CHANGE_MARKS = ["insertion", "deletion"] as const
 export const PAPER_NODES: Record<string, NodeSpec> = {
   text: { group: "inline" },
   header: { content: "name contact", attrs: id, defining: true },
-  name: { content: "text*", marks: "", attrs: id, defining: true },
+  name: { content: "text*", marks: "insertion deletion", attrs: id, defining: true },
   contact: { content: "text*", marks: "link insertion deletion", attrs: id, defining: true },
   section: {
     content: "sectionTitle (entry | block)*",
-    attrs: { ...id, kind: { default: "custom" } },
+    attrs: { ...id, ...suggest, kind: { default: "custom" } },
     defining: true,
   },
   sectionTitle: { content: "text*", marks: "insertion deletion", attrs: id, defining: true },
-  entry: { content: "entryTitle entryDate block*", attrs: id, defining: true },
+  entry: {
+    content: "entryTitle entryDate block*",
+    attrs: { ...id, ...suggest },
+    defining: true,
+  },
   entryTitle: { content: "text*", marks: "_", attrs: id, defining: true },
   entryDate: { content: "text*", marks: "insertion deletion", attrs: id, defining: true },
   paragraph: {
@@ -53,6 +77,7 @@ export const PAPER_NODES: Record<string, NodeSpec> = {
     content: "inline*",
     attrs: {
       ...id,
+      ...suggest,
       style: oneOf("normal", PARAGRAPH_STYLES),
       align: oneOf("left", ALIGNS),
       indent: oneOf(0, INDENTS),
@@ -64,6 +89,7 @@ export const PAPER_NODES: Record<string, NodeSpec> = {
     content: "listItem+",
     attrs: {
       ...id,
+      ...suggest,
       style: oneOf("bullet", LIST_STYLES),
       numbering: oneOf(null, [null, ...Numbering.options]),
       /** Whether a check list strikes its checked items (W4.9). */
@@ -72,7 +98,12 @@ export const PAPER_NODES: Record<string, NodeSpec> = {
   },
   listItem: {
     content: "paragraph",
-    attrs: { ...id, checked: oneOf(null, [null, true, false]), indent: oneOf(0, INDENTS) },
+    attrs: {
+      ...id,
+      ...suggest,
+      checked: oneOf(null, [null, true, false]),
+      indent: oneOf(0, INDENTS),
+    },
     defining: true,
   },
 }

@@ -1,7 +1,16 @@
-import { ArrowUp, Plus, Square } from "lucide-react"
+import { ArrowUp, Briefcase, FileText, Link2, Mail, Paperclip, Plus, Square } from "lucide-react"
 import { type ReactNode, type Ref, useEffect, useRef, useState } from "react"
 import { COACH, uploadingLine } from "../../i18n/coach.ts"
 import { cx } from "../../ui/cx.ts"
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuSubmenu,
+  MenuSubmenuTrigger,
+  MenuTrigger,
+} from "../../ui/menu.tsx"
 import { toast } from "../../ui/toast.tsx"
 import { type FileChip, uploadFile } from "./api.ts"
 import { FileChipView } from "./file-chip.tsx"
@@ -38,6 +47,21 @@ export type ComposerProps = {
   notice?: ReactNode
   inputRef?: Ref<HTMLTextAreaElement>
   autoFocus?: boolean
+  /** Context the message carries, such as a Paper, a job or the selected text, shown as chips. */
+  chips?: ReactNode
+  /** The W2.4 attach menu. Without it, the plus button opens the file picker. */
+  attach?: AttachMenu
+}
+
+export type AttachPaper = { readonly id: string; readonly title: string; readonly kind: string }
+export type AttachJob = { readonly number: number; readonly label: string }
+
+export type AttachMenu = {
+  readonly papers: readonly AttachPaper[]
+  readonly jobs: readonly AttachJob[]
+  readonly chosen: readonly string[]
+  onPaper(paper: AttachPaper): void
+  onJob(job: AttachJob): void
 }
 
 const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.docx,.txt"
@@ -54,6 +78,8 @@ export function Composer({
   notice,
   inputRef,
   autoFocus,
+  chips,
+  attach: attachMenu,
 }: ComposerProps) {
   const [files, setFiles] = useState<Attached[]>([])
   const [sending, setSending] = useState(false)
@@ -172,6 +198,7 @@ export function Composer({
             ))}
           </ul>
         )}
+        {chips}
         <textarea
           ref={inputRef}
           rows={2}
@@ -190,15 +217,24 @@ export function Composer({
           className="field-sizing-content block max-h-60 min-h-12 w-full resize-none bg-transparent px-0.5 text-15 text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed"
         />
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={COACH.attach}
-            disabled={limit || mode === "answer"}
-            onClick={() => picker.current?.click()}
-            className="flex size-[30px] items-center justify-center rounded-full border border-line-strong text-ink-secondary transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:text-ink-muted/60"
-          >
-            <Plus aria-hidden size={14} strokeWidth={1.75} />
-          </button>
+          {attachMenu ? (
+            <AttachButton
+              menu={attachMenu}
+              disabled={limit || mode === "answer"}
+              onUpload={() => picker.current?.click()}
+              onLink={(link) => onText(text ? `${text.trimEnd()} ${link}` : link)}
+            />
+          ) : (
+            <button
+              type="button"
+              aria-label={COACH.attach}
+              disabled={limit || mode === "answer"}
+              onClick={() => picker.current?.click()}
+              className={plusButton}
+            >
+              <Plus aria-hidden size={14} strokeWidth={1.75} />
+            </button>
+          )}
           <input
             ref={picker}
             type="file"
@@ -239,5 +275,89 @@ export function Composer({
         </div>
       </form>
     </div>
+  )
+}
+
+const plusButton =
+  "flex size-[30px] items-center justify-center rounded-full border border-line-strong text-ink-secondary transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:text-ink-muted/60"
+
+const ICON = { size: 15, strokeWidth: 1.5, "aria-hidden": true } as const
+
+/** W2.4: Upload a file, Add from Paper, Add a job from Apply, Paste a job link, then Recent. */
+function AttachButton({
+  menu,
+  disabled,
+  onUpload,
+  onLink,
+}: {
+  menu: AttachMenu
+  disabled: boolean
+  onUpload: () => void
+  onLink: (link: string) => void
+}) {
+  const paste = async () => {
+    const text = await navigator.clipboard.readText().catch(() => "")
+    const link = text.trim().match(/^https?:\/\/\S+$/u)?.[0]
+    if (link) onLink(link)
+    else toast(COACH.noLinkCopied)
+  }
+  const paperIcon = (kind: string) =>
+    kind === "letter" ? <Mail {...ICON} /> : <FileText {...ICON} />
+  return (
+    <Menu>
+      <MenuTrigger aria-label={COACH.attach} disabled={disabled} className={plusButton}>
+        <Plus aria-hidden size={14} strokeWidth={1.75} />
+      </MenuTrigger>
+      <MenuPopup side="bottom" className="w-64">
+        <MenuItem icon={<Paperclip {...ICON} />} onClick={onUpload}>
+          {COACH.uploadAFile}
+        </MenuItem>
+        <MenuSubmenu>
+          <MenuSubmenuTrigger icon={<FileText {...ICON} />}>
+            {COACH.addFromPaper}
+          </MenuSubmenuTrigger>
+          <MenuPopup className="max-h-80 w-64 overflow-y-auto">
+            {menu.papers.map((paper) => (
+              <MenuItem
+                key={paper.id}
+                icon={paperIcon(paper.kind)}
+                onClick={() => menu.onPaper(paper)}
+              >
+                <span className="truncate">{paper.title}</span>
+              </MenuItem>
+            ))}
+          </MenuPopup>
+        </MenuSubmenu>
+        <MenuSubmenu>
+          <MenuSubmenuTrigger icon={<Briefcase {...ICON} />}>{COACH.addJob}</MenuSubmenuTrigger>
+          <MenuPopup className="max-h-80 w-72 overflow-y-auto">
+            {menu.jobs.map((job) => (
+              <MenuItem key={job.number} onClick={() => menu.onJob(job)}>
+                <span className="truncate">{job.label}</span>
+              </MenuItem>
+            ))}
+          </MenuPopup>
+        </MenuSubmenu>
+        <MenuItem icon={<Link2 {...ICON} />} onClick={() => void paste()}>
+          {COACH.pasteJobLink}
+        </MenuItem>
+        {menu.papers.length > 0 && (
+          <>
+            <MenuSeparator />
+            <p className="px-2 pt-1 pb-0.5 text-12 text-ink-muted">{COACH.recent}</p>
+            {menu.papers.slice(0, 2).map((paper) => (
+              <MenuItem
+                key={paper.id}
+                icon={paperIcon(paper.kind)}
+                shortcut={menu.chosen.includes(paper.id) ? "✓" : undefined}
+                onClick={() => menu.onPaper(paper)}
+              >
+                <span className="truncate">{paper.title}</span>
+              </MenuItem>
+            ))}
+          </>
+        )}
+      </MenuPopup>
+    </Menu>
   )
 }

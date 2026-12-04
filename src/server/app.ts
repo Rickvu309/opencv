@@ -10,6 +10,8 @@ import type { ModelClient } from "./coach/anthropic.ts"
 import { coachRoutes } from "./coach/http.ts"
 import type { CoachDeps } from "./coach/run.ts"
 import type { RenderJobs } from "./jobs/render.ts"
+import { coachOpRoutes } from "./paper/coach-ops.ts"
+import { importRoutes } from "./paper/import.ts"
 import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
@@ -59,7 +61,9 @@ export function createApp({
   if (api) app.route("/api", registryRoutes(api))
   if (api) app.route("/api", favoritesRoutes(api))
   if (api) app.route("/api", paperRoutes(api, renders))
+  if (api) app.route("/api", coachOpRoutes(api))
   if (api && model) app.route("/api", captureRoutes({ ...api, model }))
+  if (api && model) app.route("/api", importRoutes({ ...api, model }))
   if (api && model && coach) {
     app.route("/api", coachRoutes({ ...api, ...coach, model }, { devRoutes: seedRoutes }))
   }

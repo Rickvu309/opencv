@@ -25,7 +25,26 @@ export const COACH = {
   copy: "Copy",
   copied: "Copied",
   undoChanges: "Undo changes",
-  undoSoon: "Undo changes isn't ready yet.",
+  undoFailed: "Couldn't undo those changes. Try again.",
+  changesUndone: "Changes undone",
+  keep: "Keep",
+  undo: "Undo",
+  keepAll: "Keep all",
+  chatsOnCv: "Chats on this CV",
+  chatsOnLetter: "Chats on this letter",
+  askCoach: "Ask Coach",
+  weeklyUsage: "Weekly usage",
+  seeAll: "See all",
+  closePanel: "Close Coach",
+  openPanel: "Coach",
+  addFromPaper: "Add from Paper",
+  addJob: "Add a job from Apply",
+  pasteJobLink: "Paste a job link",
+  uploadAFile: "Upload a file",
+  recent: "Recent",
+  noLinkCopied: "Copy a job link first, then paste it here.",
+  selection: "Selection",
+  removeContext: (name: string) => `Remove ${name}`,
   capHeadline: "You've used this week's Coach chats.",
   upgrade: "Upgrade",
   chatMissing: "This chat isn't here. It may have been deleted.",
@@ -58,6 +77,37 @@ export const IDEAS: readonly Idea[] = [
   { label: "Plan my week", icon: "calendar" },
   { label: "Negotiate an offer", icon: "handshake" },
 ]
+
+/** W4.2: a new CV's ideas. The first opens Import; the others are sent as messages. */
+export const CV_IDEAS = {
+  title: "Start your CV with Coach",
+  hint: "Pick one, or ask anything below.",
+  importCv: "Turn my old CV into a Paper",
+  prompts: [
+    "Write a first draft from my notes",
+    "Turn my LinkedIn into a CV",
+    "What should a student CV include?",
+  ],
+} as const
+
+/** Import (G1f) and its review screen. */
+export const IMPORT = {
+  reading: (name: string) => `Reading ${name}…`,
+  readingHint: "Coach copies each line into your new Paper. Nothing is added.",
+  reviewTitle: "Check your new Paper",
+  allPlaced: "Every line of your file found a place.",
+  unplaced: (n: number) => `${n} ${n === 1 ? "line" : "lines"} didn't find a place`,
+  unplacedHint: "These are left out of the Paper. Copy any you want to keep.",
+  lineNumber: (n: number) => `Line ${n}`,
+  keep: "Keep",
+  discard: "Discard",
+  discarded: "Paper discarded",
+  failed: "Coach couldn't read that file. Try again.",
+  unreadable: (name: string) => `${name} has no text Coach can read.`,
+  tooLong: (name: string) => `${name} is too long for a CV.`,
+  tooLarge: (name: string) => `${name} is over 10 MB.`,
+  unsupported: (name: string) => `${name} isn't a PDF or Word file.`,
+} as const
 
 /** W2.3: More ideas puts these ahead of the W2.1 set. */
 export const MORE_IDEAS: readonly Idea[] = [
@@ -161,4 +211,16 @@ export function resetsLine(resetsAt: Instant, zone: Zone): string {
 export function backLine(resetsAt: Instant, zone: Zone): string {
   const { weekday } = dateParts(localDateOf(resetsAt, zone))
   return `Coach is back ${LONG_WEEKDAYS[weekday - 1]}`
+}
+
+/** After "Undo changes": how many came back and how many were already kept. */
+export function undoneLine(undone: number, kept: number): string {
+  const base = undone === 1 ? "Undid 1 change." : `Undid ${undone} changes.`
+  if (kept === 0) return base
+  return `${base} ${kept === 1 ? "1 was" : `${kept} were`} already kept or undone.`
+}
+
+/** The pending changes on the Paper, over the Coach panel. */
+export function pendingLine(n: number): string {
+  return n === 1 ? "1 change" : `${n} changes`
 }

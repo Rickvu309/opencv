@@ -34,6 +34,9 @@ export const papers = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().default(sql`now()`),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    /** The block the person is typing in and its ancestors, from their last step batch. */
+    typingIds: text("typing_ids").array(),
+    typingAt: timestamp("typing_at", { withTimezone: true }),
   },
   (t) => [
     index("papers_user_updated").on(t.userId, t.updatedAt),
@@ -82,5 +85,37 @@ export const paperSnapshots = pgTable(
   (t) => [
     index("paper_snapshots_paper").on(t.paperId, t.createdAt),
     check("paper_snapshots_kind", inList("kind", SNAPSHOT_KINDS)),
+  ],
+)
+
+export const PAPER_OP_STATUSES = ["pending", "kept", "undone", "replaced"] as const
+export type PaperOpStatus = (typeof PAPER_OP_STATUSES)[number]
+
+/**
+ * One row per Coach change on a Paper, written by the step log in the same transaction as the
+ * change's steps. The id is the change id, derived from the run and the tool call, so a retried
+ * tool call finds its row and writes nothing twice.
+ */
+export const paperOps = pgTable(
+  "paper_ops",
+  {
+    id: uuid("id").primaryKey(),
+    userId: uuid("user_id").notNull(),
+    paperId: uuid("paper_id")
+      .notNull()
+      .references(() => papers.id, { onDelete: "cascade" }),
+    runId: uuid("run_id").notNull(),
+    toolUseId: text("tool_use_id").notNull(),
+    op: jsonb("op").notNull(),
+    status: text("status", { enum: PAPER_OP_STATUSES }).notNull(),
+    /** The document version the change produced. */
+    docVersion: integer("doc_version").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("paper_ops_run").on(t.userId, t.runId),
+    index("paper_ops_paper").on(t.paperId, t.status),
+    check("paper_ops_status", inList("status", PAPER_OP_STATUSES)),
   ],
 )

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { z } from "zod"
 import type { AnyCommand } from "../../domain/change/index.ts"
+import { COACH_OP_NAMES } from "../../domain/paper/ops.ts"
 import { MAX_STRICT_TOOLS, buildCatalog, paperText, strictSchema, toolName } from "./tools.ts"
 
 const exposed = (name: string, input: z.ZodType = z.strictObject({ id: z.string() })) =>
@@ -11,17 +12,32 @@ const exposed = (name: string, input: z.ZodType = z.strictObject({ id: z.string(
   }) as unknown as AnyCommand
 
 describe("the Coach tool catalog", () => {
-  it("turns on only read tools, none strict, and no delete or Keep tool", () => {
+  it("turns on the Paper ops and Tailored copy as strict write tools, with no delete or Keep tool", () => {
     const catalog = buildCatalog()
     expect([...catalog.keys()].sort()).toEqual([
       "ask_question",
       "capture_job_post",
+      "check_fit",
+      "delete_block",
+      "insert_block",
+      "move_block",
       "offer_follow_ups",
+      "paper_duplicate",
       "read_board",
       "read_job",
       "read_paper",
+      "replace_text",
     ])
-    expect([...catalog.values()].filter((t) => t.definition.strict)).toEqual([])
+    const strict = [...catalog.values()].filter((t) => t.definition.strict)
+    expect(strict.map((t) => t.definition.name).sort()).toEqual([
+      "delete_block",
+      "insert_block",
+      "move_block",
+      "paper_duplicate",
+      "replace_text",
+    ])
+    expect(strict.every((t) => t.write)).toBe(true)
+    expect([...catalog.keys()].some((name) => /^(job|paper)_delete$|keep/.test(name))).toBe(false)
   })
 
   it("names a command's tool with underscores and makes it strict", () => {
@@ -30,8 +46,9 @@ describe("the Coach tool catalog", () => {
   })
 
   it("fails the boot past 15 strict tools", () => {
-    const many = Array.from({ length: MAX_STRICT_TOOLS + 1 }, (_, i) => exposed(`cmd.n${i}`))
-    expect(() => buildCatalog(many.slice(0, MAX_STRICT_TOOLS))).not.toThrow()
+    const room = MAX_STRICT_TOOLS - COACH_OP_NAMES.length
+    const many = Array.from({ length: room + 1 }, (_, i) => exposed(`cmd.n${i}`))
+    expect(() => buildCatalog(many.slice(0, room))).not.toThrow()
     expect(() => buildCatalog(many)).toThrow(/16 strict tools/)
   })
 

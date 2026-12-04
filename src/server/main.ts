@@ -65,23 +65,24 @@ const store =
       })
     : diskStore(".data/files")
 console.log(`coach: ${catalog.size} tools, files in ${store.kind}`)
+const renders = renderJobs()
 const stopCoach = await startCoachRecovery(env.DATABASE_URL, {
   db: database.db,
   model,
   catalog,
   store,
+  renders,
 })
 
 const dev = production ? null : await devWeb()
 const web = dev?.host ?? (await prodWeb(fileURLToPath(new URL("../../dist/web", import.meta.url))))
-const renders = renderJobs()
 const app = createApp({
   web,
   renders,
   auth: auth.routes,
   api: { db: database.db, pulses, identify: auth.identify },
   model,
-  coach: { catalog, store },
+  coach: { catalog, store, renders },
   dev: !production,
   seedRoutes: env.DEPLOY_ENV === "local" || env.DEPLOY_ENV === "preview",
 })

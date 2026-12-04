@@ -1,15 +1,22 @@
-import { Link } from "@tanstack/react-router"
+import { Link, useRouterState } from "@tanstack/react-router"
 import { History, MessageCircle } from "lucide-react"
 import { jobPath, usePinnedJobs } from "../features/apply/card-menu.tsx"
 import { HistoryPopover } from "../features/coach/history-popover.tsx"
 import { IconButton } from "../ui/button.tsx"
+import { coachPanel, useCoachPanelOpen } from "./coach-panel.tsx"
+
+const coachButton =
+  "inline-flex h-7 items-center gap-1.5 rounded-6 px-2 text-13 font-medium text-ink-secondary transition-colors duration-150 ease-micro hover:bg-selected/60 hover:text-ink aria-[current=page]:bg-selected aria-[current=page]:text-ink aria-expanded:bg-selected aria-expanded:text-ink"
 
 /**
  * Section 0's bottom bar. Jobs pinned from the card menu sit where the recent-chat buttons
- * will. Coach opens the Coach section; Chats opens the W2.2 history.
+ * will. Coach opens the floating panel (W2.7), or is the Coach section's own link there;
+ * Chats opens the W2.2 history.
  */
 export function BottomBar() {
   const pinned = usePinnedJobs()
+  const inCoach = useRouterState({ select: (s) => s.location.pathname.startsWith("/coach") })
+  const panelOpen = useCoachPanelOpen()
   return (
     <footer className="flex h-10 shrink-0 items-center justify-end gap-1">
       {pinned.map((job) => (
@@ -23,13 +30,22 @@ export function BottomBar() {
           </span>
         </a>
       ))}
-      <Link
-        to="/coach"
-        className="inline-flex h-7 items-center gap-1.5 rounded-6 px-2 text-13 font-medium text-ink-secondary transition-colors duration-150 ease-micro hover:bg-selected/60 hover:text-ink aria-[current=page]:bg-selected aria-[current=page]:text-ink"
-      >
-        <MessageCircle size={16} strokeWidth={1.5} aria-hidden />
-        Coach
-      </Link>
+      {inCoach ? (
+        <Link to="/coach" className={coachButton}>
+          <MessageCircle size={16} strokeWidth={1.5} aria-hidden />
+          Coach
+        </Link>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={panelOpen}
+          onClick={() => coachPanel.toggle()}
+          className={coachButton}
+        >
+          <MessageCircle size={16} strokeWidth={1.5} aria-hidden />
+          Coach
+        </button>
+      )}
       <HistoryPopover
         side="top"
         align="end"

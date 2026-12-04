@@ -11,6 +11,7 @@ import type { AnyCommand, AnyRead } from "./change/index.ts"
 import { paperCreate } from "./paper/commands/paper-create.ts"
 import { paperDelete } from "./paper/commands/paper-delete.ts"
 import { paperDuplicate } from "./paper/commands/paper-duplicate.ts"
+import { paperImport } from "./paper/commands/paper-import.ts"
 import { paperRename } from "./paper/commands/paper-rename.ts"
 
 /** The one list of commands. HTTP routing, the typed web client and the Coach tools derive from it. */
@@ -19,6 +20,7 @@ export const ALL_COMMANDS = [
   paperCreate,
   paperRename,
   paperDuplicate,
+  paperImport,
   paperDelete,
   jobAdd,
   jobMove,

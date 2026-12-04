@@ -25,6 +25,13 @@ const SendBody = z.strictObject({
   messageId: z.uuid(),
   text: z.string().trim().min(1).max(8_000),
   fileIds: z.array(z.uuid()).max(5).default([]),
+  context: z
+    .strictObject({
+      paperId: z.uuid().optional(),
+      selection: z.string().trim().min(1).max(2_000).optional(),
+      jobNumbers: z.array(z.number().int().positive()).max(5).optional(),
+    })
+    .optional(),
 })
 const AnswerBody = z.strictObject({
   questionId: z.string().min(1),
@@ -43,7 +50,10 @@ export function coachRoutes(
   api.get("/coach/chats", async (c) => {
     const userId = await deps.identify(c.req.raw)
     if (!userId) return unauthenticated(c)
-    return c.json({ chats: await listChats(deps.db, userId) })
+    const paperId = z.uuid().safeParse(c.req.query("paperId"))
+    return c.json({
+      chats: await listChats(deps.db, userId, paperId.success ? paperId.data : undefined),
+    })
   })
 
   api.get("/coach/chats/:chatId", async (c) => {

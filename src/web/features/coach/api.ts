@@ -1,4 +1,4 @@
-import { getRouteApi } from "@tanstack/react-router"
+import { useRouterState } from "@tanstack/react-router"
 import { type RunStatus, type RunView, isFinished } from "../../../domain/coach/events.ts"
 import type { WeeklyUsage } from "../../../domain/coach/limit.ts"
 import type { PlanId } from "../../../domain/coach/plans.ts"
@@ -43,10 +43,25 @@ export type SendResult =
   | { readonly kind: "queued" }
   | { readonly kind: "limit_reached"; readonly resetsAt: Instant }
 
-const appRoute = getRouteApi("/_app")
+type Me = { readonly id: string; readonly name: string }
 
-export function useMe() {
-  return appRoute.useRouteContext().me
+/** The person, from the app shell's route or the editor's, which both load it. */
+export function useMe(): Me {
+  const me = useRouterState({
+    select: (s) =>
+      s.matches.findLast((m) => (m.context as { me?: Me } | undefined)?.me)?.context as
+        | { me: Me }
+        | undefined,
+  })?.me
+  if (!me) throw new Error("useMe outside a signed-in route")
+  return me
+}
+
+/** What a message sent from the editor carries: the open Paper and the selected text (W4.12). */
+export type MessageContext = {
+  readonly paperId?: string
+  readonly selection?: string
+  readonly jobNumbers?: readonly number[]
 }
 
 export const CHATS: DataKey = ["coach", "chats"]
@@ -58,13 +73,15 @@ async function json<T>(res: Response, path: string): Promise<T> {
   return (await res.json()) as T
 }
 
-export function useChats(enabled = true) {
+export function useChats(enabled = true, paperId?: string) {
   const me = useMe()
   return usePersonQuery(
     me.id,
-    CHATS,
+    paperId ? [...CHATS, paperId] : CHATS,
     async (request) => {
-      const path = "/api/coach/chats"
+      const path = paperId
+        ? `/api/coach/chats?paperId=${encodeURIComponent(paperId)}`
+        : "/api/coach/chats"
       return (await json<{ chats: ChatSummary[] }>(await request(path), path)).chats
     },
     { enabled, staleTime: 10_000 },
@@ -113,7 +130,7 @@ export function useSendMessage() {
   const cache = usePersonCache(me.id)
   return async (
     chatId: string,
-    body: { messageId: string; text: string; fileIds?: string[] },
+    body: { messageId: string; text: string; fileIds?: string[]; context?: MessageContext },
   ): Promise<SendResult> => {
     const res = await postJson(`/api/coach/chats/${encodeURIComponent(chatId)}/messages`, body, {
       credentials: "same-origin",
@@ -170,4 +187,32 @@ export function uploadFile(
     xhr.send(form)
   })
   return { promise, abort: () => xhr.abort() }
+}
+
+export type RunUndone = { readonly undone: number; readonly alreadyResolved: number }
+
+/** "Undo changes": every Paper change and row change of one run, in one go (W2.8). */
+export async function undoRun(runId: string): Promise<RunUndone | null> {
+  const res = await postJson(
+    `/api/coach/runs/${encodeURIComponent(runId)}/undo`,
+    {},
+    {
+      credentials: "same-origin",
+    },
+  )
+  return res.ok ? ((await res.json()) as RunUndone) : null
+}
+
+export type ResolveBody = {
+  readonly mode: "keep" | "undo"
+  readonly changeIds?: readonly string[]
+  readonly runId?: string
+}
+
+/** Keep or Undo of pending changes on one Paper. The server writes the steps. */
+export async function resolveChanges(paperId: string, body: ResolveBody): Promise<boolean> {
+  const res = await postJson(`/api/paper/${encodeURIComponent(paperId)}/changes`, body, {
+    credentials: "same-origin",
+  })
+  return res.ok
 }

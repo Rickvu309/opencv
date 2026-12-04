@@ -10,6 +10,10 @@ import type { PaperId } from "../../../../domain/paper/ids.ts"
 import { DEFAULT_DESIGN, Design, type PaperKind } from "../../../../domain/paper/templates.ts"
 import { type DataKey, usePersonCache } from "../../../lib/person-query.ts"
 import { apiFetch, postJson } from "../../../lib/session.ts"
+import { AskCoachPill } from "./ask-coach-pill.tsx"
+import { ChangePopover } from "./changes.tsx"
+import { EditorCoachPanel } from "./coach-panel.tsx"
+import { writingPlugin } from "./writing-decoration.tsx"
 import { useCommand } from "../../../lib/use-command.ts"
 import { FAVORITES, useFavorites } from "../../../shell/favorites.tsx"
 import { toast } from "../../../ui/toast.tsx"
@@ -43,11 +47,23 @@ export type EditablePaper = {
 /** Sends land every 300 to 500 ms. */
 const TICK_MS = 400
 
-function transportFor(paperId: string): Transport {
+/** The block the caret is in and every block around it, so the Coach holds edits there. */
+function typingIds(editor: Editor | null): string[] {
+  if (!editor) return []
+  const $head = editor.state.selection.$head
+  const ids: string[] = []
+  for (let depth = $head.depth; depth > 0; depth--) {
+    const id = $head.node(depth).attrs.id as string | null | undefined
+    if (id) ids.push(id)
+  }
+  return ids
+}
+
+function transportFor(paperId: string, typing: () => string[]): Transport {
   const path = `/api/paper/${encodeURIComponent(paperId)}/steps`
   return {
     async post(batch) {
-      const res = await postJson(path, batch)
+      const res = await postJson(path, { ...batch, typing: typing() })
       if (res.status === 401) throw new Error("unauthenticated")
       if (res.status === 400 || res.status === 413) {
         const body = (await res.json().catch(() => ({}))) as { code?: string }
@@ -151,7 +167,7 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
         onInput: () => {
           lastInput = performance.now()
         },
-        plugins: [fitPlugin(fit)],
+        plugins: [fitPlugin(fit), writingPlugin()],
       })
       const stop = (e: Event) => e.stopPropagation()
       for (const type of SHEET_ONLY_EVENTS) element.addEventListener(type, stop)
@@ -165,7 +181,7 @@ function usePaperEditor(current: EditablePaper, fit: FitStore) {
         },
         paperId: paper.id,
         clientId,
-        transport: transportFor(paper.id),
+        transport: transportFor(paper.id, () => typingIds(created)),
         store,
         gate,
         doc: created.schema.nodeFromJSON(record?.doc ?? paper.doc),
@@ -307,6 +323,14 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
   const toggleFavorite = useCommand("favorite.toggle", { userId })
   const rename = useCommand("paper.rename", { userId })
   const create = useCommand("paper.create", { userId })
+  const [coachOpen, setCoachOpen] = useState(false)
+  const [selection, setSelection] = useState<string | null>(null)
+  const coachInput = useRef<HTMLTextAreaElement>(null)
+  const openCoach = (picked: string | null = null) => {
+    if (picked) setSelection(picked)
+    setCoachOpen(true)
+    requestAnimationFrame(() => coachInput.current?.focus())
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -352,6 +376,8 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
           <PaperHeader
             editor={editor}
             title={paper.title}
+            coachOpen={coachOpen}
+            onCoach={() => (coachOpen ? setCoachOpen(false) : openCoach())}
             favorite={favorite}
             zoom={zoom}
             spellcheck={spellcheck}
@@ -381,23 +407,42 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
             onDownload={download}
             onPrint={() => printPaper(paper.id)}
           />
-          <Toolbar
-            editor={editor}
-            zoom={zoom}
-            onZoom={setZoom}
-            spellcheck={spellcheck}
-            onSpellcheck={setSpellcheck}
-            onPrint={() => printPaper(paper.id)}
-          />
         </>
       )}
-      <main data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
-        <div className="mx-auto w-fit">
-          <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
-            {editor && <FitMeter store={fit} />}
-          </Sheet>
+      <div className="flex min-h-0 flex-1">
+        <div className="flex min-w-0 flex-1 flex-col">
+          {editor && (
+            <Toolbar
+              editor={editor}
+              zoom={zoom}
+              onZoom={setZoom}
+              spellcheck={spellcheck}
+              onSpellcheck={setSpellcheck}
+              onPrint={() => printPaper(paper.id)}
+            />
+          )}
+          <main data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
+            <div className="mx-auto w-fit">
+              <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
+                {editor && <FitMeter store={fit} />}
+              </Sheet>
+            </div>
+          </main>
         </div>
-      </main>
+        {editor && coachOpen && (
+          <div className="shrink-0 pr-4 pb-4">
+            <EditorCoachPanel
+              editor={editor}
+              paper={{ id: paper.id, title: paper.title, kind: paper.kind }}
+              selection={selection}
+              onSelectionUsed={() => setSelection(null)}
+              inputRef={coachInput}
+            />
+          </div>
+        )}
+      </div>
+      {editor && <ChangePopover editor={editor} paperId={paper.id} />}
+      {editor && <AskCoachPill editor={editor} onAsk={(text) => openCoach(text)} />}
     </div>
   )
 }

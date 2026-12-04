@@ -3,6 +3,7 @@ import { z } from "zod"
 import { RunEvent } from "../../domain/coach/events.ts"
 import { toNfc } from "../../domain/text.ts"
 import type { TranscriptEntry, UsagePurpose } from "../db/schema/coach.ts"
+import { fakeImport } from "../paper/import-fake.ts"
 import type {
   CoachTurn,
   CoachTurnCall,
@@ -102,6 +103,7 @@ export function fakeCapture(call: StructuredCall): {
 
 const FAKE_SCRIPTS: Partial<Record<UsagePurpose, (call: StructuredCall) => unknown>> = {
   capture: fakeCapture,
+  import: fakeImport,
 }
 
 const Cue = z.strictObject({
@@ -185,11 +187,16 @@ function toolResults(messages: readonly TranscriptEntry[]): unknown[] {
     })
 }
 
+type Open = { readonly paperId: string | null; readonly jobs: string }
+
 /**
  * Fills `$paper.id`, `$paper.title` and `$answer` from the tool results the run already has,
  * so a scenario can point at the seeded Paper and the person's answer without knowing ids.
+ * `$open.paperId` is the Paper the message carries, and drops its key when there is none.
+ * `$open.jobs` is the jobs the message carries, as "#12, #14".
  */
-function fill(value: unknown, results: readonly unknown[]): unknown {
+function fill(value: unknown, results: readonly unknown[], open: Open): unknown {
+  if (value === "$open.paperId") return open.paperId ?? undefined
   const paper = results.findLast(
     (r): r is { paper: { id: string; title: string } } =>
       typeof r === "object" && r !== null && "paper" in r,
@@ -197,17 +204,44 @@ function fill(value: unknown, results: readonly unknown[]): unknown {
   const answer = results.findLast(
     (r): r is { answer: string } => typeof r === "object" && r !== null && "answer" in r,
   )?.answer
+  const outline = results.findLast(
+    (r): r is { outline: string } => typeof r === "object" && r !== null && "outline" in r,
+  )?.outline
+  const block = outlineRef(outline ?? "", value)
+  if (block !== null) return block
   const swap = (text: string) =>
     text
       .replaceAll("$paper.id", paper?.id ?? "")
       .replaceAll("$paper.title", paper?.title ?? "")
       .replaceAll("$answer", answer ?? "")
+      .replaceAll("$open.jobs", open.jobs)
   if (typeof value === "string") return swap(value)
-  if (Array.isArray(value)) return value.map((v) => fill(v, results))
+  if (Array.isArray(value)) return value.map((v) => fill(v, results, open))
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v, results)]))
+    return Object.fromEntries(
+      Object.entries(value)
+        .map(([k, v]) => [k, fill(v, results, open)])
+        .filter(([, v]) => v !== undefined),
+    )
   }
   return value
+}
+
+/**
+ * `$blockId:<words>` is the id of the first outline block whose text holds the words, and
+ * `$itemId:<words>` the id of the list item around it, so a scenario names blocks by their text.
+ */
+function outlineRef(outline: string, value: unknown): string | null {
+  if (typeof value !== "string") return null
+  const ref = value.match(/^\$(blockId|itemId):(.+)$/u)
+  if (!ref) return null
+  const lines = outline.split("\n")
+  const at = lines.findIndex((line) => line.includes(": ") && line.includes(ref[2]!))
+  if (at < 0) return ""
+  const id = (line: string) => line.trim().split(" ")[1]?.replace(/:$/u, "") ?? ""
+  if (ref[1] === "blockId") return id(lines[at]!)
+  const parent = lines.slice(0, at).findLast((line) => line.trim().startsWith("listItem "))
+  return parent ? id(parent) : ""
 }
 
 function sleep(ms: number, signal: AbortSignal): Promise<boolean> {
@@ -240,13 +274,18 @@ async function playTurn(
   const index = call.messages.filter((m) => m.role === "assistant").length
   const turn = scenario.turns[index] ?? { script: [], tools: [] }
   const results = toolResults(call.messages)
+  const prompt = blocks(call.messages[0]).find((b) => b.type === "text")?.text ?? ""
+  const open: Open = {
+    paperId: prompt.match(/\(paperId ([0-9a-f-]{36})\)/u)?.[1] ?? null,
+    jobs: prompt.match(/They attached these jobs from Apply: (.+)\.$/mu)?.[1] ?? "",
+  }
   let text = ""
   if (index === 0 && !(await sleep(scenario.firstEventMs * speed, call.signal))) return aborted()
   for (const cue of turn.script) {
     if (!(await sleep(cue.waitMs * speed, call.signal))) return aborted()
-    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results)))
+    if (cue.event !== undefined) call.onEvent?.(RunEvent.parse(fill(cue.event, results, open)))
     if (cue.text === undefined) continue
-    const said = toNfc(String(fill(cue.text, results)))
+    const said = toNfc(String(fill(cue.text, results, open)))
     for (const word of said.split(/(?<=\s)/u)) {
       call.onText(word)
       text += word
@@ -256,7 +295,7 @@ async function playTurn(
   const toolUses = turn.tools.map((tool, i) => ({
     id: `toolu_fake_${index}_${i}`,
     name: tool.name,
-    input: fill(tool.input, results),
+    input: fill(tool.input, results, open),
   }))
   return {
     ok: true,

@@ -31,6 +31,8 @@ export const receipts = pgTable(
     actor: jsonb("actor").notNull(),
     runId: uuid("run_id"),
     touched: jsonb("touched").notNull(),
+    /** A Coach change on a Paper, `{ paperId, changeId }`. Positions move, so it holds no values. */
+    handle: jsonb("handle").$type<{ paperId: string; changeId: string }>(),
     undoes: uuid("undoes"),
     response: jsonb("response").notNull(),
     boardVersion: integer("board_version").notNull(),

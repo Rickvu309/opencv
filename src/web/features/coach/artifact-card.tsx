@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router"
 import { FileText, Undo2 } from "lucide-react"
 import type { RunEvent } from "../../../domain/coach/events.ts"
-import { COACH, changesLine } from "../../i18n/coach.ts"
-import { Tooltip } from "../../ui/tooltip.tsx"
+import { useState } from "react"
+import { COACH, changesLine, undoneLine } from "../../i18n/coach.ts"
+import { toast } from "../../ui/toast.tsx"
+import { undoRun } from "./api.ts"
 
 type Artifact = Extract<RunEvent, { t: "artifact" }>
 
@@ -31,19 +33,30 @@ export function ArtifactCard({ artifact }: { artifact: Artifact }) {
   )
 }
 
-/** Keep and Undo arrive with OC-14; until then the button shows and says so. */
-export function UndoChanges() {
+/** Reverts every change and job move of one run, the Apply half through receipt undo (W2.8). */
+export function UndoChanges({ runId }: { runId: string }) {
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(false)
+  const undo = async () => {
+    setBusy(true)
+    const res = await undoRun(runId).catch(() => null)
+    setBusy(false)
+    if (!res) {
+      toast(COACH.undoFailed)
+      return
+    }
+    setDone(true)
+    toast(undoneLine(res.undone, res.alreadyResolved))
+  }
   return (
-    <Tooltip label={COACH.undoSoon} side="top">
-      <button
-        type="button"
-        aria-disabled="true"
-        onClick={(e) => e.preventDefault()}
-        className="inline-flex h-7 cursor-not-allowed items-center gap-1.5 rounded-6 px-2 text-13 text-ink-muted"
-      >
-        <Undo2 aria-hidden size={14} strokeWidth={1.5} />
-        {COACH.undoChanges}
-      </button>
-    </Tooltip>
+    <button
+      type="button"
+      disabled={busy || done}
+      onClick={() => void undo()}
+      className="inline-flex h-7 items-center gap-1.5 rounded-6 px-2 text-13 text-ink-muted transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink disabled:pointer-events-none"
+    >
+      <Undo2 aria-hidden size={14} strokeWidth={1.5} />
+      {done ? COACH.changesUndone : COACH.undoChanges}
+    </button>
   )
 }

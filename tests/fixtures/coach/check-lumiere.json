@@ -1,0 +1,106 @@
+{
+  "name": "check-lumiere",
+  "match": ["Check my CV for the Lumière marketing intern role."],
+  "turns": [
+    {
+      "script": [
+        {
+          "waitMs": 300
+        }
+      ],
+      "tools": [
+        {
+          "name": "read_paper",
+          "input": {
+            "paperId": "$open.paperId"
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 1200,
+          "text": "Lumière asks for numbers you can count, so I'll use digits and lead with your best result."
+        }
+      ],
+      "tools": [
+        {
+          "name": "replace_text",
+          "input": {
+            "paperId": "$paper.id",
+            "blockId": "$blockId:Wrote three short videos",
+            "expect": "Wrote three short videos a week for TikTok.",
+            "replace": "Wrote 3 short videos a week for TikTok."
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 1500
+        }
+      ],
+      "tools": [
+        {
+          "name": "replace_text",
+          "input": {
+            "paperId": "$paper.id",
+            "blockId": "$blockId:Helped with the club",
+            "expect": "Helped with the club newsletter every week.",
+            "replace": "Wrote the club's weekly newsletter for 1,200 students."
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 1500
+        }
+      ],
+      "tools": [
+        {
+          "name": "move_block",
+          "input": {
+            "paperId": "$paper.id",
+            "target": "$itemId:Grew TikTok followers",
+            "after": "$itemId:Ran 12 social campaigns"
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 800
+        }
+      ],
+      "tools": [
+        {
+          "name": "check_fit",
+          "input": {
+            "paperId": "$paper.id"
+          }
+        }
+      ]
+    },
+    {
+      "script": [
+        {
+          "waitMs": 600,
+          "text": "\n\nDone. I changed three things: digits for counts, a clearer newsletter line, and your TikTok result moved up. Keep or undo each one on the page."
+        }
+      ],
+      "tools": [
+        {
+          "name": "offer_follow_ups",
+          "input": {
+            "prompts": ["Write a cover letter for Lumière", "Prep me for the interview"]
+          }
+        }
+      ]
+    }
+  ]
+}

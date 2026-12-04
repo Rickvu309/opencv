@@ -1,0 +1,12 @@
+{
+  "name": "attached-context",
+  "match": ["What do you see attached?"],
+  "firstEventMs": 0,
+  "turns": [
+    { "script": [], "tools": [{ "name": "read_paper", "input": { "paperId": "$open.paperId" } }] },
+    {
+      "script": [{ "waitMs": 200, "text": "You attached $paper.title and jobs $open.jobs." }],
+      "tools": []
+    }
+  ]
+}

@@ -60,7 +60,12 @@ function split(tag: string): { name: string; className?: string } {
 
 function render(dom: Dom, attrs: Attrs, hole: boolean): DOMOutputSpec {
   const { name, className } = split(dom.tag)
-  const out: Attrs = { ...(className ? { class: className } : {}), ...dom.attrs?.(attrs) }
+  const suggest = attrs.suggest as { kind?: string; changeId?: string } | null | undefined
+  const out: Attrs = {
+    ...(className ? { class: className } : {}),
+    ...dom.attrs?.(attrs),
+    ...(suggest ? { "data-suggest": suggest.kind, "data-change-id": suggest.changeId } : {}),
+  }
   for (const key of Object.keys(out)) if (out[key] == null) delete out[key]
   return hole ? [name, out, 0] : [name, out]
 }
@@ -74,7 +79,7 @@ function tiptapAttrs(spec: NodeSpec | MarkSpec) {
         {
           default: "default" in attr ? attr.default : undefined,
           rendered: false,
-          keepOnSplit: key !== "id",
+          keepOnSplit: key !== "id" && key !== "suggest",
         },
       ]),
     )
@@ -90,7 +95,7 @@ const parseFromAttrs = (name: string) => (el: HTMLElement) => {
   }
   const attrs: Attrs = {}
   for (const key of Object.keys(PAPER_NODES[name]?.attrs ?? {})) {
-    if (key === "id") continue
+    if (key === "id" || key === "suggest") continue
     const value = fromData(key)
     if (value !== undefined) attrs[key] = value
   }

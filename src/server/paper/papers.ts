@@ -3,6 +3,9 @@ import { Hono } from "hono"
 import type { Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { PaperId } from "../../domain/paper/ids.ts"
+import type { PaperDocJson } from "../../domain/paper/json.ts"
+import { keptView } from "../../domain/paper/ops.ts"
+import { schemaFor } from "../../domain/paper/schema.ts"
 import { type Paper, paperAggregate } from "../../domain/paper/paper.ts"
 import { MAX_STEP_BATCH_BYTES } from "../../domain/paper/step-limits.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
@@ -121,8 +124,14 @@ export async function readPaper(tx: Tx, id: PaperId): Promise<PaperPage | null> 
   }
 }
 
-/** The stored Paper for export, or null when it is not this person's or is deleted. */
-async function readPrintable(tx: Tx, id: PaperId): Promise<PrintablePaper | null> {
+/**
+ * The stored Paper for export in the kept view, with every pending Coach change undone, or null
+ * when it is not this person's or is deleted. `live` is the document with its changes.
+ */
+export async function readPrintable(
+  tx: Tx,
+  id: PaperId,
+): Promise<(PrintablePaper & { readonly live: PaperDocJson }) | null> {
   const [row] = await tx.db
     .select({
       kind: papers.kind,
@@ -132,7 +141,9 @@ async function readPrintable(tx: Tx, id: PaperId): Promise<PrintablePaper | null
     })
     .from(papers)
     .where(and(eq(papers.userId, tx.userId), eq(papers.id, id), isNull(papers.deletedAt)))
-  return row ?? null
+  if (!row) return null
+  const kept = keptView(schemaFor(row.kind).nodeFromJSON(row.doc)).toJSON() as PaperDocJson
+  return { ...row, doc: kept, live: row.doc }
 }
 
 /** "Junior Marketing CV.pdf", with a plain fallback for clients that ignore `filename*`. */

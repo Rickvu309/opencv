@@ -59,6 +59,9 @@ export const RunEvent = z.discriminatedUnion("t", [
     label: z.string(),
     detail: z.string().optional(),
     status: StepStatus,
+    /** The Paper block a write tool is changing, for the editor's writing decoration (W4.11). */
+    paperId: z.string().optional(),
+    blockId: z.string().optional(),
   }),
   z.strictObject({ t: z.literal("text"), delta: z.string() }),
   z.strictObject({
@@ -102,6 +105,8 @@ export type RunStep = {
   readonly label: string
   readonly detail?: string
   readonly status: z.infer<typeof StepStatus>
+  readonly paperId?: string
+  readonly blockId?: string
 }
 
 /** What a run shows: W2.5 while it works, W2.8 when it is done, W2.9 while it waits on a Question. */

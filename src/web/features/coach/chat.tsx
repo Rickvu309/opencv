@@ -1,9 +1,18 @@
-import { Fragment, useLayoutEffect, useRef, useState } from "react"
+import {
+  type ComponentType,
+  Fragment,
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
 import { type RunView, isFinished } from "../../../domain/coach/events.ts"
 import { systemClock } from "../../../domain/time.ts"
 import { COACH, backLine, browserZone, chatStamp } from "../../i18n/coach.ts"
 import { usePersonCache } from "../../lib/person-query.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
+import { cx } from "../../ui/cx.ts"
 import { toast } from "../../ui/toast.tsx"
 import {
   type ChatItem,
@@ -17,6 +26,7 @@ import {
   useSendMessage,
   useUsage,
 } from "./api.ts"
+import { ContextChips, useAttachments } from "./attachments.tsx"
 import { CapNotice } from "./cap-notice.tsx"
 import { Composer, type ComposerMode, type ComposerSubmit } from "./composer.tsx"
 import { FollowUps } from "./follow-ups.tsx"
@@ -31,6 +41,51 @@ const unfinished = (item: ChatItem) => item.run !== null && !isFinished(item.run
 
 /** W2.5, W2.6, W2.8 and W2.9: one chat, full page. */
 export function CoachChat({ chatId }: { chatId: string }) {
+  const chat = useChat(chatId)
+  if (chat.isPending) return <MainPanel title="">{null}</MainPanel>
+  if (!chat.data) {
+    return (
+      <MainPanel title={<ChatSwitcher title={COACH.newChat} />}>
+        <PanelEmpty>{COACH.chatMissing}</PanelEmpty>
+      </MainPanel>
+    )
+  }
+  return (
+    <MainPanel title={<ChatSwitcher title={chat.data.chat.title} />}>
+      <ChatThread chatId={chatId} layout="page" />
+    </MainPanel>
+  )
+}
+
+export type OpenPaper = { readonly id: string; readonly title: string; readonly kind: string }
+
+export type ChatThreadProps = {
+  chatId: string
+  /** page: the Coach section's full width. panel: the editor's and the floating panel's column. */
+  layout: "page" | "panel"
+  /** The Paper open in the editor. Messages carry it, and its own artifact card is left out. */
+  paper?: OpenPaper
+  /** Text the person picked with Ask Coach (W4.12), sent as context with the next message. */
+  selection?: string | null
+  onSelectionUsed?: () => void
+  inputRef?: RefObject<HTMLTextAreaElement | null>
+  /** The block a live run's write tool is changing on `paper`, for W4.11's decoration. */
+  onWriting?: (blockId: string | null) => void
+  /** What an empty chat shows above the composer, such as W4.2's ideas for a new CV. */
+  empty?: ComponentType<{ onSend: (text: string) => void; disabled: boolean }>
+}
+
+/** One chat's messages, replies and composer, in the Coach page or a panel. */
+export function ChatThread({
+  chatId,
+  layout,
+  paper,
+  selection = null,
+  onSelectionUsed,
+  inputRef,
+  onWriting,
+  empty: Empty,
+}: ChatThreadProps) {
   const me = useMe()
   const cache = usePersonCache(me.id)
   const chat = useChat(chatId)
@@ -39,7 +94,9 @@ export function CoachChat({ chatId }: { chatId: string }) {
   const [text, setText] = useState("")
   const [pending, setPending] = useState<Pending[]>([])
   const [answered, setAnswered] = useState<string | null>(null)
-  const input = useRef<HTMLTextAreaElement>(null)
+  const attachments = useAttachments()
+  const ownInput = useRef<HTMLTextAreaElement>(null)
+  const input = inputRef ?? ownInput
   const scroller = useRef<HTMLDivElement>(null)
   const stick = useRef(true)
 
@@ -61,6 +118,13 @@ export function CoachChat({ chatId }: { chatId: string }) {
     liveView?.question && liveView.question.id !== answered ? liveView.question : null
   const working = liveView?.end.kind === "working" || shownPending.length > 0
   const limit = usage.data?.reached ? usage.data : null
+  const writing =
+    liveView?.end.kind === "working"
+      ? (liveView.steps.findLast(
+          (step) => step.status === "active" && step.blockId && step.paperId === paper?.id,
+        )?.blockId ?? null)
+      : null
+  useEffect(() => onWriting?.(writing), [writing, onWriting])
   const mode: ComposerMode = limit ? "limit" : question ? "answer" : working ? "working" : "idle"
 
   useLayoutEffect(() => {
@@ -73,8 +137,11 @@ export function CoachChat({ chatId }: { chatId: string }) {
     stick.current = true
     setPending((all) => [...all, { id: messageId, text: body }])
     const drop = () => setPending((all) => all.filter((p) => p.id !== messageId))
+    const context = attachments.context({ paperId: paper?.id, selection })
     try {
-      const result = await send(chatId, { messageId, text: body, fileIds })
+      const result = await send(chatId, { messageId, text: body, fileIds, context })
+      attachments.clear()
+      onSelectionUsed?.()
       if (result.kind === "limit_reached") {
         drop()
         return false
@@ -111,91 +178,108 @@ export function CoachChat({ chatId }: { chatId: string }) {
     }
   }
 
-  if (chat.isPending) return <MainPanel title="">{null}</MainPanel>
-  if (!chat.data) {
-    return (
-      <MainPanel title={<ChatSwitcher title={COACH.newChat} />}>
-        <PanelEmpty>{COACH.chatMissing}</PanelEmpty>
-      </MainPanel>
-    )
-  }
-
   const last = items.at(-1)
+  const page = layout === "page"
+  const column = page ? "mx-auto w-[720px] max-w-full" : "w-full"
+  const chips = [
+    ...(selection
+      ? [
+          {
+            key: "selection",
+            label: `${COACH.selection}: “${clip(selection)}”`,
+            remove: () => onSelectionUsed?.(),
+          },
+        ]
+      : []),
+    ...attachments.chips,
+  ]
   return (
-    <MainPanel title={<ChatSwitcher title={chat.data.chat.title} />}>
-      <div className="flex h-full flex-col">
-        <div
-          ref={scroller}
-          onScroll={(e) => {
-            const el = e.currentTarget
-            stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80
-          }}
-          className="min-h-0 flex-1 overflow-y-auto px-6"
-        >
-          <div className="mx-auto flex w-[720px] max-w-full flex-col gap-5 pt-7 pb-10">
+    <div className="flex h-full flex-col">
+      <div
+        ref={scroller}
+        onScroll={(e) => {
+          const el = e.currentTarget
+          stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80
+        }}
+        className={cx("min-h-0 flex-1 overflow-y-auto", page ? "px-6" : "px-4")}
+      >
+        <div className={cx(column, "flex flex-col gap-5 pb-10", page ? "pt-7" : "pt-4")}>
+          {page && chat.data && (
             <p className="text-center text-13 text-ink-muted">
               {chatStamp(chat.data.chat.createdAt, systemClock().now, browserZone())}
             </p>
-            {items.map((item) => {
-              const view = viewOf(item)
-              const isLast = item === last && shownPending.length === 0
-              return (
-                <Fragment key={item.message.id}>
-                  <PersonMessage message={item.message} />
-                  {view && (
-                    <RunReply view={view} startedAt={item.message.createdAt}>
-                      {isLast && question && (
-                        <>
-                          {!view.text.includes(question.prompt) && (
-                            <p className="text-15 leading-[1.6] text-ink">{question.prompt}</p>
-                          )}
-                          <QuestionCards
-                            key={question.id}
-                            prompt={question.prompt}
-                            options={question.options}
-                            allowOther={question.allowOther}
-                            onAnswer={(label) => void answer(label)}
-                            onSomethingElse={() => input.current?.focus()}
-                          />
-                        </>
-                      )}
-                      {isLast && view.end.kind === "done" && (
-                        <div className="pt-3">
-                          <FollowUps
-                            prompts={view.followUps}
-                            disabled={mode === "limit"}
-                            onSend={(prompt) => void sendMessage(prompt)}
-                          />
-                        </div>
-                      )}
-                    </RunReply>
-                  )}
-                </Fragment>
-              )
-            })}
-            {shownPending.map((p) => (
-              <PersonMessage key={p.id} message={{ text: p.text, files: [] }} />
-            ))}
-          </div>
-        </div>
-        <div className="shrink-0 px-6 pb-4">
-          <div className="mx-auto w-[720px] max-w-full">
-            <Composer
-              text={text}
-              onText={setText}
-              onSubmit={submit}
-              onStop={() => liveRunId && void stopRun(liveRunId)}
-              mode={mode}
-              placeholder={COACH.placeholderReply}
-              inputRef={input}
-              backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
-              notice={
-                limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
-              }
-            />
-          </div>
+          )}
+          {items.map((item) => {
+            const view = viewOf(item)
+            const isLast = item === last && shownPending.length === 0
+            return (
+              <Fragment key={item.message.id}>
+                <PersonMessage message={item.message} />
+                {view && (
+                  <RunReply
+                    view={view}
+                    runId={item.run?.id}
+                    paperId={paper?.id}
+                    startedAt={item.message.createdAt}
+                  >
+                    {isLast && question && (
+                      <>
+                        {!view.text.includes(question.prompt) && (
+                          <p className="text-15 leading-[1.6] text-ink">{question.prompt}</p>
+                        )}
+                        <QuestionCards
+                          key={question.id}
+                          prompt={question.prompt}
+                          options={question.options}
+                          allowOther={question.allowOther}
+                          onAnswer={(label) => void answer(label)}
+                          onSomethingElse={() => input.current?.focus()}
+                        />
+                      </>
+                    )}
+                    {isLast && view.end.kind === "done" && (
+                      <div className="pt-3">
+                        <FollowUps
+                          prompts={view.followUps}
+                          disabled={mode === "limit"}
+                          onSend={(prompt) => void sendMessage(prompt)}
+                        />
+                      </div>
+                    )}
+                  </RunReply>
+                )}
+              </Fragment>
+            )
+          })}
+          {shownPending.map((p) => (
+            <PersonMessage key={p.id} message={{ text: p.text, files: [] }} />
+          ))}
         </div>
       </div>
-    </MainPanel>
+      <div className={cx("shrink-0 pb-4", page ? "px-6" : "px-3")}>
+        <div className={column}>
+          {Empty && !chat.isPending && items.length === 0 && shownPending.length === 0 && (
+            <Empty onSend={(prompt) => void sendMessage(prompt)} disabled={mode === "limit"} />
+          )}
+          <Composer
+            text={text}
+            onText={setText}
+            onSubmit={submit}
+            onStop={() => liveRunId && void stopRun(liveRunId)}
+            mode={mode}
+            placeholder={COACH.placeholderReply}
+            inputRef={input}
+            backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
+            notice={
+              limit && <CapNotice resetsAt={limit.resetsAt} upgrade={limit.plan === "free"} />
+            }
+            chips={<ContextChips chips={chips} />}
+            attach={attachments.menu}
+          />
+        </div>
+      </div>
+    </div>
   )
 }
+
+const clip = (text: string) => (text.length > 40 ? `${text.slice(0, 39).trimEnd()}…` : text)

@@ -3,6 +3,7 @@ import { useEffect } from "react"
 import { requireSetUp } from "../lib/require-set-up.ts"
 import { rememberAppPath } from "../lib/session.ts"
 import { BottomBar } from "../shell/bottom-bar.tsx"
+import { FloatingCoachPanel } from "../shell/coach-panel.tsx"
 import { useFavorites } from "../shell/favorites.tsx"
 import { SettingsNav } from "../shell/settings-nav.tsx"
 import { Sidebar } from "../shell/sidebar.tsx"
@@ -33,6 +34,7 @@ function AppShell() {
         <Outlet />
         <BottomBar />
       </div>
+      {!location.pathname.startsWith("/coach") && <FloatingCoachPanel />}
     </div>
   )
 }

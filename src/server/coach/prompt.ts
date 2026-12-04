@@ -30,9 +30,28 @@ export function firstMessage(input: {
   readonly earlier: readonly EarlierExchange[]
   readonly fileIds: readonly string[]
   readonly text: string
+  /** The Paper open in the editor, and the text the person selected there. */
+  readonly paper?: {
+    readonly id: string
+    readonly title: string
+    readonly kind: string
+    readonly selection?: string
+  } | null
+  /** Jobs the person attached from Apply, by board number. */
+  readonly jobNumbers?: readonly number[]
 }): TranscriptEntry {
+  const paper = input.paper
   const context = [
     `Today is ${input.clock.today} in ${input.clock.zone}.`,
+    ...(paper
+      ? [
+          `The person has their ${paper.kind === "cv" ? "CV" : "letter"} "${paper.title}" open (paperId ${paper.id}). Change it as changes they can keep or undo.`,
+          ...(paper.selection ? [`They selected this text on it: "${paper.selection}"`] : []),
+        ]
+      : []),
+    ...(input.jobNumbers?.length
+      ? [`They attached these jobs from Apply: ${input.jobNumbers.map((n) => `#${n}`).join(", ")}.`]
+      : []),
     ...(input.earlier.length > 0
       ? [
           "Earlier in this chat:",
