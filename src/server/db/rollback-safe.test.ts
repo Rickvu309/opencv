@@ -9,7 +9,10 @@ import { describe, expect, it } from "vitest"
  * release and is listed here with the oldest release that may still run against it.
  */
 const FIRST_GUARDED = 13
-const CONTRACTS: Record<string, string> = {}
+const CONTRACTS: Record<string, string> = {
+  // Resets CVs in the old form. A release before it cannot read the CVs written after it.
+  "0014_reset_cv_papers.sql": "v1.2.0",
+}
 
 const UNSAFE = [
   /\bDROP\s+(TABLE|COLUMN)\b/i,

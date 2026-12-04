@@ -618,10 +618,6 @@ msgstr "Add job"
 msgid "passed"
 msgstr "passed"
 
-#: src/web/features/paper/editor/placeholders.ts
-msgid "Years"
-msgstr "Years"
-
 #: src/web/features/paper/editor/editor.tsx
 msgid "This Paper changed in another tab. Reloading it."
 msgstr "This Paper changed in another tab. Reloading it."
@@ -1402,6 +1398,10 @@ msgstr "You"
 msgid "Upgrade"
 msgstr "Upgrade"
 
+#: src/web/features/paper/editor/placeholders.ts
+msgid "School, degree  ·  Years"
+msgstr "School, degree  ·  Years"
+
 #: src/web/i18n/settings.ts
 msgid "Start page"
 msgstr "Start page"
@@ -2047,10 +2047,6 @@ msgstr "Waiting for you. Nothing changes until you approve."
 msgid "Log in"
 msgstr "Log in"
 
-#: src/web/features/paper/editor/placeholders.ts
-msgid "Role, company"
-msgstr "Role, company"
-
 #: src/web/features/auth/layout.tsx
 msgid "By continuing, you agree to the "
 msgstr "By continuing, you agree to the "
@@ -2125,16 +2121,16 @@ msgstr "Back to Apply"
 msgid "Compare two offers"
 msgstr "Compare two offers"
 
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Role, company  ·  Dates"
+msgstr "Role, company  ·  Dates"
+
 #: src/web/routes/_app/settings.$section.tsx
 #: src/web/routes/_app/you.tsx
 #: src/web/shell/settings-nav.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Settings"
 msgstr "Settings"
-
-#: src/web/features/paper/editor/placeholders.ts
-msgid "Dates"
-msgstr "Dates"
 
 #: src/web/i18n/coach.ts
 msgid "Read your Apply board"
@@ -2364,10 +2360,6 @@ msgstr "{0} couldn’t move. It’s back in {1}."
 #: src/web/features/auth/name.tsx
 msgid "Continue"
 msgstr "Continue"
-
-#: src/web/features/paper/editor/placeholders.ts
-msgid "School, degree"
-msgstr "School, degree"
 
 #: src/web/i18n/apply.ts
 msgid "Activity"

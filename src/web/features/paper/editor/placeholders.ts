@@ -3,51 +3,47 @@ import type { Node } from "@tiptap/pm/model"
 import { Plugin, PluginKey, type Transaction } from "@tiptap/pm/state"
 import { isTextOnlyChange } from "../../../../domain/paper/schema.ts"
 import { Decoration, DecorationSet } from "@tiptap/pm/view"
+import type { PaperKind } from "../../../../domain/paper/templates.ts"
 import type { IncomingGate } from "./incoming-gate.ts"
 
 const key = new PluginKey<{ set: DecorationSet; stale: boolean }>("placeholders")
 
-/** W4.1 and W4.2. Education entries ask for a school; every other entry for a role. */
-export function placeholderFor(node: Node, ancestors: readonly Node[]): string | null {
-  const section = ancestors.find((a) => a.type.name === "section")?.attrs.kind as string | undefined
-  const inEntry = ancestors.some((a) => a.type.name === "entry")
-  const inList = ancestors.some((a) => a.type.name === "listItem")
-  switch (node.type.name) {
-    case "name":
+/**
+ * W4.1 and W4.2, for a CV. The hint follows the paragraph's style, and under an Education or
+ * Skills heading it asks for that section's kind of line. A Letter has no hints.
+ */
+export function placeholderFor(node: Node, section: string, inList: boolean): string | null {
+  switch (node.attrs.style) {
+    case "title":
       return t`Your name`
-    case "contact":
+    case "subtitle":
       return t`Email  |  Phone  |  City`
-    case "sectionTitle":
+    case "h1":
       return t`Section title`
-    case "entryTitle":
-      return section === "education" ? t`School, degree` : t`Role, company`
-    case "entryDate":
-      return section === "education" ? t`Years` : t`Dates`
-    case "paragraph":
-      if (inEntry && inList) return t`What you did, and what changed because of it`
-      if (section === "skills" && !inEntry) return t`Tools, software and languages`
-      return null
+    case "h3":
+      return section === "education" ? t`School, degree  ·  Years` : t`Role, company  ·  Dates`
     default:
+      if (inList) return t`What you did, and what changed because of it`
+      if (section === "skills") return t`Tools, software and languages`
       return null
   }
 }
 
-function build(doc: Node): DecorationSet {
+function build(doc: Node, kind: PaperKind): DecorationSet {
+  if (kind !== "cv") return DecorationSet.empty
   const decorations: Decoration[] = []
-  const walk = (node: Node, pos: number, ancestors: Node[]) => {
-    node.forEach((child, offset) => {
-      const at = pos + offset
-      if (child.isTextblock) {
-        const text = child.content.size === 0 ? placeholderFor(child, ancestors) : null
-        if (text) {
-          decorations.push(Decoration.node(at, at + child.nodeSize, { "data-placeholder": text }))
-        }
-      } else if (!child.isLeaf) {
-        walk(child, at + 1, [child, ...ancestors])
-      }
-    })
+  let section = ""
+  const mark = (node: Node, at: number, inList: boolean) => {
+    const text = node.content.size === 0 ? placeholderFor(node, section, inList) : null
+    if (text)
+      decorations.push(Decoration.node(at, at + node.nodeSize, { "data-placeholder": text }))
   }
-  walk(doc, 0, [])
+  doc.forEach((block, pos) => {
+    if (block.attrs.style === "h1") section = block.textContent.trim().toLowerCase()
+    if (block.isTextblock) mark(block, pos, false)
+    else
+      block.descendants((child, at) => (child.isTextblock ? mark(child, pos + 1 + at, true) : true))
+  })
   return DecorationSet.create(doc, decorations)
 }
 
@@ -65,18 +61,18 @@ function emptinessChanged(tr: Transaction): boolean {
  * Placeholders are decorations, never text. While the gate holds, the old set only maps
  * forward, so the block being composed in is never rewritten; the gate's release refreshes it.
  */
-export function placeholderPlugin(gate: IncomingGate): Plugin {
+export function placeholderPlugin(gate: IncomingGate, kind: PaperKind): Plugin {
   return new Plugin({
     key,
     state: {
-      init: (_, state) => ({ set: build(state.doc), stale: false }),
+      init: (_, state) => ({ set: build(state.doc, kind), stale: false }),
       apply(tr, value, _old, state) {
         if (!tr.docChanged && !tr.getMeta(key)) return value
         if (gate.held) return { set: value.set.map(tr.mapping, tr.doc), stale: true }
         if (!value.stale && isTextOnlyChange(tr) && !emptinessChanged(tr)) {
           return { set: value.set.map(tr.mapping, tr.doc), stale: false }
         }
-        return { set: build(state.doc), stale: false }
+        return { set: build(state.doc, kind), stale: false }
       },
     },
     props: {

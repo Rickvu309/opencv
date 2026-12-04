@@ -30,7 +30,7 @@ describe("convert-papers on the archive/v1 Paper corpus", () => {
         const old = v1Doc(fixture)
         const { doc, fellBack } = convertPaper(kind, old, `paper-${fixture.id}`)
         expect(fellBack).toBe(false)
-        const parsed = parsePaperDoc(kind, doc)
+        const parsed = parsePaperDoc(doc)
         expect(parsed.ok).toBe(true)
         expect(paperText(doc)).toBe(v1Text(old))
         expect(paperText(doc)).toBe(expectedText(fixture))
@@ -38,20 +38,20 @@ describe("convert-papers on the archive/v1 Paper corpus", () => {
     }
   }
 
-  it("maps a CV's title, sections, entries, lists and links into place", () => {
+  it("maps a CV's name, contact, sections, entries, lists and links into styled lines", () => {
     const fixture = fixtures.find((f) => f.id === "vi-01")
     const { doc } = convertPaper("cv", v1Doc(fixture), "paper-vi-01")
-    const [header, ...sections] = doc.content
-    expect(header.content[0].content[0].text).toBe("Đỗ Ánh Tuyền")
-    expect(header.content[1].content[0].text).toBe("Chuyên viên thiết kế dịch vụ")
-    expect(sections.map((s) => s.content[0].content?.[0].text)).toContain("Kinh nghiệm")
-    expect(sections.find((s) => s.content[0].content?.[0].text === "Kinh nghiệm").attrs.kind).toBe(
-      "experience",
-    )
-    const entry = sections.flatMap((s) => s.content).find((n) => n.type === "entry")
-    expect(entry.content[0].content[0].text).toBe("Xưởng Thềm Sương")
-    expect(entry.content[1].content[0].text).toBe("2022 - Hiện tại")
-    const list = entry.content.find((n) => n.type === "list")
+    const line = (n) => `${n.attrs.style}:${(n.content ?? []).map((t) => t.text).join("")}`
+    const paragraphs = doc.content.filter((n) => n.type === "paragraph").map(line)
+    expect(paragraphs.slice(0, 2)).toEqual([
+      "title:Đỗ Ánh Tuyền",
+      "subtitle:Chuyên viên thiết kế dịch vụ",
+    ])
+    expect(paragraphs).toContain("h1:Kinh nghiệm")
+    const entry = doc.content.find((n) => n.attrs.style === "h3")
+    expect(line(entry)).toBe("h3:Xưởng Thềm Sương\u20022022 - Hiện tại")
+    expect(entry.content.at(-1).marks).toContainEqual({ type: "color", attrs: { token: "gray" } })
+    const list = doc.content[doc.content.indexOf(entry) + 1]
     expect(list.attrs.style).toBe("bullet")
     expect(list.content.map((item) => item.attrs.indent)).toEqual([0, 1, 0])
     const link = JSON.stringify(doc).includes('"href":"https://example.com/paper-corpus/vi-01"')
@@ -63,7 +63,7 @@ describe("convert-papers on the archive/v1 Paper corpus", () => {
     const old = v1Doc(fixture, (t) => t.normalize("NFD"))
     expect(v1Text(old)).toBe(expectedText(fixture))
     const { doc } = convertPaper("cv", old, "paper-nfd")
-    expect(isNfcDoc(Node.fromJSON(parsePaperDoc("cv", doc).value.type.schema, doc))).toBe(true)
+    expect(isNfcDoc(Node.fromJSON(parsePaperDoc(doc).value.type.schema, doc))).toBe(true)
     expect(paperText(doc)).toBe(expectedText(fixture))
   })
 
@@ -121,7 +121,7 @@ describe("convert-papers on the archive/v1 Paper corpus", () => {
     }
     Node.fromJSON(v1Schema, old).check()
     const { doc, dropped } = convertPaper("letter", old, "paper-marks")
-    expect(parsePaperDoc("letter", doc).ok).toBe(true)
+    expect(parsePaperDoc(doc).ok).toBe(true)
     expect(paperText(doc)).toBe("Kính gửi anh Minh Hà Nội Mục sâu")
     expect(dropped).toMatchObject({ mark: 3, divider: 1, indent: 1 })
     const [first, second] = doc.content
@@ -168,7 +168,7 @@ describe("convert-papers on the archive/v1 Paper corpus", () => {
     }
     const { doc, fellBack } = convertPaper("cv", old, "paper-bare")
     expect(fellBack).toBe(false)
-    expect(parsePaperDoc("cv", doc).ok).toBe(true)
+    expect(parsePaperDoc(doc).ok).toBe(true)
     expect(paperText(doc)).toBe("Một Không có ngày")
   })
 

@@ -618,10 +618,6 @@ msgstr "Thêm việc làm"
 msgid "passed"
 msgstr "đã qua"
 
-#: src/web/features/paper/editor/placeholders.ts
-msgid "Years"
-msgstr "Năm học"
-
 #: src/web/features/paper/editor/editor.tsx
 msgid "This Paper changed in another tab. Reloading it."
 msgstr "Paper này đã thay đổi ở một thẻ khác. Đang tải lại."
@@ -1402,6 +1398,10 @@ msgstr "Bạn"
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
+#: src/web/features/paper/editor/placeholders.ts
+msgid "School, degree  ·  Years"
+msgstr "Trường, bằng cấp  ·  Năm học"
+
 #: src/web/i18n/settings.ts
 msgid "Start page"
 msgstr "Trang mở đầu"
@@ -2047,10 +2047,6 @@ msgstr "Đang chờ bạn. Chưa có gì thay đổi cho đến khi bạn đồn
 msgid "Log in"
 msgstr "Đăng nhập"
 
-#: src/web/features/paper/editor/placeholders.ts
-msgid "Role, company"
-msgstr "Vị trí, công ty"
-
 #: src/web/features/auth/layout.tsx
 msgid "By continuing, you agree to the "
 msgstr "Khi tiếp tục, bạn đồng ý với "
@@ -2125,16 +2121,16 @@ msgstr "Quay lại Ứng tuyển"
 msgid "Compare two offers"
 msgstr "So sánh hai offer"
 
+#: src/web/features/paper/editor/placeholders.ts
+msgid "Role, company  ·  Dates"
+msgstr "Vị trí, công ty  ·  Thời gian"
+
 #: src/web/routes/_app/settings.$section.tsx
 #: src/web/routes/_app/you.tsx
 #: src/web/shell/settings-nav.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Settings"
 msgstr "Cài đặt"
-
-#: src/web/features/paper/editor/placeholders.ts
-msgid "Dates"
-msgstr "Thời gian"
 
 #: src/web/i18n/coach.ts
 msgid "Read your Apply board"
@@ -2364,10 +2360,6 @@ msgstr "Không chuyển được {0}. Việc làm đã về lại {1}."
 #: src/web/features/auth/name.tsx
 msgid "Continue"
 msgstr "Tiếp tục"
-
-#: src/web/features/paper/editor/placeholders.ts
-msgid "School, degree"
-msgstr "Trường, bằng cấp"
 
 #: src/web/i18n/apply.ts
 msgid "Activity"

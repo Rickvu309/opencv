@@ -3,9 +3,9 @@ import { EditorState, type Plugin, TextSelection } from "@tiptap/pm/state"
 import type { EditorView } from "@tiptap/pm/view"
 import { describe, expect, it } from "vitest"
 import { listInputRules } from "./input-rules.ts"
-import { paperSchema } from "./nodes.ts"
+import { editorSchema } from "./nodes.ts"
 
-const schema = paperSchema("letter")
+const schema = editorSchema()
 const rules: Plugin = listInputRules()
 
 /** Types `text` one character at a time through the input rules, as the browser would. */

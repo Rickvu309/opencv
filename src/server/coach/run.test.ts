@@ -8,7 +8,7 @@ import type { AnyCommand } from "../../domain/change/index.ts"
 import { type RunId, type ToolUseId, UserId } from "../../domain/ids.ts"
 import { paperCreate } from "../../domain/paper/commands/paper-create.ts"
 import { pendingChanges } from "../../domain/paper/ops.ts"
-import { cvSchema } from "../../domain/paper/schema.ts"
+import { paperSchema } from "../../domain/paper/schema.ts"
 import { systemClock } from "../../domain/time.ts"
 import { type Database, openDatabase, queryRows } from "../db/client.ts"
 import { coachRunEvents, coachRuns, usageLedger } from "../db/schema/coach.ts"
@@ -417,53 +417,32 @@ describe("the Coach changing a Paper", () => {
     attrs: { id },
     content: [{ type: "paragraph", attrs: { id: `${id}p` }, content: t(text) }],
   })
+  const line = (id: string, style: string, text: string) => ({
+    type: "paragraph",
+    attrs: { id, style },
+    content: t(text),
+  })
   const cv = {
     type: "doc",
     content: [
+      line("n", "title", "Linh Nguyen"),
+      line("c", "subtitle", "Ho Chi Minh City"),
+      line("st", "h1", "EXPERIENCE"),
+      line("e1t", "h3", "Marketing Intern\u20022025"),
       {
-        type: "header",
-        attrs: { id: "h" },
+        type: "list",
+        attrs: { id: "l1" },
         content: [
-          { type: "name", attrs: { id: "n" }, content: t("Linh Nguyen") },
-          { type: "contact", attrs: { id: "c" }, content: t("Ho Chi Minh City") },
+          item("b1", "Ran 12 social campaigns across Facebook and TikTok."),
+          item("b2", "Wrote three short videos a week for TikTok."),
+          item("b3", "Grew TikTok followers by 38% in four months."),
         ],
       },
+      line("e2t", "h3", "Content Lead\u20022024"),
       {
-        type: "section",
-        attrs: { id: "s", kind: "experience" },
-        content: [
-          { type: "sectionTitle", attrs: { id: "st" }, content: t("EXPERIENCE") },
-          {
-            type: "entry",
-            attrs: { id: "e1" },
-            content: [
-              { type: "entryTitle", attrs: { id: "e1t" }, content: t("Marketing Intern") },
-              { type: "entryDate", attrs: { id: "e1d" }, content: t("2025") },
-              {
-                type: "list",
-                attrs: { id: "l1" },
-                content: [
-                  item("b1", "Ran 12 social campaigns across Facebook and TikTok."),
-                  item("b2", "Wrote three short videos a week for TikTok."),
-                  item("b3", "Grew TikTok followers by 38% in four months."),
-                ],
-              },
-            ],
-          },
-          {
-            type: "entry",
-            attrs: { id: "e2" },
-            content: [
-              { type: "entryTitle", attrs: { id: "e2t" }, content: t("Content Lead") },
-              { type: "entryDate", attrs: { id: "e2d" }, content: t("2024") },
-              {
-                type: "list",
-                attrs: { id: "l2" },
-                content: [item("b4", "Helped with the club newsletter every week.")],
-              },
-            ],
-          },
-        ],
+        type: "list",
+        attrs: { id: "l2" },
+        content: [item("b4", "Helped with the club newsletter every week.")],
       },
     ],
   }
@@ -484,7 +463,7 @@ describe("the Coach changing a Paper", () => {
     expect(await until(res.runId, isFinished)).toBe("done")
 
     const [row] = await database.db.select().from(papers).where(eq(papers.id, paperId))
-    const doc = cvSchema.nodeFromJSON(row!.doc)
+    const doc = paperSchema.nodeFromJSON(row!.doc)
     const marked = (name: string) => {
       const out: string[] = []
       doc.descendants((n) => {
@@ -504,6 +483,6 @@ describe("the Coach changing a Paper", () => {
     const undone = await undoRun(database.db, userId, res.runId as RunId, systemClock())
     expect(undone).toEqual({ ok: true, value: { undone: 3, alreadyResolved: 0 } })
     const [after] = await database.db.select().from(papers).where(eq(papers.id, paperId))
-    expect(cvSchema.nodeFromJSON(after!.doc).eq(cvSchema.nodeFromJSON(cv))).toBe(true)
+    expect(paperSchema.nodeFromJSON(after!.doc).eq(paperSchema.nodeFromJSON(cv))).toBe(true)
   })
 })

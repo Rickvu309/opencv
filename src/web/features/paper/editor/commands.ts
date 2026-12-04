@@ -274,18 +274,13 @@ export const stepSize =
     return size === undefined ? false : setDesign({ size })(state, dispatch)
   }
 
-/** Fields that hold one line. Enter moves on instead of splitting them. */
-const ONE_LINE = new Set(["name", "contact", "sectionTitle", "entryTitle", "entryDate"])
-
 /**
- * Enter. In a list item it starts the next item, or leaves the list from an empty one. In a
- * one-line field it moves to the next field, making a paragraph where the section or entry
- * has none yet. Elsewhere it splits the paragraph.
+ * Enter. In a list item it starts the next item, or leaves the list from an empty one.
+ * Elsewhere it splits the paragraph.
  */
 export const enter: Command = (state, dispatch) => {
   const { $from, empty } = state.selection
   const parent = $from.parent
-  if (ONE_LINE.has(parent.type.name)) return enterField(state, dispatch)
   const item = findAncestor($from, "listItem")
   if (!item) return splitBlock(state, dispatch)
   const list = findAncestor($from, "list")!
@@ -320,24 +315,5 @@ export const enter: Command = (state, dispatch) => {
     ])
     dispatch(tr.scrollIntoView())
   }
-  return true
-}
-
-function enterField(state: EditorState, dispatch?: (tr: Transaction) => void): boolean {
-  const { $from } = state.selection
-  const field = $from.parent.type.name
-  const container = $from.node($from.depth - 1)
-  const after = $from.after()
-  const opensBody = field === "sectionTitle" || field === "entryDate"
-  const next = container.maybeChild($from.index($from.depth - 1) + 1)
-  if (opensBody && next?.type.name !== "paragraph" && next?.type.name !== "list") {
-    if (dispatch) {
-      const tr = state.tr.insert(after, state.schema.nodes.paragraph!.create())
-      dispatch(tr.setSelection(TextSelection.create(tr.doc, after + 1)).scrollIntoView())
-    }
-    return true
-  }
-  const target = TextSelection.findFrom(state.doc.resolve(after), 1, true)
-  if (dispatch && target) dispatch(state.tr.setSelection(target).scrollIntoView())
   return true
 }

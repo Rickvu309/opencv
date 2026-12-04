@@ -62,18 +62,7 @@
   color: #a8aab0;
   pointer-events: none;
 }
-.paper-editor .p-entry-date[data-placeholder]::before {
-  float: right;
-}
-/*
- * The entry title and date share one line. An empty one holds ProseMirror's trailing <br> for
- * the caret, so it becomes an inline block and the <br> cannot break the shared line.
- */
-.paper-editor .p-entry-title:has(> br.ProseMirror-trailingBreak),
-.paper-editor .p-entry-date:has(> br.ProseMirror-trailingBreak) {
-  display: inline-block;
-}
-.paper-editor .p-name[data-placeholder]::before {
+.paper-editor .p-para[data-style="title"][data-placeholder]::before {
   color: #c4c6cb;
 }
 
@@ -167,7 +156,7 @@
   }
 }
 
-.paper-editor .p-entry-title[data-placeholder]::before {
+.paper-editor .p-para[data-style="h3"][data-placeholder]::before {
   font-weight: 400;
 }
 

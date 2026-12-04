@@ -5,20 +5,13 @@ export type PaperId = z.infer<typeof PaperId>
 
 /** A node that holds text. A Coach text edit names one of these. */
 export type TextBlockId = string & z.$brand<"TextBlockId">
-/** A section, entry, list or list item. A Coach move or delete names one of these. */
+/** A list or list item. A Coach move or delete names one of these, or a paragraph. */
 export type ContainerId = string & z.$brand<"ContainerId">
 
 /** The node types that hold text. Every other id-carrying node is a container. */
-export const TEXT_BLOCK_TYPES = [
-  "name",
-  "contact",
-  "sectionTitle",
-  "entryTitle",
-  "entryDate",
-  "paragraph",
-] as const
+export const TEXT_BLOCK_TYPES = ["paragraph"] as const
 
-export const CONTAINER_TYPES = ["header", "section", "entry", "list", "listItem"] as const
+export const CONTAINER_TYPES = ["list", "listItem"] as const
 
 export const ID_NODE_TYPES: readonly string[] = [...TEXT_BLOCK_TYPES, ...CONTAINER_TYPES]
 

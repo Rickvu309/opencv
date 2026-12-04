@@ -5,7 +5,7 @@ import { AddMarkStep, ReplaceStep, Step } from "@tiptap/pm/transform"
 import { collab, getVersion } from "prosemirror-collab"
 import { describe, expect, it } from "vitest"
 import { blankPaperJson } from "../../../../domain/paper/json.ts"
-import { cvSchema, isNfcDoc } from "../../../../domain/paper/schema.ts"
+import { paperSchema, isNfcDoc } from "../../../../domain/paper/schema.ts"
 import { MAX_STEPS_PER_BATCH, MAX_STEP_BATCH_BYTES } from "../../../../domain/paper/step-limits.ts"
 import {
   type AppendAnswer,
@@ -16,7 +16,7 @@ import {
   nextBatch,
 } from "./collab.ts"
 import { IncomingGate } from "./incoming-gate.ts"
-import { paperSchema } from "./nodes.ts"
+import { editorSchema } from "./nodes.ts"
 import { memoryStore } from "./pending-store.ts"
 
 /**
@@ -25,7 +25,7 @@ import { memoryStore } from "./pending-store.ts"
  * recovered from its saved steps. The authority below follows `src/server/paper/steps.ts`.
  */
 
-const schema = paperSchema("cv")
+const schema = editorSchema()
 let clock = 0
 const SEED = 20261129
 const RUNS = 150
@@ -62,7 +62,7 @@ class Authority {
   log: StoredStep[] = []
   seen = new Set<string>()
   constructor(doc: Node) {
-    this.doc = cvSchema.nodeFromJSON(doc.toJSON())
+    this.doc = paperSchema.nodeFromJSON(doc.toJSON())
   }
   append(clientId: string, version: number, steps: { seq: number; step: unknown }[]): AppendAnswer {
     // As the route does: a batch past its step count or body limit is refused before it is read.
@@ -87,7 +87,7 @@ class Authority {
     }
     let doc = this.doc
     for (const s of steps) {
-      const step = Step.fromJSON(cvSchema, s.step)
+      const step = Step.fromJSON(paperSchema, s.step)
       if (step instanceof AddMarkStep && ["insertion", "deletion"].includes(step.mark.type.name)) {
         return { status: "refused", version, code: "refused" }
       }
@@ -120,8 +120,8 @@ class Authority {
     if (!spans.length) return
     const { from, to } = spans[Math.floor(rng() * spans.length)]!
     const attrs = { changeId: `chg-${this.log.length}`, runId }
-    const del = new AddMarkStep(from, to, cvSchema.marks.deletion!.create(attrs))
-    const word = cvSchema.text(" 3", [cvSchema.marks.insertion!.create(attrs)])
+    const del = new AddMarkStep(from, to, paperSchema.marks.deletion!.create(attrs))
+    const word = paperSchema.text(" 3", [paperSchema.marks.insertion!.create(attrs)])
     const ins = new ReplaceStep(to, to, new Slice(Fragment.from(word), 0, 0))
     for (const step of [del, ins]) {
       this.doc = step.apply(this.doc).doc!
@@ -205,7 +205,7 @@ function openTab(
 function typeWord(tab: Tab, rng: () => number) {
   const blocks: number[] = []
   tab.state.doc.descendants((node, pos) => {
-    if (node.isTextblock && node.type.name !== "name") blocks.push(pos + 1 + node.content.size)
+    if (node.isTextblock && node.attrs.style !== "title") blocks.push(pos + 1 + node.content.size)
   })
   const at = blocks[Math.floor(rng() * blocks.length)]!
   const word = ` ${WORDS[Math.floor(rng() * WORDS.length)]}`
@@ -243,7 +243,7 @@ describe("the Paper collab client", () => {
     for (let run = 0; run < RUNS; run++) {
       const rng = mulberry32(SEED + run)
       let n = 0
-      const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+      const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
       const a = openTab(auth, "tab-a").tab
       const b = openTab(auth, "tab-b").tab
       for (let op = 0; op < 25; op++) {
@@ -274,7 +274,7 @@ describe("the Paper collab client", () => {
 
   it("never lets Ctrl+Z undo a Coach step", async () => {
     let n = 0
-    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
     const { tab } = openTab(auth, "tab-a")
     const rng = mulberry32(SEED)
     for (let i = 0; i < 6; i++) typeWord(tab, rng)
@@ -290,7 +290,7 @@ describe("the Paper collab client", () => {
 
   it("holds incoming steps while composing and for one frame after Backspace", async () => {
     let n = 0
-    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
     const { tab } = openTab(auth, "tab-a")
     const other = openTab(auth, "tab-b").tab
     typeWord(other, mulberry32(1))
@@ -310,7 +310,7 @@ describe("the Paper collab client", () => {
 
   it("replays a crashed tab's saved steps with nothing lost", async () => {
     let n = 0
-    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
     const store = memoryStore()
     const { tab } = openTab(auth, "tab-a", store)
     const rng = mulberry32(7)
@@ -347,7 +347,7 @@ describe("the Paper collab client", () => {
 
   it("confirms a resend whose answer was lost, alone or with steps typed since", async () => {
     let n = 0
-    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
     const { tab } = openTab(auth, "tab-a")
     const rng = mulberry32(11)
     const sync = tab.sync as unknown as { o: { transport: { post: Transport["post"] } } }
@@ -375,7 +375,7 @@ describe("the Paper collab client", () => {
   it("saves thousands of steps typed offline in batches the server takes, in seq order", async () => {
     for (const keys of [1100, 5000]) {
       let n = 0
-      const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+      const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
       const { tab, store } = openTab(auth, "tab-a")
       const sync = tab.sync as unknown as { o: { transport: { post: Transport["post"] } } }
       const { post } = sync.o.transport
@@ -385,7 +385,7 @@ describe("the Paper collab client", () => {
       }
       let at = 0
       tab.state.doc.descendants((node, pos) => {
-        if (!at && node.type.name === "contact") at = pos + 1
+        if (!at && node.attrs.style === "subtitle") at = pos + 1
       })
       const letters = "Nguyễn Thị Linh thực tập sinh "
       let typed = ""
@@ -415,7 +415,7 @@ describe("the Paper collab client", () => {
 
   it("stops and keeps the steps when the server rejects a batch it cannot take", async () => {
     let n = 0
-    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
     const { tab, store } = openTab(auth, "tab-a")
     const sync = tab.sync as unknown as {
       o: { transport: { post: Transport["post"] }; onRefused: (code: string) => void }
@@ -437,7 +437,7 @@ describe("the Paper collab client", () => {
 
   it("keeps every change typed after a refusal in the store, sends none of it, and discards on request", async () => {
     let n = 0
-    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `r${n++}`)))
+    const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `r${n++}`)))
     const { tab, store } = openTab(auth, "tab-a")
     const sync = tab.sync as unknown as {
       o: { transport: { post: Transport["post"] }; onRefused: (code: string) => void }
@@ -450,7 +450,7 @@ describe("the Paper collab client", () => {
       return { status: "refused", version: 0, code: "refused" }
     }
     const type = (text: string) => {
-      const end = 2 + tab.state.doc.child(0).child(0).content.size
+      const end = 1 + tab.state.doc.child(0).content.size
       tab.state = tab.state.apply(tab.state.tr.insertText(text, end))
       tab.sync.changed()
     }
@@ -486,7 +486,7 @@ describe("the Paper collab client", () => {
     }
     expect(reopened.sync.local).toBe(true)
     expect(reopened.state.doc.child(0).textContent).toBe("Linh Nguyễn Thị")
-    reopened.state = reopened.state.apply(reopened.state.tr.insertText("!", 2))
+    reopened.state = reopened.state.apply(reopened.state.tr.insertText("!", 1))
     await reopened.sync.tick()
     expect(posts).toBe(1)
     expect(auth.log).toEqual([])
@@ -499,16 +499,16 @@ describe("the Paper collab client", () => {
   })
 
   it("cuts a batch at the byte limit and never between a letter and its tone mark", () => {
-    const base = cvSchema.nodeFromJSON(blankPaperJson("cv", () => "b"))
+    const base = paperSchema.nodeFromJSON(blankPaperJson("cv", () => "b"))
     let at = 0
     base.descendants((node, pos) => {
-      if (!at && node.type.name === "contact") at = pos + 1
+      if (!at && node.attrs.style === "subtitle") at = pos + 1
     })
     const typedSteps = (chars: string[]) => {
       const steps: Step[] = []
       let offset = 0
       for (const ch of chars) {
-        const slice = new Slice(Fragment.from(cvSchema.text(ch)), 0, 0)
+        const slice = new Slice(Fragment.from(paperSchema.text(ch)), 0, 0)
         steps.push(new ReplaceStep(at + offset, at + offset, slice))
         offset += ch.length
       }
@@ -531,12 +531,12 @@ describe("the Paper collab client", () => {
 
   it("folds a typed NFD word to NFC before sending it", async () => {
     let n = 0
-    const auth = new Authority(cvSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
+    const auth = new Authority(paperSchema.nodeFromJSON(blankPaperJson("cv", () => `b${n++}`)))
     const { tab } = openTab(auth, "tab-a")
     const nfd = "Tuấn".normalize("NFD")
     let at = 0
     tab.state.doc.descendants((node, pos) => {
-      if (!at && node.type.name === "contact") at = pos + 1
+      if (!at && node.attrs.style === "subtitle") at = pos + 1
     })
     tab.state = tab.state.apply(tab.state.tr.insertText(`${nfd} `, at))
     await settle([tab], auth)

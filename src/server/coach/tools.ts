@@ -18,7 +18,7 @@ import {
   keptView,
   pendingChanges,
 } from "../../domain/paper/ops.ts"
-import { schemaFor } from "../../domain/paper/schema.ts"
+import { paperSchema } from "../../domain/paper/schema.ts"
 import { ALL_COMMANDS } from "../../domain/registry.ts"
 import { columnsOf } from "../../domain/apply/order.ts"
 import { STAGE_IDS } from "../../domain/apply/stages.ts"
@@ -194,7 +194,10 @@ function readTool<S extends z.ZodType>(spec: {
   }
 }
 
-/** Plain text of a Paper, one block per line, with a CV's role and bullet counts for the Run step. */
+/**
+ * Plain text of a Paper, one block per line, with a CV's role and bullet counts for the Run
+ * step. A role is an entry line, a heading 3.
+ */
 export function paperText(doc: PaperDocJson): { text: string; roles: number; bullets: number } {
   const lines: string[] = []
   let roles = 0
@@ -202,7 +205,7 @@ export function paperText(doc: PaperDocJson): { text: string; roles: number; bul
   const inline = (node: PaperDocJson): string =>
     node.text ?? (node.content ?? []).map(inline).join("")
   const walk = (node: PaperDocJson, inList: boolean) => {
-    if (node.type === "entry") roles += 1
+    if (node.type === "paragraph" && node.attrs?.style === "h3" && inline(node).trim()) roles += 1
     if (node.type === "list") {
       for (const item of node.content ?? []) walk(item, true)
       return
@@ -222,7 +225,10 @@ export function paperText(doc: PaperDocJson): { text: string; roles: number; bul
   return { text: lines.join("\n"), roles, bullets }
 }
 
-/** One line per block with an id, indented by depth: `listItem b7` or `paragraph b8: text`. */
+/**
+ * One line per block with an id, indented by depth: `listItem b7`, `paragraph b8: text`, or
+ * `paragraph b9 h1: Experience` for a styled one. A CV's sections are its h1 lines.
+ */
 export function paperOutline(doc: PaperDocJson): string {
   const lines: string[] = []
   const inline = (node: PaperDocJson): string =>
@@ -234,7 +240,9 @@ export function paperOutline(doc: PaperDocJson): string {
       const text = (TEXT_BLOCK_TYPES as readonly string[]).includes(node.type)
         ? `: ${inline(node)}`
         : ""
-      lines.push(`${"  ".repeat(depth)}${node.type} ${id}${text}`)
+      const style = node.type === "paragraph" ? node.attrs?.style : undefined
+      const styled = typeof style === "string" && style !== "normal" ? ` ${style}` : ""
+      lines.push(`${"  ".repeat(depth)}${node.type} ${id}${styled}${text}`)
     }
     if ((TEXT_BLOCK_TYPES as readonly string[]).includes(node.type)) return
     for (const child of node.content ?? []) walk(child, named ? depth + 1 : depth)
@@ -250,15 +258,15 @@ const OP_TOOLS: Record<CoachOpName, { description: string }> = {
   },
   insert_block: {
     description:
-      "Add a paragraph or a bullet after a block, as a change the person can keep or undo. A listItem goes after a listItem; a paragraph goes after a paragraph, list or entry.",
+      "Add a paragraph or a bullet after a block, as a change the person can keep or undo. A listItem goes after a listItem; a paragraph goes after a paragraph or list. In a CV a section title is style h1 and a role or school line is style h3.",
   },
   delete_block: {
     description:
-      "Remove a bullet, paragraph, list, entry or section, as a change the person can keep or undo. `expect` is the block's text from read_paper, lines joined by newlines.",
+      "Remove a bullet, paragraph or list, as a change the person can keep or undo. `expect` is the block's text from read_paper, lines joined by newlines.",
   },
   move_block: {
     description:
-      "Move a bullet, paragraph, entry or section to just after another block, as a change the person can keep or undo.",
+      "Move a bullet, paragraph or list to just after another block, as a change the person can keep or undo.",
   },
 }
 
@@ -306,7 +314,7 @@ const READ_TOOLS: readonly CatalogTool[] = [
         input.paperId ?? (await listPapers(tx)).find((paper) => paper.kind === "cv")?.id ?? null
       const paper = id ? await readPaper(tx, id as Parameters<typeof readPaper>[1]) : null
       if (!paper) return { kind: "result", content: "No such Paper.", isError: true }
-      const kept = keptView(schemaFor(paper.kind).nodeFromJSON(paper.doc)).toJSON() as PaperDocJson
+      const kept = keptView(paperSchema.nodeFromJSON(paper.doc)).toJSON() as PaperDocJson
       const { roles, bullets } = paperText(kept)
       return {
         kind: "result",
@@ -392,7 +400,7 @@ const READ_TOOLS: readonly CatalogTool[] = [
             readPrintable(tx, input.paperId as Parameters<typeof readPrintable>[1]),
           )
         : null
-      const changes = pendingChanges(schemaFor(paper.kind).nodeFromJSON(paper.live)).filter(
+      const changes = pendingChanges(paperSchema.nodeFromJSON(paper.live)).filter(
         (c) => c.runId === ctx.runId,
       ).length
       const fits = verdict ? verdict.fits : null

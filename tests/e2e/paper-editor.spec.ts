@@ -1,25 +1,25 @@
 import { expect, test } from "@playwright/test"
 import { Node } from "prosemirror-model"
 import { type ListShape, listMarkers } from "../../src/domain/paper/lists.ts"
-import { cvSchema } from "../../src/domain/paper/schema.ts"
+import { paperSchema } from "../../src/domain/paper/schema.ts"
 import { caretIn, longCv, openNewCv, storedPaper, storedText, writeDoc } from "./paper-editor.ts"
 import { expectToastActionReads } from "./toast.ts"
 
 test("a new CV shows its placeholders until typed into", async ({ page, baseURL }) => {
   await openNewCv(page, baseURL!)
-  const name = page.locator(".p-name")
-  const role = page.locator(".p-entry-title").first()
+  const name = page.locator(".p-para[data-style=title]")
+  const role = page.locator(".p-para[data-style=h3]").first()
   await expect(name).toHaveAttribute("data-placeholder", "Your name")
-  await expect(role).toHaveAttribute("data-placeholder", "Role, company")
-  await expect(page.locator(".p-entry-title").nth(1)).toHaveAttribute(
+  await expect(role).toHaveAttribute("data-placeholder", "Role, company  ·  Dates")
+  await expect(page.locator(".p-para[data-style=h3]").nth(1)).toHaveAttribute(
     "data-placeholder",
-    "School, degree",
+    "School, degree  ·  Years",
   )
 
-  await caretIn(page, ".p-name", 0)
+  await caretIn(page, ".p-para[data-style=title]", 0)
   await page.keyboard.type("Linh Nguyen")
   await expect(name).not.toHaveAttribute("data-placeholder")
-  await caretIn(page, ".p-entry-title", 0)
+  await caretIn(page, ".p-para[data-style=h3]", 0)
   await page.keyboard.type("Marketing Intern, Lumière")
   await expect(role).not.toHaveAttribute("data-placeholder")
 })
@@ -29,9 +29,9 @@ test("a CV typed with bold, a list and a heading saves through the step log", as
   baseURL,
 }) => {
   const id = await openNewCv(page, baseURL!)
-  await caretIn(page, ".p-name", 0)
+  await caretIn(page, ".p-para[data-style=title]", 0)
   await page.keyboard.type("Linh Nguyen")
-  await caretIn(page, '.p-section[data-section="skills"] .p-para', 0)
+  await caretIn(page, ".paper-editable > .p-para[data-style=normal]", 0)
   await page.getByRole("button", { name: "Text style" }).click()
   await page.getByRole("menuitem", { name: "Heading 2" }).click()
   await expect(page.getByRole("menu")).toBeHidden()
@@ -51,7 +51,7 @@ test("a CV typed with bold, a list and a heading saves through the step log", as
   expect(json).toContain('"type":"list"')
 
   await page.reload()
-  await expect(page.locator(".p-name")).toHaveText("Linh Nguyen")
+  await expect(page.locator(".p-para[data-style=title]")).toHaveText("Linh Nguyen")
   await expect(page.locator(".p-para[data-style='h2']")).toHaveText("Tools")
   await expect(page.locator(".p-list strong")).toHaveText("Canva")
 })
@@ -72,7 +72,7 @@ test("Template switches between Classic, Modern and Compact as one undo step", a
     await page.getByRole("menuitem", { name: label }).click()
     await expect(sheet).toHaveAttribute("data-template", id)
   }
-  await caretIn(page, ".p-name", 0)
+  await caretIn(page, ".p-para[data-style=title]", 0)
   await page.keyboard.press("ControlOrMeta+z")
   await expect(sheet).toHaveAttribute("data-template", "modern")
 })
@@ -96,14 +96,16 @@ test("two tabs of one Paper converge", async ({ page, baseURL }) => {
   await other.goto(`/paper/${id}`)
   await other.locator(".paper-editable").waitFor()
 
-  await caretIn(page, ".p-name", 0)
+  await caretIn(page, ".p-para[data-style=title]", 0)
   await page.keyboard.type("Linh")
-  await caretIn(other, ".p-contact", 0)
+  await caretIn(other, ".p-para[data-style=subtitle]", 0)
   await other.keyboard.type("linh@example.test")
 
   for (const tab of [page, other]) {
-    await expect(tab.locator(".p-name")).toHaveText("Linh", { timeout: 8000 })
-    await expect(tab.locator(".p-contact")).toHaveText("linh@example.test", { timeout: 8000 })
+    await expect(tab.locator(".p-para[data-style=title]")).toHaveText("Linh", { timeout: 8000 })
+    await expect(tab.locator(".p-para[data-style=subtitle]")).toHaveText("linh@example.test", {
+      timeout: 8000,
+    })
   }
 })
 
@@ -116,37 +118,32 @@ test("every list item shows the marker the page and PDF use", async ({ page, bas
   ]
   let n = 0
   await writeDoc(page.request, baseURL!, id, (doc) =>
-    Node.fromJSON(cvSchema, {
+    Node.fromJSON(paperSchema, {
       type: "doc",
       attrs: doc.attrs,
       content: [
         doc.child(0).toJSON(),
+        doc.child(1).toJSON(),
         {
-          type: "section",
-          attrs: { id: `s${n++}`, kind: "skills" },
-          content: [
-            {
-              type: "sectionTitle",
-              attrs: { id: `s${n++}` },
-              content: [{ type: "text", text: "Skills" }],
-            },
-            ...lists.map((list) => ({
-              type: "list",
-              attrs: { id: `s${n++}`, style: list.style, numbering: list.numbering },
-              content: list.items.map((i) => ({
-                type: "listItem",
-                attrs: { id: `s${n++}`, indent: i.indent, checked: i.checked },
-                content: [
-                  {
-                    type: "paragraph",
-                    attrs: { id: `s${n++}` },
-                    content: [{ type: "text", text: "Figma" }],
-                  },
-                ],
-              })),
-            })),
-          ],
+          type: "paragraph",
+          attrs: { id: `s${n++}`, style: "h1" },
+          content: [{ type: "text", text: "Skills" }],
         },
+        ...lists.map((list) => ({
+          type: "list",
+          attrs: { id: `s${n++}`, style: list.style, numbering: list.numbering },
+          content: list.items.map((i) => ({
+            type: "listItem",
+            attrs: { id: `s${n++}`, indent: i.indent, checked: i.checked },
+            content: [
+              {
+                type: "paragraph",
+                attrs: { id: `s${n++}` },
+                content: [{ type: "text", text: "Figma" }],
+              },
+            ],
+          })),
+        })),
       ],
     }),
   )
@@ -203,10 +200,10 @@ for (const [status, body] of Object.entries(REFUSALS)) {
         body: JSON.stringify(body),
       })
     })
-    const name = page.locator(".p-name")
+    const name = page.locator(".p-para[data-style=title]")
     const message = page.getByText("Couldn't save your changes. They're kept in this browser.")
 
-    await caretIn(page, ".p-name", 0)
+    await caretIn(page, ".p-para[data-style=title]", 0)
     await page.keyboard.type("Linh")
     await expect(message).toBeVisible({ timeout: 8000 })
     await page.keyboard.type(" Nguyễn Thị")
@@ -243,7 +240,7 @@ for (const keys of [1100, 5000]) {
   test(`${keys} keys typed offline save when the connection returns`, async ({ page, baseURL }) => {
     test.setTimeout(240_000)
     const id = await openNewCv(page, baseURL!)
-    const skills = '.p-section[data-section="skills"] .p-para'
+    const skills = ".paper-editable > .p-para[data-style=normal]"
     const refused: number[] = []
     page.on("response", (res) => {
       if (res.url().endsWith("/steps") && res.status() >= 400) refused.push(res.status())

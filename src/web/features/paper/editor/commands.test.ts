@@ -4,7 +4,7 @@ import { history, undo } from "@tiptap/pm/history"
 import { Step } from "@tiptap/pm/transform"
 import { describe, expect, it } from "vitest"
 import { listMarkers } from "../../../../domain/paper/lists.ts"
-import { cvSchema, letterSchema, schemaFor } from "../../../../domain/paper/schema.ts"
+import { paperSchema } from "../../../../domain/paper/schema.ts"
 import {
   type Command,
   clearFormatting,
@@ -23,9 +23,9 @@ import {
   toggleList,
   toggleMark,
 } from "./commands.ts"
-import { paperSchema } from "./nodes.ts"
+import { editorSchema } from "./nodes.ts"
 
-const schema = paperSchema("cv")
+const schema = editorSchema()
 const t = (text: string, marks: object[] = []) => ({ type: "text", text, marks })
 const p = (id: string, text = "", attrs: object = {}) => ({
   type: "paragraph",
@@ -42,22 +42,10 @@ function cv(body: object[]): Node {
   return schema.nodeFromJSON({
     type: "doc",
     content: [
-      {
-        type: "header",
-        attrs: { id: "h" },
-        content: [
-          { type: "name", attrs: { id: "n" }, content: [t("Linh Nguyen")] },
-          { type: "contact", attrs: { id: "c" }, content: [t("linh@example.test")] },
-        ],
-      },
-      {
-        type: "section",
-        attrs: { id: "s", kind: "experience" },
-        content: [
-          { type: "sectionTitle", attrs: { id: "st" }, content: [t("Experience")] },
-          ...body,
-        ],
-      },
+      p("n", "Linh Nguyen", { style: "title" }),
+      p("c", "linh@example.test", { style: "subtitle" }),
+      p("st", "Experience", { style: "h1" }),
+      ...body,
     ],
   })
 }
@@ -85,17 +73,22 @@ function run(state: EditorState, command: Command): EditorState {
   let tr: Transaction | null = null
   expect(command(state, (t) => (tr = t))).toBe(true)
   const sent = tr! as Transaction
-  let serverDoc = cvSchema.nodeFromJSON(state.doc.toJSON())
+  let serverDoc = paperSchema.nodeFromJSON(state.doc.toJSON())
   for (const step of sent.steps) {
-    serverDoc = Step.fromJSON(cvSchema, step.toJSON()).apply(serverDoc).doc!
+    serverDoc = Step.fromJSON(paperSchema, step.toJSON()).apply(serverDoc).doc!
     serverDoc.check()
   }
   expect(serverDoc.toJSON()).toEqual(sent.doc.toJSON())
   return state.apply(sent)
 }
 
+/** The text after the name and contact lines, one block per "|". */
 const textOf = (state: EditorState) =>
-  state.doc.child(1).textBetween(0, state.doc.child(1).content.size, "|")
+  state.doc.textBetween(
+    state.doc.child(0).nodeSize + state.doc.child(1).nodeSize,
+    state.doc.content.size,
+    "|",
+  )
 const findNode = (doc: Node, type: string, nth = 0) => {
   const out: Node[] = []
   doc.descendants((n) => {
@@ -112,33 +105,31 @@ const marksAt = (state: EditorState, text: string) => {
 }
 
 describe("the editor's schema", () => {
-  for (const kind of ["cv", "letter"] as const) {
-    it(`matches the server's ${kind} schema node for node`, () => {
-      const ours: Schema = paperSchema(kind)
-      const theirs = schemaFor(kind)
-      expect(Object.keys(ours.nodes).sort()).toEqual(Object.keys(theirs.nodes).sort())
-      expect(Object.keys(ours.marks).sort()).toEqual(Object.keys(theirs.marks).sort())
-      for (const [name, type] of Object.entries(theirs.nodes)) {
-        const mine = ours.nodes[name]!
-        expect(mine.spec.content ?? "", name).toBe(type.spec.content ?? "")
-        expect(mine.spec.marks, name).toBe(type.spec.marks)
-        expect(mine.spec.group, name).toBe(type.spec.group)
-        const defaults = (t: typeof type) =>
-          Object.fromEntries(Object.entries(t.spec.attrs ?? {}).map(([k, a]) => [k, a.default]))
-        expect(defaults(mine), name).toEqual(defaults(type))
-      }
-      for (const [name, type] of Object.entries(theirs.marks)) {
-        expect(Object.keys(ours.marks[name]!.spec.attrs ?? {}).sort(), name).toEqual(
-          Object.keys(type.spec.attrs ?? {}).sort(),
-        )
-      }
-    })
-  }
+  it("matches the server's schema node for node", () => {
+    const ours: Schema = editorSchema()
+    const theirs = paperSchema
+    expect(Object.keys(ours.nodes).sort()).toEqual(Object.keys(theirs.nodes).sort())
+    expect(Object.keys(ours.marks).sort()).toEqual(Object.keys(theirs.marks).sort())
+    for (const [name, type] of Object.entries(theirs.nodes)) {
+      const mine = ours.nodes[name]!
+      expect(mine.spec.content ?? "", name).toBe(type.spec.content ?? "")
+      expect(mine.spec.marks, name).toBe(type.spec.marks)
+      expect(mine.spec.group, name).toBe(type.spec.group)
+      const defaults = (t: typeof type) =>
+        Object.fromEntries(Object.entries(t.spec.attrs ?? {}).map(([k, a]) => [k, a.default]))
+      expect(defaults(mine), name).toEqual(defaults(type))
+    }
+    for (const [name, type] of Object.entries(theirs.marks)) {
+      expect(Object.keys(ours.marks[name]!.spec.attrs ?? {}).sort(), name).toEqual(
+        Object.keys(type.spec.attrs ?? {}).sort(),
+      )
+    }
+  })
 
   it("parses a Letter from the server unchanged", () => {
     const json = { type: "doc", content: [p("a", "Kính gửi")] }
-    const doc = paperSchema("letter").nodeFromJSON(json)
-    expect(letterSchema.nodeFromJSON(doc.toJSON()).toJSON()).toEqual(doc.toJSON())
+    const doc = editorSchema().nodeFromJSON(json)
+    expect(paperSchema.nodeFromJSON(doc.toJSON()).toJSON()).toEqual(doc.toJSON())
   })
 })
 
@@ -184,8 +175,9 @@ describe("toolbar commands", () => {
     let state = run(select(doc, "Ran", "Wrote"), setStyle("h2"))
     state = run(state, setAlign("center"))
     state = run(state, setSpacing(1.5))
-    for (const n of [0, 1]) {
+    for (const n of [3, 4]) {
       const para = findNode(state.doc, "paragraph", n)
+      expect(para.textContent).toMatch(/^(Ran|Wrote)/)
       expect(para.attrs).toMatchObject({ style: "h2", align: "center", spacing: 1.5 })
     }
   })
@@ -281,18 +273,6 @@ describe("Enter", () => {
     state = run(state, enter)
     expect(findNode(state.doc, "list").childCount).toBe(1)
     expect(state.selection.$from.parent.type.name).toBe("paragraph")
-    expect(state.selection.$from.node(-1).type.name).toBe("section")
-  })
-
-  it("moves from the name to the contact line without splitting it", () => {
-    const state = run(select(cv([]), "Linh Nguyen"), enter)
-    expect(state.selection.$from.parent.type.name).toBe("contact")
-    expect(findNode(state.doc, "name").textContent).toBe("Linh Nguyen")
-  })
-
-  it("opens the body of a section with no paragraph yet", () => {
-    const state = run(select(cv([]), "Experience"), enter)
-    expect(state.selection.$from.parent.type.name).toBe("paragraph")
-    expect(state.doc.child(1).childCount).toBe(2)
+    expect(state.selection.$from.node(-1).type.name).toBe("doc")
   })
 })

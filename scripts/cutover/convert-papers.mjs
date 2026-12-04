@@ -105,14 +105,7 @@ export function v1Text(doc) {
   return squash(parts.join(""))
 }
 
-const TEXT_BLOCKS = new Set([
-  "name",
-  "contact",
-  "sectionTitle",
-  "entryTitle",
-  "entryDate",
-  "paragraph",
-])
+const TEXT_BLOCKS = new Set(["paragraph"])
 
 /** The visible text of a current Paper in reading order, folded the same way as `v1Text`. */
 export function paperText(doc) {
@@ -128,29 +121,6 @@ export function paperText(doc) {
 
 const MARK_ORDER = Object.keys(PAPER_MARKS)
 const KEPT_MARKS = new Set(["bold", "italic", "underline", "strike", "link"])
-/** Marks each text node type takes in the current schema. */
-const ALLOWED = {
-  name: new Set(),
-  sectionTitle: new Set(),
-  entryDate: new Set(),
-  contact: new Set(["link"]),
-  entryTitle: KEPT_MARKS,
-  paragraph: KEPT_MARKS,
-}
-
-const SECTION_KINDS = [
-  ["experience", /experience|employment|work history|kinh nghiệm|công việc/u],
-  ["education", /education|học vấn|đào tạo|trình độ/u],
-  ["skills", /skill|kỹ năng|kĩ năng/u],
-  ["projects", /project|dự án/u],
-  ["activities", /activit|volunteer|hoạt động|tình nguyện/u],
-]
-
-function sectionKind(title) {
-  const folded = title.normalize("NFC").toLowerCase()
-  return SECTION_KINDS.find(([, pattern]) => pattern.test(folded))?.[0] ?? "custom"
-}
-
 function nearestSpacing(value) {
   if (typeof value !== "number") return 1
   return SPACINGS.reduce((best, s) => (Math.abs(s - value) < Math.abs(best - value) ? s : best), 1)
@@ -166,22 +136,22 @@ export function convertPaper(kind, v1Doc, paperId) {
   let n = 0
   const newId = () => uuidV5(`v1-paper:${paperId}:${n++}`)
   try {
-    const doc = kind === "cv" ? cvDoc(v1Doc, newId, dropped) : letterDoc(v1Doc, newId, dropped)
-    const parsed = parsePaperDoc(kind, doc)
+    const doc = styledDoc(kind, v1Doc, newId, dropped)
+    const parsed = parsePaperDoc(doc)
     if (!parsed.ok) throw new Error(parsed.error)
     if (paperText(doc) !== v1Text(v1Doc)) throw new Error("text changed")
     return { doc, dropped, fellBack: false }
   } catch {
     n = 0
-    const doc = plainDoc(kind, v1Doc, newId)
-    const parsed = parsePaperDoc(kind, doc)
+    const doc = plainDoc(v1Doc, newId)
+    const parsed = parsePaperDoc(doc)
     if (!parsed.ok) throw new Error(`Paper ${paperId}: the plain fallback is not a valid Paper`)
     return { doc, dropped, fellBack: true }
   }
 }
 
-/** Old inline runs as lines of new text nodes, split at hard breaks, with only `allowed` marks. */
-function lines(content, allowed, dropped) {
+/** Old inline runs as lines of new text nodes, split at hard breaks. */
+function lines(content, dropped) {
   const out = [[]]
   for (const run of content ?? []) {
     if (run.type === "hard_break") {
@@ -192,7 +162,7 @@ function lines(content, allowed, dropped) {
     const marks = []
     for (const mark of run.marks ?? []) {
       if (!KEPT_MARKS.has(mark.type)) dropped.mark++
-      else if (allowed.has(mark.type))
+      else
         marks.push(mark.type === "link" ? { type: "link", attrs: { href: mark.attrs.href } } : mark)
     }
     marks.sort((a, b) => MARK_ORDER.indexOf(a.type) - MARK_ORDER.indexOf(b.type))
@@ -213,9 +183,9 @@ function push(line, text, marks) {
 }
 
 /** One line: hard breaks become spaces, for nodes that hold a single line. */
-function oneLine(content, allowed, dropped) {
+function oneLine(content, dropped) {
   const out = []
-  lines(content, allowed, dropped).forEach((line, i) => {
+  lines(content, dropped).forEach((line, i) => {
     if (i > 0) push(out, " ", [])
     for (const node of line) push(out, node.text, node.marks ?? [])
   })
@@ -249,7 +219,7 @@ function splitAtTab(nodes) {
 const withContent = (node, content) => (content.length > 0 ? { ...node, content } : node)
 
 function paragraphs(block, newId, dropped, style = "normal") {
-  return lines(block.content, ALLOWED.paragraph, dropped).map((line) =>
+  return lines(block.content, dropped).map((line) =>
     withContent(
       {
         type: "paragraph",
@@ -271,8 +241,7 @@ function tableRows(block, newId, dropped) {
     const cells = []
     ;(row.content ?? []).forEach((cell, i) => {
       if (i > 0) push(cells, "\t", [])
-      for (const node of oneLine(cell.content, ALLOWED.paragraph, dropped))
-        push(cells, node.text, node.marks ?? [])
+      for (const node of oneLine(cell.content, dropped)) push(cells, node.text, node.marks ?? [])
     })
     return withContent(
       {
@@ -284,7 +253,13 @@ function tableRows(block, newId, dropped) {
   })
 }
 
-const LETTER_STYLES = { title: "title", subtitle: "subtitle", heading: "h1", subheading: "h2" }
+/** v1 block kinds as paragraph styles. A CV's subheading is its entry line, a heading 3. */
+const STYLES = {
+  cv: { title: "title", subtitle: "subtitle", heading: "h1", subheading: "h3" },
+  letter: { title: "title", subtitle: "subtitle", heading: "h1", subheading: "h2" },
+}
+/** The gap the page puts between a role and its date: an en space. */
+const DATE_GAP = "\u2002"
 
 /** Appends one old block to `into`, keeping a run of list items in one list. */
 function placeBlock(block, into, state, newId, dropped, style = "normal") {
@@ -316,7 +291,7 @@ function placeBlock(block, into, state, newId, dropped, style = "normal") {
               spacing: 1,
             },
           },
-          oneLine(block.content, ALLOWED.paragraph, dropped),
+          oneLine(block.content, dropped),
         ),
       ],
     })
@@ -328,15 +303,51 @@ function placeBlock(block, into, state, newId, dropped, style = "normal") {
   else if (block.type in dropped) dropped[block.type]++
 }
 
-function letterDoc(v1Doc, newId, dropped) {
+/**
+ * Every old block as styled paragraphs and lists, in order. In a CV the plain line right after
+ * a leading title is the contact line, and a subheading's tab parts its role from its date,
+ * which follows in gray after an en space as the import writes it.
+ */
+function styledDoc(kind, v1Doc, newId, dropped) {
   const content = []
   const state = { list: null }
-  for (const block of v1Doc.content ?? []) {
-    const style = LETTER_STYLES[block.attrs?.kind] ?? "normal"
-    placeBlock(block, content, state, newId, dropped, style)
-  }
+  const blocks = v1Doc.content ?? []
+  blocks.forEach((block, i) => {
+    const contact = kind === "cv" && i === 1 && isText(blocks[0], "title")
+    const style =
+      contact && isText(block, "paragraph") ? "subtitle" : STYLES[kind][block.attrs?.kind]
+    if (kind === "cv" && isText(block, "subheading")) {
+      state.list = null
+      content.push(entryLine(block, newId, dropped))
+    } else placeBlock(block, content, state, newId, dropped, style ?? "normal")
+  })
   if (content.length === 0) content.push(emptyParagraph(newId))
   return { type: "doc", attrs: { design: DEFAULT_DESIGN }, content }
+}
+
+function entryLine(block, newId, dropped) {
+  const [title, date] = splitAtTab(oneLine(block.content, dropped))
+  const gray = { type: "color", attrs: { token: "gray" } }
+  const tail = date.map((node, i) => ({
+    type: "text",
+    text: i === 0 && title.length > 0 ? DATE_GAP + node.text : node.text,
+    marks: [...(node.marks ?? []), gray].sort(
+      (a, b) => MARK_ORDER.indexOf(a.type) - MARK_ORDER.indexOf(b.type),
+    ),
+  }))
+  return withContent(
+    {
+      type: "paragraph",
+      attrs: {
+        id: newId(),
+        style: "h3",
+        align: block.attrs?.align ?? "left",
+        indent: 0,
+        spacing: 1,
+      },
+    },
+    [...title, ...tail],
+  )
 }
 
 const emptyParagraph = (newId) => ({
@@ -349,79 +360,8 @@ const isText = (block, ...kinds) =>
   !block.attrs?.list &&
   kinds.includes(block.attrs?.kind ?? "paragraph")
 
-/**
- * A CV: a leading title becomes the name and the block right after it the contact line.
- * Each heading opens a section, each subheading an entry ("Company<tab>2022 - 2024" splits into
- * title and date), and everything else lands in the open entry or section in order.
- */
-function cvDoc(v1Doc, newId, dropped) {
-  const blocks = [...(v1Doc.content ?? [])]
-  let name = []
-  let contact = []
-  if (isText(blocks[0], "title")) name = oneLine(blocks.shift().content, ALLOWED.name, dropped)
-  if (isText(blocks[0], "subtitle", "paragraph"))
-    contact = oneLine(blocks.shift().content, ALLOWED.contact, dropped)
-
-  const sections = []
-  const state = { list: null }
-  let section = null
-  let entry = null
-  const openSection = (title) => {
-    section = {
-      type: "section",
-      attrs: { id: newId(), suggest: null, kind: sectionKind(title.map((t) => t.text).join("")) },
-      content: [withContent({ type: "sectionTitle", attrs: { id: newId() } }, title)],
-    }
-    sections.push(section)
-    entry = null
-    state.list = null
-  }
-
-  for (const block of blocks) {
-    if (isText(block, "heading")) {
-      openSection(oneLine(block.content, ALLOWED.sectionTitle, dropped))
-      continue
-    }
-    if (!section) openSection([])
-    if (isText(block, "subheading")) {
-      const [title, date] = splitAtTab(oneLine(block.content, ALLOWED.entryTitle, dropped))
-      entry = {
-        type: "entry",
-        attrs: { id: newId(), suggest: null },
-        content: [
-          withContent({ type: "entryTitle", attrs: { id: newId() } }, title),
-          withContent(
-            { type: "entryDate", attrs: { id: newId() } },
-            date.map(({ text }) => ({ type: "text", text })),
-          ),
-        ],
-      }
-      section.content.push(entry)
-      state.list = null
-      continue
-    }
-    const style =
-      block.attrs?.kind === "title"
-        ? "title"
-        : block.attrs?.kind === "subtitle"
-          ? "subtitle"
-          : "normal"
-    placeBlock(block, (entry ?? section).content, state, newId, dropped, style)
-  }
-
-  const header = {
-    type: "header",
-    attrs: { id: newId() },
-    content: [
-      withContent({ type: "name", attrs: { id: newId() } }, name),
-      withContent({ type: "contact", attrs: { id: newId() } }, contact),
-    ],
-  }
-  return { type: "doc", attrs: { design: DEFAULT_DESIGN }, content: [header, ...sections] }
-}
-
 /** Every line of text as a plain paragraph, with no marks. */
-function plainDoc(kind, v1Doc, newId) {
+function plainDoc(v1Doc, newId) {
   const content = []
   const walk = (node) => {
     if (node.type === "text_block" || node.type === "table_row") {
@@ -432,24 +372,8 @@ function plainDoc(kind, v1Doc, newId) {
     for (const child of node.content ?? []) walk(child)
   }
   walk(v1Doc)
-  if (kind === "letter") {
-    if (content.length === 0) content.push(emptyParagraph(newId))
-    return { type: "doc", attrs: { design: DEFAULT_DESIGN }, content }
-  }
-  const header = {
-    type: "header",
-    attrs: { id: newId() },
-    content: [
-      { type: "name", attrs: { id: newId() } },
-      { type: "contact", attrs: { id: newId() } },
-    ],
-  }
-  const section = {
-    type: "section",
-    attrs: { id: newId(), suggest: null, kind: "custom" },
-    content: [{ type: "sectionTitle", attrs: { id: newId() } }, ...content],
-  }
-  return { type: "doc", attrs: { design: DEFAULT_DESIGN }, content: [header, section] }
+  if (content.length === 0) content.push(emptyParagraph(newId))
+  return { type: "doc", attrs: { design: DEFAULT_DESIGN }, content }
 }
 
 /** The new kind for an old `paper_docs.kind`. archive/v1 had `cv` and `letter`. */

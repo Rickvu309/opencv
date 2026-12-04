@@ -1,4 +1,5 @@
 import { ID_NODE_TYPES, type NewBlockId } from "./ids.ts"
+import type { ParagraphStyle } from "./schema.ts"
 import { DEFAULT_DESIGN, type Design, type PaperKind } from "./templates.ts"
 
 /** ProseMirror JSON of a Paper. Its shape is checked against the schema by `parsePaperDoc`. */
@@ -11,37 +12,35 @@ export type PaperDocJson = {
 }
 
 /**
- * A new Paper. A CV starts as the W4.2 skeleton: an empty header, then Experience with one
- * empty entry and bullet, Education with one empty entry, and Skills. A Letter starts as one
- * empty paragraph. Placeholders such as "Your name" are decorations, never text.
+ * A new Paper. A CV starts as the W4.2 skeleton in styled paragraphs: an empty name and contact
+ * line, then Experience with one empty role and bullet, Education with one empty school, and
+ * Skills. A Letter starts as one empty paragraph. Placeholders such as "Your name" are
+ * decorations, never text.
  */
 export function blankPaperJson(
   kind: PaperKind,
   newId: NewBlockId,
   design: Design = DEFAULT_DESIGN,
 ): PaperDocJson {
-  const block = (
-    type: string,
-    content?: PaperDocJson[],
-    attrs: Record<string, unknown> = {},
-  ): PaperDocJson => ({
+  const block = (type: string, content?: PaperDocJson[], attrs: Record<string, unknown> = {}) => ({
     type,
     attrs: { id: newId(), ...attrs },
     ...(content ? { content } : {}),
   })
-  const section = (kind: string, title: string, body: PaperDocJson[]) =>
-    block("section", [block("sectionTitle", [{ type: "text", text: title }]), ...body], { kind })
-  const entry = (body: PaperDocJson[] = []) =>
-    block("entry", [block("entryTitle"), block("entryDate"), ...body])
+  const para = (style: ParagraphStyle, text = "") =>
+    block("paragraph", text ? [{ type: "text", text }] : undefined, { style })
   const body =
     kind === "cv"
       ? [
-          block("header", [block("name"), block("contact")]),
-          section("experience", "Experience", [
-            entry([block("list", [block("listItem", [block("paragraph")])])]),
-          ]),
-          section("education", "Education", [entry()]),
-          section("skills", "Skills", [block("paragraph")]),
+          para("title"),
+          para("subtitle"),
+          para("h1", "Experience"),
+          para("h3"),
+          block("list", [block("listItem", [para("normal")])]),
+          para("h1", "Education"),
+          para("h3"),
+          para("h1", "Skills"),
+          para("normal"),
         ]
       : [block("paragraph")]
   return { type: "doc", attrs: { design }, content: body }

@@ -32,7 +32,7 @@ export const paperDuplicate = defineCommand({
       deletedAt: null,
       kind: source.kind,
       title: `Copy of ${source.title}`.slice(0, 200),
-      doc: remapBlockIds(keptJson(source.kind, source.doc), () => ctx.ids.next()),
+      doc: remapBlockIds(keptJson(source.doc), () => ctx.ids.next()),
     }
     return ok({ next: new Map([[id, copy]]), result: { paperId: id } })
   },

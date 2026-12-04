@@ -15,7 +15,7 @@ import type { PaperId } from "../../domain/paper/ids.ts"
 import type { PaperDocJson } from "../../domain/paper/json.ts"
 import type { PaperKind } from "../../domain/paper/templates.ts"
 import { MAX_STEPS_PER_BATCH } from "../../domain/paper/step-limits.ts"
-import { CHANGE_MARKS, isNfcDoc, parsePaperDoc, schemaFor } from "../../domain/paper/schema.ts"
+import { CHANGE_MARKS, isNfcDoc, parsePaperDoc, paperSchema } from "../../domain/paper/schema.ts"
 import { type Result, err, ok } from "../../domain/result.ts"
 import type { Db } from "../db/client.ts"
 import { paperOps, paperSteps, papers } from "../db/schema/paper.ts"
@@ -145,7 +145,7 @@ export async function appendSteps(
       if ("ahead" in missing) return err("ahead")
       if ("steps" in missing)
         return ok({ status: "behind", version: current, steps: missing.steps })
-      const recovery = batch.doc === undefined ? null : parsePaperDoc(paper.kind, batch.doc)
+      const recovery = batch.doc === undefined ? null : parsePaperDoc(batch.doc)
       if (recovery?.ok) {
         const doc = recovery.value.toJSON() as PaperDocJson
         await saveRecoverySnapshot(tx, { id: paper.id, userId, docVersion: current }, doc, now)
@@ -153,7 +153,7 @@ export async function appendSteps(
       return ok({ status: "gap", version: current, recovered: recovery?.ok ?? false })
     }
 
-    const schema = schemaFor(paper.kind)
+    const schema = paperSchema
     let doc = schema.nodeFromJSON(paper.doc)
     const pending = lazyPending(tx, paperId)
     for (const [index, { step: json }] of batch.steps.entries()) {
@@ -236,7 +236,7 @@ export async function lockPaper(
     .where(and(eq(papers.id, paperId), eq(papers.userId, userId), isNull(papers.deletedAt)))
     .for("update")
   if (!row) return null
-  return { ...row, userId, doc: schemaFor(row.kind).nodeFromJSON(row.doc) }
+  return { ...row, userId, doc: paperSchema.nodeFromJSON(row.doc) }
 }
 
 /**

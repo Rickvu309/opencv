@@ -2,7 +2,7 @@ import type { Node } from "prosemirror-model"
 import { EditorState, TextSelection } from "prosemirror-state"
 import { describe, expect, it } from "vitest"
 import { remapBlockIds } from "./json.ts"
-import { blockIdPlugin, createPaperDoc, cvSchema, letterSchema } from "./schema.ts"
+import { blockIdPlugin, createPaperDoc, paperSchema } from "./schema.ts"
 
 function counter() {
   let n = 0
@@ -21,24 +21,18 @@ const unique = (list: string[]) => list.every((id) => id) && new Set(list).size 
 
 /** A CV with one experience entry and two bullets, every block id fixed. */
 function sampleCv(): Node {
-  const s = cvSchema
+  const s = paperSchema
   const n = s.nodes
-  const para = (id: string, text: string) => n.paragraph!.create({ id }, s.text(text))
+  const para = (id: string, text: string, style = "normal") =>
+    n.paragraph!.create({ id, style }, s.text(text))
   return n.doc!.create(null, [
-    n.header!.create({ id: "h" }, [
-      n.name!.create({ id: "name" }, s.text("Linh Nguyen")),
-      n.contact!.create({ id: "contact" }, s.text("Marketing  |  Ho Chi Minh City")),
-    ]),
-    n.section!.create({ id: "sec", kind: "experience" }, [
-      n.sectionTitle!.create({ id: "st" }, s.text("EXPERIENCE")),
-      n.entry!.create({ id: "en" }, [
-        n.entryTitle!.create({ id: "et" }, s.text("Marketing Intern, Lumière")),
-        n.entryDate!.create({ id: "ed" }, s.text("2025")),
-        n.list!.create({ id: "ls" }, [
-          n.listItem!.create({ id: "li1" }, para("p1", "Ran 12 social campaigns.")),
-          n.listItem!.create({ id: "li2" }, para("p2", "Grew followers by 38%.")),
-        ]),
-      ]),
+    para("name", "Linh Nguyen", "title"),
+    para("contact", "Marketing  |  Ho Chi Minh City", "subtitle"),
+    para("st", "EXPERIENCE", "h1"),
+    para("et", "Marketing Intern, Lumière\u20022025", "h3"),
+    n.list!.create({ id: "ls" }, [
+      n.listItem!.create({ id: "li1" }, para("p1", "Ran 12 social campaigns.")),
+      n.listItem!.create({ id: "li2" }, para("p2", "Grew followers by 38%.")),
     ]),
   ])
 }
@@ -63,7 +57,7 @@ describe("block ids", () => {
       doc.check()
       expect(unique(ids(doc))).toBe(true)
     }
-    expect(ids(createPaperDoc("cv", counter()))).toHaveLength(19)
+    expect(ids(createPaperDoc("cv", counter()))).toHaveLength(11)
   })
 
   it("gives the second half of a split paragraph and list item new ids", () => {
@@ -74,14 +68,14 @@ describe("block ids", () => {
     const after = ids(next.doc)
     expect(unique(after)).toBe(true)
     expect(after).toHaveLength(ids(state.doc).length + 2)
-    expect(after.slice(0, 9)).toEqual(["h", "name", "contact", "sec", "st", "en", "et", "ed", "ls"])
+    expect(after.slice(0, 5)).toEqual(["name", "contact", "st", "et", "ls"])
     expect(after).toContain("li1")
     expect(after).toContain("p1")
   })
 
   it("renames pasted copies and keeps the ids of blocks the person did not touch", () => {
     const state = stateOf(sampleCv())
-    const list = state.doc.child(1).child(1).child(2)
+    const list = state.doc.child(4)
     const listStart = posOfText(state.doc, "Ran") - 3
     const copied = state.doc.slice(listStart, listStart + list.nodeSize)
     const before = ids(state.doc)
@@ -95,18 +89,18 @@ describe("block ids", () => {
 
   it("gives a paragraph typed with no id one", () => {
     const state = EditorState.create({
-      doc: letterSchema.nodes.doc!.create(null, letterSchema.nodes.paragraph!.create({ id: "p" })),
+      doc: paperSchema.nodes.doc!.create(null, paperSchema.nodes.paragraph!.create({ id: "p" })),
       plugins: [blockIdPlugin(counter())],
     })
     const next = state.apply(
-      state.tr.insert(state.doc.content.size, letterSchema.nodes.paragraph!.create()),
+      state.tr.insert(state.doc.content.size, paperSchema.nodes.paragraph!.create()),
     )
     expect(ids(next.doc)).toEqual(["p", "b1"])
   })
 
   it("remaps every id on duplicate and keeps the text", () => {
     const doc = sampleCv()
-    const copy = cvSchema.nodeFromJSON(remapBlockIds(doc.toJSON(), counter()))
+    const copy = paperSchema.nodeFromJSON(remapBlockIds(doc.toJSON(), counter()))
     expect(copy.textContent).toBe(doc.textContent)
     expect(ids(copy).filter((id) => ids(doc).includes(id))).toEqual([])
     expect(unique(ids(copy))).toBe(true)

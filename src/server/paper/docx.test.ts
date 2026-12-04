@@ -38,8 +38,9 @@ describe("Word export", () => {
       const rels = unzip(zip, "word/_rels/document.xml.rels")
 
       expect(styles).toContain('<w:name w:val="heading 1"/>')
-      expect(count(xml, /<w:pStyle w:val="Heading1"\/>/g)).toBe(1)
-      expect(count(xml, /<w:pStyle w:val="Heading2"\/>/g)).toBe(cv.sections)
+      expect(count(xml, /<w:pStyle w:val="Title"\/>/g)).toBe(1)
+      expect(count(xml, /<w:pStyle w:val="Subtitle"\/>/g)).toBe(1)
+      expect(count(xml, /<w:pStyle w:val="Heading1"\/>/g)).toBe(cv.sections)
       expect(count(xml, /<w:pStyle w:val="Heading3"\/>/g)).toBe(cv.entries)
       expect(count(xml, /<w:numPr>/g)).toBe(cv.bullets)
       expect(count(xml, /<w:hyperlink /g)).toBe(cv.links.length)
@@ -50,14 +51,10 @@ describe("Word export", () => {
         .split("</w:p>")
         .filter((p) => p.includes('<w:pStyle w:val="Heading3"/>'))
         .map(textOf)
-      const entries = (cv.doc.content ?? []).flatMap((s) =>
-        (s.content ?? []).filter((c) => c.type === "entry"),
-      )
-      const text = (node: PaperDocJson | undefined) =>
-        (node?.content ?? []).map((t) => t.text).join("")
-      expect(headings).toEqual(
-        entries.map((e) => `${text(e.content?.[0])} ${text(e.content?.[1])}`),
-      )
+      const entries = (cv.doc.content ?? []).filter((c) => c.attrs?.style === "h3")
+      const text = (node: PaperDocJson) => (node.content ?? []).map((t) => t.text).join("")
+      expect(headings).toEqual(entries.map(text))
+      expect(headings.every((h) => h.includes("\u2002"))).toBe(true)
     },
   )
 

@@ -6,7 +6,6 @@ import {
   PAPER_NODES,
   designAttr,
 } from "../../../../domain/paper/schema.ts"
-import type { PaperKind } from "../../../../domain/paper/templates.ts"
 
 type Attrs = Record<string, unknown>
 type Dom = { readonly tag: string; readonly attrs?: (attrs: Attrs) => Attrs }
@@ -23,14 +22,6 @@ const data =
 
 /** The same tags and classes the read-only page uses, so one template CSS styles both. */
 const NODE_DOM: Record<string, Dom & { readonly parse?: string[] }> = {
-  header: { tag: "header.p-header" },
-  name: { tag: "h1.p-name" },
-  contact: { tag: "p.p-contact" },
-  section: { tag: "section.p-section", attrs: (a) => ({ "data-section": a.kind }) },
-  sectionTitle: { tag: "h2.p-section-title" },
-  entry: { tag: "div.p-entry" },
-  entryTitle: { tag: "p.p-entry-title" },
-  entryDate: { tag: "p.p-entry-date" },
   paragraph: { tag: "p.p-para", attrs: data("style", "align", "indent", "spacing"), parse: ["p"] },
   list: { tag: "div.p-list", attrs: data("style", "numbering", "strike"), parse: ["ul", "ol"] },
   listItem: { tag: "div.p-item", attrs: data("checked", "indent"), parse: ["li"] },
@@ -144,11 +135,11 @@ function paperMark(name: string, spec: MarkSpec): AnyExtension {
  * The Paper schema as Tiptap extensions, built from the domain's node and mark specs, so the
  * steps a tab sends apply unchanged to the server's copy.
  */
-export function paperExtensions(kind: PaperKind): AnyExtension[] {
+export function paperExtensions(): AnyExtension[] {
   const doc = Node.create({
     name: "doc",
     topNode: true,
-    content: DOC_CONTENT[kind],
+    content: DOC_CONTENT,
     addAttributes: () => ({ design: { default: designAttr.design.default, rendered: false } }),
   })
   const text = Node.create({ name: "text", group: "inline" })
@@ -159,6 +150,6 @@ export function paperExtensions(kind: PaperKind): AnyExtension[] {
   return [doc, text, ...nodes, ...marks]
 }
 
-export function paperSchema(kind: PaperKind): Schema {
-  return getSchema(paperExtensions(kind))
+export function editorSchema(): Schema {
+  return getSchema(paperExtensions())
 }

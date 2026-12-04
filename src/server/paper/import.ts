@@ -4,6 +4,7 @@ import { z } from "zod"
 import { type CommandId, type UserId, uuidV5 } from "../../domain/ids.ts"
 import { UnplacedLine } from "../../domain/paper/commands/paper-import.ts"
 import type { PaperDocJson } from "../../domain/paper/json.ts"
+import type { ParagraphStyle } from "../../domain/paper/schema.ts"
 import { DEFAULT_DESIGN } from "../../domain/paper/templates.ts"
 import { systemClock } from "../../domain/time.ts"
 import { MAX_FILE_BYTES, parseInWorker } from "../coach/attachments.ts"
@@ -166,6 +167,9 @@ export type GuardedImport = {
 const squash = (text: string) => text.normalize("NFC").replace(/\s+/gu, "")
 const tidy = (text: string) => text.normalize("NFC").replace(/\s+/gu, " ").trim()
 const BULLET = /^[•●▪◦‣∙·*–-]\s*/u
+/** An en space, the gap the page and the Word export put between a role and its date. */
+export const DATE_GAP = "\u2002"
+const GRAY = [{ type: "color", attrs: { token: "gray" } }]
 
 /**
  * The no-invention guard. A field is kept only when its text, after NFC and whitespace
@@ -194,9 +198,10 @@ export function guardImport(output: ImportOutput, lines: readonly string[]): Gua
     attrs: { id: null, ...attrs },
     ...(content && content.length > 0 ? { content } : {}),
   })
-  const text = (value: string | null): PaperDocJson[] =>
-    value ? [{ type: "text", text: value }] : []
-  const paragraph = (value: string) => node("paragraph", text(value))
+  const text = (value: string | null, marks?: PaperDocJson["marks"]): PaperDocJson[] =>
+    value ? [{ type: "text", text: value, ...(marks ? { marks } : {}) }] : []
+  const paragraph = (value: string | null, style: ParagraphStyle = "normal") =>
+    node("paragraph", text(value), { style })
 
   const blocks = (items: z.infer<typeof Block>[]): PaperDocJson[] => {
     const out: PaperDocJson[] = []
@@ -218,43 +223,33 @@ export function guardImport(output: ImportOutput, lines: readonly string[]): Gua
     return out
   }
 
-  const header = node("header", [
-    node("name", text(keep(output.header.name))),
-    node(
-      "contact",
-      text(
-        output.header.contact
-          .map(keep)
-          .filter((v): v is string => Boolean(v))
-          .join(" | ") || null,
+  /** The role and its date share one line, the date in gray after an en space (G1d). */
+  const entryLine = (entry: z.infer<typeof Entry>) => {
+    const title = keep(entry.title)
+    const date = keep(entry.date)
+    const gap = title && date ? DATE_GAP : ""
+    return node("paragraph", [...text(title), ...text(date && gap + date, GRAY)], { style: "h3" })
+  }
+
+  const contact = output.header.contact
+    .map(keep)
+    .filter((v): v is string => Boolean(v))
+    .join(" | ")
+  const content = [
+    paragraph(keep(output.header.name), "title"),
+    paragraph(contact || null, "subtitle"),
+    ...output.sections.flatMap((section) => [
+      paragraph(keep(section.title), "h1"),
+      ...section.children.flatMap((child) =>
+        child.type === "entry" ? [entryLine(child), ...blocks(child.blocks)] : blocks([child]),
       ),
-    ),
-  ])
-  const sections = output.sections.map((section) =>
-    node(
-      "section",
-      [
-        node("sectionTitle", text(keep(section.title))),
-        ...section.children.flatMap((child) =>
-          child.type === "entry"
-            ? [
-                node("entry", [
-                  node("entryTitle", text(keep(child.title))),
-                  node("entryDate", text(keep(child.date))),
-                  ...blocks(child.blocks),
-                ]),
-              ]
-            : blocks([child]),
-        ),
-      ],
-      { kind: section.kind },
-    ),
-  )
+    ]),
+  ]
   const unplaced = lines.flatMap((line, i) =>
     placed.has(i + 1) ? [] : [{ line: i + 1, text: line.slice(0, 2_000) }],
   )
   return {
-    doc: { type: "doc", attrs: { design: DEFAULT_DESIGN }, content: [header, ...sections] },
+    doc: { type: "doc", attrs: { design: DEFAULT_DESIGN }, content },
     unplaced,
   }
 }

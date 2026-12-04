@@ -16,7 +16,7 @@ const EXPECT = {
   D: "Nguyễn Văn Tuấn, Đại học Kinh tế, thực tập sinh",
 } as const
 const SHAPE = new Set(["̂", "̆", "̛"])
-const SKILLS = '.p-section[data-section="skills"] .p-para'
+const SKILLS = ".paper-editable > .p-para[data-style=normal]"
 
 type Op = { type: string } | { backspace: true }
 

@@ -148,14 +148,14 @@ export function createPaperEditor(o: PaperEditorOptions): Editor {
       listInputRules(),
       keymap(paperKeymap()),
       blockIdPlugin(newBlockId),
-      placeholderPlugin(o.gate),
+      placeholderPlugin(o.gate, o.kind),
       listMarkerPlugin(),
       ...(o.plugins ?? []),
     ],
   })
   return new Editor({
     element: o.element,
-    extensions: [...paperExtensions(o.kind), plugins],
+    extensions: [...paperExtensions(), plugins],
     content: o.doc as Record<string, unknown>,
     enableCoreExtensions: { keymap: false },
     injectCSS: false,
