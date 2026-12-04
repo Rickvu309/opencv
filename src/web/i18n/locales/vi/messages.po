@@ -29,6 +29,7 @@ msgstr "Không đọc được liên kết này. Hãy dán nội dung tin tuyể
 msgid "{n, plural, one {day} other {days}}"
 msgstr "{n, plural, other {ngày}}"
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Text style"
 msgstr "Kiểu chữ"
@@ -43,6 +44,7 @@ msgid "No {0}"
 msgstr "Không có {0}"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Template"
 msgstr "Mẫu"
 
@@ -89,6 +91,11 @@ msgstr "Đã chuyển sang {0}"
 msgid "Track every application."
 msgstr "Theo dõi mọi lần ứng tuyển."
 
+#. placeholder {0}: props.title
+#: src/web/features/paper/editor/phone.tsx
+msgid "Rename {0}"
+msgstr "Đổi tên {0}"
+
 #: src/web/i18n/coach.ts
 msgid "Or type your answer"
 msgstr "Hoặc tự nhập câu trả lời"
@@ -131,6 +138,7 @@ msgid "Enter your email."
 msgstr "Nhập email của bạn."
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Classic"
 msgstr "Cổ điển"
 
@@ -144,6 +152,7 @@ msgstr "Bỏ qua"
 
 #: src/web/features/apply/card-menu.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/paper-card.tsx
 #: src/web/i18n/coach.ts
 msgid "Open"
@@ -158,6 +167,10 @@ msgstr "Đang làm, {0}"
 msgid "Removes your Paper and Apply jobs"
 msgstr "Xóa Paper và việc làm trong Ứng tuyển"
 
+#: src/web/features/paper/editor/phone.tsx
+msgid "More"
+msgstr "Thêm"
+
 #: src/web/i18n/coach.ts
 msgid "{n, plural, one {Uploading # file} other {Uploading # files}}"
 msgstr "{n, plural, other {Đang tải lên # tệp}}"
@@ -166,6 +179,7 @@ msgstr "{n, plural, other {Đang tải lên # tệp}}"
 msgid "Moves to Not now today"
 msgstr "Chuyển sang Để sau hôm nay"
 
+#: src/web/features/paper/editor/fit-meter.tsx
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Fit to one page"
 msgstr "Gói gọn trong một trang"
@@ -339,6 +353,10 @@ msgstr "{0} tại {1}, cùng các bước và ghi chú, sẽ bị xóa. CV của
 msgid "Copied"
 msgstr "Đã sao chép"
 
+#: src/web/features/paper/editor/phone.tsx
+msgid "Page"
+msgstr "Trang"
+
 #: src/web/features/paper/editor/list-styles.tsx
 msgid "Strike checked items"
 msgstr "Gạch mục đã đánh dấu"
@@ -414,11 +432,13 @@ msgid "Write your CV with a coach."
 msgstr "Viết CV cùng Coach."
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Compact"
 msgstr "Gọn"
 
 #: src/web/features/apply/board.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 #: src/web/i18n/coach.ts
 msgid "Undo"
@@ -511,6 +531,10 @@ msgstr "Chờ một phút rồi hãy xin mã mới."
 #: src/web/i18n/coach.ts
 msgid "Improve my LinkedIn"
 msgstr "Cải thiện LinkedIn của tôi"
+
+#: src/web/features/paper/editor/phone.tsx
+msgid "Download Word"
+msgstr "Tải Word"
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
@@ -649,6 +673,7 @@ msgid "Discard"
 msgstr "Bỏ"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Print"
 msgstr "In"
@@ -872,6 +897,7 @@ msgid "Add a step"
 msgstr "Thêm bước"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Edit"
 msgstr "Sửa"
 
@@ -980,6 +1006,7 @@ msgstr "Không lưu được thay đổi đó. Hãy thử lại."
 msgid "Nothing left to undo."
 msgstr "Không còn gì để hoàn tác."
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Formatting"
 msgstr "Định dạng"
@@ -996,6 +1023,7 @@ msgstr "Dòng {n}"
 #: src/web/features/paper/editor/coach-panel.tsx
 #: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/i18n/coach.ts
 #: src/web/i18n/settings.ts
 #: src/web/routes/_app/coach.$chatId.tsx
@@ -1038,6 +1066,7 @@ msgid "Applied {0}"
 msgstr "Đã ứng tuyển {0}"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "If a form asks for .docx"
 msgstr "Khi biểu mẫu yêu cầu .docx"
 
@@ -1089,6 +1118,7 @@ msgid "Back to {label}"
 msgstr "Quay lại {label}"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Redo"
 msgstr "Làm lại"
@@ -1178,6 +1208,10 @@ msgstr "Dán"
 msgid "Used for menus, buttons and messages"
 msgstr "Dùng cho menu, nút và thông báo"
 
+#: src/web/features/paper/editor/phone.tsx
+msgid "Write"
+msgstr "Viết"
+
 #: src/web/i18n/settings.ts
 #: src/web/ui/toast.tsx
 msgid "Notifications"
@@ -1216,11 +1250,13 @@ msgid "Prep with Coach"
 msgstr "Chuẩn bị cùng Coach"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/library.tsx
 msgid "New"
 msgstr "Mới"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Modern"
 msgstr "Hiện đại"
 
@@ -1234,6 +1270,7 @@ msgid "Ideas"
 msgstr "Gợi ý"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/i18n/coach.ts
 msgid "File"
 msgstr "Tệp"
@@ -1272,6 +1309,7 @@ msgid "Add to chat"
 msgstr "Thêm vào đoạn chat"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "View"
 msgstr "Xem"
 
@@ -1333,6 +1371,7 @@ msgstr "Offer {0}"
 msgid "Format"
 msgstr "Định dạng"
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/paper-card.tsx
 msgid "Download PDF"
 msgstr "Tải PDF"
@@ -1343,6 +1382,7 @@ msgid "Job"
 msgstr "Việc làm"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Bold"
 msgstr "In đậm"
@@ -1502,6 +1542,7 @@ msgid "Open email"
 msgstr "Mở email"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Best for applying"
 msgstr "Phù hợp nhất để ứng tuyển"
 
@@ -1514,6 +1555,7 @@ msgstr "{0, plural, other {# gạch đầu dòng}}"
 msgid "Removed a line"
 msgstr "Đã xóa một dòng"
 
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/routes/paper.$id.tsx
 msgid "Back to Papers"
 msgstr "Quay lại danh sách Paper"
@@ -1780,6 +1822,7 @@ msgid "Keep"
 msgstr "Giữ"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Italic"
 msgstr "In nghiêng"
@@ -2240,6 +2283,7 @@ msgid "{hidden} more"
 msgstr "và {hidden} mục nữa"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Select all"
 msgstr "Chọn tất cả"
 
@@ -2434,6 +2478,7 @@ msgstr "Vòng {round}"
 
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 msgid "Bulleted list"
 msgstr "Danh sách gạch đầu dòng"
 
@@ -2459,6 +2504,7 @@ msgid "No results for “{0}”"
 msgstr "Không có kết quả cho “{0}”"
 
 #: src/web/features/paper/editor/menubar.tsx
+#: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
 msgid "Underline"
 msgstr "Gạch chân"
@@ -2491,6 +2537,10 @@ msgstr "Xóa tài khoản"
 #: src/web/i18n/coach.ts
 msgid "Checking it still fits one page"
 msgstr "Đang kiểm tra vẫn vừa một trang"
+
+#: src/web/features/paper/editor/fit-meter.tsx
+msgid "Fits on one page"
+msgstr "Vừa một trang"
 
 #: src/web/i18n/apply.ts
 msgid "Starts on"

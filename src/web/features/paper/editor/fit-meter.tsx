@@ -1,4 +1,6 @@
+import { t } from "@lingui/core/macro"
 import { Plugin } from "@tiptap/pm/state"
+import { FileCheck, FileExclamationPoint } from "lucide-react"
 import type { EditorView } from "@tiptap/pm/view"
 import { useSyncExternalStore } from "react"
 import { type Fit, type FitVerdict, fitVerdict, sameFit } from "../../../../domain/paper/fit.ts"
@@ -18,7 +20,8 @@ function measure(view: EditorView): Fit | null {
   const editable = view.dom as HTMLElement
   const sheet = editable.closest<HTMLElement>(".paper-sheet")
   const last = editable.lastElementChild as HTMLElement | null
-  if (!sheet || !last) return null
+  // Write view reflows the text off the page, so only the server's verdict counts there.
+  if (!sheet || !last || sheet.classList.contains("paper-write")) return null
   const style = getComputedStyle(sheet)
   const available =
     Number.parseFloat(style.getPropertyValue("--paper-height")) -
@@ -144,6 +147,15 @@ export function fitPlugin(store: FitStore): Plugin {
       }
       schedule()
       document.fonts?.addEventListener("loadingdone", schedule)
+      // Switching between Write and Page changes the text's width, not the document.
+      let width = 0
+      const resized = new ResizeObserver(([entry]) => {
+        const next = entry?.contentRect.width ?? 0
+        if (next === width) return
+        width = next
+        schedule()
+      })
+      resized.observe(view.dom)
       return {
         update: (_view, prev) => {
           if (_view.state.doc === prev.doc) return
@@ -152,6 +164,7 @@ export function fitPlugin(store: FitStore): Plugin {
         },
         destroy: () => {
           cancel?.()
+          resized.disconnect()
           document.fonts?.removeEventListener("loadingdone", schedule)
         },
       }
@@ -170,6 +183,45 @@ export function FitMeter({ store }: { store: FitStore }) {
       <span role="status" className={cx("paper-fit-label", over && "text-error")}>
         {fitLabel(fit)}
       </span>
+    </div>
+  )
+}
+
+/**
+ * The phone's Page view shows the sheet near half size, where the meter's own label is too
+ * small to read, so the verdict sits above the sheet: green when it fits, red once it runs over,
+ * with the Format menu's Fit to one page beside it.
+ */
+export function FitCheck({ store, onFit }: { store: FitStore; onFit: () => void }) {
+  const shown = useSyncExternalStore(store.subscribe, store.get)
+  const fit = shown?.fit
+  const over = fit?.kind === "over"
+  const Icon = over ? FileExclamationPoint : FileCheck
+  return (
+    <div className="flex min-h-9 items-center justify-center gap-3">
+      <p
+        role="status"
+        className={cx(
+          "flex items-center gap-1.5 text-14 font-medium",
+          over ? "text-error" : fit?.kind === "fits" ? "text-stage-offer" : "text-ink-secondary",
+        )}
+      >
+        {fit && (
+          <>
+            <Icon size={16} strokeWidth={1.75} aria-hidden />
+            {fit.kind === "fits" ? t`Fits on one page` : fitLabel(fit)}
+          </>
+        )}
+      </p>
+      {over && (
+        <button
+          type="button"
+          onClick={onFit}
+          className="h-9 rounded-full border border-line bg-card px-3 text-13 font-medium text-ink transition-[background-color,scale] duration-(--duration-micro) ease-micro active:scale-[0.97] active:bg-pressed motion-reduce:active:scale-100"
+        >
+          {t`Fit to one page`}
+        </button>
+      )}
     </div>
   )
 }

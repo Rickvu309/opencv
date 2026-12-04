@@ -22,12 +22,15 @@ export function EditorCoachPanel({
   selection,
   onSelectionUsed,
   inputRef,
+  inSheet = false,
 }: {
   editor: Editor
   paper: OpenPaper
   selection: string | null
   onSelectionUsed: () => void
   inputRef: RefObject<HTMLTextAreaElement | null>
+  /** On a phone the panel fills a bottom sheet, which draws its own edge. */
+  inSheet?: boolean
 }) {
   const chats = useChats(true, paper.id)
   const [picked, setPicked] = useState<string | null>(null)
@@ -39,7 +42,11 @@ export function EditorCoachPanel({
   return (
     <aside
       aria-label={t`Coach`}
-      className="flex h-full w-[360px] shrink-0 flex-col overflow-hidden rounded-18 border border-line bg-card shadow-card"
+      className={
+        inSheet
+          ? "flex h-full flex-col overflow-hidden"
+          : "flex h-full w-[360px] shrink-0 flex-col overflow-hidden rounded-18 border border-line bg-card shadow-card"
+      }
     >
       <header className="flex h-12 shrink-0 items-center gap-1 px-3">
         <ChatList paperId={paper.id} kind={paper.kind} onPick={setPicked} />

@@ -16,7 +16,10 @@ import { ChangePopover } from "./changes.tsx"
 import { EditorCoachPanel } from "./coach-panel.tsx"
 import { writingPlugin } from "./writing-decoration.tsx"
 import { useCommand } from "../../../lib/use-command.ts"
+import { useCompact } from "../../../lib/compact.ts"
 import { FAVORITES, useFavorites } from "../../../shell/favorites.tsx"
+import { cx } from "../../../ui/cx.ts"
+import { Sheet as SheetRoot, SheetPopup } from "../../../ui/sheet.tsx"
 import { toast } from "../../../ui/toast.tsx"
 import "../../../ui/fonts/faces.css"
 import "../templates/sheet.css"
@@ -28,13 +31,16 @@ import { type PaperFile, downloadPaper, printPaper } from "../download.ts"
 import { PAPERS } from "../library.tsx"
 import { type AppendAnswer, PaperSync, type StepsSince, type Transport } from "./collab.ts"
 
-import { FitMeter, FitStore, fitPlugin } from "./fit-meter.tsx"
+import { FitCheck, FitMeter, FitStore, fitPlugin, fitToOnePage } from "./fit-meter.tsx"
 import { IncomingGate } from "./incoming-gate.ts"
 import { PaperHeader } from "./menubar.tsx"
 import { type PendingRecord, type PendingStore, indexedDbStore } from "./pending-store.ts"
+import { PhoneHeader, PhoneToolbar } from "./phone.tsx"
 import { EDITABLE_ATTRIBUTES, createPaperEditor, replaySteps } from "./setup.ts"
 import { Sheet } from "./sheet.tsx"
 import { Toolbar } from "./toolbar.tsx"
+import { type PaperView, useFitZoom, useKeyboardInset, usePaperView } from "./view.ts"
+import "./write.css"
 import { useZoom } from "./zoom.tsx"
 
 export type EditablePaper = {
@@ -310,7 +316,17 @@ function useSpellcheck(editor: Editor | null): [boolean, (on: boolean) => void] 
   ]
 }
 
-/** W4.1 to W4.10 with the Coach panel closed (W4.3): header, toolbar and the sheet. */
+/** The selected text, which a phone's Ask Coach hands the Coach as context. */
+function selectedText(editor: Editor): string | null {
+  const { from, to, empty } = editor.state.selection
+  const text = empty ? "" : editor.state.doc.textBetween(from, to, " ").trim()
+  return text ? text.normalize("NFC") : null
+}
+
+/**
+ * W4.1 to W4.10 with the Coach panel closed (W4.3): header, toolbar and the sheet. Below 640 px
+ * the phone gets its own header and bottom toolbar, Write or Page, and the Coach in a sheet.
+ */
 export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: UserId }) {
   const [fit] = useState(() => new FitStore())
   const { mount, editor, sync } = usePaperEditor(userId, paper, fit)
@@ -333,6 +349,11 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
     setCoachOpen(true)
     requestAnimationFrame(() => coachInput.current?.focus())
   }
+  const compact = useCompact()
+  const [chosenView, setView] = usePaperView()
+  const view: PaperView = compact ? chosenView : "page"
+  const shownZoom = useFitZoom()
+  const keyboard = useKeyboardInset()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -371,10 +392,45 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
     await Promise.all(keys.map((key) => cache.invalidate(key)))
   }
 
+  const onRename = (title: string) =>
+    void settled(rename.send({ paperId: paper.id as PaperId, title }), [
+      ["paper", paper.id],
+      PAPERS,
+      FAVORITES,
+    ])
+  const onNew = () =>
+    void create
+      .send({ kind: "cv" })
+      .then((res) => {
+        const { paperId } = res.result as { paperId: string }
+        void navigate({ to: "/paper/$id", params: { id: paperId } })
+      })
+      .catch(() => toast(t`Couldn't make a new Paper. Try again.`))
+  const coachPaper = { id: paper.id, title: paper.title, kind: paper.kind }
+
+  // One tree for both layouts: the sheet keeps its place, so turning a phone past 640 px keeps
+  // the editor that ProseMirror mounted into it.
   return (
-    <div className="paper-chrome flex h-dvh flex-col bg-editor">
-      {editor && (
-        <>
+    <div
+      className={cx(
+        "paper-chrome flex h-dvh flex-col bg-editor",
+        compact && "pt-[env(safe-area-inset-top,0px)]",
+      )}
+    >
+      {editor &&
+        (compact ? (
+          <PhoneHeader
+            editor={editor}
+            title={paper.title}
+            view={view}
+            onView={setView}
+            onRename={onRename}
+            onNew={onNew}
+            onDownload={download}
+            onPrint={() => printPaper(paper.id)}
+            onCoach={() => openCoach()}
+          />
+        ) : (
           <PaperHeader
             editor={editor}
             title={paper.title}
@@ -383,37 +439,22 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
             favorite={favorite}
             zoom={zoom}
             spellcheck={spellcheck}
-            onRename={(title) =>
-              void settled(rename.send({ paperId: paper.id as PaperId, title }), [
-                ["paper", paper.id],
-                PAPERS,
-                FAVORITES,
-              ])
-            }
+            onRename={onRename}
             onFavorite={(on) =>
               void settled(toggleFavorite.send({ kind: "paper", targetId: paper.id, on }), [
                 FAVORITES,
               ])
             }
-            onNew={() =>
-              void create
-                .send({ kind: "cv" })
-                .then((res) => {
-                  const { paperId } = res.result as { paperId: string }
-                  void navigate({ to: "/paper/$id", params: { id: paperId } })
-                })
-                .catch(() => toast(t`Couldn't make a new Paper. Try again.`))
-            }
+            onNew={onNew}
             onZoom={setZoom}
             onSpellcheck={setSpellcheck}
             onDownload={download}
             onPrint={() => printPaper(paper.id)}
           />
-        </>
-      )}
+        ))}
       <div className="flex min-h-0 flex-1">
         <main className="flex min-w-0 flex-1 flex-col">
-          {editor && (
+          {editor && !compact && (
             <Toolbar
               editor={editor}
               zoom={zoom}
@@ -423,19 +464,44 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
               onPrint={() => printPaper(paper.id)}
             />
           )}
-          <div data-paper-scroller className="min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16">
-            <div className="mx-auto w-fit">
-              <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
+          <div
+            data-paper-scroller
+            className={
+              !compact
+                ? "min-h-0 flex-1 overflow-auto px-6 pt-5 pb-16"
+                : view === "write"
+                  ? "min-h-0 flex-1 overflow-auto overscroll-contain bg-card"
+                  : "paper-fit-outside min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-3 pb-8"
+            }
+          >
+            {editor && compact && view === "page" && (
+              <FitCheck
+                store={fit}
+                onFit={() => fitToOnePage(editor.state, editor.view.dispatch, editor.view)}
+              />
+            )}
+            <div
+              className={
+                !compact ? "mx-auto w-fit" : view === "write" ? undefined : "mx-auto mt-3 w-fit"
+              }
+            >
+              <Sheet
+                kind={paper.kind}
+                design={design}
+                zoom={compact ? shownZoom : zoom}
+                write={view === "write"}
+                mount={mount}
+              >
                 {editor && <FitMeter store={fit} />}
               </Sheet>
             </div>
           </div>
         </main>
-        {editor && coachOpen && (
+        {editor && coachOpen && !compact && (
           <aside aria-label={t`Coach`} className="shrink-0 pr-4 pb-4">
             <EditorCoachPanel
               editor={editor}
-              paper={{ id: paper.id, title: paper.title, kind: paper.kind }}
+              paper={coachPaper}
               selection={selection}
               onSelectionUsed={() => setSelection(null)}
               inputRef={coachInput}
@@ -443,8 +509,31 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
           </aside>
         )}
       </div>
+      {editor && compact && (
+        <PhoneToolbar
+          editor={editor}
+          keyboard={keyboard}
+          onCoach={() => openCoach(selectedText(editor))}
+        />
+      )}
+      {editor && compact && (
+        <SheetRoot open={coachOpen} onOpenChange={setCoachOpen}>
+          <SheetPopup title={t`Coach`}>
+            <div className="h-[min(640px,calc(100dvh-140px))]">
+              <EditorCoachPanel
+                editor={editor}
+                paper={coachPaper}
+                selection={selection}
+                onSelectionUsed={() => setSelection(null)}
+                inputRef={coachInput}
+                inSheet
+              />
+            </div>
+          </SheetPopup>
+        </SheetRoot>
+      )}
       {editor && <ChangePopover editor={editor} paperId={paper.id} />}
-      {editor && <AskCoachPill editor={editor} onAsk={(text) => openCoach(text)} />}
+      {editor && !compact && <AskCoachPill editor={editor} onAsk={(text) => openCoach(text)} />}
     </div>
   )
 }

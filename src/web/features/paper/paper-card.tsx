@@ -24,7 +24,9 @@ export type PaperCardView = {
   readonly thumbnail: string
 }
 
-const thumbBox = "h-[281px] w-[199px] shrink-0 overflow-hidden rounded-6"
+/** On phones the box takes its grid column and keeps the A4 shape. */
+const thumbBox =
+  "h-[281px] w-[199px] shrink-0 overflow-hidden rounded-6 max-sm:@container max-sm:aspect-[794/1123] max-sm:h-auto max-sm:w-full"
 
 /** The server's escaped page HTML, styled by the Template CSS. */
 export function PaperSheet({ html, className }: { html: string; className?: string }) {
@@ -45,7 +47,9 @@ export function PaperThumbnail({ html }: { html: string }) {
     >
       <PaperSheet
         html={html}
-        className="pointer-events-none w-[794px] origin-top-left scale-25 select-none"
+        // A phone column is narrower than 199 px, so the page scales to the box's width there:
+        // tan(atan2(width, 794px)) is that width over 794 as a plain number.
+        className="pointer-events-none w-[794px] origin-top-left scale-25 select-none max-sm:[scale:tan(atan2(100cqw,794px))]"
       />
     </div>
   )
@@ -97,7 +101,10 @@ export function PaperCard({
 }) {
   const icon = (Icon: typeof Pencil) => <Icon size={16} strokeWidth={1.75} aria-hidden />
   return (
-    <li className="group relative flex w-[199px] flex-col gap-2.5" data-paper-id={card.id}>
+    <li
+      className="group relative flex w-[199px] flex-col gap-2.5 max-sm:w-auto max-sm:min-w-0"
+      data-paper-id={card.id}
+    >
       <HrefLink
         href={`/paper/${card.id}`}
         aria-label={card.title}
@@ -114,6 +121,8 @@ export function PaperCard({
               className={cx(
                 "absolute top-2 right-2 bg-card shadow-card opacity-0 transition-opacity duration-150 ease-micro",
                 "group-hover:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100",
+                // A finger cannot hover, so touch screens always show the card's menu.
+                "max-sm:size-9 [@media(hover:none)]:opacity-100",
               )}
             />
           }
@@ -141,11 +150,11 @@ export function PaperCard({
         {renaming ? (
           <RenameInput title={card.title} onDone={(next) => actions.rename(card.id, next)} />
         ) : (
-          <p className="truncate text-13 font-medium text-ink" title={card.title}>
+          <p className="truncate text-13 font-medium text-ink max-sm:text-15" title={card.title}>
             {card.title}
           </p>
         )}
-        <p className="text-12 text-ink-muted">
+        <p className="text-12 text-ink-muted max-sm:text-13">
           <time dateTime={card.updatedAt}>{relativeTime(new Date(card.updatedAt), now)}</time>
         </p>
       </div>
