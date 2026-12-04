@@ -21,6 +21,10 @@ export function Name({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    if (name.trim() === "") {
+      document.getElementById(inputId)?.focus()
+      return setProblem(t`Enter your name.`)
+    }
     setSaving(true)
     setProblem("")
     const res = await postJson("/api/me/name", { name }).catch(() => null)
@@ -30,14 +34,14 @@ export function Name({
     setProblem(
       res?.status === 400
         ? t`Enter your name, up to 80 characters.`
-        : t`We couldn't save your name. Try again.`,
+        : t`We couldn’t save your name. Try again.`,
     )
   }
 
   return (
     <form onSubmit={(event) => void submit(event)} noValidate>
       <AuthTitle>
-        <Trans>What's your name?</Trans>
+        <Trans>What’s your name?</Trans>
       </AuthTitle>
       <label htmlFor={inputId} className="mt-8 block text-13 font-medium text-ink-secondary">
         <Trans>Full name</Trans>
@@ -53,13 +57,7 @@ export function Name({
         aria-invalid={problem ? true : undefined}
       />
       {problem && <ErrorRow>{problem}</ErrorRow>}
-      <Button
-        type="submit"
-        variant="accent"
-        size="lg"
-        className="mt-4 w-full"
-        disabled={saving || name.trim() === ""}
-      >
+      <Button type="submit" variant="accent" size="lg" className="mt-4 w-full" disabled={saving}>
         <Trans>Continue</Trans>
       </Button>
     </form>

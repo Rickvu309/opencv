@@ -147,6 +147,9 @@
   --text-14--line-height: 1.3;
   --text-15: 15px;
   --text-15--line-height: 1.35;
+  /* Text fields on phones: iOS zooms the page into any field under 16 px. */
+  --text-16: 16px;
+  --text-16--line-height: 1.35;
   --text-18: 18px;
   --text-18--line-height: 1.3;
   --text-24: 24px;
@@ -168,6 +171,15 @@
     color: var(--color-ink);
     background: var(--color-surface);
     -webkit-font-smoothing: antialiased;
+    /* Phones flash a gray box over a tapped control; each control draws its own pressed state. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Taps fire at once instead of waiting to see whether a double-tap zoom follows. */
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   #root {

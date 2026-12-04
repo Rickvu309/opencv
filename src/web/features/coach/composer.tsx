@@ -215,7 +215,7 @@ export function Composer({
               void submit()
             }
           }}
-          className="field-sizing-content block max-h-60 min-h-12 w-full resize-none bg-transparent px-0.5 text-15 text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed"
+          className="field-sizing-content block max-h-60 min-h-12 w-full resize-none bg-transparent px-0.5 text-16 text-ink sm:text-15 outline-none placeholder:text-ink-muted disabled:cursor-not-allowed"
         />
         <div className="flex items-center gap-2">
           {attachMenu ? (

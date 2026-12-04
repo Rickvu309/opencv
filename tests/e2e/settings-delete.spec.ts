@@ -35,7 +35,7 @@ async function expectDeletedScreen(page: Page, title: string) {
   await expect(page).toHaveURL(/\/login/)
   await expect(page.getByText(DELETED)).toBeVisible()
   await expect(page.getByText(SAVED)).toHaveCount(0)
-  await expect(page.getByRole("dialog", { name: "You've been logged out" })).toHaveCount(0)
+  await expect(page.getByRole("dialog", { name: "You’ve been logged out" })).toHaveCount(0)
   await expect(page.getByText(title)).toHaveCount(0)
 }
 
@@ -99,6 +99,6 @@ test("logging out in another tab still says the work is saved", async ({
   const second = await context.newPage()
   await second.request.post("/api/auth/sign-out", { headers: { origin: baseURL! }, data: {} })
   await page.evaluate(() => window.dispatchEvent(new Event("focus")))
-  await expect(page.getByRole("dialog", { name: "You've been logged out" })).toBeVisible()
+  await expect(page.getByRole("dialog", { name: "You’ve been logged out" })).toBeVisible()
   await expect(page.getByText(SAVED)).toBeVisible()
 })

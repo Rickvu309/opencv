@@ -20,16 +20,20 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
   const [email, setEmail] = useState(initialEmail)
   const [sending, setSending] = useState(false)
   const [problem, setProblem] = useState(
-    error === "google" ? "Google didn't finish logging you in. Try again or use your email." : "",
+    error === "google" ? t`Google didn’t finish logging you in. Try again or use your email.` : "",
   )
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    if (email.trim() === "") {
+      document.getElementById(inputId)?.focus()
+      return setProblem(t`Enter your email.`)
+    }
     setSending(true)
     setProblem("")
     const result = await sendCode(email).catch(() => null)
     setSending(false)
     if (!result)
-      return setProblem(t`We couldn't send the code. Check your connection and try again.`)
+      return setProblem(t`We couldn’t send the code. Check your connection and try again.`)
     if (!result.ok && result.code === "schema") return setProblem(result.message)
     // A code sent moments ago is still good, so a refused resend still goes to the code screen.
     onCodeSent(email.trim().toLowerCase())
@@ -51,7 +55,7 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
         onClick={() =>
           void startGoogle(next ?? null).then(
             (started) =>
-              started || toast.info(t`Google sign-in isn't ready yet. Use your email for now.`),
+              started || toast.info(t`Google sign-in isn’t ready yet. Use your email for now.`),
           )
         }
       >
@@ -83,13 +87,7 @@ export function Login({ email: initialEmail = "", next, error, onCodeSent }: Log
           required
         />
         {problem && <ErrorRow>{problem}</ErrorRow>}
-        <Button
-          type="submit"
-          variant="accent"
-          size="lg"
-          className="mt-4 w-full"
-          disabled={sending || email.trim() === ""}
-        >
+        <Button type="submit" variant="accent" size="lg" className="mt-4 w-full" disabled={sending}>
           <Trans>Continue with email</Trans>
         </Button>
       </form>

@@ -64,7 +64,7 @@ export function Notes({ job, send }: { job: Job; send: SendJob }) {
           timer.current = window.setTimeout(save, SAVE_AFTER_MS)
         }}
         onBlur={save}
-        className="mt-2 field-sizing-content block min-h-16 w-full resize-none rounded-10 border border-line bg-card px-3.5 py-3 text-15 text-ink outline-none placeholder:text-ink-muted focus:border-focus"
+        className="mt-2 field-sizing-content block min-h-16 w-full resize-none rounded-10 border border-line bg-card px-3.5 py-3 text-16 text-ink outline-none sm:text-15 placeholder:text-ink-muted focus:border-focus"
       />
     </section>
   )

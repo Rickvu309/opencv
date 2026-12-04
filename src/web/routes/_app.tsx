@@ -24,7 +24,7 @@ function AppShell() {
   }, [inSettings, location.href])
 
   return (
-    <div className="grid h-dvh grid-cols-[244px_minmax(0,1fr)] overflow-hidden bg-surface">
+    <div className="grid h-dvh grid-cols-[244px_minmax(0,1fr)] overflow-hidden bg-surface pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
       {inSettings ? (
         <SettingsNav startPath={me.startPath} />
       ) : (

@@ -28,7 +28,7 @@ test("a new email logs in, names itself, gets set up and lands on the start page
   await expect(page.getByText(/Resend in 0:1\d/)).toBeVisible()
 
   await page.getByLabel("6-digit code").fill(await codeFor(page, request, email))
-  await expect(page.getByRole("heading", { name: "What's your name?" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "What’s your name?" })).toBeVisible()
   await page.getByLabel("Full name").fill("Nguyễn Thị Linh")
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(page.getByText("Setting up your space.")).toBeVisible()
@@ -58,5 +58,5 @@ test("a wrong code says so, and an expired session opens the logged-out dialog",
 
   await page.context().clearCookies()
   await page.evaluate(() => window.dispatchEvent(new Event("focus")))
-  await expect(page.getByRole("dialog", { name: "You've been logged out" })).toBeVisible()
+  await expect(page.getByRole("dialog", { name: "You’ve been logged out" })).toBeVisible()
 })

@@ -124,7 +124,7 @@ test("the next person on the same tab never sees the last person's favorites", a
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(page).toHaveURL(/\/apply$/)
   await expect(nav.getByText("Bao Le")).toBeVisible()
-  await expect(page.getByRole("dialog", { name: "You've been logged out" })).toHaveCount(0)
+  await expect(page.getByRole("dialog", { name: "You’ve been logged out" })).toHaveCount(0)
   await page.waitForResponse("**/api/favorites")
   await expect(nav.getByRole("link", { name: secret })).toHaveCount(0)
   expect(await page.evaluate(() => (window as unknown as { leaked?: string[] }).leaked)).toEqual([])
