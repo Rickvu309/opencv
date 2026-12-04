@@ -10,11 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as DevKitRouteImport } from './routes/dev.kit'
+import { Route as LoginCodeRouteImport } from './routes/login.code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplyRoute = ApplyRouteImport.update({
+  id: '/apply',
+  path: '/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevKitRoute = DevKitRouteImport.update({
@@ -22,30 +41,57 @@ const DevKitRoute = DevKitRouteImport.update({
   path: '/dev/kit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginCodeRoute = LoginCodeRouteImport.update({
+  id: '/code',
+  path: '/code',
+  getParentRoute: () => LoginRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/apply': typeof ApplyRoute
+  '/login': typeof LoginRouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/dev/kit': typeof DevKitRoute
+  '/login/code': typeof LoginCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/apply': typeof ApplyRoute
+  '/login': typeof LoginRouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/dev/kit': typeof DevKitRoute
+  '/login/code': typeof LoginCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/apply': typeof ApplyRoute
+  '/login': typeof LoginRouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/dev/kit': typeof DevKitRoute
+  '/login/code': typeof LoginCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/kit'
+  fullPaths: '/' | '/apply' | '/login' | '/welcome' | '/dev/kit' | '/login/code'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/kit'
-  id: '__root__' | '/' | '/dev/kit'
+  to: '/' | '/apply' | '/login' | '/welcome' | '/dev/kit' | '/login/code'
+  id:
+    | '__root__'
+    | '/'
+    | '/apply'
+    | '/login'
+    | '/welcome'
+    | '/dev/kit'
+    | '/login/code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApplyRoute: typeof ApplyRoute
+  LoginRoute: typeof LoginRouteWithChildren
+  WelcomeRoute: typeof WelcomeRoute
   DevKitRoute: typeof DevKitRoute
 }
 
@@ -58,6 +104,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apply': {
+      id: '/apply'
+      path: '/apply'
+      fullPath: '/apply'
+      preLoaderRoute: typeof ApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dev/kit': {
       id: '/dev/kit'
       path: '/dev/kit'
@@ -65,11 +132,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevKitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login/code': {
+      id: '/login/code'
+      path: '/code'
+      fullPath: '/login/code'
+      preLoaderRoute: typeof LoginCodeRouteImport
+      parentRoute: typeof LoginRoute
+    }
   }
 }
 
+interface LoginRouteChildren {
+  LoginCodeRoute: typeof LoginCodeRoute
+}
+
+const LoginRouteChildren: LoginRouteChildren = {
+  LoginCodeRoute: LoginCodeRoute,
+}
+
+const LoginRouteWithChildren = LoginRoute._addFileChildren(LoginRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApplyRoute: ApplyRoute,
+  LoginRoute: LoginRouteWithChildren,
+  WelcomeRoute: WelcomeRoute,
   DevKitRoute: DevKitRoute,
 }
 export const routeTree = rootRouteImport

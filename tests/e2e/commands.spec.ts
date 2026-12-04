@@ -1,8 +1,12 @@
 import { randomUUID } from "node:crypto"
 import { expect, test } from "@playwright/test"
+import { logIn, sessionCookie } from "./login.ts"
 
-const user = randomUUID()
-const headers = { "x-dev-user": user }
+let headers: Record<string, string> = {}
+test.beforeEach(async ({ request }) => {
+  await logIn(request, `commands-${randomUUID()}@example.test`)
+  headers = { cookie: await sessionCookie(request) }
+})
 const command = (name: string, input: unknown, commandId = randomUUID()) => ({
   path: `/api/commands/${name}`,
   data: { commandId, input },

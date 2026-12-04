@@ -20,7 +20,7 @@ beforeAll(async () => {
       db: database.db,
       pulses,
       identify: (req) => {
-        const parsed = UserId.safeParse(req.headers.get("x-dev-user"))
+        const parsed = UserId.safeParse(req.headers.get("x-test-person"))
         return parsed.success ? parsed.data : null
       },
     },
@@ -34,7 +34,7 @@ afterAll(async () => {
 const post = (path: string, body: unknown, user = linh) =>
   app.request(path, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-dev-user": user },
+    headers: { "content-type": "application/json", "x-test-person": user },
     body: typeof body === "string" ? body : JSON.stringify(body),
   })
 
