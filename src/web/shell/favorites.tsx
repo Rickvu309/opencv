@@ -1,8 +1,7 @@
-import { useQuery } from "@tanstack/react-query"
 import { useRouterState } from "@tanstack/react-router"
 import { Briefcase, FileText, type LucideIcon } from "lucide-react"
 import type { FavoriteKind } from "../../domain/account/favorites.ts"
-import { personFetch, personKey } from "../lib/session.ts"
+import { type DataKey, usePersonQuery } from "../lib/person-query.ts"
 import { HrefLink, navItemClass } from "./nav-item.tsx"
 
 export type FavoriteView = {
@@ -16,16 +15,13 @@ const KINDS: Record<FavoriteKind, { icon: LucideIcon; href: (targetId: string) =
   job: { icon: Briefcase, href: (id) => `/apply/${id}` },
 }
 
-export const favoritesKey = (personId: string) => personKey(personId, "favorites")
+export const FAVORITES: DataKey = ["favorites"]
 
 export function useFavorites(personId: string): readonly FavoriteView[] {
-  const { data } = useQuery({
-    queryKey: favoritesKey(personId),
-    queryFn: async () => {
-      const res = await personFetch(personId, "/api/favorites")
-      if (!res.ok) throw new Error(`/api/favorites ${res.status}`)
-      return ((await res.json()) as { favorites: FavoriteView[] }).favorites
-    },
+  const { data } = usePersonQuery(personId, FAVORITES, async (request) => {
+    const res = await request("/api/favorites")
+    if (!res.ok) throw new Error(`/api/favorites ${res.status}`)
+    return ((await res.json()) as { favorites: FavoriteView[] }).favorites
   })
   return data ?? []
 }

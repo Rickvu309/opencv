@@ -39,18 +39,18 @@ const post = (path: string, body: unknown, user = linh) =>
   })
 
 describe("POST /api/commands/:name", () => {
-  it("returns the same receipt for a replayed command id, and receipt.undo restores the note", async () => {
+  it("returns the same receipt for a replayed command id, and receipt.undo restores the title", async () => {
     const created = await (
-      await post("/api/commands/note.set", {
+      await post("/api/commands/paper.create", {
         commandId: crypto.randomUUID(),
-        input: { text: "old" },
+        input: { kind: "cv", title: "old" },
       })
     ).json()
-    const { noteId } = created.result
+    const { paperId } = created.result
 
-    const body = { commandId: crypto.randomUUID(), input: { noteId, text: "new" } }
-    const first = await post("/api/commands/note.set", body)
-    const second = await post("/api/commands/note.set", body)
+    const body = { commandId: crypto.randomUUID(), input: { paperId, title: "new" } }
+    const first = await post("/api/commands/paper.rename", body)
+    const second = await post("/api/commands/paper.rename", body)
     expect([first.status, second.status]).toEqual([200, 200])
     expect(second.headers.get("x-replayed")).toBe("true")
     const firstText = await first.text()
@@ -62,35 +62,38 @@ describe("POST /api/commands/:name", () => {
       input: { receiptId: firstBody.receiptId },
     })
     expect(undo.status).toBe(200)
-    const read = await post("/api/reads/note.get", { input: { noteId } })
-    expect(await read.json()).toMatchObject({ text: "old" })
+    const read = await app.request(`/api/paper/${paperId}`, { headers: { "x-test-person": linh } })
+    expect(await read.json()).toMatchObject({ title: "old" })
   })
 
   it("answers 422 for a reused id with different input", async () => {
     const commandId = crypto.randomUUID()
-    await post("/api/commands/note.set", { commandId, input: { text: "a" } })
-    const res = await post("/api/commands/note.set", { commandId, input: { text: "b" } })
+    await post("/api/commands/paper.create", { commandId, input: { kind: "cv", title: "a" } })
+    const res = await post("/api/commands/paper.create", {
+      commandId,
+      input: { kind: "cv", title: "b" },
+    })
     expect(res.status).toBe(422)
     expect(await res.json()).toEqual({ code: "idempotency_mismatch" })
   })
 
   it("answers 400 with a field path for malformed JSON and bad input", async () => {
-    const broken = await post("/api/commands/note.set", "{not json")
+    const broken = await post("/api/commands/paper.create", "{not json")
     expect(broken.status).toBe(400)
     expect(await broken.json()).toMatchObject({ code: "schema", path: "" })
 
-    const bad = await post("/api/commands/note.set", {
+    const bad = await post("/api/commands/paper.create", {
       commandId: crypto.randomUUID(),
-      input: { text: 1 },
+      input: { kind: "cv", title: 1 },
     })
     expect(bad.status).toBe(400)
-    expect(await bad.json()).toMatchObject({ code: "schema", path: "input.text" })
+    expect(await bad.json()).toMatchObject({ code: "schema", path: "input.title" })
   })
 
   it("answers 401 without a person and 404 for an unknown command", async () => {
-    const anon = await app.request("/api/commands/note.set", { method: "POST", body: "{}" })
+    const anon = await app.request("/api/commands/paper.create", { method: "POST", body: "{}" })
     expect(anon.status).toBe(401)
-    const unknown = await post("/api/commands/note.nope", {
+    const unknown = await post("/api/commands/paper.nope", {
       commandId: crypto.randomUUID(),
       input: {},
     })
@@ -100,24 +103,27 @@ describe("POST /api/commands/:name", () => {
 
   it("refuses another person's command id on a create instead of failing", async () => {
     const commandId = crypto.randomUUID()
-    const mine = await post("/api/commands/note.set", { commandId, input: { text: "mine" } })
-    const { noteId } = (await mine.json()).result
+    const mine = await post("/api/commands/paper.create", {
+      commandId,
+      input: { kind: "cv", title: "mine" },
+    })
+    const { paperId } = (await mine.json()).result
 
     const theirs = await post(
-      "/api/commands/note.set",
-      { commandId, input: { text: "theirs" } },
+      "/api/commands/paper.create",
+      { commandId, input: { kind: "cv", title: "theirs" } },
       other,
     )
     expect(theirs.status).toBe(422)
     expect(await theirs.json()).toEqual({ code: "idempotency_mismatch" })
-    const read = await post("/api/reads/note.get", { input: { noteId } })
-    expect(await read.json()).toMatchObject({ text: "mine", version: 1 })
+    const read = await app.request(`/api/paper/${paperId}`, { headers: { "x-test-person": linh } })
+    expect(await read.json()).toMatchObject({ title: "mine", version: 1 })
   })
 
   it("answers 413 for a body over the limit", async () => {
-    const res = await post("/api/commands/note.set", {
+    const res = await post("/api/commands/paper.create", {
       commandId: crypto.randomUUID(),
-      input: { text: "x".repeat(300 * 1024) },
+      input: { kind: "cv", title: "x".repeat(300 * 1024) },
     })
     expect(res.status).toBe(413)
     expect(await res.json()).toEqual({ code: "too_large" })

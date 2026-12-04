@@ -1,9 +1,12 @@
 // Seeds a fixture from tests/fixtures through the real log-in, command and step-log paths.
+// Apply fixtures (apply-*.json) write their jobs through the dev-only /api/dev/jobs route,
+// because no command can replay a job's history with past dates.
 // It prints the session cookie like dev-login, since a second code inside the resend
 // cooldown would be bound to this script's browser.
 // usage: pnpm seed <fixture> [--count N] [--url http://localhost:8080]
 import { randomUUID } from "node:crypto"
 import { readFileSync } from "node:fs"
+import { resolveJobs } from "../tests/fixtures/apply.ts"
 
 const args = process.argv.slice(2)
 const fixture = args.find((arg) => !arg.startsWith("--") && !/^\d+$/.test(arg))
@@ -101,10 +104,11 @@ const size = (json) =>
     ? json.text.length
     : 2 + (json.content ?? []).reduce((n, c) => n + size(c), 0)
 
-const count = Number(flag("count") ?? data.papers.length)
+const papers = data.papers ?? []
+const count = Number(flag("count") ?? papers.length)
 for (let i = 0; i < count; i++) {
-  const paper = data.papers[i % data.papers.length]
-  const round = Math.floor(i / data.papers.length)
+  const paper = papers[i % papers.length]
+  const round = Math.floor(i / papers.length)
   const title = round === 0 ? paper.title : `${paper.title} ${round + 1}`
   const { result } = await command("paper.create", { kind: paper.kind, title })
   const current = await call(`/api/paper/${result.paperId}`)
@@ -116,7 +120,31 @@ for (let i = 0; i < count; i++) {
     steps: [{ seq: 0, step }],
   })
 }
+let jobs = 0
+if (data.jobs) {
+  const cvIds = new Map()
+  for (const title of data.cvs ?? []) {
+    const { result } = await command("paper.create", { kind: "cv", title })
+    cvIds.set(title, result.paperId)
+  }
+  const resolved = resolveJobs(data, new Date().toISOString()).map(({ cv, ...job }) => ({
+    ...job,
+    cvPaperId: cv ? cvIds.get(cv) : null,
+  }))
+  const { jobIds } = await call("/api/dev/jobs", { jobs: resolved })
+  jobs = jobIds.length
+  for (const title of data.deletedCvs ?? []) {
+    await command("paper.delete", { paperId: cvIds.get(title) })
+  }
+}
+
 const [name, value] = [...jar].find(([key]) => key.endsWith("session_token")) ?? []
 console.log(
-  JSON.stringify({ fixture, email: data.email, papers: count, cookie: { name, value, url: base } }),
+  JSON.stringify({
+    fixture,
+    email: data.email,
+    papers: count,
+    jobs,
+    cookie: { name, value, url: base },
+  }),
 )

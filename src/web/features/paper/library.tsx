@@ -1,11 +1,10 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import { useState } from "react"
 import type { UserId } from "../../../domain/ids.ts"
 import type { PaperId } from "../../../domain/paper/ids.ts"
-import { personFetch, personKey } from "../../lib/session.ts"
+import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
 import { useCommand } from "../../lib/use-command.ts"
-import { favoritesKey } from "../../shell/favorites.tsx"
+import { FAVORITES } from "../../shell/favorites.tsx"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
 import { Button } from "../../ui/button.tsx"
 import { toast } from "../../ui/toast.tsx"
@@ -13,31 +12,27 @@ import { DeletePaperDialog } from "./delete-dialog.tsx"
 import { type CardActions, NewPaperTile, PaperCard, type PaperCardView } from "./paper-card.tsx"
 import { NoResults, PaperSearch, ResultCount, matchesSearch } from "./search.tsx"
 
-const papersKey = (userId: UserId) => personKey(userId, "papers")
+const PAPERS: DataKey = ["papers"]
 
 export function usePapers(userId: UserId) {
-  return useQuery({
-    queryKey: papersKey(userId),
-    queryFn: async () => {
-      const res = await personFetch(userId, "/api/papers")
-      if (!res.ok) throw new Error(`/api/papers ${res.status}`)
-      return ((await res.json()) as { papers: PaperCardView[] }).papers
-    },
+  return usePersonQuery(userId, PAPERS, async (request) => {
+    const res = await request("/api/papers")
+    if (!res.ok) throw new Error(`/api/papers ${res.status}`)
+    return ((await res.json()) as { papers: PaperCardView[] }).papers
   })
 }
 
 /** Rename and delete show at once; every command then re-reads the library and the favorites. */
 function usePaperCommands(userId: UserId) {
-  const client = useQueryClient()
+  const cache = usePersonCache(userId)
   const create = useCommand("paper.create", { userId })
   const rename = useCommand("paper.rename", { userId })
   const duplicate = useCommand("paper.duplicate", { userId })
   const remove = useCommand("paper.delete", { userId })
 
-  const papers = papersKey(userId)
   const patch = async (fn: (cards: PaperCardView[]) => PaperCardView[]) => {
-    await client.cancelQueries({ queryKey: papers })
-    client.setQueryData<PaperCardView[]>(papers, (cards) => cards && fn(cards))
+    await cache.cancel(PAPERS)
+    cache.set<PaperCardView[]>(PAPERS, (cards) => cards && fn(cards))
   }
   const settle = async (sent: Promise<unknown>) => {
     try {
@@ -45,10 +40,7 @@ function usePaperCommands(userId: UserId) {
     } catch {
       toast("Couldn't save that change. Try again.")
     } finally {
-      await Promise.all([
-        client.invalidateQueries({ queryKey: papers }),
-        client.invalidateQueries({ queryKey: favoritesKey(userId) }),
-      ])
+      await Promise.all([cache.invalidate(PAPERS), cache.invalidate(FAVORITES)])
     }
   }
 

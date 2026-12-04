@@ -63,6 +63,43 @@ export async function dispatch(
   actor: Actor,
   clock: Clock,
 ): Promise<Result<Dispatched, Refusal>> {
+  const prepared = prepare(name, body, actor, clock)
+  if (!prepared.ok) return prepared
+  const { plan, ...meta } = prepared.value
+  return inUserTx(db, actor, clock, meta, plan)
+}
+
+/**
+ * The same door inside a transaction that already holds the person's lock, for a writer that
+ * sends several commands at once, such as the quiet sweep.
+ */
+export async function dispatchInTx(
+  tx: LockedTx,
+  name: string,
+  body: unknown,
+  actor: Actor,
+  clock: Clock,
+): Promise<Result<Dispatched, Refusal>> {
+  const prepared = prepare(name, body, actor, clock)
+  if (!prepared.ok) return prepared
+  const { plan, ...meta } = prepared.value
+  const inputHash = hashInput(meta.input)
+  const prior = await priorReceipt(tx, meta.commandId)
+  if (prior) return replayOf(prior, meta.name, inputHash)
+  const planned = await plan(tx)
+  if (!planned.ok) return planned
+  const response = await commit(tx, { ...meta, inputHash, actor, clock }, planned.value)
+  return ok({ response, replayed: false })
+}
+
+type Planner = (tx: LockedTx) => Promise<Result<Plan, Refusal>>
+
+function prepare(
+  name: string,
+  body: unknown,
+  actor: Actor,
+  clock: Clock,
+): Result<Meta & { readonly plan: Planner }, Refusal> {
   const envelope = CommandEnvelope.safeParse(body)
   if (!envelope.success) return err(schemaRefusal(envelope.error, []))
   const { commandId, expect = [] } = envelope.data
@@ -70,9 +107,12 @@ export async function dispatch(
   if (name === UNDO_COMMAND) {
     const input = UndoInput.safeParse(envelope.data.input)
     if (!input.success) return err(schemaRefusal(input.error, ["input"]))
-    return inUserTx(db, actor, clock, { name, commandId, input: input.data }, (tx) =>
-      planReceiptUndo(tx, input.data.receiptId, actor, clock),
-    )
+    return ok({
+      name,
+      commandId,
+      input: input.data,
+      plan: (tx) => planReceiptUndo(tx, input.data.receiptId, actor, clock),
+    })
   }
 
   const command = commandByName(name)
@@ -83,25 +123,34 @@ export async function dispatch(
     return err({ code: "forbidden", reason: "coach_never" })
   }
 
-  return inUserTx(db, actor, clock, { name, commandId, input: input.data }, async (tx) => {
-    const repo = repositoryFor(command.aggregate.name)
-    const refusal = await repo.refuse?.(tx, command.name, input.data)
-    if (refusal) return err(refusal)
-    const slice = live(await repo.load(tx, command.locate(input.data)))
-    for (const e of expect) {
-      const row = slice.get(e.id)
-      if (!row) return err({ code: "not_found" })
-      if (row.version !== e.version) {
-        return err({ code: "out_of_date", id: e.id, expected: e.version, actual: row.version })
+  return ok({
+    name,
+    commandId,
+    input: input.data,
+    plan: async (tx) => {
+      const repo = repositoryFor(command.aggregate.name)
+      const refusal = await repo.refuse?.(tx, command.name, input.data)
+      if (refusal) return err(refusal)
+      const slice = live(await repo.load(tx, command.locate(input.data)))
+      for (const e of expect) {
+        const row = slice.get(e.id)
+        if (!row) return err({ code: "not_found" })
+        if (row.version !== e.version) {
+          return err({ code: "out_of_date", id: e.id, expected: e.version, actual: row.version })
+        }
       }
-    }
-    const outcome = command.run(slice, input.data, { clock, ids: idSourceFor(commandId), actor })
-    if (!outcome.ok) return outcome
-    return ok({
-      changes: [{ repo, before: slice, next: outcome.value.next }],
-      result: outcome.value.result,
-      undoes: null,
-    })
+      const outcome = command.run(slice, input.data, {
+        clock,
+        ids: idSourceFor(commandId),
+        actor,
+      })
+      if (!outcome.ok) return outcome
+      return ok({
+        changes: [{ repo, before: slice, next: outcome.value.next }],
+        result: outcome.value.result,
+        undoes: null,
+      })
+    },
   })
 }
 
@@ -130,13 +179,10 @@ async function inUserTx(
   actor: Actor,
   clock: Clock,
   meta: Meta,
-  plan: (tx: LockedTx) => Promise<Result<Plan, Refusal>>,
+  plan: Planner,
 ): Promise<Result<Dispatched, Refusal>> {
-  const inputHash = createHash("sha256").update(stableStringify(meta.input)).digest("hex")
-  const replay = (prior: PriorReceipt): Result<Dispatched, Refusal> =>
-    prior.command === meta.name && prior.inputHash === inputHash
-      ? ok({ response: prior.response as CommandResponse, replayed: true })
-      : err({ code: "idempotency_mismatch" })
+  const inputHash = hashInput(meta.input)
+  const replay = (prior: PriorReceipt) => replayOf(prior, meta.name, inputHash)
   const attempt = () =>
     withUserTx(db, actor.userId, meta.commandId, async (tx, prior) => {
       if (prior) return replay(prior)
@@ -164,6 +210,19 @@ async function inUserTx(
     if (isIdTaken(error)) return err({ code: "idempotency_mismatch" })
     throw error
   }
+}
+
+const hashInput = (input: unknown) =>
+  createHash("sha256").update(stableStringify(input)).digest("hex")
+
+function replayOf(
+  prior: PriorReceipt,
+  name: string,
+  inputHash: string,
+): Result<Dispatched, Refusal> {
+  return prior.command === name && prior.inputHash === inputHash
+    ? ok({ response: prior.response as CommandResponse, replayed: true })
+    : err({ code: "idempotency_mismatch" })
 }
 
 async function commit(

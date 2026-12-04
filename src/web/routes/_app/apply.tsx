@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
+import { ApplyBoard } from "../../features/apply/board.tsx"
 
 export const Route = createFileRoute("/_app/apply")({
-  component: () => (
-    <MainPanel title="Apply">
-      <PanelEmpty>Jobs you track show here.</PanelEmpty>
-    </MainPanel>
-  ),
+  component: ApplyRoute,
 })
+
+function ApplyRoute() {
+  const { me } = Route.useRouteContext()
+  return <ApplyBoard personId={me.id} />
+}

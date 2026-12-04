@@ -32,7 +32,7 @@ const SMALLEST: Record<string, { px: number; bold: boolean }> = {
 const PAIRS: Array<[text: string, surface: string, px: number, bold: boolean]> = [
   ["ink-on-dark", "action", 12, false],
   ["ink-on-dark", "ink", 13, false],
-  ["ink-on-dark", "stage-offer", 8, true],
+  ["ink-on-dark", "stage-offer", 12, true],
   ["action", "accent-from", 13, false],
   ["action", "accent-via", 13, false],
   ["action", "accent-to", 13, false],
@@ -83,6 +83,13 @@ describe("theme contrast", () => {
         expect(contrast(hex(text), hex(surface))).toBeGreaterThanOrEqual(required(px, bold))
       })
     }
+  }
+
+  // Strokes that carry meaning on their own (stamp rings and the Closed tag) need 3:1 (WCAG 1.4.11).
+  for (const stroke of ["urgent-line", "stamp-line"]) {
+    test(`${stroke} on card as a stroke`, () => {
+      expect(contrast(hex(stroke), hex("card"))).toBeGreaterThanOrEqual(3)
+    })
   }
 
   for (const [text, surface, px, bold] of PAIRS) {

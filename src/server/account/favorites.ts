@@ -3,6 +3,7 @@ import { Hono } from "hono"
 import { type Favorite, favoriteAggregate, favoriteToggle } from "../../domain/account/favorites.ts"
 import { dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { favorites } from "../db/schema/account.ts"
+import { jobs } from "../db/schema/apply.ts"
 import { papers } from "../db/schema/paper.ts"
 import { type Tx, userRead } from "../db/user-tx.ts"
 import type { ApiDeps } from "../registry/http.ts"
@@ -16,7 +17,6 @@ function toRow(r: FavoriteRecord): Favorite {
     version: r.version,
     deletedAt: r.deletedAt ? instantFromDate(r.deletedAt) : null,
     kind: r.kind,
-    title: r.title,
     favoritedAt: instantFromDate(r.favoritedAt),
   }
 }
@@ -32,25 +32,25 @@ export const favoriteRepository: Repository<Favorite> = {
     return new Map(rows.map((r) => [r.targetId, toRow(r)]))
   },
   /**
-   * Turning on a paper favorite needs a live Paper of this person's, so no row points at
-   * another person's or a deleted Paper. Jobs get the same check once the jobs table exists.
+   * Turning on a favorite needs a live Paper or job of this person's, so no row points at
+   * another person's or a deleted one.
    */
   async refuse(tx, _command, input) {
     const target = favoriteToggle.input.parse(input)
-    if (!target.on || target.kind !== "paper") return null
-    const [paper] = await tx.db
-      .select({ id: papers.id })
-      .from(papers)
+    if (!target.on) return null
+    const table = target.kind === "paper" ? papers : jobs
+    const [row] = await tx.db
+      .select({ id: table.id })
+      .from(table)
       .where(
-        and(eq(papers.userId, tx.userId), eq(papers.id, target.targetId), isNull(papers.deletedAt)),
+        and(eq(table.userId, tx.userId), eq(table.id, target.targetId), isNull(table.deletedAt)),
       )
-    return paper ? null : { code: "not_found" }
+    return row ? null : { code: "not_found" }
   },
   writes(tx, _before, next) {
     return [...next.values()].map((row) => {
       const values = {
         kind: row.kind,
-        title: row.title,
         favoritedAt: dateFromInstant(row.favoritedAt),
         deletedAt: row.deletedAt ? dateFromInstant(row.deletedAt) : null,
         updatedAt: sql`now()`,
@@ -80,15 +80,15 @@ export const FAVORITES_SHOWN = 20
 
 /**
  * The person's newest live favorites, at most `FAVORITES_SHOWN`, listed oldest first as the
- * sidebar shows them. A paper favorite takes its title from `papers` and drops out while the
- * paper is deleted or missing.
+ * sidebar shows them. A favorite takes its title from its paper or job and drops out while
+ * that row is deleted or missing.
  */
 export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
   const rows = await tx.db
     .select({
       targetId: favorites.targetId,
       kind: favorites.kind,
-      title: sql<string>`coalesce(${papers.title}, ${favorites.title})`,
+      title: sql<string>`coalesce(${papers.title}, ${jobs.role})`,
     })
     .from(favorites)
     .leftJoin(
@@ -100,11 +100,20 @@ export async function listFavorites(tx: Tx): Promise<FavoriteView[]> {
         isNull(papers.deletedAt),
       ),
     )
+    .leftJoin(
+      jobs,
+      and(
+        eq(favorites.kind, "job"),
+        eq(jobs.id, favorites.targetId),
+        eq(jobs.userId, favorites.userId),
+        isNull(jobs.deletedAt),
+      ),
+    )
     .where(
       and(
         eq(favorites.userId, tx.userId),
         isNull(favorites.deletedAt),
-        or(eq(favorites.kind, "job"), isNotNull(papers.id)),
+        or(isNotNull(papers.id), isNotNull(jobs.id)),
       ),
     )
     .orderBy(desc(favorites.favoritedAt), desc(favorites.targetId))

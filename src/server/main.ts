@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url"
 import { serve } from "@hono/node-server"
 import { createApp } from "./app.ts"
+import { startQuietSweep } from "./apply/sweep.ts"
 import { createAuth } from "./auth.ts"
 import { openDatabase } from "./db/client.ts"
 import { parseEnv, servesDevRoutes } from "./env.ts"
@@ -21,6 +22,7 @@ const { applied } = await database.migrate()
 console.log(applied === 0 ? "migrations: up to date" : `migrations: applied ${applied}`)
 
 const pulses = await startPulseHub(database)
+const stopSweep = env.DATABASE_URL ? await startQuietSweep(env.DATABASE_URL, database.db) : null
 
 const mailer =
   env.MAIL_TRANSPORT === "resend" && env.RESEND_API_KEY
@@ -47,6 +49,7 @@ const app = createApp({
   auth: auth.routes,
   api: { db: database.db, pulses, identify: auth.identify },
   dev: !production,
+  seedRoutes: env.DEPLOY_ENV === "local" || env.DEPLOY_ENV === "preview",
 })
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
@@ -59,6 +62,7 @@ async function stop() {
   stopping = true
   server.close()
   await dev?.close()
+  await stopSweep?.()
   await pulses.close()
   await database.close()
   process.exit(0)

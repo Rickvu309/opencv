@@ -116,16 +116,16 @@ export async function confirmPerson(): Promise<PersonCheck> {
   return before !== undefined && before !== me.id ? "changed" : "same"
 }
 
-/** Query keys for one person's data, so one person's cache entry never answers for another. */
-export const personKey = (personId: string, ...parts: readonly string[]) =>
-  ["person", personId, ...parts] as const
-
 export class PersonChanged extends Error {}
 
 /** `apiFetch` for a per-person query. An answer that arrives after the tab's person changed is dropped. */
-export async function personFetch(personId: string, path: string): Promise<Response> {
+export async function personFetch(
+  personId: string,
+  path: string,
+  init?: RequestInit,
+): Promise<Response> {
   if (known && known.id !== personId) throw new PersonChanged()
-  const res = await apiFetch(path)
+  const res = await apiFetch(path, init)
   if (known && known.id !== personId) throw new PersonChanged()
   return res
 }

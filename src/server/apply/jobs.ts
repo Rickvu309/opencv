@@ -1,0 +1,264 @@
+import { type SQLWrapper, and, eq, inArray, notInArray, sql } from "drizzle-orm"
+import { Hono } from "hono"
+import { z } from "zod"
+import { type Job, jobAggregate } from "../../domain/apply/job.ts"
+import { CloseReason, NOT_NOW_WHY, StageId } from "../../domain/apply/stages.ts"
+import type { CommandId } from "../../domain/ids.ts"
+import { Instant, LocalDate, dateFromInstant, instantFromDate } from "../../domain/time.ts"
+import { jobInterviews, jobSteps, jobs } from "../db/schema/apply.ts"
+import { userClock } from "../db/schema/core.ts"
+import { type Tx, withUserTx } from "../db/user-tx.ts"
+import type { ApiDeps } from "../registry/http.ts"
+import type { Repository } from "../registry/repositories.ts"
+
+type JobRecord = typeof jobs.$inferSelect
+
+const instant = (d: Date) => instantFromDate(d)
+const maybeDate = (i: Instant | null) => (i ? dateFromInstant(i) : null)
+
+function toJob(
+  r: JobRecord,
+  steps: (typeof jobSteps.$inferSelect)[],
+  rounds: (typeof jobInterviews.$inferSelect)[],
+): Job {
+  return {
+    id: r.id,
+    version: r.version,
+    deletedAt: r.deletedAt ? instant(r.deletedAt) : null,
+    number: r.number,
+    stage: r.stage,
+    role: r.role,
+    company: r.company,
+    deadline: r.deadline as LocalDate | null,
+    url: r.url,
+    cvPaperId: r.cvPaperId,
+    appliedOn: r.appliedOn as LocalDate | null,
+    sentPaperId: r.sentPaperId,
+    followUpOn: r.followUpOn as LocalDate | null,
+    replyBy: r.replyBy as LocalDate | null,
+    closedOn: r.closedOn as LocalDate | null,
+    closeReason: r.closeReason,
+    notNowSince: r.notNowSince as LocalDate | null,
+    notNowWhy: r.notNowWhy,
+    note: r.note,
+    steps: steps
+      .sort((a, b) => a.position - b.position)
+      .map((s) => ({
+        id: s.id,
+        position: s.position,
+        template: s.template as Job["steps"][number]["template"],
+        label: s.label,
+        done: s.done,
+        seededFor: s.seededFor,
+      })),
+    interviews: rounds
+      .sort((a, b) => a.round - b.round)
+      .map((i) => ({
+        id: i.id,
+        round: i.round,
+        startsAt: i.startsAt ? instant(i.startsAt) : null,
+      })),
+    stageEnteredAt: instant(r.stageEnteredAt),
+    lastActivityAt: instant(r.lastActivityAt),
+    createdAt: instant(r.createdAt),
+  }
+}
+
+function jobValues(row: Job) {
+  return {
+    number: row.number,
+    stage: row.stage,
+    role: row.role,
+    company: row.company,
+    deadline: row.deadline,
+    url: row.url,
+    cvPaperId: row.cvPaperId,
+    appliedOn: row.appliedOn,
+    sentPaperId: row.sentPaperId,
+    followUpOn: row.followUpOn,
+    replyBy: row.replyBy,
+    closedOn: row.closedOn,
+    closeReason: row.closeReason,
+    notNowSince: row.notNowSince,
+    notNowWhy: row.notNowWhy,
+    note: row.note,
+    stageEnteredAt: dateFromInstant(row.stageEnteredAt),
+    lastActivityAt: dateFromInstant(row.lastActivityAt),
+    deletedAt: maybeDate(row.deletedAt),
+  }
+}
+
+export const jobRepository: Repository<Job> = {
+  kind: jobAggregate,
+  async load(tx, ids) {
+    if (ids.length === 0) return new Map()
+    const rows = await tx.db
+      .select()
+      .from(jobs)
+      .where(and(eq(jobs.userId, tx.userId), inArray(jobs.id, [...ids])))
+    if (rows.length === 0) return new Map()
+    const found = rows.map((r) => r.id)
+    const steps = await tx.db.select().from(jobSteps).where(inArray(jobSteps.jobId, found))
+    const rounds = await tx.db
+      .select()
+      .from(jobInterviews)
+      .where(inArray(jobInterviews.jobId, found))
+    return new Map(
+      rows.map((r) => [
+        r.id,
+        toJob(
+          r,
+          steps.filter((s) => s.jobId === r.id),
+          rounds.filter((i) => i.jobId === r.id),
+        ),
+      ]),
+    )
+  },
+  writes(tx, _before, next) {
+    return [...next.values()].flatMap((row) => {
+      const values = jobValues(row)
+      return [
+        tx.db
+          .insert(jobs)
+          .values({ id: row.id, userId: tx.userId, version: 1, ...values })
+          .onConflictDoUpdate({
+            target: jobs.id,
+            set: { ...values, version: sql`${jobs.version} + 1`, updatedAt: sql`now()` },
+            setWhere: eq(jobs.userId, tx.userId),
+          }),
+        ...stepWrites(tx, row),
+        ...roundWrites(tx, row),
+      ]
+    })
+  },
+}
+
+/** Upserts the job's steps and deletes the ones it no longer has. */
+function stepWrites(tx: Tx, row: Job): SQLWrapper[] {
+  const keep = row.steps.map((s) => s.id)
+  return [
+    tx.db
+      .delete(jobSteps)
+      .where(
+        and(
+          eq(jobSteps.jobId, row.id),
+          keep.length > 0 ? notInArray(jobSteps.id, keep) : undefined,
+        ),
+      ),
+    ...row.steps.map((step) => {
+      const values = {
+        position: step.position,
+        template: step.template,
+        label: step.label,
+        done: step.done,
+        seededFor: step.seededFor,
+      }
+      return tx.db
+        .insert(jobSteps)
+        .values({ id: step.id, jobId: row.id, userId: tx.userId, ...values })
+        .onConflictDoUpdate({ target: jobSteps.id, set: values })
+    }),
+  ]
+}
+
+function roundWrites(tx: Tx, row: Job): SQLWrapper[] {
+  const keep = row.interviews.map((i) => i.id)
+  return [
+    tx.db
+      .delete(jobInterviews)
+      .where(
+        and(
+          eq(jobInterviews.jobId, row.id),
+          keep.length > 0 ? notInArray(jobInterviews.id, keep) : undefined,
+        ),
+      ),
+    ...row.interviews.map((round) => {
+      const values = { round: round.round, startsAt: maybeDate(round.startsAt) }
+      return tx.db
+        .insert(jobInterviews)
+        .values({ id: round.id, jobId: row.id, userId: tx.userId, ...values })
+        .onConflictDoUpdate({ target: jobInterviews.id, set: values })
+    }),
+  ]
+}
+
+/** A job as a fixture states it, with dates already resolved against a day. */
+export const SeedJob = z.strictObject({
+  number: z.number().int().positive(),
+  stage: StageId,
+  role: z.string().min(1),
+  company: z.string().min(1),
+  deadline: LocalDate.nullable().default(null),
+  url: z.string().nullable().default(null),
+  appliedOn: LocalDate.nullable().default(null),
+  followUpOn: LocalDate.nullable().default(null),
+  replyBy: LocalDate.nullable().default(null),
+  closedOn: LocalDate.nullable().default(null),
+  closeReason: CloseReason.nullable().default(null),
+  notNowSince: LocalDate.nullable().default(null),
+  notNowWhy: z.enum(NOT_NOW_WHY).nullable().default(null),
+  cvPaperId: z.uuid().nullable().default(null),
+  rounds: z
+    .array(z.strictObject({ round: z.number().int().positive(), startsAt: Instant }))
+    .default([]),
+  createdAt: Instant,
+  stageEnteredAt: Instant,
+  lastActivityAt: Instant,
+})
+export type SeedJob = z.input<typeof SeedJob>
+
+/**
+ * Writes fixture jobs as they would stand after their history, which no command can replay
+ * with past timestamps. Only tests and the dev seed route call it.
+ */
+export async function insertJobs(tx: Tx, seeds: readonly SeedJob[]): Promise<string[]> {
+  const ids: string[] = []
+  for (const input of seeds) {
+    const seed = SeedJob.parse(input)
+    const id = crypto.randomUUID()
+    const { rounds, createdAt, stageEnteredAt, lastActivityAt, ...facts } = seed
+    await tx.db.insert(jobs).values({
+      id,
+      userId: tx.userId,
+      version: 1,
+      ...facts,
+      createdAt: dateFromInstant(createdAt),
+      stageEnteredAt: dateFromInstant(stageEnteredAt),
+      lastActivityAt: dateFromInstant(lastActivityAt),
+    })
+    for (const round of rounds) {
+      await tx.db.insert(jobInterviews).values({
+        id: crypto.randomUUID(),
+        jobId: id,
+        userId: tx.userId,
+        round: round.round,
+        startsAt: dateFromInstant(round.startsAt),
+      })
+    }
+    ids.push(id)
+  }
+  return ids
+}
+
+/** `POST /api/dev/jobs`, mounted outside staging and production so `pnpm seed` can write fixtures. */
+export function devJobRoutes(deps: ApiDeps): Hono {
+  const api = new Hono()
+  api.post("/dev/jobs", async (c) => {
+    const userId = await deps.identify(c.req.raw)
+    if (!userId) return c.json({ code: "unauthenticated" }, 401)
+    const body = z
+      .strictObject({ jobs: z.array(SeedJob) })
+      .safeParse(await c.req.json().catch(() => null))
+    if (!body.success) return c.json({ code: "schema", message: body.error.message }, 400)
+    const ids = await withUserTx(deps.db, userId, crypto.randomUUID() as CommandId, async (tx) => {
+      const created = await insertJobs(tx, body.data.jobs)
+      await tx.db
+        .update(userClock)
+        .set({ boardVersion: tx.boardVersion + 1 })
+        .where(eq(userClock.userId, userId))
+      return created
+    })
+    return c.json({ jobIds: ids })
+  })
+  return api
+}

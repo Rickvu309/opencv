@@ -61,6 +61,18 @@ export function isoWeekday(date: LocalDate): number {
   return day === 0 ? 7 : day
 }
 
+/** A calendar date's parts, for formatting without building a Date. Month is 1 to 12. */
+export function dateParts(date: LocalDate) {
+  const [year = 0, month = 1, day = 1] = date.split("-").map(Number)
+  return { year, month, day, weekday: isoWeekday(date) }
+}
+
+/** The wall clock in `zone` at `instant`, as "HH:MM". */
+export function wallTimeOf(instant: Instant, zone: Zone): string {
+  const p = wallParts(Date.parse(instant), zone)
+  return `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`
+}
+
 /** A wall time in `zone` as an instant. */
 export function instantAt(date: LocalDate, wallTime: string, zone: Zone): Instant {
   const [hour = 0, minute = 0] = wallTime.split(":").map(Number)

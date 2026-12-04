@@ -62,6 +62,8 @@
   --color-line: #e4e4e7;
   --color-line-soft: #e2e2e2;
   --color-line-strong: #dcdce0;
+  /* The quiet ring and the Closed tag outline (W5.3, W5.13). */
+  --color-stamp-line: #8a8a8e;
   /* The main panel's header rule. */
   --color-rule: #ededef;
   --color-track: #f1f1f3;
@@ -88,6 +90,7 @@
   /* Stages: text, dot, tint. */
   --color-stage-maybe: #6e4bd8;
   --color-stage-maybe-dot: #8b6cf0;
+  --color-stage-maybe-tint: #ece6fc;
   /* Drawn #2E6BD1. */
   --color-stage-applied: #2d68cc;
   --color-stage-applied-dot: #4c8bf0;

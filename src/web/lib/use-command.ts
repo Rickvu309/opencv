@@ -1,4 +1,4 @@
-import { type QueryKey, useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import {
   type AggregateKind,
   type CommandEnvelope,
@@ -16,6 +16,7 @@ import {
 } from "../../domain/registry.ts"
 import type { Refusal } from "../../domain/result.ts"
 import { systemClock } from "../../domain/time.ts"
+import { type DataKey, usePersonCache } from "./person-query.ts"
 import { reportUnauthorized } from "./session.ts"
 
 /** Every command shares one mutation scope, so they reach the server in the order they were sent. */
@@ -50,9 +51,9 @@ export async function postCommand(
 type RowOf<N extends CommandName> =
   CommandByName<N>["aggregate"] extends AggregateKind<infer A> ? A : never
 
-/** How a command's rows sit inside one cached query, so the pure `run` can patch it. */
+/** How a command's rows sit inside one of the person's cached reads, so the pure `run` can patch it. */
 export type Optimistic<N extends CommandName, D> = {
-  readonly queryKey: QueryKey
+  readonly key: DataKey
   slice(data: D, input: InputOf<N>): Slice<RowOf<N>>
   merge(data: D, next: Slice<RowOf<N>>): D
 }
@@ -91,8 +92,8 @@ export function useCommand<N extends CommandName, D = unknown>(
   name: N,
   options: { readonly userId: UserId; readonly optimistic?: Optimistic<N, D> },
 ) {
-  const client = useQueryClient()
   const { optimistic, userId } = options
+  const cache = usePersonCache(userId)
   const mutation = useMutation({
     scope: COMMAND_SCOPE,
     retry,
@@ -104,11 +105,10 @@ export function useCommand<N extends CommandName, D = unknown>(
       }),
     onMutate: async (v) => {
       if (!optimistic) return { previous: undefined }
-      await client.cancelQueries({ queryKey: optimistic.queryKey })
-      const previous = client.getQueryData<D>(optimistic.queryKey)
+      await cache.cancel(optimistic.key)
+      const previous = cache.get<D>(optimistic.key)
       if (previous !== undefined) {
-        client.setQueryData(
-          optimistic.queryKey,
+        cache.set<D>(optimistic.key, () =>
           optimisticData(name, previous, v.input, v.commandId, userId, optimistic),
         )
       }
@@ -116,10 +116,9 @@ export function useCommand<N extends CommandName, D = unknown>(
     },
     onError: (_error, _v, context) => {
       if (optimistic && context?.previous !== undefined)
-        client.setQueryData(optimistic.queryKey, context.previous)
+        cache.set<D>(optimistic.key, () => context.previous)
     },
-    onSettled: () =>
-      optimistic ? client.invalidateQueries({ queryKey: optimistic.queryKey }) : undefined,
+    onSettled: () => (optimistic ? cache.invalidate(optimistic.key) : undefined),
   })
   const send = (
     input: InputOf<N>,
@@ -134,15 +133,14 @@ export function useCommand<N extends CommandName, D = unknown>(
 }
 
 /** The toast Undo and the Z shortcut. Each click is a new command id. */
-export function useUndo(options: { readonly invalidate?: QueryKey } = {}) {
-  const client = useQueryClient()
+export function useUndo(options: { readonly userId: UserId; readonly invalidate?: DataKey }) {
+  const cache = usePersonCache(options.userId)
   const mutation = useMutation({
     scope: COMMAND_SCOPE,
     retry,
     mutationFn: (v: { readonly receiptId: ReceiptId; readonly commandId: CommandId }) =>
       postCommand(UNDO_COMMAND, { commandId: v.commandId, input: { receiptId: v.receiptId } }),
-    onSettled: () =>
-      options.invalidate ? client.invalidateQueries({ queryKey: options.invalidate }) : undefined,
+    onSettled: () => (options.invalidate ? cache.invalidate(options.invalidate) : undefined),
   })
   const undo = (receiptId: ReceiptId) =>
     mutation.mutateAsync({ receiptId, commandId: crypto.randomUUID() as CommandId })
