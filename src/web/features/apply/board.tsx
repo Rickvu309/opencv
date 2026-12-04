@@ -1,53 +1,180 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useMutation } from "@tanstack/react-query"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { useHotkeys } from "react-hotkeys-hook"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { columnsOf, defaultExpanded } from "../../../domain/apply/order.ts"
+import type { StageEntry } from "../../../domain/apply/reduce.ts"
 import {
-  type BoardSync,
-  appliedSnapshot,
-  decideSnapshot,
-  startSync,
-} from "../../../domain/apply/snapshot.ts"
-import {
+  type CloseReason,
   STAGE,
   STAGES,
   type StageId,
   StageId as StageIdSchema,
 } from "../../../domain/apply/stages.ts"
+import { type Actor, type CommandResponse, UNDO_COMMAND } from "../../../domain/change/index.ts"
+import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
+import { STAGE_LABELS } from "../../i18n/apply.ts"
 import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
-import { postJson } from "../../lib/session.ts"
-import { COMMAND_SCOPE } from "../../lib/use-command.ts"
+import { onPersonChange, postJson } from "../../lib/session.ts"
+import { COMMAND_SCOPE, CommandRefused, postCommand } from "../../lib/use-command.ts"
 import { MainPanel, PanelEmpty } from "../../shell/main-panel.tsx"
+import { toast } from "../../ui/toast.tsx"
 import { QuietMovesBanner } from "./banner.tsx"
+import {
+  type AppliedDraft,
+  type BoardCache,
+  type BoardOp,
+  acked,
+  drain,
+  failed,
+  received,
+  sent,
+  shown,
+  startCache,
+  withDraft,
+} from "./board-cache.ts"
+import { type BoardActions, BoardActionsContext } from "./card-menu.tsx"
 import { CollapsedColumn } from "./collapsed-column.tsx"
-import { Column } from "./column.tsx"
+import { Column, type Landing } from "./column.tsx"
+import { DeleteJobDialog } from "./delete-dialog.tsx"
+import { useJobDrop } from "./drag.tsx"
+import { OPEN_MOVE_TO } from "./job-card.tsx"
+import { type Application, MarkAppliedDialog } from "./mark-applied-dialog.tsx"
+import { useMoveAnnouncer } from "./move-announcer.tsx"
 
 const BOARD: DataKey = ["board"]
 const NO_CARDS: readonly BoardCard[] = []
 
-/**
- * `board.read` through the snap-back rule: a snapshot older than the floor, or one that
- * lands while a command is pending, keeps the cached board. The floor belongs to one person:
- * the next person's first snapshot starts from their own cache, never the last person's floor.
- */
-function useBoard(personId: string) {
-  const cache = usePersonCache(personId)
-  const sync = useRef<{ readonly personId: string; readonly state: BoardSync } | null>(null)
-  return usePersonQuery(personId, BOARD, async (request) => {
+// The cache outlives the board's mount, so a command still in flight after the person
+// leaves Apply settles into the same cache they come back to. It belongs to one person: the
+// next person's first snapshot must never meet the last person's floor.
+const caches = new Map<UserId, BoardCache>()
+const cacheOf = (userId: UserId) => caches.get(userId) ?? null
+const keepCache = (userId: UserId, cache: BoardCache) => caches.set(userId, cache)
+
+/** The person's last receipt from this board, which `Z` undoes, and what to say each way. */
+type LastReceipt = {
+  readonly receiptId: ReceiptId
+  readonly undone: string
+  readonly redone: string
+}
+const lastReceipts = new Map<UserId, LastReceipt>()
+
+onPersonChange(() => {
+  caches.clear()
+  lastReceipts.clear()
+})
+const receiptOf = (receiptId: ReceiptId, what: "Move" | "Delete"): LastReceipt => ({
+  receiptId,
+  undone: `${what} undone.`,
+  redone: `${what} redone.`,
+})
+
+const zoneOf = (board: Board | null | undefined) =>
+  (board?.zone as Zone | undefined) ?? DEFAULT_ZONE
+
+/** `board.read` through the snap-back rule in `board-cache.ts`. */
+function useBoard(actor: Actor) {
+  const entries = usePersonCache(actor.userId)
+  return usePersonQuery(actor.userId, BOARD, async (request) => {
     const res = await request("/api/reads/board.read", { method: "POST", body: "{}" })
     if (!res.ok) throw new Error(`board.read ${res.status}`)
     const board = (await res.json()) as Board
-    const cached = cache.get<Board>(BOARD)
-    const pending = cache.isMutating({
-      predicate: (m) => m.options.scope?.id === COMMAND_SCOPE.id,
-    })
-    const last = sync.current?.personId === personId ? sync.current.state : null
-    const state = { ...(last ?? startSync(cached?.version ?? board.version)), pending }
-    if (cached && !decideSnapshot(state, board).apply) return cached
-    sync.current = { personId, state: appliedSnapshot(state, board.version) }
-    return board
+    const cached = cacheOf(actor.userId)
+    const next = drain(cached ? received(cached, board) : startCache(board))
+    keepCache(actor.userId, next.cache)
+    // A snapshot older than one already shown is dropped; fetch the current one.
+    if (next.fetch) setTimeout(() => void entries.invalidate(BOARD), 0)
+    return shown(next.cache, systemClock(zoneOf(board)), actor)
   })
 }
+
+type Sent = { ok: true; response: CommandResponse } | { ok: false; error: Error }
+
+const commandOf = (op: BoardOp) => {
+  switch (op.kind) {
+    case "move":
+      return { name: "job.move", input: { jobId: op.jobId, entry: op.entry } }
+    case "delete":
+      return { name: "job.delete", input: { jobId: op.jobId } }
+    case "undo":
+      return { name: UNDO_COMMAND, input: { receiptId: op.receiptId } }
+  }
+}
+
+/**
+ * Board commands in one mutation scope, in order. Each one lands in the cache before the
+ * request leaves, an acknowledgement folds it into the confirmed board, and a failure drops
+ * it, so the card goes back to where the server has it.
+ */
+function useBoardCommands(actor: Actor) {
+  const entries = usePersonCache(actor.userId)
+  const publish = useCallback(
+    (cache: BoardCache) => {
+      keepCache(actor.userId, cache)
+      const clock = systemClock(zoneOf(cache.confirmed))
+      entries.set<Board>(BOARD, () => shown(cache, clock, actor))
+    },
+    [entries, actor],
+  )
+  const mutation = useMutation({
+    scope: COMMAND_SCOPE,
+    retry: (failures, error) => !(error instanceof CommandRefused) && failures < 3,
+    mutationFn: (op: BoardOp) => {
+      const { name, input } = commandOf(op)
+      return postCommand(name, { commandId: op.commandId, input })
+    },
+    onSuccess: (response, op) => {
+      const cache = cacheOf(actor.userId)
+      if (!cache) return
+      const clock = systemClock(zoneOf(cache.confirmed))
+      publish(acked(cache, op.commandId, response.board, clock, actor))
+    },
+    onError: (_error, op) => {
+      const cache = cacheOf(actor.userId)
+      if (cache) publish(failed(cache, op.commandId))
+    },
+    onSettled: () => {
+      const cache = cacheOf(actor.userId)
+      if (!cache) return
+      const next = drain(cache)
+      keepCache(actor.userId, next.cache)
+      if (next.fetch) void entries.invalidate(BOARD)
+    },
+  })
+  const { mutateAsync } = mutation
+  return useCallback(
+    async (op: BoardOp): Promise<Sent> => {
+      const cache = cacheOf(actor.userId)
+      if (!cache) return { ok: false, error: new Error("board not loaded") }
+      publish(sent(cache, op))
+      try {
+        return { ok: true, response: await mutateAsync(op) }
+      } catch (error) {
+        return { ok: false, error: error instanceof Error ? error : new Error(String(error)) }
+      }
+    },
+    [actor, publish, mutateAsync],
+  )
+}
+
+/** Live changes from other tabs, devices and the Coach arrive as a pulse with the new version. */
+function usePulse(personId: UserId) {
+  const entries = usePersonCache(personId)
+  useEffect(() => {
+    if (typeof EventSource === "undefined") return
+    const source = new EventSource("/api/pulse")
+    source.addEventListener("pulse", (event) => {
+      const { version } = JSON.parse((event as MessageEvent<string>).data) as { version: number }
+      const known = cacheOf(personId)?.sync.lastKnown ?? 0
+      if (version > known) void entries.invalidate(BOARD)
+    })
+    return () => source.close()
+  }, [entries, personId])
+}
+
+const newCommandId = () => crypto.randomUUID() as CommandId
 
 /** Ticks each minute, so "Closes in" drops at local midnight without a reload. */
 function useClock(zone: Zone): Clock {
@@ -87,12 +214,22 @@ function storeColumns(stages: readonly StageId[]) {
 
 /** W5.1 to W5.21: six stage columns, opened and folded per person, from real jobs. */
 export function ApplyBoard({ personId }: { readonly personId: string }) {
-  const board = useBoard(personId)
-  const clock = useClock((board.data?.zone as Zone | undefined) ?? DEFAULT_ZONE)
+  const actor = useMemo<Actor>(() => ({ kind: "person", userId: personId as UserId }), [personId])
+  const board = useBoard(actor)
+  const send = useBoardCommands(actor)
+  usePulse(actor.userId)
+  const clock = useClock(zoneOf(board.data))
+  const { announce, region } = useMoveAnnouncer()
   const [chosen, setChosen] = useState<StageId[] | null>(storedColumns)
   const [seen, setSeen] = useState<ReadonlySet<string>>(new Set())
+  const [draft, setDraft] = useState<AppliedDraft | null>(null)
+  const [deleting, setDeleting] = useState<BoardCard | null>(null)
+  const [landing, setLanding] = useState<Landing | null>(null)
 
-  const cards = board.data?.cards ?? NO_CARDS
+  const cards = useMemo(
+    () => (board.data ? withDraft(board.data, draft).cards : NO_CARDS),
+    [board.data, draft],
+  )
   const columns = useMemo(() => columnsOf(cards, clock), [cards, clock])
   const expanded = new Set(chosen ?? defaultExpanded(cards, clock))
   const moves = (board.data?.quietMoves ?? []).filter((m) => !seen.has(m.receiptId))
@@ -107,12 +244,134 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
     void postJson("/api/board/seen", { receiptIds: moves.map((m) => m.receiptId) })
   }
 
+  const land = (jobId: string) => setLanding((l) => ({ jobId, n: (l?.n ?? 0) + 1 }))
+
+  const remember = (receiptId: ReceiptId, what: "Move" | "Delete") => {
+    lastReceipts.set(actor.userId, receiptOf(receiptId, what))
+  }
+
+  /** The toast's Undo and `Z` both send the generic receipt undo. */
+  const undo = async ({ receiptId, undone, redone }: LastReceipt) => {
+    const res = await send({ kind: "undo", commandId: newCommandId(), receiptId })
+    if (res.ok) {
+      lastReceipts.set(actor.userId, {
+        receiptId: res.response.receiptId,
+        undone: redone,
+        redone: undone,
+      })
+      announce(undone)
+    } else if (res.error instanceof CommandRefused && res.error.refusal.code === "changed_since")
+      toast("This job changed since. Undo skipped.")
+    else toast("Couldn't undo. Try again.")
+  }
+
+  const run = async (card: BoardCard, entry: StageEntry) => {
+    const closing = entry.to === STAGE.closed && card.stage !== STAGE.closed
+    const done = send({ kind: "move", commandId: newCommandId(), jobId: card.id, entry })
+    if (card.stage !== entry.to) {
+      announce(`${card.role} moved to ${STAGE_LABELS[entry.to]}.`)
+      land(card.id)
+    }
+    if (closing) {
+      toast.success(`Moved to ${STAGE_LABELS[STAGE.closed]}`, {
+        action: {
+          label: "Undo",
+          onClick: () =>
+            void done.then((res) =>
+              res.ok ? undo(receiptOf(res.response.receiptId, "Move")) : undefined,
+            ),
+        },
+      })
+    }
+    const res = await done
+    if (res.ok) remember(res.response.receiptId, "Move")
+    if (res.ok || res.error.message === "unauthenticated") return
+    const retry = { action: { label: "Retry", onClick: () => void run(card, entry) } }
+    if (card.stage === entry.to) {
+      toast(`Couldn't add the close reason to ${card.role}.`, retry)
+      return
+    }
+    land(card.id)
+    announce(`${card.role} couldn't move. It's back in ${STAGE_LABELS[card.stage]}.`)
+    toast(`Couldn't move ${card.role}.`, retry)
+  }
+
+  const actions: BoardActions = {
+    move(card, to) {
+      if (card.stage === to) return
+      const keyboard = Boolean(document.activeElement?.closest("[data-job-id], [role=menu]"))
+      if (to === STAGE.applied && !card.appliedOn) {
+        if (!expanded.has(to)) setExpanded(to, true)
+        setDraft({ jobId: card.id, appliedOn: clock.today })
+        return
+      }
+      const entry: StageEntry =
+        to === STAGE.applied
+          ? { to, application: "keep" }
+          : to === STAGE.closed
+            ? { to, reason: null }
+            : { to }
+      void run(card, entry)
+      if (keyboard) refocus(card.id, to)
+    },
+    setReason(card, reason: CloseReason) {
+      void run(card, { to: STAGE.closed, reason })
+    },
+    remove(card) {
+      setDeleting(card)
+    },
+  }
+
+  const confirmApplied = (draftCard: BoardCard, application: Application) => {
+    // The dialog shows the draft, already in Applied. The move runs from the stage it left.
+    const card = board.data?.cards.find((c) => c.id === draftCard.id) ?? draftCard
+    setDraft(null)
+    void run(card, { to: STAGE.applied, application })
+    refocus(card.id, STAGE.applied)
+  }
+
+  const confirmDelete = async (card: BoardCard) => {
+    const res = await send({ kind: "delete", commandId: newCommandId(), jobId: card.id })
+    if (res.ok) {
+      remember(res.response.receiptId, "Delete")
+      announce(`${card.role} deleted.`)
+    } else toast(`Couldn't delete ${card.role}.`)
+  }
+
+  // A card dropped on a folded stage opens it, so the person sees where it landed.
+  useJobDrop((jobId, stage) => {
+    const card = cards.find((c) => c.id === jobId)
+    if (!card) return
+    if (!expanded.has(stage)) setExpanded(stage, true)
+    actions.move(card, stage)
+  })
+
+  // `S` on a focused card opens its Move to menu.
+  useHotkeys("s", (event) => {
+    const focused = document.activeElement
+    if (!(focused instanceof HTMLElement) || !focused.dataset.jobId) return
+    event.preventDefault()
+    focused.dispatchEvent(new Event(OPEN_MOVE_TO))
+  })
+
+  // `Z` undoes the person's last receipt, as the toast's Undo does. Text fields keep their `z`.
+  useHotkeys("z", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    const last = lastReceipts.get(actor.userId)
+    if (!last) return
+    event.preventDefault()
+    void undo(last)
+  })
+
+  const draftCard = draft ? (cards.find((c) => c.id === draft.jobId) ?? null) : null
+
   return (
     <MainPanel title="Apply">
+      {region}
       {board.isError ? (
         <PanelEmpty>Your board didn't load. Reload the page to try again.</PanelEmpty>
       ) : board.isPending ? null : (
-        <>
+        <BoardActionsContext.Provider value={actions}>
           {moves.length > 0 && (
             <QuietMovesBanner
               count={moves.length}
@@ -131,6 +390,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
                   stage={id}
                   cards={columns[id]}
                   clock={clock}
+                  landing={landing}
                   onCollapse={() => setExpanded(id, false)}
                 />
               ) : (
@@ -143,8 +403,39 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
               ),
             )}
           </div>
-        </>
+          <MarkAppliedDialog
+            userId={actor.userId}
+            card={draftCard}
+            today={clock.today}
+            onConfirm={confirmApplied}
+            onCancel={() => {
+              const left = draft && board.data?.cards.find((c) => c.id === draft.jobId)
+              if (left) refocus(left.id, left.stage)
+              setDraft(null)
+            }}
+          />
+          <DeleteJobDialog
+            card={deleting}
+            onOpenChange={(open) => !open && setDeleting(null)}
+            onConfirm={(card) => void confirmDelete(card)}
+          />
+        </BoardActionsContext.Provider>
       )}
     </MainPanel>
+  )
+}
+
+/**
+ * After a keyboard move the card remounts in its new column, and focus follows it there.
+ * A folded stage has no cards to focus, so its pill takes focus instead.
+ */
+function refocus(jobId: string, stage: StageId) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const target =
+        document.querySelector<HTMLElement>(`[data-job-id="${jobId}"]`) ??
+        document.querySelector<HTMLElement>(`button[data-stage="${stage}"]`)
+      target?.focus()
+    }),
   )
 }

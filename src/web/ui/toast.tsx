@@ -1,3 +1,4 @@
+import { Check } from "lucide-react"
 import { Toaster as Sonner } from "sonner"
 
 export { toast } from "sonner"
@@ -7,6 +8,7 @@ export function Toaster() {
     <Sonner
       position="bottom-center"
       offset={24}
+      icons={{ success: <Check aria-hidden className="size-4" strokeWidth={2} /> }}
       toastOptions={{
         unstyled: true,
         classNames: {

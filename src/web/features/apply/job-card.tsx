@@ -1,12 +1,26 @@
 import { Calendar, CircleAlert, Clock3, FileText, Mail, Plus, RefreshCw } from "lucide-react"
+import { memo, useEffect, useRef, useState } from "react"
 import type { BoardCard } from "../../../domain/apply/job.ts"
-import { STAGE, stageSpec } from "../../../domain/apply/stages.ts"
+import { CLOSE_REASONS, STAGE, stageSpec } from "../../../domain/apply/stages.ts"
 import { boardStamp, cardEvent } from "../../../domain/apply/stamps.ts"
 import type { Clock } from "../../../domain/time.ts"
-import { STAGE_LABELS, activityFact, eventCopy, stageFact, stampCopy } from "../../i18n/apply.ts"
+import {
+  CLOSE_REASON_LABELS,
+  STAGE_LABELS,
+  activityFact,
+  eventCopy,
+  stageFact,
+  stampCopy,
+} from "../../i18n/apply.ts"
 import { cx } from "../../ui/cx.ts"
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../../ui/menu.tsx"
 import { Stamp } from "../../ui/stamp.tsx"
+import { CardMenu, useBoardActions } from "./card-menu.tsx"
+import { useDraggableJob } from "./drag.tsx"
 import { TONES } from "./tones.ts"
+
+/** The board sends this to a focused card when `S` is pressed. */
+export const OPEN_MOVE_TO = "opencv:move-to"
 
 const EVENT_ICONS = {
   follow_up_today: Mail,
@@ -25,8 +39,40 @@ const STAMP_SPOTS = {
   filled: "-top-3 right-5",
 } as const
 
-/** One job on the board (W5.3). Screen readers hear the stage, company, role and stamp as text. */
-export function JobCard({ card, clock }: { card: BoardCard; clock: Clock }) {
+/**
+ * One job on the board (W5.3). Screen readers hear the stage, company, role and stamp as
+ * text. It drags by pointer, and `S` or the "…" menu moves it by keyboard.
+ */
+export const JobCard = memo(function JobCard({
+  card,
+  clock,
+  landed,
+}: {
+  card: BoardCard
+  clock: Clock
+  /** Bumped each time this card lands from a move, to flash where it is now. */
+  landed: number
+}) {
+  const ref = useRef<HTMLElement>(null)
+  const flash = useRef<HTMLSpanElement>(null)
+  const [menu, setMenu] = useState<"all" | "move" | null>(null)
+  useDraggableJob(ref, card.id)
+
+  useEffect(() => {
+    const element = ref.current
+    const open = () => setMenu("move")
+    element?.addEventListener(OPEN_MOVE_TO, open)
+    return () => element?.removeEventListener(OPEN_MOVE_TO, open)
+  }, [])
+
+  useEffect(() => {
+    if (landed === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    flash.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 700,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    })
+  }, [landed])
+
   const tone = TONES[stageSpec(card.stage).tone]
   const stamp = boardStamp(card, clock)
   const event = cardEvent(card, clock)
@@ -38,9 +84,23 @@ export function JobCard({ card, clock }: { card: BoardCard; clock: Clock }) {
   return (
     <li>
       <article
+        ref={ref}
+        tabIndex={0}
+        data-job-id={card.id}
         aria-label={`${card.role}, ${card.company}`}
-        className="relative rounded-14 border border-line bg-card px-4 pt-3.5 pb-4 shadow-card"
+        className={cx(
+          "group/card relative cursor-grab rounded-14 border border-line bg-card px-4 pt-3.5 pb-4 shadow-card",
+          "data-dragging:opacity-40",
+        )}
       >
+        <span
+          ref={flash}
+          aria-hidden
+          className={cx(
+            "pointer-events-none absolute -inset-px rounded-14 border-2 border-current opacity-0",
+            tone.text,
+          )}
+        />
         <span className="sr-only">{STAGE_LABELS[card.stage]}. </span>
         <p className={cx("flex min-w-0 items-center gap-2 text-12", stampText && "pr-16")}>
           <span className="shrink-0 text-ink-muted tabular-nums">
@@ -80,7 +140,7 @@ export function JobCard({ card, clock }: { card: BoardCard; clock: Clock }) {
             {eventText.text}
           </p>
         )}
-        <CvChip cv={card.cv} />
+        {closed && !card.closeReason ? <ReasonChip card={card} /> : <CvChip cv={card.cv} />}
         {stampText && (
           <Stamp
             tone={stampText.tone}
@@ -90,8 +150,35 @@ export function JobCard({ card, clock }: { card: BoardCard; clock: Clock }) {
             className={cx("absolute", STAMP_SPOTS[stampText.tone])}
           />
         )}
+        <CardMenu
+          card={card}
+          corner={stampText ? "bottom" : "top"}
+          open={menu !== null}
+          moveOnly={menu === "move"}
+          onOpenChange={(open) => setMenu((m) => (open ? (m ?? "all") : null))}
+        />
       </article>
     </li>
+  )
+})
+
+/** A job closed without a reason, by drag or Move to, offers the reasons on the card. */
+function ReasonChip({ card }: { card: BoardCard }) {
+  const actions = useBoardActions()
+  return (
+    <Menu>
+      <MenuTrigger className="mt-3 inline-flex h-7 items-center gap-1.5 rounded-full border border-line-strong px-2.5 text-13 text-ink-secondary hover:bg-chip">
+        <Plus aria-hidden className="size-3.5" />
+        Add a reason
+      </MenuTrigger>
+      <MenuPopup>
+        {CLOSE_REASONS.map((reason) => (
+          <MenuItem key={reason} onClick={() => actions.setReason(card, reason)}>
+            {CLOSE_REASON_LABELS[reason]}
+          </MenuItem>
+        ))}
+      </MenuPopup>
+    </Menu>
   )
 }
 

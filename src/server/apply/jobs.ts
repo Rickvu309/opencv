@@ -1,12 +1,14 @@
-import { type SQLWrapper, and, eq, inArray, notInArray, sql } from "drizzle-orm"
+import { type SQLWrapper, and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import { z } from "zod"
+import { jobMove } from "../../domain/apply/commands/job-move.ts"
 import { type Job, jobAggregate } from "../../domain/apply/job.ts"
-import { CloseReason, NOT_NOW_WHY, StageId } from "../../domain/apply/stages.ts"
+import { CloseReason, NOT_NOW_WHY, STAGE, StageId } from "../../domain/apply/stages.ts"
 import type { CommandId } from "../../domain/ids.ts"
 import { Instant, LocalDate, dateFromInstant, instantFromDate } from "../../domain/time.ts"
 import { jobInterviews, jobSteps, jobs } from "../db/schema/apply.ts"
 import { userClock } from "../db/schema/core.ts"
+import { paperSnapshots, papers } from "../db/schema/paper.ts"
 import { type Tx, withUserTx } from "../db/user-tx.ts"
 import type { ApiDeps } from "../registry/http.ts"
 import type { Repository } from "../registry/repositories.ts"
@@ -34,6 +36,7 @@ function toJob(
     cvPaperId: r.cvPaperId,
     appliedOn: r.appliedOn as LocalDate | null,
     sentPaperId: r.sentPaperId,
+    sentSnapshotId: r.sentSnapshotId,
     followUpOn: r.followUpOn as LocalDate | null,
     replyBy: r.replyBy as LocalDate | null,
     closedOn: r.closedOn as LocalDate | null,
@@ -75,6 +78,7 @@ function jobValues(row: Job) {
     cvPaperId: row.cvPaperId,
     appliedOn: row.appliedOn,
     sentPaperId: row.sentPaperId,
+    sentSnapshotId: row.sentSnapshotId,
     followUpOn: row.followUpOn,
     replyBy: row.replyBy,
     closedOn: row.closedOn,
@@ -114,7 +118,22 @@ export const jobRepository: Repository<Job> = {
       ]),
     )
   },
-  writes(tx, _before, next) {
+  /** A move to Applied freezes its sent CV, so that CV must be a live Paper of this person's. */
+  async refuse(tx, command, input) {
+    if (command !== jobMove.name) return null
+    const { entry } = jobMove.input.parse(input)
+    if (entry.to !== STAGE.applied || entry.application === "keep") return null
+    const { sentPaperId } = entry.application
+    if (!sentPaperId) return null
+    const [paper] = await tx.db
+      .select({ id: papers.id })
+      .from(papers)
+      .where(
+        and(eq(papers.id, sentPaperId), eq(papers.userId, tx.userId), isNull(papers.deletedAt)),
+      )
+    return paper ? null : { code: "not_found" }
+  },
+  writes(tx, before, next) {
     return [...next.values()].flatMap((row) => {
       const values = jobValues(row)
       return [
@@ -128,9 +147,32 @@ export const jobRepository: Repository<Job> = {
           }),
         ...stepWrites(tx, row),
         ...roundWrites(tx, row),
+        ...sentCvWrites(tx, before.get(row.id) ?? null, row),
       ]
     })
   },
+}
+
+/**
+ * Freezes the sent CV the first time a job points to a new snapshot id. The id comes from the
+ * command id, so a replayed undo of an undo finds the copy already there.
+ */
+function sentCvWrites(tx: Tx, before: Job | null, row: Job): SQLWrapper[] {
+  const { sentSnapshotId: id, sentPaperId } = row
+  if (!id || !sentPaperId || before?.sentSnapshotId === id) return []
+  const source = tx.db
+    .select({
+      id: sql<string>`${id}::uuid`.as("id"),
+      paperId: papers.id,
+      userId: papers.userId,
+      kind: sql<"sent">`'sent'`.as("kind"),
+      version: papers.docVersion,
+      doc: papers.doc,
+      createdAt: sql<Date>`now()`.as("created_at"),
+    })
+    .from(papers)
+    .where(and(eq(papers.id, sentPaperId), eq(papers.userId, tx.userId), isNull(papers.deletedAt)))
+  return [tx.db.insert(paperSnapshots).select(source).onConflictDoNothing()]
 }
 
 /** Upserts the job's steps and deletes the ones it no longer has. */

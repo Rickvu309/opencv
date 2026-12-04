@@ -10,21 +10,28 @@ import {
 import type { Clock } from "../../../domain/time.ts"
 import { COLUMN_NOTES, EMPTY_HINT, STAGE_LABELS } from "../../i18n/apply.ts"
 import { cx } from "../../ui/cx.ts"
+import { useStageTarget } from "./drag.tsx"
 import { JobCard } from "./job-card.tsx"
 import { TONES } from "./tones.ts"
 
-/** An open column, 340 px wide. Its header folds it back into a pill. */
+/** The card that last landed, and a count so a second landing flashes again. */
+export type Landing = { readonly jobId: string; readonly n: number }
+
+/** An open column, 340 px wide, and a drop target. Its header folds it back into a pill. */
 export function Column({
   stage,
   cards,
   clock,
+  landing,
   onCollapse,
 }: {
   stage: StageId
   cards: readonly BoardCard[]
   clock: Clock
+  landing: Landing | null
   onCollapse: () => void
 }) {
+  const target = useStageTarget<HTMLElement>(stage)
   const tone = TONES[stageSpec(stage).tone]
   const [showAll, setShowAll] = useState(false)
   const shown = showAll ? cards : cards.slice(0, COLUMN_PAGE)
@@ -33,7 +40,19 @@ export function Column({
   const label = STAGE_LABELS[stage]
 
   return (
-    <section aria-label={label} className="flex w-85 shrink-0 flex-col">
+    <section
+      ref={target}
+      aria-label={label}
+      className="group/col relative flex min-h-145 w-85 shrink-0 flex-col pb-3"
+    >
+      <span
+        aria-hidden
+        className={cx(
+          "pointer-events-none absolute -inset-x-2 -top-1 bottom-0 rounded-18 border-2 border-current opacity-0",
+          "bg-current/5 transition-opacity duration-150 ease-micro group-data-over/col:opacity-100 motion-reduce:transition-none",
+          tone.text,
+        )}
+      />
       <h2>
         <button
           type="button"
@@ -58,7 +77,12 @@ export function Column({
       ) : (
         <ul className="mt-3.5 flex flex-col gap-3.5">
           {shown.map((card) => (
-            <JobCard key={card.id} card={card} clock={clock} />
+            <JobCard
+              key={card.id}
+              card={card}
+              clock={clock}
+              landed={landing?.jobId === card.id ? landing.n : 0}
+            />
           ))}
         </ul>
       )}
