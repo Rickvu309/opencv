@@ -79,7 +79,6 @@ msgstr "Trình duyệt"
 msgid "Plan my week"
 msgstr "Lên kế hoạch tuần này"
 
-#. placeholder {0}: STAGE_LABELS[STAGE.closed]
 #. placeholder {0}: STAGE_LABELS[entry.to]
 #: src/web/features/apply/board.tsx
 #: src/web/i18n/apply.ts
@@ -215,6 +214,10 @@ msgstr "Đang đọc Paper của bạn"
 #: src/web/i18n/coach.ts
 msgid "runs past one page"
 msgstr "dài quá một trang"
+
+#: src/web/i18n/apply.ts
+msgid "Stage"
+msgstr "Giai đoạn"
 
 #: src/web/routes/_app/you.tsx
 msgid "Recent chats"
@@ -875,6 +878,10 @@ msgstr "Sửa"
 #: src/web/i18n/apply.ts
 msgid "Marketing intern"
 msgstr "Thực tập sinh Marketing"
+
+#: src/web/features/apply/stage-strip.tsx
+msgid "Stages"
+msgstr "Các giai đoạn"
 
 #: src/web/features/auth/name.tsx
 msgid "We couldn’t save your name. Try again."
@@ -1972,6 +1979,10 @@ msgstr "{undone, plural, other {Đã hoàn tác # thay đổi.}}"
 msgid "Heading 3"
 msgstr "Tiêu đề 3"
 
+#: src/web/features/apply/column.tsx
+msgid "No jobs in {label}."
+msgstr "Chưa có việc nào ở {label}."
+
 #: src/web/features/auth/welcome.tsx
 msgid "Setting up your space."
 msgstr "Đang thiết lập không gian của bạn."
@@ -2330,6 +2341,8 @@ msgid "New email"
 msgstr "Email mới"
 
 #: src/web/features/apply/collapsed-column.tsx
+#: src/web/features/apply/move-sheet.tsx
+#: src/web/features/apply/stage-strip.tsx
 msgid "{count, plural, one {# job} other {# jobs}}"
 msgstr "{count, plural, other {# việc làm}}"
 

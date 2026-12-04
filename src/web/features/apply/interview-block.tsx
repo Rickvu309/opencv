@@ -65,7 +65,7 @@ export function EventBand({
   editLabel: string
 }) {
   return (
-    <div className="mt-5 flex items-center gap-3.5 rounded-14 bg-action p-4 text-ink-on-dark">
+    <div className="mt-5 flex items-center gap-3.5 rounded-14 bg-action p-4 text-ink-on-dark max-sm:flex-wrap">
       <div className="flex size-12 shrink-0 flex-col items-center justify-center rounded-8 bg-card leading-none">
         <span className="text-11 font-bold tracking-wide text-urgent uppercase">{tile.top}</span>
         <span className="mt-0.5 text-24 font-bold text-ink tabular-nums">{tile.day}</span>
@@ -80,7 +80,8 @@ export function EventBand({
         icon={<Pencil aria-hidden className="size-3.5" />}
         className="text-ink-on-dark/75 hover:bg-white/10 hover:text-ink-on-dark"
       />
-      <Button size="sm" onClick={onCoach}>
+      {/* A phone gives the round its line and the Coach button the next. */}
+      <Button size="sm" onClick={onCoach} className="max-sm:h-11 max-sm:w-full">
         <MessageCircle aria-hidden className="size-3.5" />
         {coach}
       </Button>

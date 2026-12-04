@@ -9,6 +9,7 @@ import {
   companiesOf,
   filterCards,
   isFiltering,
+  shownStage,
 } from "../../../domain/apply/filter.ts"
 import type { Board, BoardCard } from "../../../domain/apply/job.ts"
 import { columnsOf, defaultExpanded } from "../../../domain/apply/order.ts"
@@ -25,6 +26,7 @@ import type { JobDraft } from "../../../domain/apply/commands/job-add.ts"
 import type { CommandId, ReceiptId, UserId } from "../../../domain/ids.ts"
 import { type Clock, DEFAULT_ZONE, type Zone, clockAt, systemClock } from "../../../domain/time.ts"
 import { JOB_PAGE, STAGE_LABELS } from "../../i18n/apply.ts"
+import { useCompact } from "../../lib/compact.ts"
 import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
 import { onPersonChange, postJson } from "../../lib/session.ts"
 import { COMMAND_SCOPE, CommandRefused, postCommand } from "../../lib/use-command.ts"
@@ -45,9 +47,10 @@ import {
   startCache,
   withDraft,
 } from "./board-cache.ts"
+import { BoardViewContext } from "./board-view.ts"
 import { type BoardActions, BoardActionsContext } from "./card-menu.tsx"
 import { FilterBar, FilterButton } from "./filter-bar.tsx"
-import { BoardViewContext, JOB } from "./job-detail.tsx"
+import { JOB } from "./job-detail.tsx"
 import { CollapsedColumn } from "./collapsed-column.tsx"
 import { Column, type Landing } from "./column.tsx"
 import { DeleteJobDialog } from "./delete-dialog.tsx"
@@ -55,6 +58,7 @@ import { useJobDrop } from "./drag.tsx"
 import { OPEN_MOVE_TO } from "./job-card.tsx"
 import { type Application, MarkAppliedDialog } from "./mark-applied-dialog.tsx"
 import { useMoveAnnouncer } from "./move-announcer.tsx"
+import { StagePager } from "./stage-pager.tsx"
 
 const BOARD: DataKey = ["board"]
 const NO_CARDS: readonly BoardCard[] = []
@@ -233,10 +237,15 @@ function storeColumns(stages: readonly StageId[]) {
   }
 }
 
-/** W5.1 to W5.21: six stage columns, opened and folded per person, from real jobs. */
+/**
+ * W5.1 to W5.21: six stage columns, opened and folded per person, from real jobs. A phone
+ * shows one stage at a time, named in the URL's `stage`, and swipes between them.
+ */
 export function ApplyBoard({ personId }: { readonly personId: string }) {
   const filter = appRoute.useSearch()
   const navigate = appRoute.useNavigate()
+  const compact = useCompact()
+  const stage = shownStage(filter)
   const detailOpen = Boolean(useMatch({ from: "/_app/apply/$jobNumber", shouldThrow: false }))
   const [showFilters, setShowFilters] = useState(false)
   const actor = useMemo<Actor>(() => ({ kind: "person", userId: personId as UserId }), [personId])
@@ -267,7 +276,17 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
       : (chosen ?? defaultExpanded(cards, clock)),
   )
   const setFilter = (next: BoardFilter) =>
-    void navigate({ search: () => next, replace: true, resetScroll: false })
+    void navigate({
+      search: (prev) => ({ ...next, stage: prev.stage }),
+      replace: true,
+      resetScroll: false,
+    })
+  const showStage = (next: StageId) =>
+    void navigate({
+      search: (prev) => ({ ...prev, stage: next }),
+      replace: true,
+      resetScroll: false,
+    })
   const moves = (board.data?.quietMoves ?? []).filter((m) => !seen.has(m.receiptId))
 
   const setExpanded = (stage: StageId, open: boolean) => {
@@ -308,8 +327,9 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
       announce(t`${card.role} moved to ${STAGE_LABELS[entry.to]}.`)
       land(card.id)
     }
-    if (closing) {
-      toast.success(t`Moved to ${STAGE_LABELS[STAGE.closed]}`, {
+    // A phone shows one stage, so a job that leaves it says where it went, with Undo.
+    if (closing || (compact && card.stage !== entry.to)) {
+      toast.success(t`Moved to ${STAGE_LABELS[entry.to]}`, {
         action: {
           label: t`Undo`,
           onClick: () =>
@@ -402,6 +422,7 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   const openJob = (jobId: string, stage: StageId) => {
     setAdding(false)
     if (!expanded.has(stage)) setExpanded(stage, true)
+    if (compact) showStage(stage)
     land(jobId)
     refocus(jobId, stage)
   }
@@ -475,110 +496,131 @@ export function ApplyBoard({ personId }: { readonly personId: string }) {
   })
 
   const draftCard = draft ? (cards.find((c) => c.id === draft.jobId) ?? null) : null
+  const view = useMemo(() => ({ cards, clock, status: board.status }), [cards, clock, board.status])
+  const counts = Object.fromEntries(STAGES.map(({ id }) => [id, columns[id].length])) as Record<
+    StageId,
+    number
+  >
+
+  const column = (id: StageId, onCollapse?: () => void) => (
+    <Column
+      key={id}
+      stage={id}
+      cards={columns[id]}
+      clock={clock}
+      landing={landing}
+      onCollapse={onCollapse}
+      top={
+        id === STAGE.maybe && !filtering ? (
+          <div data-add-job>
+            <AddJob
+              personId={actor.userId}
+              open={adding}
+              onOpen={openAdd}
+              onClose={closeAdd}
+              onAdd={addJob}
+              onOpenJob={openJob}
+              findJob={findJob}
+            />
+          </div>
+        ) : undefined
+      }
+    />
+  )
 
   // The job page lies over the board, which stays mounted, so closing it finds the board
   // scrolled where the person left it.
   return (
     <BoardActionsContext.Provider value={actions}>
-      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
-        {region}
-        <div inert={detailOpen} className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <MainPanel
-            title={t`Apply`}
-            actions={
-              <FilterButton
-                open={showFilters || filtering}
-                onToggle={() => {
-                  if (filtering) setFilter({})
-                  setShowFilters(!(showFilters || filtering))
-                }}
-              />
-            }
-          >
-            {(showFilters || filtering) && (
-              <FilterBar
-                filter={filter}
-                companies={companies}
-                count={visible.length}
-                onChange={setFilter}
-              />
-            )}
-            {board.isError ? (
-              <PanelEmpty>
-                <Trans>Your board didn’t load. Reload the page to try again.</Trans>
-              </PanelEmpty>
-            ) : board.isPending ? null : (
-              <>
-                {moves.length > 0 && (
-                  <QuietMovesBanner
-                    count={moves.length}
-                    onSee={() => {
-                      setExpanded(STAGE.not_now, true)
-                      markSeen()
-                    }}
-                    onDismiss={markSeen}
-                  />
-                )}
-                <div className="mx-auto flex w-max items-start gap-3.5 px-6 py-3">
-                  {STAGES.map(({ id }) =>
-                    expanded.has(id) ? (
-                      <Column
-                        key={id}
-                        stage={id}
-                        cards={columns[id]}
-                        clock={clock}
-                        landing={landing}
-                        onCollapse={() => setExpanded(id, false)}
-                        top={
-                          id === STAGE.maybe && !filtering ? (
-                            <div data-add-job>
-                              <AddJob
-                                personId={actor.userId}
-                                open={adding}
-                                onOpen={openAdd}
-                                onClose={closeAdd}
-                                onAdd={addJob}
-                                onOpenJob={openJob}
-                                findJob={findJob}
-                              />
-                            </div>
-                          ) : undefined
-                        }
-                      />
-                    ) : (
-                      <CollapsedColumn
-                        key={id}
-                        stage={id}
-                        count={columns[id].length}
-                        onExpand={() => setExpanded(id, true)}
-                      />
-                    ),
-                  )}
-                </div>
-                <MarkAppliedDialog
-                  userId={actor.userId}
-                  card={draftCard}
-                  today={clock.today}
-                  onConfirm={confirmApplied}
-                  onCancel={() => {
-                    const left = draft && board.data?.cards.find((c) => c.id === draft.jobId)
-                    if (left) refocus(left.id, left.stage)
-                    setDraft(null)
+      <BoardViewContext.Provider value={view}>
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          {region}
+          <div inert={detailOpen} className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <MainPanel
+              title={t`Apply`}
+              actions={
+                <FilterButton
+                  open={showFilters || filtering}
+                  onToggle={() => {
+                    if (filtering) setFilter({})
+                    setShowFilters(!(showFilters || filtering))
                   }}
                 />
-                <DeleteJobDialog
-                  card={deleting}
-                  onOpenChange={(open) => !open && setDeleting(null)}
-                  onConfirm={(card) => void confirmDelete(card)}
-                />
-              </>
-            )}
-          </MainPanel>
-        </div>
-        <BoardViewContext.Provider value={{ cards, clock, status: board.status }}>
+              }
+            >
+              <div className={compact ? "flex h-full min-h-0 flex-col" : "contents"}>
+                {(showFilters || filtering) && (
+                  <FilterBar
+                    filter={filter}
+                    companies={companies}
+                    count={visible.length}
+                    onChange={setFilter}
+                  />
+                )}
+                {board.isError ? (
+                  <PanelEmpty>
+                    <Trans>Your board didn’t load. Reload the page to try again.</Trans>
+                  </PanelEmpty>
+                ) : board.isPending ? null : (
+                  <>
+                    {moves.length > 0 && (
+                      <QuietMovesBanner
+                        count={moves.length}
+                        onSee={() => {
+                          setExpanded(STAGE.not_now, true)
+                          if (compact) showStage(STAGE.not_now)
+                          markSeen()
+                        }}
+                        onDismiss={markSeen}
+                      />
+                    )}
+                    {compact ? (
+                      <StagePager
+                        current={stage}
+                        counts={counts}
+                        onSelect={showStage}
+                        page={(id) => column(id)}
+                      />
+                    ) : (
+                      <div className="mx-auto flex w-max items-start gap-3.5 px-6 py-3">
+                        {STAGES.map(({ id }) =>
+                          expanded.has(id) ? (
+                            column(id, () => setExpanded(id, false))
+                          ) : (
+                            <CollapsedColumn
+                              key={id}
+                              stage={id}
+                              count={columns[id].length}
+                              onExpand={() => setExpanded(id, true)}
+                            />
+                          ),
+                        )}
+                      </div>
+                    )}
+                    <MarkAppliedDialog
+                      userId={actor.userId}
+                      card={draftCard}
+                      today={clock.today}
+                      onConfirm={confirmApplied}
+                      onCancel={() => {
+                        const left = draft && board.data?.cards.find((c) => c.id === draft.jobId)
+                        if (left) refocus(left.id, left.stage)
+                        setDraft(null)
+                      }}
+                    />
+                    <DeleteJobDialog
+                      card={deleting}
+                      onOpenChange={(open) => !open && setDeleting(null)}
+                      onConfirm={(card) => void confirmDelete(card)}
+                    />
+                  </>
+                )}
+              </div>
+            </MainPanel>
+          </div>
           <Outlet />
-        </BoardViewContext.Provider>
-      </div>
+        </div>
+      </BoardViewContext.Provider>
     </BoardActionsContext.Provider>
   )
 }
