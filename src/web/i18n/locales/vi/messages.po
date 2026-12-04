@@ -1572,12 +1572,13 @@ msgstr "Im ắng"
 msgid "Log in again. Your work is saved."
 msgstr "Hãy đăng nhập lại. Công việc của bạn đã được lưu."
 
-#: src/web/shell/dead-end.tsx
-msgid "Go to Apply"
-msgstr "Đến Ứng tuyển"
 #: src/web/i18n/settings.ts
 msgid "$0 a month. A weekly Coach limit."
 msgstr "0 $ mỗi tháng. Có hạn mức Coach mỗi tuần."
+
+#: src/web/shell/dead-end.tsx
+msgid "Go to Apply"
+msgstr "Đến Ứng tuyển"
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Menus"

@@ -1572,12 +1572,13 @@ msgstr "Quiet for"
 msgid "Log in again. Your work is saved."
 msgstr "Log in again. Your work is saved."
 
-#: src/web/shell/dead-end.tsx
-msgid "Go to Apply"
-msgstr "Go to Apply"
 #: src/web/i18n/settings.ts
 msgid "$0 a month. A weekly Coach limit."
 msgstr "$0 a month. A weekly Coach limit."
+
+#: src/web/shell/dead-end.tsx
+msgid "Go to Apply"
+msgstr "Go to Apply"
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Menus"
