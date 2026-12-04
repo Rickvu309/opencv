@@ -72,9 +72,11 @@ export function siteRoutes(site: SiteHost, session: SessionTarget | undefined): 
   routes.get("/", async (c) => {
     const landing = site.file("/")
     const cookies = sessionCookies(c)
+    // The answer depends on the session cookie, so a shared cache keys it by cookie.
+    c.header("vary", "cookie")
     if (cookies.length === 0 || !session) {
       c.header("cache-control", SITE_CACHE)
-      return landing ? c.html(landing.body) : c.html(site.notFound, 404)
+      return landing ? c.html(landing.body) : c.notFound()
     }
     // With a session cookie the answer depends on the person, so no cache may keep it.
     c.header("cache-control", NO_STORE)
@@ -85,7 +87,7 @@ export function siteRoutes(site: SiteHost, session: SessionTarget | undefined): 
         deleteCookie(c, name, { path: "/", secure: name.startsWith("__Secure-") })
       }
     }
-    return landing ? c.html(landing.body) : c.html(site.notFound, 404)
+    return landing ? c.html(landing.body) : c.notFound()
   })
 
   routes.use("/login", async (c, next) => {
