@@ -1,18 +1,19 @@
 import type { ReactNode } from "react"
 import photo from "../../ui/photos/working-kounotori-unsplash.jpg"
 
+/** The opencv mark, Quadrant: a square frame with a quarter disc rising from one corner. Never redraw or recolor it. */
 export function Mark({ size = 20 }: { size?: number }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 20 20"
+      viewBox="0 0 24 24"
       fill="none"
       aria-hidden
       className="shrink-0"
     >
-      <rect x="1" y="1" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
-      <path d="M10 10v6a6 6 0 0 1-6-6h6Z" fill="currentColor" />
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" stroke="currentColor" strokeWidth="2.4" />
+      <path d="M2 22H16A14 14 0 0 0 2 8Z" fill="currentColor" />
     </svg>
   )
 }
