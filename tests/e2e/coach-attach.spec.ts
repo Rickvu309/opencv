@@ -37,7 +37,7 @@ test("lane 8: + on the Coach home adds a Paper and jobs, and the new chat's run 
   const pick = async (submenu: string, item: string) => {
     await page.getByRole("button", { name: "Attach a file" }).click()
     await page.getByRole("menuitem", { name: submenu }).click()
-    await page.getByRole("menu").last().getByRole("menuitem", { name: item }).click()
+    await page.getByRole("menu", { name: submenu }).getByRole("menuitem", { name: item }).click()
     await expect(page.getByRole("menu")).toHaveCount(0)
   }
   await pick("Add from Paper", "Junior Marketing CV")
