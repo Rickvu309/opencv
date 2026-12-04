@@ -1,5 +1,6 @@
 import { Hono } from "hono"
 import type { MiddlewareHandler } from "hono"
+import { compress } from "hono/compress"
 import { HTTPException } from "hono/http-exception"
 import { LineFull } from "./db/user-tx.ts"
 import { APP_PREFIXES } from "../domain/routes.ts"
@@ -18,6 +19,14 @@ import { paperRoutes } from "./paper/papers.ts"
 import { type ApiDeps, registryRoutes } from "./registry/http.ts"
 import { securityHeaders } from "./security.ts"
 import type { Observability } from "./observability.ts"
+import {
+  canonicalHost,
+  EMPTY_SITE,
+  type SessionTarget,
+  type SiteHost,
+  sitePages,
+  siteRoutes,
+} from "./site.ts"
 
 export type WebHost = {
   shell(url: string): Promise<string>
@@ -31,6 +40,10 @@ export type AppOptions = {
   auth?: Hono
   /** PDF and fit renders. Without it, PDF and fit answer 503. */
   renders?: RenderJobs
+  /** The prerendered site. Without it, every site path is a 404. */
+  site?: SiteHost
+  /** Sends a logged-in person on `/` and `/login` to their start page. */
+  session?: SessionTarget
   dev?: boolean
   /** The model behind job capture and the Coach, real or fake. */
   model?: ModelClient
@@ -77,6 +90,8 @@ export function createApp({
   model,
   coach,
   account,
+  site = EMPTY_SITE,
+  session,
   dev = false,
   seedRoutes = false,
   observability,
@@ -84,6 +99,11 @@ export function createApp({
   const app = new Hono()
 
   app.use(securityHeaders({ dev }))
+  app.use(canonicalHost)
+  // Pages and static files only. API responses mix secrets with request input, which
+  // compression can leak (BREACH).
+  const gzip = compress()
+  app.use((c, next) => (c.req.path.startsWith("/api/") ? next() : gzip(c, next)))
 
   app.get("/health", (c) => c.text("ok"))
   if (auth) app.route("/api", auth)
@@ -107,7 +127,7 @@ export function createApp({
   }
   app.all("/api/*", (c) => c.json({ error: "not_found" }, 404))
 
-  app.get("/", async (c) => c.html(await web.shell(c.req.url)))
+  app.route("/", siteRoutes(site, session))
   for (const prefix of APP_PREFIXES) {
     const serveShell = async (c: Parameters<MiddlewareHandler>[0]) => {
       c.header("x-robots-tag", "noindex")
@@ -117,10 +137,14 @@ export function createApp({
     app.get(`${prefix}/*`, serveShell)
   }
 
+  app.use(sitePages(site))
   app.use(web.assets)
   app.notFound((c) => {
-    c.header("vary", "accept-language")
-    return c.html(NOT_FOUND_HTML[notFoundLocale(c.req.header("accept-language"))], 404)
+    c.header("vary", "accept-language", { append: true })
+    const locale = notFoundLocale(c.req.header("accept-language"))
+    // The site's 404 page is English; a Vietnamese browser keeps the Vietnamese page.
+    if (locale === "en" && site !== EMPTY_SITE) return c.html(site.notFound, 404)
+    return c.html(NOT_FOUND_HTML[locale], 404)
   })
   app.onError((error, c) => {
     if (error instanceof HTTPException) return error.getResponse()

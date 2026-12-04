@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env src/server/main.ts",
     "start": "node --env-file-if-exists=.env src/server/main.ts",
-    "build": "vite build",
+    "build": "vite build && node src/site/prerender.ts",
+    "build:site": "node src/site/prerender.ts",
     "lint": "oxlint --type-aware && node scripts/check-stages.mjs",
     "format": "biome format --write .",
     "format:check": "biome format .",

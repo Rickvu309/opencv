@@ -1,0 +1,73 @@
+import { STAGE, stage } from "../../product.ts"
+
+export const ABOUT_TITLE = "opencv. About"
+
+export const ABOUT_DESCRIPTION =
+  "A career coach inside a working product, for students and new graduates in Vietnam."
+
+export const ABOUT_HEADLINE = "About opencv"
+
+export const ABOUT_LEDE = ABOUT_DESCRIPTION
+
+export const ABOUT_STORY = {
+  title: "Why we built it",
+  paragraphs: [
+    "Most early-career CVs list duties. You have done more than that list shows.",
+    "Hiring is a sale to one buyer. You write a CV and a letter for that role.",
+    "opencv helps you show what you did, for each role. Show your work. Get the job.",
+  ],
+} as const
+
+export const ABOUT_BELIEFS_TITLE = "What we believe"
+
+export const ABOUT_PRINCIPLES = [
+  {
+    id: "work",
+    title: "Show the work",
+    line: "Name what you did on that job.",
+    figure: "A CV page with uneven lines and a small block of results on the corner.",
+  },
+  {
+    id: "cv",
+    title: "One CV per job",
+    line: "Keep a CV and a letter for each role.",
+    figure: "One CV page beside a single job card.",
+  },
+  {
+    id: "coach",
+    title: "You stay in charge",
+    line: "Coach does the work while you watch, and Undo is always one click away.",
+    figure: "A screen of steps, a letter waiting on the desk, and an undo button within reach.",
+  },
+  {
+    id: "data",
+    title: "Your data is yours",
+    line: "Export your data, or delete the account, in Settings.",
+    figure: "A closed case with a handle, holding your papers.",
+  },
+] as const
+
+export type AboutPrincipleId = (typeof ABOUT_PRINCIPLES)[number]["id"]
+
+export const ABOUT_HOW_TITLE = "How it works"
+
+export const ABOUT_SURFACES = [
+  {
+    id: "paper",
+    title: "Paper",
+    line: "Write a CV and a letter for each job.",
+    hash: "paper",
+  },
+  {
+    id: "apply",
+    title: "Apply",
+    line: `Track each job from ${stage(STAGE.maybe)} to ${stage(STAGE.offer)}.`,
+    hash: "apply",
+  },
+  {
+    id: "coach",
+    title: "Coach",
+    line: "Ask in plain words. Coach does the work while you watch.",
+    hash: "coach",
+  },
+] as const

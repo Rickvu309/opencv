@@ -6,19 +6,26 @@ test("/health prints ok", async ({ request }) => {
   expect(await res.text()).toBe("ok")
 })
 
-test("/ sends a logged-out visitor to log in without console errors", async ({ page }) => {
+test("/ shows a logged-out visitor the landing without console errors", async ({ page }) => {
   const errors: string[] = []
   page.on("console", (msg) => {
-    // Asking /api/me while logged out answers 401 by design.
-    const expected = msg.location().url.endsWith("/api/me")
-    if (msg.type() === "error" && !expected) errors.push(msg.text())
+    if (msg.type() === "error") errors.push(msg.text())
   })
   page.on("pageerror", (err) => errors.push(err.message))
 
-  await page.goto("/")
+  const res = await page.goto("/")
+  expect(res?.status()).toBe(200)
+  await expect(page).toHaveTitle("opencv. Get your butt in your dream seat.")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Get your butt")
+  await page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Pricing" })
+    .click()
+  await expect(page).toHaveURL(/\/pricing$/)
+  await page.getByRole("link", { name: "Start free" }).click()
   await expect(page).toHaveURL(/\/login$/)
   await expect(page.getByLabel("Email")).toBeVisible()
-  expect(errors).toEqual([])
+  expect(errors.filter((e) => !e.includes("401"))).toEqual([])
 })
 
 test("/apply serves the SPA shell and /nope is a real 404", async ({ request }) => {
