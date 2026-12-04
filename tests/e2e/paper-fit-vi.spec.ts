@@ -3,6 +3,10 @@ import { expect, test } from "@playwright/test"
 import { longCv, openNewCv, writeDoc } from "./paper-editor.ts"
 
 test.use({ locale: "vi-VN" })
+// English is the default, so this person picked Vietnamese in Settings.
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => localStorage.setItem("opencv.language", "vi")),
+)
 
 /** One msgstr from the Vietnamese catalog, so the test follows the catalog, not a copy of it. */
 function vi(msgid: string): string {

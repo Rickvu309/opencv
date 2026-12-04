@@ -213,10 +213,13 @@ export function googleProvider(): Promise<GoogleProvider> {
   return provider
 }
 
-/** Sends the browser to Google, or to the preview's mock provider, and back to `next`. */
-export async function startGoogle(next: string | null, loginHint?: string) {
+/**
+ * Sends the browser to Google, or to the preview's mock provider, and back to `next`.
+ * False when this server has no Google client.
+ */
+export async function startGoogle(next: string | null, loginHint?: string): Promise<boolean> {
   const which = await googleProvider()
-  if (!which) return
+  if (!which) return false
   const callbackURL = next ? `/welcome?next=${encodeURIComponent(next)}` : "/welcome"
   const res = await postJson("/api/auth/sign-in/social", {
     provider: which,
@@ -226,6 +229,7 @@ export async function startGoogle(next: string | null, loginHint?: string) {
   })
   const body = (await res.json()) as { url?: string }
   if (body.url) window.location.assign(body.url)
+  return true
 }
 
 export const LAST_LOGIN = "opencv.lastLogin"

@@ -36,22 +36,10 @@ describe("app", () => {
     expect((await app.request("/nope")).status).toBe(404)
   })
 
-  it("words the HTML 404 in the browser's language, Vietnamese or else English", async () => {
-    const page = async (acceptLanguage?: string) => {
-      const res = await app.request(
-        "/nope",
-        acceptLanguage ? { headers: { "accept-language": acceptLanguage } } : {},
-      )
-      expect(res.status).toBe(404)
-      expect(res.headers.get("vary")).toContain("accept-language")
-      return res.text()
-    }
-    expect(await page("vi-VN,vi;q=0.9,en;q=0.8")).toContain('<html lang="vi">')
-    expect(await page("vi-VN")).toContain("<h1>Không tìm thấy</h1>")
-    expect(await page("fr-FR,vi;q=0.5")).toContain('<html lang="vi">')
-    expect(await page("en-US,vi;q=0.9")).toContain("<h1>Not found</h1>")
-    expect(await page("vi;q=0,en")).toContain('<html lang="en">')
-    expect(await page()).toContain('<html lang="en">')
+  it("answers an unknown page in English, whatever the browser's language", async () => {
+    const res = await app.request("/nope", { headers: { "accept-language": "vi-VN,vi;q=0.9" } })
+    expect(res.status).toBe(404)
+    expect(await res.text()).toContain('<html lang="en">')
   })
 
   it("sets security headers on every response", async () => {

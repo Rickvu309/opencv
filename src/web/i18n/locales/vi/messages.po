@@ -2304,6 +2304,10 @@ msgstr "Đặt lại vào {0} lúc {1}."
 msgid "Copy link"
 msgstr "Sao chép liên kết"
 
+#: src/web/features/auth/login.tsx
+msgid "Google sign-in isn't ready yet. Use your email for now."
+msgstr "Đăng nhập bằng Google chưa sẵn sàng. Tạm thời hãy dùng email của bạn."
+
 #: src/web/i18n/apply.ts
 msgid "Tailor a copy with Coach"
 msgstr "Chỉnh một bản cho việc làm này cùng Coach"

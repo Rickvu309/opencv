@@ -2,7 +2,7 @@ import { type Messages, i18n } from "@lingui/core"
 
 export const LOCALES = ["en", "vi"] as const
 export type Locale = (typeof LOCALES)[number]
-/** W6.1's Language setting. `browser` follows the browser's own language list. */
+/** W6.1's Language setting. `browser` follows the browser's own language list; unset is English. */
 export type LanguageChoice = Locale | "browser"
 
 const KEY = "opencv.language"
@@ -15,9 +15,9 @@ const CATALOGS: Record<Locale, () => Promise<{ messages: Messages }>> = {
 export function languageChoice(): LanguageChoice {
   try {
     const stored = localStorage.getItem(KEY)
-    return stored === "en" || stored === "vi" ? stored : "browser"
+    return stored === "en" || stored === "vi" || stored === "browser" ? stored : "en"
   } catch {
-    return "browser"
+    return "en"
   }
 }
 
@@ -44,8 +44,7 @@ export async function activateLocale(locale: Locale): Promise<void> {
 /** Copy is read once at load, so a new language takes effect with a reload. */
 export function chooseLanguage(choice: LanguageChoice): void {
   try {
-    if (choice === "browser") localStorage.removeItem(KEY)
-    else localStorage.setItem(KEY, choice)
+    localStorage.setItem(KEY, choice)
   } catch {}
   location.reload()
 }
