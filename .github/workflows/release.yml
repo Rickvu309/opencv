@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  checks: read
 
 # Two tags pushed close together must not race to move the production branch.
 concurrency:
@@ -16,6 +17,22 @@ jobs:
   production-branch:
     runs-on: ubuntu-latest
     steps:
+      - name: Wait for a green ci run on the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 60); do
+            run="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=ci" \
+              --jq '.check_runs[0] // empty | "\(.status) \(.conclusion)"')"
+            echo "ci on $GITHUB_SHA: ${run:-not started}"
+            case "$run" in
+              "completed success") exit 0 ;;
+              completed*) echo "ci is red on this commit. Fix main, then tag the green commit." >&2; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "ci did not finish within 30 minutes." >&2
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
