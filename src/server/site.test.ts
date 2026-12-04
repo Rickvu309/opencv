@@ -156,10 +156,16 @@ describe("who answers which URL", () => {
   })
 
   it("answers / with the browser's 404 page when no site is built", async () => {
-    const bare = createApp({ web: { shell: async () => SHELL, assets: (_c, next) => next() } })
+    const bare = createApp({
+      web: { shell: async () => SHELL, assets: (_c, next) => next() },
+      session,
+    })
     const res = await bare.request("/", { headers: { "accept-language": "vi" } })
     expect(res.status).toBe(404)
     expect(await res.text()).toContain("Không tìm thấy")
+    // Cacheable, so a shared cache keys it by both the session cookie and the language.
+    expect(res.headers.get("vary")).toContain("cookie")
+    expect(res.headers.get("vary")).toContain("accept-language")
   })
 })
 

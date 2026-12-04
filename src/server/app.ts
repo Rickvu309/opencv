@@ -140,7 +140,7 @@ export function createApp({
   app.use(sitePages(site))
   app.use(web.assets)
   app.notFound((c) => {
-    c.header("vary", "accept-language")
+    c.header("vary", "accept-language", { append: true })
     const locale = notFoundLocale(c.req.header("accept-language"))
     // The site's 404 page is English; a Vietnamese browser keeps the Vietnamese page.
     if (locale === "en" && site !== EMPTY_SITE) return c.html(site.notFound, 404)
