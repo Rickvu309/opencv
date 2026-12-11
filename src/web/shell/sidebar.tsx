@@ -1,11 +1,27 @@
 import { t } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router"
-import { FileText, House, Plus, Search, Settings, SquareKanban, SquarePen } from "lucide-react"
-import type { ReactNode } from "react"
+import {
+  FileText,
+  Folder,
+  House,
+  LayoutTemplate,
+  Plus,
+  Search,
+  Settings,
+  SquareKanban,
+  SquarePen,
+} from "lucide-react"
+import { type ReactNode, useState } from "react"
+import type { UserId } from "../../domain/ids.ts"
 import { usePinnedJobs } from "../features/apply/card-menu.tsx"
 import { Mark } from "../features/auth/layout.tsx"
 import { useChats, useUsage } from "../features/coach/api.ts"
+import { PROJECTS, useProjects } from "../features/project/api.ts"
+import { ProjectNameDialog } from "../features/project/project-name-dialog.tsx"
+import { usePersonCache } from "../lib/person-query.ts"
+import { useCommand } from "../lib/use-command.ts"
+import { toast } from "../ui/toast.tsx"
 import { IconButton } from "../ui/button.tsx"
 import { cx } from "../ui/cx.ts"
 import { FavoriteList, type FavoriteView } from "./favorites.tsx"
@@ -44,9 +60,35 @@ function Section({
 
 const headerButton = "size-7 rounded-6 text-ink-meta hover:bg-selected/60 hover:text-ink"
 
-/** The Dec 2026 sidebar: brand row, Home, My CVs, Apply, Favorites, recent Chats, the person. */
-export function Sidebar({ name, favorites }: { name: string; favorites: readonly FavoriteView[] }) {
+/**
+ * The Dec 2026 sidebar: brand row, Home, My CVs, Templates, Apply, Projects, recent Chats,
+ * Favorites, and the person.
+ */
+export function Sidebar({
+  personId,
+  name,
+  favorites,
+}: {
+  personId: string
+  name: string
+  favorites: readonly FavoriteView[]
+}) {
   const navigate = useNavigate()
+  const cache = usePersonCache(personId)
+  const projects = useProjects(personId)
+  const createProject = useCommand("project.create", { userId: personId as UserId })
+  const [naming, setNaming] = useState(false)
+  const newProject = async (projectName: string) => {
+    setNaming(false)
+    try {
+      const made = await createProject.send({ name: projectName })
+      await cache.invalidate(PROJECTS)
+      const { projectId } = made.result as { projectId: string }
+      void navigate({ to: "/projects/$id", params: { id: projectId } })
+    } catch {
+      toast(t`Couldn't make that project. Try again.`)
+    }
+  }
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const chats = useChats()
   const usage = useUsage()
@@ -105,17 +147,42 @@ export function Sidebar({ name, favorites }: { name: string; favorites: readonly
           <FileText size={16} strokeWidth={1.75} aria-hidden />
           <Trans>My CVs</Trans>
         </Link>
+        <Link to="/templates" className={navRow}>
+          <LayoutTemplate size={16} strokeWidth={1.75} aria-hidden />
+          <Trans>Templates</Trans>
+        </Link>
         <Link to="/apply" className={navRow}>
           <SquareKanban size={16} strokeWidth={1.75} aria-hidden />
           <Trans>Apply</Trans>
         </Link>
       </div>
       <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 pb-2">
-        {kept.length > 0 && (
-          <Section label={t`Favorites`}>
-            <FavoriteList favorites={kept} />
-          </Section>
-        )}
+        <Section
+          label={t`Projects`}
+          action={
+            <IconButton
+              label={t`New project`}
+              icon={<Plus size={14} strokeWidth={1.75} />}
+              onClick={() => setNaming(true)}
+              className="size-6 rounded-6 text-ink-muted hover:bg-selected/60 hover:text-ink"
+            />
+          }
+        >
+          {(projects.data ?? []).map((project) => {
+            const href = `/projects/${project.id}`
+            return (
+              <HrefLink
+                key={project.id}
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                className={cx(navRow, "font-normal")}
+              >
+                <Folder size={16} strokeWidth={1.75} aria-hidden />
+                <span className="truncate">{project.name}</span>
+              </HrefLink>
+            )
+          })}
+        </Section>
         <Section
           label={t`Chats`}
           action={
@@ -147,6 +214,11 @@ export function Sidebar({ name, favorites }: { name: string; favorites: readonly
             })
           )}
         </Section>
+        {kept.length > 0 && (
+          <Section label={t`Favorites`}>
+            <FavoriteList favorites={kept} />
+          </Section>
+        )}
       </div>
       <div className="flex h-11 shrink-0 items-center gap-2.5 pr-1 pl-2">
         <span
@@ -168,6 +240,13 @@ export function Sidebar({ name, favorites }: { name: string; favorites: readonly
           <Settings size={16} strokeWidth={1.75} aria-hidden />
         </Link>
       </div>
+      <ProjectNameDialog
+        open={naming}
+        title={t`New project`}
+        action={t`Create`}
+        onClose={() => setNaming(false)}
+        onSave={(projectName) => void newProject(projectName)}
+      />
     </nav>
   )
 }

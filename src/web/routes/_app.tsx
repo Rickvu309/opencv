@@ -42,7 +42,7 @@ function AppShell() {
       {compact || hidden ? null : inSettings ? (
         <SettingsNav startPath={me.startPath} />
       ) : (
-        <Sidebar name={me.name} favorites={favorites} />
+        <Sidebar personId={me.id} name={me.name} favorites={favorites} />
       )}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <Outlet />

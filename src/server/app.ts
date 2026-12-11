@@ -5,6 +5,8 @@ import { HTTPException } from "hono/http-exception"
 import { LineFull } from "./db/user-tx.ts"
 import { APP_PREFIXES } from "../domain/routes.ts"
 import { favoritesRoutes } from "./account/favorites.ts"
+import { templateRoutes } from "./paper/templates.ts"
+import { projectRoutes } from "./project/projects.ts"
 import { type AccountDeps, accountRoutes } from "./account/settings.ts"
 import { captureRoutes } from "./apply/capture/capture.ts"
 import { devJobRoutes } from "./apply/jobs.ts"
@@ -88,6 +90,8 @@ export function createApp({
   if (api && seedRoutes) app.route("/api", devJobRoutes(api))
   if (api) app.route("/api", registryRoutes(api))
   if (api) app.route("/api", favoritesRoutes(api))
+  if (api) app.route("/api", projectRoutes(api))
+  if (api) app.route("/api", templateRoutes(api))
   if (api && account) app.route("/api", accountRoutes({ ...api, ...account, renders }))
   if (api) app.route("/api", paperRoutes(api, renders))
   if (api) app.route("/api", coachOpRoutes(api))

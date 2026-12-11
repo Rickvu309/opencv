@@ -7,6 +7,7 @@ import { prefsRepository, waitlistRepository } from "../account/repositories.ts"
 import { jobRepository } from "../apply/jobs.ts"
 import type { LockedTx, Tx } from "../db/user-tx.ts"
 import { paperRepository } from "../paper/papers.ts"
+import { projectRepository } from "../project/projects.ts"
 
 /** How the dispatcher loads and saves one aggregate. Every query filters by `tx.userId`. */
 export interface Repository<A extends AggregateRow> {
@@ -34,6 +35,7 @@ const REPOSITORIES = [
   waitlistRepository,
   paperRepository,
   jobRepository,
+  projectRepository,
 ] as unknown as readonly AnyRepository[]
 
 export function repositoryFor(aggregate: string): AnyRepository {
