@@ -94,8 +94,9 @@ export function createObservability(
     if (!sentry) return
     const eventId = randomUUID().replaceAll("-", "")
     const err = error instanceof Error ? error : new Error(String(error))
-    const event = scrub({
-      event_id: eventId,
+    // The id is ours and random hex, which can hold a run of digits that reads as a phone
+    // number, so it stays out of the scrub and the event still matches its envelope header.
+    const scrubbed = scrub({
       timestamp: Date.now() / 1000,
       platform: "node",
       level: "error",
@@ -112,7 +113,8 @@ export function createObservability(
           },
         ],
       },
-    })
+    }) as object
+    const event = { event_id: eventId, ...scrubbed }
     const envelope = [
       JSON.stringify({ event_id: eventId, sent_at: new Date().toISOString(), dsn: sentry.dsn }),
       JSON.stringify({ type: "event" }),
