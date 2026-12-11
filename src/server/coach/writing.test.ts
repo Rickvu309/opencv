@@ -11,7 +11,7 @@ import { coachRuns } from "../db/schema/coach.ts"
 import { diskStore } from "./attachments.ts"
 import { fakeClient, loadScenarios } from "./fake.ts"
 import { firstMessage } from "./prompt.ts"
-import { type CoachDeps, listChats, sendMessage } from "./run.ts"
+import { type CoachDeps, listChats, readChat, sendMessage } from "./run.ts"
 import { buildCatalog } from "./tools.ts"
 
 let database: Database
@@ -67,6 +67,7 @@ describe("Document writing", () => {
     await send(crypto.randomUUID())
     const [chat] = await listChats(database.db, userId)
     expect(chat).toMatchObject({ id: chatId, paperId: first })
+    expect((await readChat(database.db, userId, chatId))?.chat.paperId).toBe(first)
     // Let the fake runs end before the database closes.
     for (let i = 0; i < 100; i++) {
       const runs = await database.db

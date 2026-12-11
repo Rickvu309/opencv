@@ -53,7 +53,7 @@ test("lane 8: + on the Coach home adds a Paper and jobs, and the new chat's run 
   const sent = page.waitForRequest(
     (req) => req.method() === "POST" && /\/api\/coach\/chats\/[^/]+\/messages$/u.test(req.url()),
   )
-  await page.getByRole("textbox").fill("What do you see attached?")
+  await page.getByRole("textbox", { name: "Ask Coach anything" }).fill("What do you see attached?")
   await page.keyboard.press("Enter")
   expect((await sent).postDataJSON().context).toEqual({
     paperId,

@@ -8,7 +8,7 @@ import { pageTitle } from "../lib/page-title.ts"
 import { usePersonQuery } from "../lib/person-query.ts"
 
 /** The Paper editor fills the window, outside the app shell (W4.3). */
-export const Route = createFileRoute("/cvs/$id")({
+export const Route = createFileRoute("/cvs/$id/edit")({
   beforeLoad: async ({ location }) => ({ me: await requireSetUp(location.href) }),
   component: PaperRoute,
 })

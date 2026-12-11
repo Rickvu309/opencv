@@ -38,7 +38,7 @@ async function stages(api: APIRequestContext, headers: Record<string, string>) {
 
 async function ask(page: Page, text: string) {
   await page.goto("/home")
-  await page.getByRole("textbox").fill(text)
+  await page.getByRole("textbox", { name: "Ask Coach anything" }).fill(text)
   await page.keyboard.press("Enter")
   await page.waitForURL(/\/chats\/[0-9a-f-]{36}$/u)
   return page.url().split("/").at(-1)!

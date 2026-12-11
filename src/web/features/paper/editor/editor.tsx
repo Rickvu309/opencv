@@ -1,9 +1,19 @@
 import { t } from "@lingui/core/macro"
-import { useNavigate } from "@tanstack/react-router"
+import { Link, useNavigate } from "@tanstack/react-router"
 import type { Editor } from "@tiptap/core"
 import { getVersion } from "prosemirror-collab"
 import type { Node } from "@tiptap/pm/model"
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { Download, Maximize2, X } from "lucide-react"
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import type { UserId } from "../../../../domain/ids.ts"
 import type { FitVerdict } from "../../../../domain/paper/fit.ts"
 import type { PaperDocJson } from "../../../../domain/paper/json.ts"
@@ -12,13 +22,15 @@ import { DEFAULT_DESIGN, Design, type PaperKind } from "../../../../domain/paper
 import { type DataKey, usePersonCache } from "../../../lib/person-query.ts"
 import { personFetch, postJson } from "../../../lib/session.ts"
 import { AskCoachPill } from "./ask-coach-pill.tsx"
-import { ChangePopover } from "./changes.tsx"
+import { ChangePopover, PendingChanges } from "./changes.tsx"
 import { EditorCoachPanel } from "./coach-panel.tsx"
-import { writingPlugin } from "./writing-decoration.tsx"
+import { useWritingDecoration, writingPlugin } from "./writing-decoration.tsx"
 import { useCommand } from "../../../lib/use-command.ts"
 import { useCompact } from "../../../lib/compact.ts"
 import { FAVORITES, useFavorites } from "../../../shell/favorites.tsx"
 import { cx } from "../../../ui/cx.ts"
+import { IconButton } from "../../../ui/button.tsx"
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../../../ui/menu.tsx"
 import { Sheet as SheetRoot, SheetPopup } from "../../../ui/sheet.tsx"
 import { toast } from "../../../ui/toast.tsx"
 import "../../../ui/fonts/faces.css"
@@ -37,8 +49,8 @@ import { PaperHeader } from "./menubar.tsx"
 import { type PendingRecord, type PendingStore, indexedDbStore } from "./pending-store.ts"
 import { PhoneHeader, PhoneToolbar } from "./phone.tsx"
 import { EDITABLE_ATTRIBUTES, createPaperEditor, replaySteps } from "./setup.ts"
-import { Sheet } from "./sheet.tsx"
-import { Toolbar } from "./toolbar.tsx"
+import { SHEET_WIDTH, Sheet } from "./sheet.tsx"
+import { DockToolbar, Toolbar } from "./toolbar.tsx"
 import { type PaperView, useFitZoom, useKeyboardInset, usePaperView } from "./view.ts"
 import "./write.css"
 import { useZoom } from "./zoom.tsx"
@@ -537,6 +549,130 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
     </div>
   )
 }
+
+/** Saved while every step this tab made has reached the server, else Saving. */
+function useSaved(sync: PaperSync | null): boolean {
+  const [settled, setSettled] = useState(true)
+  useEffect(() => {
+    if (!sync) return
+    const timer = setInterval(() => setSettled(sync.settled), TICK_MS)
+    return () => clearInterval(timer)
+  }, [sync])
+  return settled
+}
+
+/** The page's zoom in the workspace: about 70% beside the chat at 1440, larger on wider screens. */
+function useDockZoom(scroller: RefObject<HTMLDivElement | null>): number {
+  const [zoom, setZoom] = useState(70)
+  useLayoutEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const observer = new ResizeObserver(() => {
+      const fit = Math.round(((el.clientWidth - 220) / SHEET_WIDTH) * 100)
+      setZoom(Math.min(100, Math.max(50, fit)))
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [scroller])
+  return zoom
+}
+
+/**
+ * The Dec 2026 workspace's CV panel beside the chat: title, Saved, Share and Download, close,
+ * a short toolbar, the Coach's pending changes and the page. `writing` is the block a live run
+ * is changing; `onAsk` hands selected text to the chat.
+ */
+export function DockedPaper({
+  paper,
+  userId,
+  writing,
+  onAsk,
+  onClose,
+}: {
+  paper: EditablePaper
+  userId: UserId
+  writing: string | null
+  onAsk: (selection: string) => void
+  onClose: () => void
+}) {
+  const [fit] = useState(() => new FitStore())
+  const { mount, editor, sync } = usePaperEditor(userId, paper, fit)
+  useServerFit(editor, sync, userId, paper.id, fit)
+  useWritingDecoration(editor, writing)
+  const design = useDesign(editor, paper)
+  const isSaved = useSaved(sync)
+  const scroller = useRef<HTMLDivElement>(null)
+  const zoom = useDockZoom(scroller)
+
+  const download = async (file: PaperFile) => {
+    if (editor && hasPendingChanges(editor.state.doc))
+      toast(t`Coach changes are still pending. The file leaves them out.`)
+    if (!(await saved(sync)))
+      toast(t`Couldn't save your latest changes, so the file leaves them out.`)
+    await downloadPaper(userId, paper.id, paper.title, file)
+  }
+
+  return (
+    <section
+      aria-label={paper.title}
+      className="paper-chrome flex min-h-0 min-w-0 flex-1 flex-col bg-card"
+    >
+      <header className="flex h-14 shrink-0 items-center gap-2.5 border-b border-rule pr-4 pl-6">
+        <h2 className="min-w-0 truncate text-15 font-semibold text-ink">{paper.title}</h2>
+        <span
+          role="status"
+          className="inline-flex h-[22px] shrink-0 items-center gap-[5px] rounded-full bg-track px-2 text-12 font-medium text-ink-meta"
+        >
+          <span aria-hidden className="size-1.5 rounded-full bg-ink-muted" />
+          {isSaved ? t`Saved` : t`Saving`}
+        </span>
+        <span className="flex-1" />
+        <Menu>
+          <MenuTrigger className={dockButton}>
+            <Download aria-hidden size={15} strokeWidth={1.75} />
+            {t`Download`}
+          </MenuTrigger>
+          <MenuPopup side="bottom" align="end" className="w-48">
+            <MenuItem onClick={() => void download("pdf")}>{t`PDF`}</MenuItem>
+            <MenuItem onClick={() => void download("docx")}>{t`Word (.docx)`}</MenuItem>
+          </MenuPopup>
+        </Menu>
+        <Link
+          to="/cvs/$id/edit"
+          params={{ id: paper.id }}
+          aria-label={t`Open the full editor`}
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-6 text-ink-meta transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink"
+        >
+          <Maximize2 aria-hidden size={15} strokeWidth={1.75} />
+        </Link>
+        <IconButton
+          label={t`Close CV`}
+          icon={<X size={16} strokeWidth={1.75} />}
+          onClick={onClose}
+          className="size-8 rounded-6 text-ink-meta hover:bg-chip hover:text-ink"
+        />
+      </header>
+      {editor && <DockToolbar editor={editor} />}
+      {editor && <PendingChanges editor={editor} paperId={paper.id} />}
+      <div
+        ref={scroller}
+        data-paper-scroller
+        className="min-h-0 flex-1 overflow-auto bg-sidebar px-6 pt-7 pb-16"
+      >
+        <div className="mx-auto w-fit rounded-4 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_4px_16px_rgb(20_22_40/0.06)]">
+          <Sheet kind={paper.kind} design={design} zoom={zoom} mount={mount}>
+            {editor && <FitMeter store={fit} />}
+          </Sheet>
+        </div>
+      </div>
+      {editor && <ChangePopover editor={editor} paperId={paper.id} />}
+      {editor && <AskCoachPill editor={editor} onAsk={onAsk} />}
+    </section>
+  )
+}
+
+const dockButton =
+  "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-8 border border-line bg-card px-3 text-13 font-medium text-ink transition-colors duration-150 ease-micro hover:bg-chip data-popup-open:bg-chip"
 
 /** The Template, font and size the sheet shows: the document's, live once the editor runs. */
 function useDesign(editor: Editor | null, paper: EditablePaper): Design {

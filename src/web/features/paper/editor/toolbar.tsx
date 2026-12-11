@@ -21,6 +21,7 @@ import { cx } from "../../../ui/cx.ts"
 import { Popover, PopoverClose, PopoverPopup, PopoverTrigger } from "../../../ui/popover.tsx"
 import { setMark, stepSize, toggleMark } from "./commands.ts"
 import { FontMenu } from "./font-menu.tsx"
+import { BulletListTool, NumberedListTool } from "./list-styles.tsx"
 import { MoreTools, MoreToolsButton } from "./more-tools.tsx"
 import { StyleMenu } from "./style-menu.tsx"
 import { ToolButton, ToolDivider, iconProps, toEditor } from "./tool-button.tsx"
@@ -210,6 +211,60 @@ export function Toolbar({
         <ToolDivider />
         <MoreToolsButton editor={editor} state={state} />
       </span>
+    </div>
+  )
+}
+
+/** The workspace's short toolbar beside the chat: undo, redo, style, bold, italic, underline, lists. */
+export function DockToolbar({ editor }: { editor: Editor }) {
+  const state = useToolbarState(editor)
+  return (
+    <div
+      role="toolbar"
+      aria-label={t`Formatting`}
+      className="flex h-11 shrink-0 items-center gap-px overflow-x-auto border-b border-rule px-3 [scrollbar-width:none]"
+    >
+      <ToolButton
+        label={t`Undo`}
+        shortcut="⌘Z"
+        disabled={!state.canUndo}
+        icon={<Undo2 {...iconProps} />}
+        onClick={() => runCommand(editor, undo)}
+      />
+      <ToolButton
+        label={t`Redo`}
+        shortcut="⌘⇧Z"
+        disabled={!state.canRedo}
+        icon={<Redo2 {...iconProps} />}
+        onClick={() => runCommand(editor, redo)}
+      />
+      <ToolDivider />
+      <StyleMenu editor={editor} current={state.style} />
+      <ToolDivider />
+      <ToolButton
+        label={t`Bold`}
+        shortcut="⌘B"
+        active={state.marks.bold}
+        icon={<Bold {...iconProps} />}
+        onClick={() => runCommand(editor, toggleMark("bold"))}
+      />
+      <ToolButton
+        label={t`Italic`}
+        shortcut="⌘I"
+        active={state.marks.italic}
+        icon={<Italic {...iconProps} />}
+        onClick={() => runCommand(editor, toggleMark("italic"))}
+      />
+      <ToolButton
+        label={t`Underline`}
+        shortcut="⌘U"
+        active={state.marks.underline}
+        icon={<Underline {...iconProps} />}
+        onClick={() => runCommand(editor, toggleMark("underline"))}
+      />
+      <ToolDivider />
+      <BulletListTool editor={editor} list={state.list} />
+      <NumberedListTool editor={editor} list={state.list} />
     </div>
   )
 }

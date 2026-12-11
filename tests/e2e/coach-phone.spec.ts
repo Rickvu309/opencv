@@ -74,7 +74,7 @@ test("a phone chat follows the newest message, and Jump to latest returns after 
   await page.request.post("/api/me/setup", { headers, data: {} })
   await page.goto("/home")
   await ask(page, "Help me tighten my CV for marketing roles")
-  await page.getByRole("textbox").fill("And for a brand role?")
+  await page.getByRole("textbox", { name: "Ask Coach anything" }).fill("And for a brand role?")
   await page.keyboard.press("Enter")
   await expect(page.getByText(REPLY)).toHaveCount(2)
 
@@ -93,5 +93,5 @@ test("a phone chat follows the newest message, and Jump to latest returns after 
   await expect(newest).toBeInViewport()
   await expect(jump).toHaveCount(0)
   // The jump keeps the composer focused, so a phone's keyboard stays up.
-  await expect(page.getByRole("textbox")).toBeFocused()
+  await expect(page.getByRole("textbox", { name: "Ask Coach anything" })).toBeFocused()
 })

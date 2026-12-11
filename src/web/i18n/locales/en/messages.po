@@ -308,6 +308,10 @@ msgstr "Made for {role}"
 msgid "Terms"
 msgstr "Terms"
 
+#: src/web/features/coach/workspace.tsx
+msgid "Show CV"
+msgstr "Show CV"
+
 #. placeholder {0}: relativeDay(day, clock.today)
 #: src/web/i18n/apply.ts
 msgid "Edited {0}"
@@ -565,6 +569,10 @@ msgstr "Wait a minute before asking for another code."
 msgid "Chat"
 msgstr "Chat"
 
+#: src/web/features/coach/workspace.tsx
+msgid "Ask for a change"
+msgstr "Ask for a change"
+
 #: src/web/features/paper/editor/phone.tsx
 msgid "Download Word"
 msgstr "Download Word"
@@ -715,6 +723,7 @@ msgstr "Print"
 msgid "Highlight color"
 msgstr "Highlight color"
 
+#: src/web/features/paper/editor/editor.tsx
 #: src/web/i18n/coach.ts
 msgid "PDF"
 msgstr "PDF"
@@ -738,6 +747,10 @@ msgstr "Now"
 #: src/web/i18n/settings.ts
 msgid "You’re on the waitlist. We’ll email {email} when your spot is ready."
 msgstr "You’re on the waitlist. We’ll email {email} when your spot is ready."
+
+#: src/web/features/paper/editor/editor.tsx
+msgid "Open the full editor"
+msgstr "Open the full editor"
 
 #: src/web/features/paper/delete-dialog.tsx
 msgid "This can't be undone."
@@ -1028,6 +1041,10 @@ msgstr "{pages, plural, one {# page} other {# pages}}"
 msgid "Log in to"
 msgstr "Log in to"
 
+#: src/web/features/coach/workspace.tsx
+msgid "Saved the PDF. Attach it wherever you want to share it."
+msgstr "Saved the PDF. Attach it wherever you want to share it."
+
 #: src/web/features/apply/board.tsx
 msgid "Couldn’t undo. Try again."
 msgstr "Couldn’t undo. Try again."
@@ -1130,7 +1147,7 @@ msgid "{0, plural, one {# line over} other {# lines over}}"
 msgstr "{0, plural, one {# line over} other {# lines over}}"
 
 #: src/web/features/paper/editor/setup.ts
-#: src/web/routes/cvs.$id.tsx
+#: src/web/routes/cvs.$id.edit.tsx
 msgid "Paper"
 msgstr "Paper"
 
@@ -1263,6 +1280,10 @@ msgstr "Write"
 msgid "Upload your LinkedIn profile PDF"
 msgstr "Upload your LinkedIn profile PDF"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "Saved"
+msgstr "Saved"
+
 #: src/web/i18n/settings.ts
 #: src/web/ui/toast.tsx
 msgid "Notifications"
@@ -1311,6 +1332,7 @@ msgid "Modern"
 msgstr "Modern"
 
 #: src/web/features/apply/job-detail.tsx
+#: src/web/features/coach/workspace.tsx
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
@@ -1399,7 +1421,7 @@ msgstr "Google didn’t finish logging you in. Try again or use your email."
 msgid "{n, plural, one {# change} other {# changes}}"
 msgstr "{n, plural, one {# change} other {# changes}}"
 
-#: src/web/routes/cvs.$id.tsx
+#: src/web/routes/cvs.$id.edit.tsx
 msgid "This paper isn't here. It may have been deleted."
 msgstr "This paper isn't here. It may have been deleted."
 
@@ -2143,6 +2165,10 @@ msgstr "Waiting for you. Nothing changes until you approve."
 msgid "Use my LinkedIn"
 msgstr "Use my LinkedIn"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "Close CV"
+msgstr "Close CV"
+
 #: src/web/routes/login.tsx
 msgid "Log in"
 msgstr "Log in"
@@ -2159,8 +2185,10 @@ msgstr "Role, company"
 msgid "By continuing, you agree to the "
 msgstr "By continuing, you agree to the "
 
+#: src/web/features/coach/workspace.tsx
 #: src/web/features/paper/library.tsx
 #: src/web/i18n/settings.ts
+#: src/web/routes/_app/cvs.$id.tsx
 #: src/web/routes/_app/cvs.index.tsx
 #: src/web/shell/sidebar.tsx
 #: src/web/shell/tab-bar.tsx
@@ -2243,6 +2271,10 @@ msgstr "Settings"
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Dates"
 msgstr "Dates"
+
+#: src/web/features/paper/editor/editor.tsx
+msgid "Saving"
+msgstr "Saving"
 
 #: src/web/i18n/coach.ts
 msgid "Read your Apply board"
@@ -2328,6 +2360,10 @@ msgstr "Left align"
 msgid "Answer a few quick questions"
 msgstr "Answer a few quick questions"
 
+#: src/web/features/paper/editor/editor.tsx
+msgid "Word (.docx)"
+msgstr "Word (.docx)"
+
 #: src/web/i18n/apply.ts
 msgid "Place"
 msgstr "Place"
@@ -2412,7 +2448,7 @@ msgstr "Strikethrough"
 msgid "{name} has no text Coach can read."
 msgstr "{name} has no text Coach can read."
 
-#: src/web/routes/cvs.$id.tsx
+#: src/web/routes/cvs.$id.edit.tsx
 msgid "Back to My CVs"
 msgstr "Back to My CVs"
 
@@ -2649,6 +2685,10 @@ msgstr "Ask about the start date"
 #: src/web/i18n/coach.ts
 msgid "Approve"
 msgstr "Approve"
+
+#: src/web/features/coach/workspace.tsx
+msgid "Share"
+msgstr "Share"
 
 #: src/web/i18n/settings.ts
 msgid "Paper and Apply as files"

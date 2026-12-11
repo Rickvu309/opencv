@@ -11,15 +11,15 @@ type Artifact = Extract<RunEvent, { t: "artifact" }>
 /** W2.8: the Paper a Run changed. */
 export function ArtifactCard({ artifact }: { artifact: Artifact }) {
   return (
-    <div className="flex items-center gap-3.5 rounded-14 border border-line bg-card py-3 pr-3 pl-3.5 shadow-card">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-8 border border-line bg-field text-ink-secondary">
-        <FileText aria-hidden size={15} strokeWidth={1.5} />
+    <div className="flex items-center gap-3 rounded-12 border border-line bg-card p-3 shadow-card">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-10 bg-chip text-ink-secondary">
+        <FileText aria-hidden size={16} strokeWidth={1.5} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-15 font-medium text-ink max-sm:whitespace-normal max-sm:wrap-break-word">
+        <span className="truncate text-14 font-semibold text-ink max-sm:whitespace-normal max-sm:wrap-break-word">
           {artifact.title}
         </span>
-        <span className="truncate text-13 text-ink-muted">
+        <span className="truncate text-12 text-ink-meta">
           {changesLine(artifact.changes, artifact.fits)}
         </span>
       </span>
@@ -27,7 +27,7 @@ export function ArtifactCard({ artifact }: { artifact: Artifact }) {
         to="/cvs/$id"
         params={{ id: artifact.paperId }}
         aria-label={`${COACH.open} ${artifact.title}`}
-        className="inline-flex h-8 shrink-0 items-center rounded-full bg-action px-4 max-sm:h-10 text-14 font-medium text-ink-on-dark transition-[background-color,transform] duration-150 ease-micro hover:bg-action-hover active:scale-[0.97] motion-reduce:active:scale-100"
+        className="inline-flex h-[30px] shrink-0 items-center rounded-8 border border-line px-3 text-13 font-medium text-ink transition-[background-color,transform] duration-150 ease-micro hover:bg-chip active:scale-[0.97] motion-reduce:active:scale-100 max-sm:h-10"
       >
         {COACH.open}
       </Link>

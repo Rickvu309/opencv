@@ -957,7 +957,12 @@ export async function readChat(db: Db, userId: UserId, chatId: string) {
     })
   }
   return {
-    chat: { id: chat.id, title: chat.title, createdAt: chat.createdAt.toISOString() },
+    chat: {
+      id: chat.id,
+      title: chat.title,
+      paperId: chat.paperId,
+      createdAt: chat.createdAt.toISOString(),
+    },
     items,
   }
 }
