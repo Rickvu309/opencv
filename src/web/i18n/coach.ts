@@ -10,6 +10,7 @@ import { shortDate, weekdayName } from "./format.ts"
 
 export const COACH = {
   newChat: t`New chat`,
+  openCv: t`Open CV`,
   newChatShortcut: "⌘ N",
   chats: t`Chats`,
   searchChats: t`Search chats`,

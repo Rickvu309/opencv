@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router"
-import { Check, ChevronDown, History, Search, SquarePen } from "lucide-react"
+import { Check, ChevronDown, FileText, History, Search, SquarePen } from "lucide-react"
 import { type ReactElement, useRef, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
 import { type Instant, type Zone, systemClock } from "../../../domain/time.ts"
@@ -225,12 +225,31 @@ const headerButton =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary select-none " +
   "transition-[background-color,scale] duration-(--duration-micro) ease-micro active:scale-[0.96] active:bg-pressed motion-reduce:active:scale-100"
 
-/** The phone Coach header's right side: Chats opens the history as a sheet, then New chat. */
-export function PhoneChatActions({ current }: { current?: string }) {
+/**
+ * The phone Coach header's right side: the chat's CV when it writes one, Chats opens the
+ * history as a sheet, then New chat.
+ */
+export function PhoneChatActions({
+  current,
+  paperId,
+}: {
+  current?: string
+  paperId?: string | null
+}) {
   const [open, setOpen] = useState(false)
   const chats = useChats(open)
   return (
     <div className="flex shrink-0 items-center">
+      {paperId && (
+        <Link
+          to="/cvs/$id/edit"
+          params={{ id: paperId }}
+          aria-label={COACH.openCv}
+          className={headerButton}
+        >
+          <FileText aria-hidden size={20} strokeWidth={1.5} />
+        </Link>
+      )}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger aria-label={COACH.chats} className={headerButton}>
           <History aria-hidden size={20} strokeWidth={1.5} />
