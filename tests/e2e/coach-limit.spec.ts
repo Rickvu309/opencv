@@ -30,11 +30,11 @@ test("a run, a capture and an import stopped below the Weekly limit say why and 
   // 93% spent and a 150,000 µ$ reply streaming elsewhere: the run starts, its turn can't.
   await use(api, headers, 465_000, 150_000)
   await page.goto("/home")
-  await page.getByRole("textbox").fill("Write me a long plan.")
+  await page.getByRole("textbox", { name: "Ask Coach anything" }).fill("Write me a long plan.")
   await page.keyboard.press("Enter")
   await page.waitForURL(/\/chats\/[0-9a-f-]{36}$/u)
   await expect(page.getByText(STOPPED)).toBeVisible()
-  await expect(page.getByRole("textbox")).toBeEnabled()
+  await expect(page.getByRole("textbox", { name: "Ask Coach anything" })).toBeEnabled()
   const usage = (await (await api.get("/api/coach/usage")).json()) as {
     percent: number
     reached: boolean
