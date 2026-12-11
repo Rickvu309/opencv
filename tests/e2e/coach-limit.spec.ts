@@ -60,7 +60,7 @@ test("a run, a capture and an import stopped below the Weekly limit say why and 
     data: { commandId: randomUUID(), input: { kind: "cv" } },
   })
   const { paperId } = ((await created.json()) as { result: { paperId: string } }).result
-  await page.goto(`/cvs/${paperId}`)
+  await page.goto(`/cvs/${paperId}/edit`)
   await page.locator(".paper-editable").waitFor()
   await page.locator("button[aria-pressed][aria-label=Coach]").click()
   const [chooser] = await Promise.all([

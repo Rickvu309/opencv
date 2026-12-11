@@ -16,14 +16,15 @@ import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AppApplyRouteImport } from './routes/_app/apply'
 import { Route as AppHomeRouteImport } from './routes/_app/home'
 import { Route as AppYouRouteImport } from './routes/_app/you'
-import { Route as CvsIdRouteImport } from './routes/cvs.$id'
 import { Route as DevKitRouteImport } from './routes/dev.kit'
 import { Route as LoginCodeRouteImport } from './routes/login.code'
 import { Route as AppApplyJobNumberRouteImport } from './routes/_app/apply.$jobNumber'
 import { Route as AppChatsChatIdRouteImport } from './routes/_app/chats.$chatId'
 import { Route as AppCvsIndexRouteImport } from './routes/_app/cvs.index'
+import { Route as AppCvsIdRouteImport } from './routes/_app/cvs.$id'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings.index'
 import { Route as AppSettingsSectionRouteImport } from './routes/_app/settings.$section'
+import { Route as CvsIdEditRouteImport } from './routes/cvs.$id.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -59,11 +60,6 @@ const AppYouRoute = AppYouRouteImport.update({
   path: '/you',
   getParentRoute: () => AppRoute,
 } as any)
-const CvsIdRoute = CvsIdRouteImport.update({
-  id: '/cvs/$id',
-  path: '/cvs/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DevKitRoute = DevKitRouteImport.update({
   id: '/dev/kit',
   path: '/dev/kit',
@@ -89,6 +85,11 @@ const AppCvsIndexRoute = AppCvsIndexRouteImport.update({
   path: '/cvs/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCvsIdRoute = AppCvsIdRouteImport.update({
+  id: '/cvs/$id',
+  path: '/cvs/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   id: '/settings/',
   path: '/settings/',
@@ -99,6 +100,11 @@ const AppSettingsSectionRoute = AppSettingsSectionRouteImport.update({
   path: '/settings/$section',
   getParentRoute: () => AppRoute,
 } as any)
+const CvsIdEditRoute = CvsIdEditRouteImport.update({
+  id: '/cvs/$id/edit',
+  path: '/cvs/$id/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -107,12 +113,13 @@ export interface FileRoutesByFullPath {
   '/apply': typeof AppApplyRouteWithChildren
   '/home': typeof AppHomeRoute
   '/you': typeof AppYouRoute
-  '/cvs/$id': typeof CvsIdRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
   '/apply/$jobNumber': typeof AppApplyJobNumberRoute
   '/chats/$chatId': typeof AppChatsChatIdRoute
+  '/cvs/$id': typeof AppCvsIdRoute
   '/settings/$section': typeof AppSettingsSectionRoute
+  '/cvs/$id/edit': typeof CvsIdEditRoute
   '/cvs/': typeof AppCvsIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
 }
@@ -123,12 +130,13 @@ export interface FileRoutesByTo {
   '/apply': typeof AppApplyRouteWithChildren
   '/home': typeof AppHomeRoute
   '/you': typeof AppYouRoute
-  '/cvs/$id': typeof CvsIdRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
   '/apply/$jobNumber': typeof AppApplyJobNumberRoute
   '/chats/$chatId': typeof AppChatsChatIdRoute
+  '/cvs/$id': typeof AppCvsIdRoute
   '/settings/$section': typeof AppSettingsSectionRoute
+  '/cvs/$id/edit': typeof CvsIdEditRoute
   '/cvs': typeof AppCvsIndexRoute
   '/settings': typeof AppSettingsIndexRoute
 }
@@ -141,12 +149,13 @@ export interface FileRoutesById {
   '/_app/apply': typeof AppApplyRouteWithChildren
   '/_app/home': typeof AppHomeRoute
   '/_app/you': typeof AppYouRoute
-  '/cvs/$id': typeof CvsIdRoute
   '/dev/kit': typeof DevKitRoute
   '/login/code': typeof LoginCodeRoute
   '/_app/apply/$jobNumber': typeof AppApplyJobNumberRoute
   '/_app/chats/$chatId': typeof AppChatsChatIdRoute
+  '/_app/cvs/$id': typeof AppCvsIdRoute
   '/_app/settings/$section': typeof AppSettingsSectionRoute
+  '/cvs/$id/edit': typeof CvsIdEditRoute
   '/_app/cvs/': typeof AppCvsIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
 }
@@ -159,12 +168,13 @@ export interface FileRouteTypes {
     | '/apply'
     | '/home'
     | '/you'
-    | '/cvs/$id'
     | '/dev/kit'
     | '/login/code'
     | '/apply/$jobNumber'
     | '/chats/$chatId'
+    | '/cvs/$id'
     | '/settings/$section'
+    | '/cvs/$id/edit'
     | '/cvs/'
     | '/settings/'
   fileRoutesByTo: FileRoutesByTo
@@ -175,12 +185,13 @@ export interface FileRouteTypes {
     | '/apply'
     | '/home'
     | '/you'
-    | '/cvs/$id'
     | '/dev/kit'
     | '/login/code'
     | '/apply/$jobNumber'
     | '/chats/$chatId'
+    | '/cvs/$id'
     | '/settings/$section'
+    | '/cvs/$id/edit'
     | '/cvs'
     | '/settings'
   id:
@@ -192,12 +203,13 @@ export interface FileRouteTypes {
     | '/_app/apply'
     | '/_app/home'
     | '/_app/you'
-    | '/cvs/$id'
     | '/dev/kit'
     | '/login/code'
     | '/_app/apply/$jobNumber'
     | '/_app/chats/$chatId'
+    | '/_app/cvs/$id'
     | '/_app/settings/$section'
+    | '/cvs/$id/edit'
     | '/_app/cvs/'
     | '/_app/settings/'
   fileRoutesById: FileRoutesById
@@ -207,8 +219,8 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRouteWithChildren
   WelcomeRoute: typeof WelcomeRoute
-  CvsIdRoute: typeof CvsIdRoute
   DevKitRoute: typeof DevKitRoute
+  CvsIdEditRoute: typeof CvsIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -262,13 +274,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppYouRouteImport
       parentRoute: typeof AppRoute
     }
-    '/cvs/$id': {
-      id: '/cvs/$id'
-      path: '/cvs/$id'
-      fullPath: '/cvs/$id'
-      preLoaderRoute: typeof CvsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dev/kit': {
       id: '/dev/kit'
       path: '/dev/kit'
@@ -304,6 +309,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCvsIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/cvs/$id': {
+      id: '/_app/cvs/$id'
+      path: '/cvs/$id'
+      fullPath: '/cvs/$id'
+      preLoaderRoute: typeof AppCvsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings/': {
       id: '/_app/settings/'
       path: '/settings'
@@ -317,6 +329,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/settings/$section'
       preLoaderRoute: typeof AppSettingsSectionRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/cvs/$id/edit': {
+      id: '/cvs/$id/edit'
+      path: '/cvs/$id/edit'
+      fullPath: '/cvs/$id/edit'
+      preLoaderRoute: typeof CvsIdEditRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -338,6 +357,7 @@ interface AppRouteChildren {
   AppHomeRoute: typeof AppHomeRoute
   AppYouRoute: typeof AppYouRoute
   AppChatsChatIdRoute: typeof AppChatsChatIdRoute
+  AppCvsIdRoute: typeof AppCvsIdRoute
   AppSettingsSectionRoute: typeof AppSettingsSectionRoute
   AppCvsIndexRoute: typeof AppCvsIndexRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
@@ -348,6 +368,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppHomeRoute: AppHomeRoute,
   AppYouRoute: AppYouRoute,
   AppChatsChatIdRoute: AppChatsChatIdRoute,
+  AppCvsIdRoute: AppCvsIdRoute,
   AppSettingsSectionRoute: AppSettingsSectionRoute,
   AppCvsIndexRoute: AppCvsIndexRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
@@ -370,8 +391,8 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRouteWithChildren,
   WelcomeRoute: WelcomeRoute,
-  CvsIdRoute: CvsIdRoute,
   DevKitRoute: DevKitRoute,
+  CvsIdEditRoute: CvsIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

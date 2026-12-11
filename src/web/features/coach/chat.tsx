@@ -1,6 +1,15 @@
 import { ArrowDown } from "lucide-react"
-import { type ComponentType, Fragment, type RefObject, useEffect, useRef, useState } from "react"
+import {
+  type ComponentType,
+  Fragment,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react"
 import { type RunView, isFinished } from "../../../domain/coach/events.ts"
+import type { WritingLength } from "../../../domain/coach/writing.ts"
 import { systemClock } from "../../../domain/time.ts"
 import { COACH, backLine, browserZone, chatStamp, runStopLine } from "../../i18n/coach.ts"
 import { useCompact } from "../../lib/compact.ts"
@@ -73,6 +82,15 @@ export type ChatThreadProps = {
   onWriting?: (blockId: string | null) => void
   /** What an empty chat shows above the composer, such as W4.2's ideas for a new CV. */
   empty?: ComponentType<{ onSend: (text: string) => void; disabled: boolean }>
+  /** Document writing is on: each message asks the Coach to write into `paper` at this length. */
+  writing?: { readonly length: WritingLength } | null
+  /** Controls at the start of the composer's bottom row, such as the Writing chip. */
+  tools?: ReactNode
+  /** Show the card of `paper` itself in replies, as the workspace does beside the open CV. */
+  showPaperCard?: boolean
+  placeholder?: string
+  /** A chat with no message yet: nothing to read until the first one is sent. */
+  fresh?: boolean
 }
 
 /** One chat's messages, replies and composer, in the Coach page or a panel. */
@@ -85,10 +103,16 @@ export function ChatThread({
   inputRef,
   onWriting,
   empty: Empty,
+  writing = null,
+  tools,
+  showPaperCard = false,
+  placeholder = COACH.placeholderReply,
+  fresh = false,
 }: ChatThreadProps) {
   const me = useMe()
   const cache = usePersonCache(me.id)
-  const chat = useChat(chatId)
+  const [started, setStarted] = useState(!fresh)
+  const chat = useChat(chatId, started)
   const usage = useUsage()
   const send = useSendMessage()
   const [waitNotice, showWait] = useWaitNotice()
@@ -121,13 +145,13 @@ export function ChatThread({
   const working = liveView?.end.kind === "working" || shownPending.length > 0
   const limit = usage.data?.reached ? usage.data : null
   const limitLine = usage.data ? runStopLine(usage.data, browserZone()) : undefined
-  const writing =
+  const writingBlock =
     liveView?.end.kind === "working"
       ? (liveView.steps.findLast(
           (step) => step.status === "active" && step.blockId && step.paperId === paper?.id,
         )?.blockId ?? null)
       : null
-  useEffect(() => onWriting?.(writing), [writing, onWriting])
+  useEffect(() => onWriting?.(writingBlock), [writingBlock, onWriting])
   const mode: ComposerMode = limit ? "limit" : question ? "answer" : working ? "working" : "idle"
 
   const sendMessage = async (body: string, fileIds: string[] = []) => {
@@ -135,11 +159,14 @@ export function ChatThread({
     follow.stick()
     setPending((all) => [...all, { id: messageId, text: body }])
     const drop = () => setPending((all) => all.filter((p) => p.id !== messageId))
-    const context = attachments.context({ paperId: paper?.id, selection })
+    const picked = attachments.context({ paperId: paper?.id, selection })
+    const context =
+      writing && paper ? { ...picked, paperId: picked?.paperId ?? paper.id, writing } : picked
     try {
       const result = await send(chatId, { messageId, text: body, fileIds, context })
       attachments.clear()
       onSelectionUsed?.()
+      setStarted(true)
       if (result.kind === "limit_reached") {
         drop()
         return false
@@ -235,7 +262,7 @@ export function ChatThread({
                       decisions={item.run?.decisions}
                       changed={item.run?.changed}
                       undone={item.run?.undone}
-                      paperId={paper?.id}
+                      paperId={showPaperCard ? undefined : paper?.id}
                       startedAt={item.message.createdAt}
                       limitLine={limitLine}
                     >
@@ -277,16 +304,19 @@ export function ChatThread({
       </div>
       <div className={cx("shrink-0 pb-4", page ? "px-6" : "px-3", "max-sm:px-3 max-sm:pb-2")}>
         <div className={column}>
-          {Empty && !chat.isPending && items.length === 0 && shownPending.length === 0 && (
-            <Empty onSend={(prompt) => void sendMessage(prompt)} disabled={mode === "limit"} />
-          )}
+          {Empty &&
+            (!started || !chat.isPending) &&
+            items.length === 0 &&
+            shownPending.length === 0 && (
+              <Empty onSend={(prompt) => void sendMessage(prompt)} disabled={mode === "limit"} />
+            )}
           <Composer
             text={text}
             onText={setText}
             onSubmit={submit}
             onStop={() => liveRunId && void stopRun(liveRunId)}
             mode={mode}
-            placeholder={COACH.placeholderReply}
+            placeholder={placeholder}
             inputRef={input}
             backLine={limit ? backLine(limit.resetsAt, browserZone()) : undefined}
             notice={
@@ -298,6 +328,7 @@ export function ChatThread({
             }
             chips={<ContextChips chips={chips} />}
             attach={attachments.menu}
+            tools={tools}
           />
         </div>
       </div>

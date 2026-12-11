@@ -47,7 +47,13 @@ export type ChatRun = {
 export type ChatItem = { readonly message: ChatMessage; readonly run: ChatRun | null }
 
 export type ChatDetail = {
-  readonly chat: { readonly id: string; readonly title: string; readonly createdAt: Instant }
+  readonly chat: {
+    readonly id: string
+    readonly title: string
+    /** The CV the chat writes, which the workspace shows beside it. */
+    readonly paperId: string | null
+    readonly createdAt: Instant
+  }
   readonly items: readonly ChatItem[]
 }
 
@@ -106,7 +112,8 @@ export function useChats(enabled = true, paperId?: string) {
   )
 }
 
-export function useChat(chatId: string) {
+/** One chat. `enabled` is false for a chat that has no message yet, which the server doesn't know. */
+export function useChat(chatId: string, enabled = true) {
   const me = useMe()
   return usePersonQuery(
     me.id,
@@ -119,6 +126,7 @@ export function useChat(chatId: string) {
     },
     // A queued message gets its run when the working one ends; look again until it has one.
     {
+      enabled,
       refetchInterval: (data) => {
         const items = data?.items ?? []
         const waiting = items.some((i) => i.run === null)
