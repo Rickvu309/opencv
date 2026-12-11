@@ -1,9 +1,15 @@
 import { t } from "@lingui/core/macro"
-import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
-import { ChevronRight, MessageCircle } from "lucide-react"
-import { type ReactNode, useEffect } from "react"
+import { Link, createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
+import { ChevronRight, Folder, LayoutTemplate, MessageCircle, Plus } from "lucide-react"
+import { type ReactNode, useEffect, useState } from "react"
+import type { UserId } from "../../../domain/ids.ts"
 import { systemClock } from "../../../domain/time.ts"
 import { type ChatSummary, useChats } from "../../features/coach/api.ts"
+import { PROJECTS, type ProjectView, useProjects } from "../../features/project/api.ts"
+import { ProjectNameDialog } from "../../features/project/project-name-dialog.tsx"
+import { usePersonCache } from "../../lib/person-query.ts"
+import { useCommand } from "../../lib/use-command.ts"
+import { toast } from "../../ui/toast.tsx"
 import { browserZone, chatTime } from "../../i18n/coach.ts"
 import { useCompact } from "../../lib/compact.ts"
 import { titled } from "../../lib/page-title.ts"
@@ -36,6 +42,7 @@ function YouRoute() {
   const compact = useCompact()
   const favorites = useFavorites(me.id)
   const chats = useChats(compact)
+  const projects = useProjects(me.id)
   const router = useRouter()
   // Desktop reaches all of this from the sidebar, so the page is a phone's only.
   useEffect(() => {
@@ -58,22 +65,78 @@ function YouRoute() {
         </div>
       </header>
       {/* The groups appear together once chats arrive, so no row moves under a thumb. */}
-      {!chats.isPending && <YouGroups favorites={favorites} recent={recent} />}
+      {!chats.isPending && !projects.isPending && (
+        <YouGroups
+          personId={me.id}
+          favorites={favorites}
+          recent={recent}
+          projects={projects.data ?? []}
+        />
+      )}
     </main>
   )
 }
 
 function YouGroups({
+  personId,
   favorites,
   recent,
+  projects,
 }: {
+  personId: string
   favorites: readonly FavoriteView[]
   recent: readonly ChatSummary[]
+  projects: readonly ProjectView[]
 }) {
   const now = systemClock().now
   const zone = browserZone()
+  const navigate = useNavigate()
+  const cache = usePersonCache(personId)
+  const create = useCommand("project.create", { userId: personId as UserId })
+  const [naming, setNaming] = useState(false)
+  const newProject = async (name: string) => {
+    setNaming(false)
+    try {
+      const made = await create.send({ name })
+      await cache.invalidate(PROJECTS)
+      const { projectId } = made.result as { projectId: string }
+      void navigate({ to: "/projects/$id", params: { id: projectId } })
+    } catch {
+      toast(t`Couldn't make that project. Try again.`)
+    }
+  }
   return (
     <>
+      <ProjectNameDialog
+        open={naming}
+        title={t`New project`}
+        action={t`Create`}
+        onClose={() => setNaming(false)}
+        onSave={(name) => void newProject(name)}
+      />
+      <Group label={t`Your work`}>
+        <Link to="/templates" className={navItemClass}>
+          <LayoutTemplate size={16} strokeWidth={1.5} aria-hidden />
+          <span className="min-w-0 flex-1 truncate">{t`Templates`}</span>
+          <ChevronRight size={16} strokeWidth={1.5} aria-hidden className="text-ink-muted" />
+        </Link>
+        {projects.map((project) => (
+          <Link
+            key={project.id}
+            to="/projects/$id"
+            params={{ id: project.id }}
+            className={navItemClass}
+          >
+            <Folder size={16} strokeWidth={1.5} aria-hidden />
+            <span className="min-w-0 flex-1 truncate">{project.name}</span>
+            <ChevronRight size={16} strokeWidth={1.5} aria-hidden className="text-ink-muted" />
+          </Link>
+        ))}
+        <button type="button" onClick={() => setNaming(true)} className={navItemClass}>
+          <Plus size={16} strokeWidth={1.5} aria-hidden />
+          <span className="min-w-0 flex-1 truncate text-start">{t`New project`}</span>
+        </button>
+      </Group>
       {favorites.length > 0 && (
         <Group label={t`Favorites`}>
           <FavoriteList favorites={favorites} />

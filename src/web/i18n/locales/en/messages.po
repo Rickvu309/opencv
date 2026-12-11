@@ -558,6 +558,7 @@ msgid "Account"
 msgstr "Account"
 
 #: src/web/i18n/apply.ts
+#: src/web/i18n/coach.ts
 msgid "Open CV"
 msgstr "Open CV"
 
@@ -1151,6 +1152,7 @@ msgstr "Applied {0}"
 msgid "If a form asks for .docx"
 msgstr "If a form asks for .docx"
 
+#: src/web/routes/_app/you.tsx
 #: src/web/shell/sidebar.tsx
 msgid "New project"
 msgstr "New project"
@@ -1291,6 +1293,7 @@ msgstr "This chat isn't here. It may have been deleted."
 msgid "Copy a job link first, then paste it here."
 msgstr "Copy a job link first, then paste it here."
 
+#: src/web/routes/_app/you.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Create"
 msgstr "Create"
@@ -1376,6 +1379,7 @@ msgstr "New"
 
 #: src/web/features/paper/templates-page.tsx
 #: src/web/routes/_app/templates.tsx
+#: src/web/routes/_app/you.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Templates"
 msgstr "Templates"
@@ -1760,6 +1764,7 @@ msgstr "Length"
 msgid "Used for interviews and deadlines"
 msgstr "Used for interviews and deadlines"
 
+#: src/web/routes/_app/you.tsx
 #: src/web/shell/sidebar.tsx
 msgid "Couldn't make that project. Try again."
 msgstr "Couldn't make that project. Try again."
@@ -2380,6 +2385,10 @@ msgstr "Saving"
 #: src/web/i18n/coach.ts
 msgid "Read your Apply board"
 msgstr "Read your Apply board"
+
+#: src/web/routes/_app/you.tsx
+msgid "Your work"
+msgstr "Your work"
 
 #: src/web/i18n/apply.ts
 msgid "Write a step"

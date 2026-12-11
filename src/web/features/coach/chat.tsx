@@ -49,7 +49,10 @@ export function CoachChat({ chatId }: { chatId: string }) {
   // Phones title the page plainly and put Chats and New chat in the header, as Coach home does.
   const header = (title: string) =>
     compact
-      ? { title, actions: <PhoneChatActions current={chatId} /> }
+      ? {
+          title,
+          actions: <PhoneChatActions current={chatId} paperId={chat.data?.chat.paperId} />,
+        }
       : { title: <ChatSwitcher title={title} /> }
   if (chat.isPending) return <MainPanel title="">{null}</MainPanel>
   if (!chat.data) {
