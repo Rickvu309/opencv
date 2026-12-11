@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>opencv | CV workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{background:#FFFFFF}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+span{white-space:nowrap}
+[data-id="Reply"],[data-id="CV page"] span{white-space:normal}
+svg{display:block;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="m2" data-id="M2 CV workspace" style="width:1440px;height:900px;display:flex;background:#FFFFFF;overflow:hidden">
+<div data-id="Sidebar" style="width:260px;height:900px;display:flex;flex-direction:column;justify-content:space-between;background:#F7F7F8;border-right:1px solid #EDEDEF;padding:16px 12px">
+ <div data-id="Top" style="display:flex;flex-direction:column;gap:18px">
+  <div data-id="Brand row" style="display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 6px 0 10px">
+   <div data-id="Brand" style="display:flex;align-items:center;gap:8px"><svg data-id="Mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#FFFFFF" fill-opacity="0"/><rect x="2.67" y="2.67" width="14.66" height="14.66" fill="none" stroke="#1B1B1F" stroke-width="2"/><path d="M1.67 18.33 L1.67 6.66 A11.67 11.67 0 0 1 13.34 18.33 Z" fill="#1B1B1F"/></svg><span style="font-family:Inter;font-size:15px;font-weight:600;letter-spacing:-0.5px;color:#1B1B1F">opencv</span></div>
+   <div style="display:flex;align-items:center;gap:4px"><div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></div><div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg></div></div>
+  </div>
+  <div data-id="Nav" style="display:flex;flex-direction:column;gap:2px"><div data-id="Nav Home" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg><span style="font-family:Inter;font-size:14px;font-weight:500;color:#3F3F46">Home</span></div><div data-id="Nav My CVs" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg><span style="font-family:Inter;font-size:14px;font-weight:500;color:#3F3F46">My CVs</span></div><div data-id="Nav Templates" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <rect width="18" height="7" x="3" y="3" rx="1" />
+  <rect width="9" height="7" x="3" y="14" rx="1" />
+  <rect width="5" height="7" x="16" y="14" rx="1" />
+</svg><span style="font-family:Inter;font-size:14px;font-weight:500;color:#3F3F46">Templates</span></div></div>
+  <div data-id="Projects" style="display:flex;flex-direction:column;gap:2px"><div data-id="Projects header" style="height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 10px"><span style="font-family:Inter;font-size:12px;font-weight:500;color:#8A8A90">Projects</span><div style="width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A90" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg></div></div><div data-id="Product roles" style="display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg><span style="font-family:Inter;font-size:13px;font-weight:400;color:#3F3F46">Product roles</span></div><div data-id="Marketing roles" style="display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg><span style="font-family:Inter;font-size:13px;font-weight:400;color:#3F3F46">Marketing roles</span></div><div data-id="Grad school" style="display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg><span style="font-family:Inter;font-size:13px;font-weight:400;color:#3F3F46">Grad school</span></div></div>
+  <div data-id="Chats" style="display:flex;flex-direction:column;gap:2px"><div data-id="Chats header" style="height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 10px"><span style="font-family:Inter;font-size:12px;font-weight:500;color:#8A8A90">Chats</span><div style="width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A90" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg></div></div><div data-id="Product intern CV" style="display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:8px;background:#EDEDEF;"><span style="font-family:Inter;font-size:13px;font-weight:500;color:#1B1B1F">Product intern CV</span></div><div data-id="Tighten my summary" style="display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:8px;"><span style="font-family:Inter;font-size:13px;font-weight:400;color:#3F3F46">Tighten my summary</span></div><div data-id="Marketing CV review" style="display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:8px;"><span style="font-family:Inter;font-size:13px;font-weight:400;color:#3F3F46">Marketing CV review</span></div><div data-id="First CV draft" style="display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:8px;"><span style="font-family:Inter;font-size:13px;font-weight:400;color:#3F3F46">First CV draft</span></div></div>
+ </div>
+ <div data-id="Account" style="display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 6px 0 8px">
+  <div style="display:flex;align-items:center;gap:10px">
+   <div data-id="Avatar" style="width:28px;height:28px;border-radius:14px;background:#E4E4E7;display:flex;align-items:center;justify-content:center;font-family:Inter;font-size:11px;font-weight:600;color:#3F3F46">LN</div>
+   <div style="display:flex;flex-direction:column;gap:1px"><span style="font-family:Inter;font-size:13px;font-weight:500;color:#1B1B1F">Linh Nguyen</span><span style="font-family:Inter;font-size:12px;color:#8A8A90">Free</span></div>
+  </div>
+  <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+  <circle cx="12" cy="12" r="3" />
+</svg></div>
+ </div>
+</div>
+<div data-id="Main" style="width:1180px;height:900px;display:flex;flex-direction:column">
+<div data-id="Top bar" style="position:relative;width:1180px;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #EDEDEF">
+ <div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+</svg></div><span style="font-family:Inter;font-size:14px;color:#8A8A90">My CVs</span><span style="font-family:Inter;font-size:14px;color:#C4C4C8">/</span><span style="font-family:Inter;font-size:14px;font-weight:500;color:#1B1B1F">Product intern CV</span></div>
+ <div style="display:flex;align-items:center;gap:8px"><div data-id="Share" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #E4E4E7;border-radius:8px;background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+  <polyline points="16 6 12 2 8 6" />
+  <line x1="12" x2="12" y1="2" y2="15" />
+</svg><span style="font-family:Inter;font-size:13px;font-weight:500;color:#1B1B1F">Share</span></div></div>
+</div>
+<div data-id="Body" style="width:1180px;height:844px;display:flex"><div data-id="Chat" style="width:400px;height:844px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;border-right:1px solid #EDEDEF;padding:24px 16px 16px 16px">
+ <div data-id="Thread" style="width:368px;display:flex;flex-direction:column;gap:18px">
+  <div style="display:flex;justify-content:flex-end"><div data-id="You" style="padding:9px 14px;border-radius:16px;background:#EFEFF1;font-family:Inter;font-size:14px;color:#1B1B1F">Help me write my CV</div></div>
+  <div data-id="Answer Target role" style="display:flex;flex-direction:column;gap:8px">
+ <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-family:Inter;font-size:13px;font-weight:500;color:#6B6B70">Your answers</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m18 15-6-6-6 6" />
+</svg></div>
+ <div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid #EDEDEF;border-radius:12px;background:#FFFFFF">
+  <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-family:Inter;font-size:12px;font-weight:500;color:#8A8A90">Target role</span><div style="display:flex;align-items:center;gap:6px"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m15 18-6-6 6-6" />
+</svg><span style="font-family:Inter;font-size:12px;color:#6B6B70">1/3</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m9 18 6-6-6-6" />
+</svg></div></div>
+  <span style="font-family:Inter;font-size:14px;color:#1B1B1F">What role is this CV for?</span>
+  <span style="font-family:Inter;font-size:14px;font-weight:500;color:#1B1B1F">Product intern</span>
+ </div></div>
+  <div data-id="Answer Your info" style="display:flex;flex-direction:column;gap:8px">
+ <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-family:Inter;font-size:13px;font-weight:500;color:#6B6B70">Your answers</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m18 15-6-6-6 6" />
+</svg></div>
+ <div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid #EDEDEF;border-radius:12px;background:#FFFFFF">
+  <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-family:Inter;font-size:12px;font-weight:500;color:#8A8A90">Your info</span><div style="display:flex;align-items:center;gap:6px"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m15 18-6-6 6-6" />
+</svg><span style="font-family:Inter;font-size:12px;color:#6B6B70">1/2</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m9 18 6-6-6-6" />
+</svg></div></div>
+  <span style="font-family:Inter;font-size:14px;color:#1B1B1F">What can I work from?</span>
+  <span style="font-family:Inter;font-size:14px;font-weight:500;color:#1B1B1F">My old CV and LinkedIn</span>
+ </div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+   <span data-id="Reply" style="font-family:Inter;font-size:14px;line-height:22px;color:#1B1B1F">I read your old CV and LinkedIn. Here is a one-page CV for a product intern role, with real facts only.</span>
+   <div data-id="CV card" style="display:flex;align-items:center;gap:12px;padding:12px 12px 12px 12px;border:1px solid #E7E7EA;border-radius:12px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,0.04)">
+ <div style="width:40px;height:40px;border-radius:10px;background:#F4F4F6;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg></div>
+ <div style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-family:Inter;font-size:14px;font-weight:600;color:#1B1B1F">Product intern CV</span><span style="font-family:Inter;font-size:12px;color:#6B6B70">One page, Clean template</span></div>
+ <div data-id="Open" style="height:30px;padding:0 12px;display:flex;align-items:center;border:1px solid #E4E4E7;border-radius:8px;font-family:Inter;font-size:13px;font-weight:500;color:#1B1B1F">Open</div>
+</div>
+   <span data-id="Reply" style="font-family:Inter;font-size:14px;line-height:22px;color:#1B1B1F">Check the numbers in Projects. Tell me anything that is off.</span>
+   <div data-id="Reply actions" style="display:flex;align-items:center;gap:2px;margin-left:-6px"><div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg></div><div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M7 10v12" />
+  <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+</svg></div><div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M17 14V2" />
+  <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+</svg></div></div>
+  </div>
+ </div>
+ <div data-id="Composer" style="width:368px;height:108px;display:flex;flex-direction:column;justify-content:space-between;padding:14px 10px 10px 10px;border:1px solid #E4E4E7;border-radius:16px;background:#FFFFFF;box-shadow:0 2px 8px rgba(20,20,40,0.05)">
+  <span style="font-family:Inter;font-size:14px;color:#A0A0A6;padding-left:6px">Ask for a change</span>
+  <div style="display:flex;align-items:center;justify-content:space-between">
+   <div style="display:flex;align-items:center;gap:2px"><div data-id="CV picker"><div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</svg></div></div>
+    <div data-id="Writing" style="display:flex;align-items:center;gap:7px;height:30px;padding:0 8px;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg><span style="font-family:Inter;font-size:13px;font-weight:500;color:#3F3F46">Writing</span><div data-id="On" style="display:flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:#ECEFFB;font-family:Inter;font-size:10px;font-weight:600;letter-spacing:0.3px;color:#5468C9">ON</div></div></div>
+   <div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+</svg></div><div data-id="Send" style="width:32px;height:32px;border-radius:16px;background:#E4E4E7;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg></div></div>
+  </div></div>
+</div><div data-id="CV panel" style="width:780px;height:844px;display:flex;flex-direction:column;background:#FFFFFF">
+ <div data-id="CV header" style="height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 24px;border-bottom:1px solid #EDEDEF">
+  <div style="display:flex;align-items:center;gap:10px"><span style="font-family:Inter;font-size:15px;font-weight:600;color:#1B1B1F;">Product intern CV</span><div data-id="Saved" style="display:flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:11px;background:#F1F1F3"><div style="width:6px;height:6px;border-radius:3px;background:#8A8A90"></div><span style="font-family:Inter;font-size:12px;font-weight:500;color:#6B6B70;">Saved</span></div></div>
+  <div style="display:flex;align-items:center;gap:8px">
+   <div data-id="Version" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid #E4E4E7;border-radius:8px"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</svg><span style="font-family:Inter;font-size:13px;font-weight:500;color:#1B1B1F;">v1</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m6 9 6 6 6-6" />
+</svg></div>
+   <div data-id="Download" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #E4E4E7;border-radius:8px;background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg><span style="font-family:Inter;font-size:13px;font-weight:500;color:#1B1B1F">Download</span></div>
+   <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B70" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg></div>
+  </div>
+ </div>
+ <div data-id="Format bar" style="height:44px;display:flex;align-items:center;gap:1px;padding:0 12px;border-bottom:1px solid #EDEDEF">
+  <div data-id="Undo" style="width:26px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+</svg></div><div data-id="Redo" style="width:26px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m15 14 5-5-5-5" />
+  <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" />
+</svg></div><div style="width:1px;height:18px;background:#E4E4E7;margin:0 5px"></div><div data-id="Text style" style="width:108px;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 8px;border-radius:6px"><span style="font-family:Inter;font-size:13px;font-weight:500;color:#1B1B1F">Normal text</span><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="m6 9 6 6 6-6" />
+</svg></div><div style="width:1px;height:18px;background:#E4E4E7;margin:0 5px"></div><div data-id="Bold" style="width:26px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
+</svg></div><div data-id="Italic" style="width:26px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <line x1="19" x2="10" y1="4" y2="4" />
+  <line x1="14" x2="5" y1="20" y2="20" />
+  <line x1="15" x2="9" y1="4" y2="20" />
+</svg></div><div data-id="Underline" style="width:26px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M6 4v6a6 6 0 0 0 12 0V4" />
+  <line x1="4" x2="20" y1="20" y2="20" />
+</svg></div><div style="width:1px;height:18px;background:#E4E4E7;margin:0 5px"></div><div data-id="Bullets" style="width:26px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M3 12h.01" />
+  <path d="M3 18h.01" />
+  <path d="M3 6h.01" />
+  <path d="M8 12h13" />
+  <path d="M8 18h13" />
+  <path d="M8 6h13" />
+</svg></div><div data-id="Numbers" style="width:26px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" fill="#FFFFFF" fill-opacity="0" stroke="none"/>
+  <path d="M10 12h11" />
+  <path d="M10 18h11" />
+  <path d="M10 6h11" />
+  <path d="M4 10h2" />
+  <path d="M4 6h1v4" />
+  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+</svg></div>
+ </div>
+ <div data-id="Page area" style="height:744px;display:flex;justify-content:center;padding-top:28px;background:#F7F7F8;overflow:hidden"><div data-id="CV page" style="width:560px;height:792px;display:flex;flex-direction:column;padding:44px 44px;background:#FFFFFF;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,0.06),0 4px 16px rgba(20,22,40,0.06)">
+ <span style="font-family:Inter;font-size:24px;font-weight:700;color:#1B1B1F;letter-spacing:-0.6px">Linh Nguyen</span>
+ <span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#3F3F46;margin-top:6px">Product intern  |  Ho Chi Minh City  |  linh.nguyen@gmail.com  |  0901 234 567</span>
+ <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px"><span style="font-family:Inter;font-size:10.5px;font-weight:700;color:#1B1B1F;letter-spacing:0.6px">SUMMARY</span><div style="height:1px;background:#1B1B1F"></div></div>
+ <span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;line-height:16px;margin-top:8px;width:472px">Business analytics student who likes to ship. Ran interviews with 40 students and turned them into a room booking app used by 1,200 people.</span>
+ <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px"><span style="font-family:Inter;font-size:10.5px;font-weight:700;color:#1B1B1F;letter-spacing:0.6px">EXPERIENCE</span><div style="height:1px;background:#1B1B1F"></div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:8px"><span style="font-family:Inter;font-size:11px;font-weight:600;color:#1B1B1F;">Marketing intern<span style="font-weight:400;color:#3F3F46">, Lumière</span></span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#6B6B70;">Jun 2025 to now</span></div>
+ <div style="display:flex;gap:6px;margin-top:4px"><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;">•</span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;line-height:16px;width:470px">Grew Instagram followers by 38% in four months across 12 campaigns.</span></div>
+ <div style="display:flex;gap:6px;margin-top:4px"><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;">•</span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;line-height:16px;width:470px">Wrote weekly TikTok scripts; 3 of them passed 100k views.</span></div>
+ <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px"><span style="font-family:Inter;font-size:10.5px;font-weight:700;color:#1B1B1F;letter-spacing:0.6px">PROJECTS</span><div style="height:1px;background:#1B1B1F"></div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:8px"><span style="font-family:Inter;font-size:11px;font-weight:600;color:#1B1B1F;">Campus room booking app<span style="font-weight:400;color:#3F3F46">, product lead</span></span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#6B6B70;">Sep 2024 to Jan 2025</span></div>
+ <div style="display:flex;gap:6px;margin-top:4px"><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;">•</span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;line-height:16px;width:470px">Interviewed 40 students and wrote the first spec with two engineers.</span></div>
+ <div style="display:flex;gap:6px;margin-top:4px"><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;">•</span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;line-height:16px;width:470px">Launched to 1,200 users; booking a room now takes 30 seconds, not 5 minutes.</span></div>
+ <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px"><span style="font-family:Inter;font-size:10.5px;font-weight:700;color:#1B1B1F;letter-spacing:0.6px">EDUCATION</span><div style="height:1px;background:#1B1B1F"></div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:8px"><span style="font-family:Inter;font-size:11px;font-weight:600;color:#1B1B1F;">National Economics University<span style="font-weight:400;color:#3F3F46">, BBA in Business Analytics</span></span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#6B6B70;">2022 to 2026</span></div>
+ <div style="display:flex;gap:6px;margin-top:4px"><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;">•</span><span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;line-height:16px;width:470px">GPA 3.6 / 4. Courses: product management, data analytics, UX research.</span></div>
+ <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px"><span style="font-family:Inter;font-size:10.5px;font-weight:700;color:#1B1B1F;letter-spacing:0.6px">SKILLS</span><div style="height:1px;background:#1B1B1F"></div></div>
+ <span style="font-family:Inter;font-size:10.5px;font-weight:400;color:#1B1B1F;line-height:16px;margin-top:8px">Figma, SQL, Google Analytics, Notion, user interviews</span>
+</div></div>
+</div></div>
+</div></div>
+</body>
+</html>
