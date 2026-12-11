@@ -9,14 +9,12 @@ import { shortDate, weekdayName } from "./format.ts"
 // English copy for the Coach screens. OC-17 moves these into Lingui catalogs.
 
 export const COACH = {
-  greeting: t`How can I help?`,
   newChat: t`New chat`,
   newChatShortcut: "⌘ N",
   chats: t`Chats`,
   searchChats: t`Search chats`,
   noChats: t`No chats yet.`,
   noMatches: t`No chats match.`,
-  moreIdeas: t`More ideas`,
   placeholder: t`Ask Coach anything`,
   placeholderReply: t`Reply…`,
   placeholderWorking: t`Coach is working. You can keep typing.`,
@@ -72,30 +70,6 @@ export const COACH = {
   uploadFailed: (name: string) => t`${name} didn't upload. Try again.`,
 } as const
 
-export type Idea = { readonly label: string; readonly icon: IdeaIcon }
-export type IdeaIcon =
-  | "file-text"
-  | "briefcase"
-  | "messages-square"
-  | "mail"
-  | "calendar"
-  | "handshake"
-  | "send"
-  | "scale"
-  | "circle-user"
-  | "building-2"
-  | "target"
-
-/** W2.1. */
-export const IDEAS: readonly Idea[] = [
-  { label: t`Review my CV`, icon: "file-text" },
-  { label: t`Find roles`, icon: "briefcase" },
-  { label: t`Prep an interview`, icon: "messages-square" },
-  { label: t`Write a cover letter`, icon: "mail" },
-  { label: t`Plan my week`, icon: "calendar" },
-  { label: t`Negotiate an offer`, icon: "handshake" },
-]
-
 /** W4.2: a new CV's ideas. The first opens Import; the others are sent as messages. */
 export const CV_IDEAS = {
   title: t`Start your CV with Coach`,
@@ -127,15 +101,6 @@ export const IMPORT = {
   tooLarge: (name: string) => t`${name} is over 10 MB.`,
   unsupported: (name: string) => t`${name} isn't a PDF or Word file.`,
 } as const
-
-/** W2.3: More ideas puts these ahead of the W2.1 set. */
-export const MORE_IDEAS: readonly Idea[] = [
-  { label: t`Follow up on an application`, icon: "send" },
-  { label: t`Compare two offers`, icon: "scale" },
-  { label: t`Improve my LinkedIn`, icon: "circle-user" },
-  { label: t`Companies hiring now`, icon: "building-2" },
-  { label: t`Set a weekly goal`, icon: "target" },
-]
 
 const seconds = (ms: number) => {
   const s = Math.max(0, Math.round(ms / 1000))

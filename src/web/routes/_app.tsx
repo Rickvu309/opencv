@@ -1,13 +1,13 @@
-import { Outlet, createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router"
+import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router"
 import { useEffect } from "react"
 import { useCompact, useVisibleHeight } from "../lib/compact.ts"
 import { requireSetUp } from "../lib/require-set-up.ts"
 import { rememberAppPath } from "../lib/session.ts"
-import { BottomBar } from "../shell/bottom-bar.tsx"
-import { FloatingCoachPanel, coachPanel } from "../shell/coach-panel.tsx"
 import { useFavorites } from "../shell/favorites.tsx"
+import { SearchDialog } from "../shell/search.tsx"
 import { SettingsNav } from "../shell/settings-nav.tsx"
 import { Sidebar } from "../shell/sidebar.tsx"
+import { useSidebarHidden } from "../shell/sidebar-state.ts"
 import { TabBar } from "../shell/tab-bar.tsx"
 import { rememberTab } from "../shell/tabs.ts"
 
@@ -22,7 +22,7 @@ function AppShell() {
   const inSettings = location.pathname.startsWith("/settings")
   const favorites = useFavorites(me.id)
   const compact = useCompact()
-  useCoachPanelAsTab(compact)
+  const hidden = useSidebarHidden()
   useVisibleHeight(compact)
 
   useEffect(() => {
@@ -35,49 +35,20 @@ function AppShell() {
     <div
       className={
         compact
-          ? "flex h-(--app-height,100dvh) flex-col overflow-hidden bg-panel pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
-          : "grid h-dvh grid-cols-[244px_minmax(0,1fr)] overflow-hidden bg-surface pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
+          ? "flex h-(--app-height,100dvh) flex-col overflow-hidden bg-card pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
+          : "flex h-dvh overflow-hidden bg-card pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
       }
     >
-      {compact ? null : inSettings ? (
+      {compact || hidden ? null : inSettings ? (
         <SettingsNav startPath={me.startPath} />
       ) : (
         <Sidebar name={me.name} favorites={favorites} />
       )}
-      <div
-        className={
-          compact
-            ? "flex min-h-0 min-w-0 flex-1 flex-col"
-            : "flex min-h-0 min-w-0 flex-col pt-2 pr-2"
-        }
-      >
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <Outlet />
-        {!compact && <BottomBar />}
       </div>
-      {compact ? (
-        <TabBar name={me.name} />
-      ) : (
-        !location.pathname.startsWith("/coach") && <FloatingCoachPanel />
-      )}
+      {compact && <TabBar name={me.name} />}
+      <SearchDialog userId={me.id} />
     </div>
   )
-}
-
-/**
- * Phones have no floating Coach panel, so a page that asks for it (Prep with Coach) opens
- * that chat in the Coach tab instead.
- */
-function useCoachPanelAsTab(compact: boolean) {
-  const navigate = useNavigate()
-  useEffect(() => {
-    if (!compact) return
-    const openShown = () => {
-      const chatId = coachPanel.readShown()
-      if (!coachPanel.read() || !chatId) return
-      coachPanel.toggle(false)
-      void navigate({ to: "/coach/$chatId", params: { chatId } })
-    }
-    openShown()
-    return coachPanel.subscribe(openShown)
-  }, [compact, navigate])
 }

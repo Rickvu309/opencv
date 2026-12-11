@@ -11,27 +11,30 @@ async function setUpPerson(page: Page, baseURL: string, name: string) {
   await page.request.post("/api/me/setup", { headers, data: {} })
 }
 
-test("the tab bar moves between Coach, Paper, Apply and You and keeps each tab's place", async ({
+test("the tab bar moves between Home, My CVs, Apply and You and keeps each tab's place", async ({
   page,
   baseURL,
 }) => {
   await setUpPerson(page, baseURL!, "Linh Nguyen")
   await page.goto("/")
-  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page).toHaveURL(/\/home$/)
   const tabs = page.getByRole("navigation", { name: "App" })
-  await expect(tabs.getByRole("link")).toHaveText(["Coach", "Paper", "Apply", "LNYou"])
-  await expect(tabs.getByRole("link", { name: "Apply" })).toHaveAttribute("aria-current", "page")
-  // Phones get the tab bar in place of the sidebar and the bottom bar.
+  await expect(tabs.getByRole("link")).toHaveText(["Home", "My CVs", "Apply", "LNYou"])
+  await expect(tabs.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page")
+
+  await tabs.getByRole("link", { name: "Apply" }).tap()
+  await expect(page).toHaveURL(/\/apply$/)
+  // Phones get the tab bar in place of the sidebar.
   await expect(page.getByRole("button", { name: "New chat" })).toHaveCount(0)
-  await expect(page.getByRole("button", { name: "Chats" })).toHaveCount(0)
+  await expect(page.getByRole("button", { name: "Hide sidebar" })).toBeHidden()
 
-  await tabs.getByRole("link", { name: "Paper" }).tap()
-  await expect(page).toHaveURL(/\/paper$/)
-  await expect(page.getByRole("heading", { name: "Paper" })).toBeVisible()
-  await expect(tabs.getByRole("link", { name: "Paper" })).toHaveAttribute("aria-current", "page")
+  await tabs.getByRole("link", { name: "My CVs" }).tap()
+  await expect(page).toHaveURL(/\/cvs$/)
+  await expect(page.getByRole("heading", { name: "My CVs" })).toBeVisible()
+  await expect(tabs.getByRole("link", { name: "My CVs" })).toHaveAttribute("aria-current", "page")
 
-  await tabs.getByRole("link", { name: "Coach" }).tap()
-  await expect(page).toHaveURL(/\/coach$/)
+  await tabs.getByRole("link", { name: "Home" }).tap()
+  await expect(page).toHaveURL(/\/home$/)
 
   await tabs.getByRole("link", { name: "You" }).tap()
   await expect(page).toHaveURL(/\/you$/)
@@ -79,7 +82,7 @@ test("a desktop window never shows the You page", async ({ page, baseURL }) => {
   await setUpPerson(page, baseURL!, "An Pham")
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/you")
-  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page).toHaveURL(/\/home$/)
   await expect(
     page.getByRole("navigation", { name: "App" }).getByRole("link", { name: "You" }),
   ).toHaveCount(0)

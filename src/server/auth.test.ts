@@ -211,7 +211,7 @@ describe("first run", () => {
     const email = newEmail()
     const person = browser()
     await person.post("/api/login/code", { email })
-    await person.post("/api/login/verify", { email, code: lastCode(email), next: "/paper" })
+    await person.post("/api/login/verify", { email, code: lastCode(email), next: "/cvs" })
     expect(await (await person.request("/api/me")).json()).toMatchObject({
       needsName: true,
       setUp: false,
@@ -220,8 +220,8 @@ describe("first run", () => {
     expect((await person.post("/api/me/setup", {})).status).toBe(409)
     const named = await person.post("/api/me/name", { name: "Nguyễn Văn Linh" })
     expect(await named.json()).toEqual({ name: "Nguyễn Văn Linh" })
-    expect(await (await person.post("/api/me/setup", {})).json()).toEqual({ startPath: "/apply" })
-    expect(await (await person.post("/api/me/setup", {})).json()).toEqual({ startPath: "/apply" })
+    expect(await (await person.post("/api/me/setup", {})).json()).toEqual({ startPath: "/home" })
+    expect(await (await person.post("/api/me/setup", {})).json()).toEqual({ startPath: "/home" })
     expect(await (await person.request("/api/me")).json()).toMatchObject({
       name: "Nguyễn Văn Linh",
       needsName: false,
@@ -234,9 +234,9 @@ describe("first run", () => {
     const back = await again.post("/api/login/verify", {
       email,
       code: lastCode(email),
-      next: "/paper",
+      next: "/cvs",
     })
-    expect(await back.json()).toEqual({ next: "/paper" })
+    expect(await back.json()).toEqual({ next: "/cvs" })
   })
 
   it("never redirects off the app after logging in", async () => {

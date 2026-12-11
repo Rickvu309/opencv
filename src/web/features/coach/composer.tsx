@@ -62,8 +62,10 @@ export type ComposerProps = {
   autoFocus?: boolean
   /** Context the message carries, such as a Paper, a job or the selected text, shown as chips. */
   chips?: ReactNode
-  /** The W2.4 attach menu. Without it, the plus button opens the file picker. */
+  /** The W2.4 attach menu. Without it, the attach button opens the file picker. */
   attach?: AttachMenu
+  /** Controls at the start of the dock's bottom row, such as the CV picker and Writing. */
+  tools?: ReactNode
 }
 
 export type AttachPaper = { readonly id: string; readonly title: string; readonly kind: string }
@@ -93,6 +95,7 @@ export function Composer({
   autoFocus,
   chips,
   attach: attachMenu,
+  tools,
 }: ComposerProps) {
   const [files, setFiles] = useState<Attached[]>([])
   const [sending, setSending] = useState(false)
@@ -240,6 +243,18 @@ export function Composer({
           )}
         />
         <div className="flex items-center gap-2 max-sm:contents">
+          {tools && (
+            <div className="-ml-1 flex min-w-0 items-center gap-0.5 max-sm:order-5 max-sm:basis-full max-sm:px-1 max-sm:pb-1">
+              {tools}
+            </div>
+          )}
+          <span
+            role="status"
+            aria-live="polite"
+            className="ml-auto text-13 text-ink-muted max-sm:order-4 max-sm:basis-full max-sm:px-2 max-sm:not-empty:pt-1"
+          >
+            {uploading > 0 && uploadingLine(uploading)}
+          </span>
           {attachMenu ? (
             <AttachButton
               menu={attachMenu}
@@ -253,9 +268,9 @@ export function Composer({
               aria-label={COACH.attach}
               disabled={limit || mode === "answer"}
               onClick={() => picker.current?.click()}
-              className={cx(plusButton, phoneRound)}
+              className={cx(clipButton, phoneRound)}
             >
-              <Plus aria-hidden size={14} strokeWidth={1.75} />
+              <Paperclip aria-hidden size={16} strokeWidth={1.75} />
             </button>
           )}
           <input
@@ -269,13 +284,6 @@ export function Composer({
               e.target.value = ""
             }}
           />
-          <span
-            role="status"
-            aria-live="polite"
-            className="ml-auto text-13 text-ink-muted max-sm:order-4 max-sm:basis-full max-sm:px-2 max-sm:not-empty:pt-1"
-          >
-            {uploading > 0 && uploadingLine(uploading)}
-          </span>
           {showStop ? (
             <button
               type="button"
@@ -310,6 +318,10 @@ export function Composer({
     </div>
   )
 }
+
+/** The dock's attach button: a quiet paperclip beside send. */
+const clipButton =
+  "flex size-8 items-center justify-center rounded-6 text-ink-meta transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink data-popup-open:bg-chip disabled:pointer-events-none disabled:text-ink-muted/60 max-sm:order-1"
 
 const plusButton =
   "flex size-[30px] items-center justify-center rounded-full border border-line-strong text-ink-secondary transition-colors duration-150 ease-micro hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:text-ink-muted/60"
@@ -354,10 +366,10 @@ function AttachButton({
   }
   return (
     <Menu>
-      <MenuTrigger aria-label={COACH.attach} disabled={disabled} className={plusButton}>
-        <Plus aria-hidden size={14} strokeWidth={1.75} />
+      <MenuTrigger aria-label={COACH.attach} disabled={disabled} className={clipButton}>
+        <Paperclip aria-hidden size={16} strokeWidth={1.75} />
       </MenuTrigger>
-      <MenuPopup side="bottom" className="w-64">
+      <MenuPopup side="top" align="end" className="w-64">
         <MenuItem icon={<Paperclip {...ICON} />} onClick={onUpload}>
           {COACH.uploadAFile}
         </MenuItem>

@@ -85,7 +85,7 @@ export function PaperLibrary({
     onQuery(next)
   }
   const actions: CardActions = {
-    open: (id) => void navigate({ to: "/paper/$id", params: { id } }),
+    open: (id) => void navigate({ to: "/cvs/$id", params: { id } }),
     startRename: setRenaming,
     rename: (id, title) => {
       setRenaming(null)
@@ -102,11 +102,11 @@ export function PaperLibrary({
 
   return (
     <MainPanel
-      title={t`Paper`}
+      title={t`My CVs`}
       actions={
         <>
           <PaperSearch value={text} onChange={search} />
-          {/* Outline, not accent: the New paper tile leads, but it scrolls away and hides while searching. */}
+          {/* Outline, not accent: the New CV tile leads, but it scrolls away and hides while searching. */}
           <Button
             variant="outline"
             size="sm"
@@ -128,7 +128,7 @@ export function PaperLibrary({
         <div className="flex flex-col gap-4 px-8 py-6 max-sm:px-4 max-sm:py-4">
           {searching && <ResultCount count={cards.length} query={text} />}
           <ul
-            aria-label={t`Papers`}
+            aria-label={t`My CVs`}
             className="grid grid-cols-[repeat(auto-fill,199px)] gap-x-6 gap-y-7 max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-6"
           >
             {!searching && (

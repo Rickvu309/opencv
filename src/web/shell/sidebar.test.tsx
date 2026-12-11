@@ -9,13 +9,30 @@ import {
 } from "@tanstack/react-router"
 import { cleanup, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { afterEach, describe, expect, test } from "vitest"
+import { afterEach, describe, expect, test, vi } from "vitest"
 import type { FavoriteView } from "./favorites.tsx"
 import { Sidebar } from "./sidebar.tsx"
 
+const chats = vi.hoisted(() => ({
+  data: [
+    { id: "c1", title: "Product intern CV", paperId: "p1", updatedAt: "2026-12-10T00:00:00Z" },
+    { id: "c2", title: "Tighten my summary", paperId: null, updatedAt: "2026-12-09T00:00:00Z" },
+  ] as { id: string; title: string; paperId: string | null; updatedAt: string }[],
+}))
+const pins = vi.hoisted(() => ({
+  list: [] as { id: string; number: number; role: string; company: string }[],
+}))
+
+vi.mock("../features/coach/api.ts", () => ({
+  useChats: () => ({ data: chats.data, isPending: false }),
+  useUsage: () => ({ data: { plan: "free" } }),
+}))
+vi.mock("../features/apply/card-menu.tsx", () => ({ usePinnedJobs: () => pins.list }))
+vi.mock("./search.tsx", () => ({ openSearch: vi.fn() }))
+
 afterEach(() => {
   cleanup()
-  localStorage.clear()
+  pins.list = []
 })
 
 const FAVORITES: FavoriteView[] = [
@@ -24,12 +41,6 @@ const FAVORITES: FavoriteView[] = [
     kind: "paper",
     title: "Junior Marketing CV",
     number: null,
-  },
-  {
-    targetId: "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c",
-    kind: "job",
-    title: "Lumière application",
-    number: 12,
   },
 ]
 
@@ -45,9 +56,12 @@ function renderAt(path: string, favorites: FavoriteView[] = []) {
   const page = (p: string) => createRoute({ getParentRoute: () => root, path: p })
   const router = createRouter({
     routeTree: root.addChildren([
-      page("/coach"),
-      page("/paper"),
+      page("/home"),
+      page("/cvs"),
+      page("/cvs/$id"),
       page("/apply"),
+      page("/apply/$jobNumber"),
+      page("/chats/$chatId"),
       page("/settings/$section"),
     ]),
     history: createMemoryHistory({ initialEntries: [path] }),
@@ -63,54 +77,52 @@ const current = () =>
     .map((link) => link.textContent)
 
 describe("Sidebar", () => {
-  test("the selected item follows the route", async () => {
-    const router = renderAt("/paper")
-    await waitFor(() => expect(current()).toEqual(["Paper"]))
+  test("Home, My CVs and Apply select on their own route", async () => {
+    const router = renderAt("/cvs")
+    await waitFor(() => expect(current()).toEqual(["My CVs"]))
 
     await userEvent.click(screen.getByRole("link", { name: "Apply" }))
     await waitFor(() => expect(current()).toEqual(["Apply"]))
     expect(router.state.location.pathname).toBe("/apply")
 
-    await userEvent.click(screen.getByRole("link", { name: "Coach" }))
-    await waitFor(() => expect(current()).toEqual(["Coach"]))
+    await userEvent.click(screen.getByRole("link", { name: "Home" }))
+    await waitFor(() => expect(router.state.location.pathname).toBe("/home"))
   })
 
-  test("favorites render by entity kind and select on their own route", async () => {
-    renderAt("/paper/5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b", FAVORITES)
-    const cv = await screen.findByRole("link", { name: "Junior Marketing CV" })
-    const job = screen.getByRole("link", { name: "Lumière application" })
-
-    expect(cv.getAttribute("href")).toBe("/paper/5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b")
-    expect(cv.querySelector("svg")?.classList.contains("lucide-file-text")).toBe(true)
-    expect(job.getAttribute("href")).toBe("/apply/12")
-    expect(job.querySelector("svg")?.classList.contains("lucide-briefcase")).toBe(true)
-    expect(current()).toContain("Junior Marketing CV")
+  test("lists recent chats and marks the open one", async () => {
+    renderAt("/chats/c1")
+    const chatList = await screen.findByRole("region", { name: "Chats" })
+    const open = await screen.findByRole("link", { name: "Product intern CV" })
+    expect(chatList.contains(open)).toBe(true)
+    expect(open.getAttribute("href")).toBe("/chats/c1")
+    expect(current()).toEqual(["Product intern CV"])
   })
 
-  test("Favorites is left out while there are none", async () => {
+  test("Favorites shows favorites and pinned jobs, and is left out when there are none", async () => {
     renderAt("/apply")
-    await screen.findByRole("button", { name: "Your work" })
-    expect(screen.queryByRole("button", { name: "Favorites" })).toBeNull()
-  })
-
-  test("a collapsed section stays collapsed after a reload", async () => {
-    renderAt("/apply", FAVORITES)
-    await userEvent.click(await screen.findByRole("button", { name: "Favorites" }))
-    expect(screen.queryByRole("link", { name: "Lumière application" })).toBeNull()
+    await screen.findByRole("region", { name: "Chats" })
+    expect(screen.queryByRole("region", { name: "Favorites" })).toBeNull()
 
     cleanup()
+    pins.list = [{ id: "j1", number: 12, role: "Marketing intern", company: "Lumière" }]
     renderAt("/apply", FAVORITES)
-    const favorites = await screen.findByRole("button", { name: "Favorites" })
-    expect(favorites.getAttribute("aria-expanded")).toBe("false")
-    expect(screen.getByRole("button", { name: "Your work" }).getAttribute("aria-expanded")).toBe(
-      "true",
-    )
+    const favorites = await screen.findByRole("region", { name: "Favorites" })
+    expect(favorites.textContent).toContain("Junior Marketing CV")
+    const job = screen.getByRole("link", { name: "Marketing intern at Lumière" })
+    expect(job.getAttribute("href")).toBe("/apply/12")
   })
 
-  test("New chat opens Coach without reading as the current page", async () => {
+  test("New chat opens Home", async () => {
     const router = renderAt("/apply")
-    await userEvent.click(await screen.findByRole("button", { name: "New chat" }))
-    await waitFor(() => expect(router.state.location.pathname).toBe("/coach"))
-    expect(current()).toEqual(["Coach"])
+    const [newChat] = await screen.findAllByRole("button", { name: "New chat" })
+    await userEvent.click(newChat!)
+    await waitFor(() => expect(router.state.location.pathname).toBe("/home"))
+  })
+
+  test("names the person's plan under their name", async () => {
+    renderAt("/home")
+    expect((await screen.findByText("Linh Nguyen")).parentElement?.textContent).toBe(
+      "Linh NguyenFree",
+    )
   })
 })

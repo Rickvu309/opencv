@@ -26,7 +26,7 @@ async function personWithCv(request: APIRequestContext, origin: string, email: s
 }
 
 async function openBoard(page: Page, title: string) {
-  await page.goto("/paper")
+  await page.goto("/cvs")
   const nav = page.getByRole("navigation", { name: "App" })
   await expect(nav.getByRole("link", { name: title })).toBeVisible()
 }

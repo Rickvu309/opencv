@@ -96,7 +96,7 @@ export function HistoryList({
               return (
                 <li key={chat.id}>
                   <Link
-                    to="/coach/$chatId"
+                    to="/chats/$chatId"
                     params={{ chatId: chat.id }}
                     onClick={onPick}
                     aria-current={open ? "page" : undefined}
@@ -146,7 +146,7 @@ export function HistoryPopover({
     "mod+n",
     () => {
       close()
-      void navigate({ to: "/coach" })
+      void navigate({ to: "/home" })
     },
     { enabled: open, enableOnFormTags: true, preventDefault: true },
   )
@@ -179,7 +179,7 @@ export function HistoryPopover({
           />
         </label>
         <div className="min-h-0 overflow-y-auto pt-1">
-          <Link to="/coach" onClick={close} className={row}>
+          <Link to="/home" onClick={close} className={row}>
             <SquarePen aria-hidden size={14} strokeWidth={1.5} className="text-ink-secondary" />
             <span className="flex-1">{COACH.newChat}</span>
             <kbd className="font-sans text-12 text-ink-muted">{COACH.newChatShortcut}</kbd>
@@ -251,7 +251,7 @@ export function PhoneChatActions({ current }: { current?: string }) {
           )}
         </SheetPopup>
       </Sheet>
-      <Link to="/coach" aria-label={COACH.newChat} className={headerButton}>
+      <Link to="/home" aria-label={COACH.newChat} className={headerButton}>
         <SquarePen aria-hidden size={19} strokeWidth={1.5} />
       </Link>
     </div>

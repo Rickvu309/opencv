@@ -9,7 +9,7 @@ const tokens = new Map(
   ]),
 )
 
-const TEXT_SURFACES = ["surface", "panel", "card", "editor", "chip", "field", "pressed"]
+const TEXT_SURFACES = ["surface", "panel", "card", "editor", "chip", "field", "pressed", "sidebar"]
 
 // Smallest size each text token is drawn at, in px, and whether that size is bold.
 const SMALLEST: Record<string, { px: number; bold: boolean }> = {
@@ -42,6 +42,7 @@ const PAIRS: Array<[text: string, surface: string, px: number, bold: boolean]> =
   ["stage-neutral", "stage-neutral-tint", 11, true],
   ["ink", "selected", 13, false],
   ["ink-secondary", "selected", 13, false],
+  ["brand-ink", "brand-tint", 11, true],
 ]
 
 function luminance(hex: string): number {

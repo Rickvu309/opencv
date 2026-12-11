@@ -71,7 +71,7 @@ export function NewPaperTile({ onCreate, busy }: { onCreate: () => void; busy: b
       >
         <Plus size={20} strokeWidth={1.75} aria-hidden />
         <span className="text-13 font-medium">
-          <Trans>New paper</Trans>
+          <Trans>New CV</Trans>
         </span>
       </button>
     </li>
@@ -106,7 +106,7 @@ export function PaperCard({
       data-paper-id={card.id}
     >
       <HrefLink
-        href={`/paper/${card.id}`}
+        href={`/cvs/${card.id}`}
         aria-label={card.title}
         className="rounded-6 outline-none focus-visible:ring-3 focus-visible:ring-focus/40"
       >

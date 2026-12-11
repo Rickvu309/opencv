@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router"
 import { MessageCircle, Pencil, Plus } from "lucide-react"
 import { type FormEvent, type InputHTMLAttributes, type ReactNode, useState } from "react"
 import type { InterviewRound, Job } from "../../../domain/apply/job.ts"
@@ -12,7 +13,6 @@ import {
 import { JOB_PAGE, dateTile, roundTime } from "../../i18n/apply.ts"
 import { Button, IconButton } from "../../ui/button.tsx"
 import { toast } from "../../ui/toast.tsx"
-import { coachPanel } from "../../shell/coach-panel.tsx"
 import { useSendMessage } from "../coach/api.ts"
 import type { SendJob } from "./job-detail.tsx"
 
@@ -31,6 +31,7 @@ function shownRound(rounds: readonly InterviewRound[], now: Instant): InterviewR
  */
 export function useAskAboutJob(): (job: Pick<Job, "number">, text: string) => Promise<void> {
   const send = useSendMessage()
+  const navigate = useNavigate()
   return async (job, text) => {
     const chatId = crypto.randomUUID()
     const sent = await send(chatId, {
@@ -42,7 +43,7 @@ export function useAskAboutJob(): (job: Pick<Job, "number">, text: string) => Pr
       toast(JOB_PAGE.coachFailed)
       return
     }
-    coachPanel.show(chatId)
+    void navigate({ to: "/chats/$chatId", params: { chatId } })
   }
 }
 

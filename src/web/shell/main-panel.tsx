@@ -1,8 +1,10 @@
 import { t } from "@lingui/core/macro"
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft, PanelLeft } from "lucide-react"
 import type { ReactNode } from "react"
+import { IconButton } from "../ui/button.tsx"
 import { cx } from "../ui/cx.ts"
 import { HrefLink } from "./nav-item.tsx"
+import { sidebar, useSidebarHidden } from "./sidebar-state.ts"
 
 /** Where a phone page's back chevron goes, named by the page it returns to. */
 export type PanelBack = { readonly href: string; readonly label: string }
@@ -21,10 +23,24 @@ export function BackLink({ href, label }: PanelBack) {
   )
 }
 
+/** Folds the sidebar away or brings it back. Desktop only; phones have the tab bar. */
+export function SidebarToggle() {
+  const hidden = useSidebarHidden()
+  return (
+    <IconButton
+      label={hidden ? t`Show sidebar` : t`Hide sidebar`}
+      icon={<PanelLeft size={16} strokeWidth={1.75} />}
+      onClick={() => sidebar.toggle()}
+      className="size-7 rounded-6 text-ink-meta hover:bg-chip hover:text-ink max-sm:hidden"
+    />
+  )
+}
+
 /**
- * The rounded panel right of the sidebar, with the 44 px header when it has a title. On phones
- * it fills the screen below the status bar, and the header is the page's bar: a larger title,
- * and `back` as a chevron. Desktop never shows `back`, since its sidebar is the way back.
+ * The page right of the sidebar: a 56 px header with the sidebar toggle, the title (or a
+ * breadcrumb) and the page's actions, then the page. On phones the header is the page's bar:
+ * a larger title, and `back` as a chevron. Desktop never shows `back`, since its sidebar is
+ * the way back.
  */
 export function MainPanel({
   title,
@@ -38,28 +54,28 @@ export function MainPanel({
   children: ReactNode
 }) {
   return (
-    <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-8 border-[0.5px] border-line-soft bg-panel max-sm:rounded-none max-sm:border-0 max-sm:pt-[env(safe-area-inset-top,0px)]">
-      {(title !== undefined || back) && (
-        <header
-          className={cx(
-            "flex h-11 shrink-0 items-center gap-2 border-b border-rule px-4",
-            "max-sm:h-13 max-sm:pr-2",
-            title === undefined && "sm:hidden",
-          )}
-        >
-          {back && (
-            <span className="contents sm:hidden">
-              <BackLink {...back} />
-            </span>
-          )}
-          {title !== undefined && (
-            <h1 className="min-w-0 flex-1 truncate text-13 font-medium text-ink max-sm:text-18 max-sm:font-semibold">
-              {title}
-            </h1>
-          )}
-          {actions}
-        </header>
-      )}
+    <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-card max-sm:pt-[env(safe-area-inset-top,0px)]">
+      <header
+        className={cx(
+          "flex h-14 shrink-0 items-center gap-2 border-b border-rule pr-4 pl-4",
+          "max-sm:h-13 max-sm:pr-2",
+          title === undefined && !back && "max-sm:hidden",
+        )}
+      >
+        <SidebarToggle />
+        {back && (
+          <span className="contents sm:hidden">
+            <BackLink {...back} />
+          </span>
+        )}
+        {title !== undefined && (
+          <h1 className="min-w-0 flex-1 truncate text-14 font-medium text-ink max-sm:text-18 max-sm:font-semibold">
+            {title}
+          </h1>
+        )}
+        {title === undefined && <span className="flex-1" />}
+        {actions}
+      </header>
       <div className="min-h-0 flex-1 overflow-auto max-sm:overscroll-contain">{children}</div>
     </main>
   )

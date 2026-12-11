@@ -1,8 +1,11 @@
 export const APP_PREFIXES = [
   "/login",
   "/welcome",
-  "/coach",
-  "/paper",
+  "/home",
+  "/chats",
+  "/cvs",
+  "/templates",
+  "/projects",
   "/apply",
   "/settings",
   "/you",
@@ -11,9 +14,27 @@ export const APP_PREFIXES = [
 
 export type AppPrefix = (typeof APP_PREFIXES)[number]
 
-export const START_PAGES = ["coach", "paper", "apply"] as const
+/**
+ * App paths from before the Dec 2026 redesign, kept as 301s so old links and bookmarks land.
+ * The bare prefix goes to `index`; a deeper path keeps its rest under `child`.
+ */
+export const LEGACY_APP_PATHS = [
+  { from: "/coach", index: "/home", child: "/chats" },
+  { from: "/paper", index: "/cvs", child: "/cvs" },
+] as const
+
+/** Where a pre-redesign app path now lives, or null when it isn't one. */
+export function legacyAppPath(pathname: string): string | null {
+  for (const { from, index, child } of LEGACY_APP_PATHS) {
+    if (pathname === from || pathname === `${from}/`) return index
+    if (pathname.startsWith(`${from}/`)) return `${child}${pathname.slice(from.length)}`
+  }
+  return null
+}
+
+export const START_PAGES = ["home", "cvs", "apply"] as const
 export type StartPage = (typeof START_PAGES)[number]
-export const DEFAULT_START_PAGE: StartPage = "apply"
+export const DEFAULT_START_PAGE: StartPage = "home"
 
 export function startPath(startPage: string | null | undefined): string {
   const page = START_PAGES.find((p) => p === startPage) ?? DEFAULT_START_PAGE

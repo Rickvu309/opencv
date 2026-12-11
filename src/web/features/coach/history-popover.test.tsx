@@ -21,6 +21,7 @@ const HCM = "Asia/Ho_Chi_Minh" as Zone
 const chat = (id: string, title: string, updatedAt: string): ChatSummary => ({
   id,
   title,
+  paperId: null,
   updatedAt: updatedAt as Instant,
 })
 
@@ -65,7 +66,7 @@ describe("W2.2 chat history groups", () => {
         <HistoryList chats={CHATS} now={NOW} zone={HCM} query="" onPick={() => {}} />
       ),
     })
-    const chatRoute = createRoute({ getParentRoute: () => root, path: "/coach/$chatId" })
+    const chatRoute = createRoute({ getParentRoute: () => root, path: "/chats/$chatId" })
     const router = createRouter({
       routeTree: root.addChildren([chatRoute]),
       history: createMemoryHistory({ initialEntries: ["/"] }),
@@ -73,7 +74,7 @@ describe("W2.2 chat history groups", () => {
     render(<RouterProvider router={router} />)
     const today = await screen.findByRole("region", { name: "Today" })
     const link = within(today).getByRole("link", { name: /Tailor my CV for Lumière/ })
-    expect(link.getAttribute("href")).toBe("/coach/a")
+    expect(link.getAttribute("href")).toBe("/chats/a")
     expect(within(today).getByText("9:41")).toBeTruthy()
     expect(screen.getByRole("region", { name: "Yesterday" })).toBeTruthy()
   })

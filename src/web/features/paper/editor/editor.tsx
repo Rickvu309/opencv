@@ -360,7 +360,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
       if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey) return
       if (e.key === "o") {
         e.preventDefault()
-        void navigate({ to: "/paper" })
+        void navigate({ to: "/cvs" })
       } else if (e.key === "p") {
         e.preventDefault()
         printPaper(paper.id)
@@ -403,7 +403,7 @@ export function PaperEditor({ paper, userId }: { paper: EditablePaper; userId: U
       .send({ kind: "cv" })
       .then((res) => {
         const { paperId } = res.result as { paperId: string }
-        void navigate({ to: "/paper/$id", params: { id: paperId } })
+        void navigate({ to: "/cvs/$id", params: { id: paperId } })
       })
       .catch(() => toast(t`Couldn't make a new Paper. Try again.`))
   const coachPaper = { id: paper.id, title: paper.title, kind: paper.kind }

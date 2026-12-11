@@ -1,3 +1,4 @@
+import type { WritingLength } from "../../domain/coach/writing.ts"
 import type { Clock } from "../../domain/time.ts"
 import type { TranscriptEntry } from "../db/schema/coach.ts"
 
@@ -40,6 +41,8 @@ export function firstMessage(input: {
   } | null
   /** Jobs the person attached from Apply, by board number. */
   readonly jobNumbers?: readonly number[]
+  /** The composer's Writing settings, when Document writing is on. */
+  readonly writing?: { readonly length: WritingLength } | null
 }): TranscriptEntry {
   const paper = input.paper
   const context = [
@@ -48,6 +51,11 @@ export function firstMessage(input: {
       ? [
           `The person has their ${paper.kind === "cv" ? "CV" : "letter"} "${paper.title}" open (paperId ${paper.id}). Change it as changes they can keep or undo.`,
           ...(paper.selection ? [`They selected this text on it: "${paper.selection}"`] : []),
+        ]
+      : []),
+    ...(input.writing && paper
+      ? [
+          `Document writing is on: write the answer into that ${paper.kind === "cv" ? "CV" : "letter"} as changes, not only in chat, and keep it to ${input.writing.length === "two-pages" ? "two pages" : "one page"}. Use only facts the person gave or their files show.`,
         ]
       : []),
     ...(input.jobNumbers?.length

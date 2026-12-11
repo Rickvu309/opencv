@@ -93,7 +93,7 @@ test("the fit meter counts the lines past the bottom margin", async ({ page, bas
 test("two tabs of one Paper converge", async ({ page, baseURL }) => {
   const id = await openNewCv(page, baseURL!)
   const other = await page.context().newPage()
-  await other.goto(`/paper/${id}`)
+  await other.goto(`/cvs/${id}`)
   await other.locator(".paper-editable").waitFor()
 
   await caretIn(page, ".p-name", 0)

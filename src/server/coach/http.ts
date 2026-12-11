@@ -1,3 +1,4 @@
+import { WritingLength } from "../../domain/coach/writing.ts"
 import { sql } from "drizzle-orm"
 import { Hono } from "hono"
 import type { Context } from "hono"
@@ -35,6 +36,7 @@ const SendBody = z.strictObject({
       paperId: z.uuid().optional(),
       selection: z.string().trim().min(1).max(2_000).optional(),
       jobNumbers: z.array(z.number().int().positive()).max(5).optional(),
+      writing: z.strictObject({ length: WritingLength }).optional(),
     })
     .optional(),
 })

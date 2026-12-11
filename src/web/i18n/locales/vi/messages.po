@@ -16,6 +16,10 @@ msgstr "Nhập địa chỉ email, ví dụ name@example.com."
 msgid "Numbered list style"
 msgstr "Kiểu danh sách đánh số"
 
+#: src/web/features/coach/home.tsx
+msgid "Try"
+msgstr "Thử"
+
 #. placeholder {0}: copy.pages
 #: src/web/i18n/coach.ts
 msgid "{0, plural, one {# page} other {# pages}}"
@@ -43,6 +47,7 @@ msgstr "Cũ hơn"
 msgid "No {0}"
 msgstr "Không có {0}"
 
+#: src/web/features/coach/cv-tools.tsx
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/phone.tsx
 msgid "Template"
@@ -76,10 +81,6 @@ msgstr "Đã gửi {0}"
 #: src/web/i18n/settings.ts
 msgid "Browser"
 msgstr "Trình duyệt"
-
-#: src/web/i18n/coach.ts
-msgid "Plan my week"
-msgstr "Lên kế hoạch tuần này"
 
 #. placeholder {0}: STAGE_LABELS[entry.to]
 #: src/web/features/apply/board.tsx
@@ -125,6 +126,10 @@ msgstr "{0, plural, other {Chuyển sang Để sau sau # ngày}}"
 msgid "Options"
 msgstr "Tùy chọn"
 
+#: src/web/shell/main-panel.tsx
+msgid "Show sidebar"
+msgstr "Hiện thanh bên"
+
 #: src/web/features/paper/editor/align.tsx
 msgid "Justify"
 msgstr "Căn đều"
@@ -137,10 +142,13 @@ msgstr "Ghi chú"
 msgid "Enter your email."
 msgstr "Nhập email của bạn."
 
-#: src/web/features/paper/editor/menubar.tsx
-#: src/web/features/paper/editor/phone.tsx
+#: src/web/i18n/paper.ts
 msgid "Classic"
 msgstr "Cổ điển"
+
+#: src/web/features/coach/home.tsx
+msgid "Help me write my first CV for an entry-level job."
+msgstr "Giúp mình viết CV đầu tiên cho một công việc mới vào nghề."
 
 #: src/web/i18n/apply.ts
 msgid "Quiet {QUIET_STAMP_DAYS}+ days"
@@ -185,6 +193,7 @@ msgid "Fit to one page"
 msgstr "Gói gọn trong một trang"
 
 #: src/web/i18n/settings.ts
+#: src/web/shell/sidebar.tsx
 msgid "Free"
 msgstr "Miễn phí"
 
@@ -213,7 +222,9 @@ msgstr "Hạn nộp {0}"
 msgid "All companies"
 msgstr "Mọi công ty"
 
+#: src/web/features/coach/home.tsx
 #: src/web/i18n/settings.ts
+#: src/web/shell/sidebar.tsx
 msgid "Pro"
 msgstr "Pro"
 
@@ -232,6 +243,10 @@ msgstr "dài quá một trang"
 #: src/web/i18n/apply.ts
 msgid "Stage"
 msgstr "Giai đoạn"
+
+#: src/web/features/coach/home.tsx
+msgid "First job CV"
+msgstr "CV việc đầu tiên"
 
 #: src/web/routes/_app/you.tsx
 msgid "Recent chats"
@@ -276,6 +291,10 @@ msgstr "Có thể?"
 #: src/web/i18n/apply.ts
 msgid "Reply by {0}"
 msgstr "Trả lời trước {0}"
+
+#: src/web/features/coach/cv-tools.tsx
+msgid "Writing"
+msgstr "Viết"
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Paragraph styles"
@@ -369,6 +388,10 @@ msgstr "Đang đọc bảng Apply của bạn"
 msgid "Name"
 msgstr "Tên"
 
+#: src/web/features/coach/home.tsx
+msgid "great CV"
+msgstr "CV thật tốt"
+
 #: src/web/i18n/apply.ts
 msgid "Company"
 msgstr "Công ty"
@@ -376,6 +399,10 @@ msgstr "Công ty"
 #: src/web/i18n/settings.ts
 msgid "Confirm"
 msgstr "Xác nhận"
+
+#: src/web/features/coach/home.tsx
+msgid "Drop your old CV, or tell me about you"
+msgstr "Thả CV cũ vào đây, hoặc kể cho mình về bạn"
 
 #: src/web/i18n/coach.ts
 msgid "Coach couldn't get that message. Try again."
@@ -390,7 +417,7 @@ msgid "Coach changes are still pending. The file leaves them out."
 msgstr "Các thay đổi của Coach vẫn đang chờ. Tệp sẽ không có chúng."
 
 #: src/web/i18n/coach.ts
-#: src/web/shell/bottom-bar.tsx
+#: src/web/shell/sidebar.tsx
 msgid "Chats"
 msgstr "Đoạn chat"
 
@@ -427,12 +454,15 @@ msgstr "Căn lề"
 msgid "Spelling"
 msgstr "Chính tả"
 
+#: src/web/features/coach/cv-tools.tsx
+msgid "Upload a CV"
+msgstr "Tải lên CV"
+
 #: src/web/features/auth/layout.tsx
 msgid "Write your CV with a coach."
 msgstr "Viết CV cùng Coach."
 
-#: src/web/features/paper/editor/menubar.tsx
-#: src/web/features/paper/editor/phone.tsx
+#: src/web/i18n/paper.ts
 msgid "Compact"
 msgstr "Gọn"
 
@@ -461,6 +491,8 @@ msgid "Subtitle"
 msgstr "Phụ đề"
 
 #: src/web/features/paper/search.tsx
+#: src/web/shell/search.tsx
+#: src/web/shell/sidebar.tsx
 msgid "Search"
 msgstr "Tìm kiếm"
 
@@ -528,9 +560,10 @@ msgstr "Viết bản nháp đầu từ ghi chú của tôi"
 msgid "Wait a minute before asking for another code."
 msgstr "Chờ một phút rồi hãy xin mã mới."
 
-#: src/web/i18n/coach.ts
-msgid "Improve my LinkedIn"
-msgstr "Cải thiện LinkedIn của tôi"
+#: src/web/routes/_app/chats.$chatId.tsx
+#: src/web/shell/search.tsx
+msgid "Chat"
+msgstr "Cuộc trò chuyện"
 
 #: src/web/features/paper/editor/phone.tsx
 msgid "Download Word"
@@ -569,10 +602,6 @@ msgstr "Đã thêm {0} vào {1}."
 #: src/web/i18n/settings.ts
 msgid "Off"
 msgstr "Tắt"
-
-#: src/web/i18n/coach.ts
-msgid "Review my CV"
-msgstr "Xem lại CV của tôi"
 
 #: src/web/i18n/apply.ts
 msgid "Add the role to save this job."
@@ -621,6 +650,10 @@ msgstr "đã qua"
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Years"
 msgstr "Năm học"
+
+#: src/web/features/coach/home.tsx
+msgid "See Pro"
+msgstr "Xem gói Pro"
 
 #: src/web/features/paper/editor/editor.tsx
 msgid "This Paper changed in another tab. Reloading it."
@@ -745,6 +778,10 @@ msgstr ", xong"
 msgid "{name} is over 10 MB."
 msgstr "{name} lớn hơn 10 MB."
 
+#: src/web/features/coach/cv-tools.tsx
+msgid "Two pages"
+msgstr "Hai trang"
+
 #: src/web/i18n/settings.ts
 msgid "Something went wrong. Try again."
 msgstr "Đã có lỗi. Hãy thử lại."
@@ -757,10 +794,6 @@ msgstr "Căn đều"
 #: src/web/i18n/stages.ts
 msgid "Closed"
 msgstr "Đã đóng"
-
-#: src/web/features/apply/card-menu.tsx
-msgid "Pin to bottom bar"
-msgstr "Ghim vào thanh dưới"
 
 #: src/web/i18n/settings.ts
 msgid "Export your data"
@@ -827,6 +860,10 @@ msgstr "{days, plural, other {Đóng sau # ngày}}"
 msgid "Draft a reply"
 msgstr "Soạn thư trả lời"
 
+#: src/web/features/coach/home.tsx
+msgid "Drop a PDF or Word file"
+msgstr "Thả tệp PDF hoặc Word"
+
 #: src/web/i18n/apply.ts
 msgid "Not selected"
 msgstr "Không trúng tuyển"
@@ -884,10 +921,6 @@ msgstr "Đã sao chép liên kết"
 msgid "Interview {weekday}, {0}"
 msgstr "Phỏng vấn {weekday}, {0}"
 
-#: src/web/i18n/coach.ts
-msgid "Set a weekly goal"
-msgstr "Đặt mục tiêu tuần"
-
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Heading 2"
 msgstr "Tiêu đề 2"
@@ -916,6 +949,10 @@ msgstr "Chưa lưu được tên của bạn. Hãy thử lại."
 #: src/web/features/paper/paper-card.tsx
 msgid "Duplicate"
 msgstr "Nhân bản"
+
+#: src/web/shell/search.tsx
+msgid "Nothing matches “{query}”."
+msgstr "Không có kết quả cho “{query}”."
 
 #: src/web/i18n/apply.ts
 msgid "Paste the job text"
@@ -949,6 +986,7 @@ msgstr "Kiểu danh sách kiểm"
 msgid "We sent a 6-digit code to"
 msgstr "Chúng tôi đã gửi mã 6 chữ số đến"
 
+#: src/web/features/coach/cv-tools.tsx
 #: src/web/i18n/apply.ts
 msgid "Your CVs"
 msgstr "CV của bạn"
@@ -1019,19 +1057,11 @@ msgstr "Đây đã là email của bạn."
 msgid "Line {n}"
 msgstr "Dòng {n}"
 
-#: src/web/features/coach/home.tsx
 #: src/web/features/paper/editor/coach-panel.tsx
 #: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/phone.tsx
 #: src/web/i18n/coach.ts
-#: src/web/i18n/settings.ts
-#: src/web/routes/_app/coach.$chatId.tsx
-#: src/web/routes/_app/coach.index.tsx
-#: src/web/shell/bottom-bar.tsx
-#: src/web/shell/coach-panel.tsx
-#: src/web/shell/sidebar.tsx
-#: src/web/shell/tab-bar.tsx
 msgid "Coach"
 msgstr "Coach"
 
@@ -1070,6 +1100,10 @@ msgstr "Đã ứng tuyển {0}"
 msgid "If a form asks for .docx"
 msgstr "Khi biểu mẫu yêu cầu .docx"
 
+#: src/web/features/apply/card-menu.tsx
+msgid "Pin to sidebar"
+msgstr "Ghim vào thanh bên"
+
 #: src/web/i18n/coach.ts
 msgid "Chats on this letter"
 msgstr "Đoạn chat về thư này"
@@ -1096,12 +1130,7 @@ msgid "{0, plural, one {# line over} other {# lines over}}"
 msgstr "{0, plural, other {Quá # dòng}}"
 
 #: src/web/features/paper/editor/setup.ts
-#: src/web/features/paper/library.tsx
-#: src/web/i18n/settings.ts
-#: src/web/routes/_app/paper.index.tsx
-#: src/web/routes/paper.$id.tsx
-#: src/web/shell/sidebar.tsx
-#: src/web/shell/tab-bar.tsx
+#: src/web/routes/cvs.$id.tsx
 msgid "Paper"
 msgstr "Paper"
 
@@ -1164,6 +1193,12 @@ msgstr "Chuyển việc làm này sang {stage}"
 msgid "New chat"
 msgstr "Chat mới"
 
+#: src/web/features/coach/cv-tools.tsx
+#: src/web/features/coach/home.tsx
+#: src/web/features/paper/paper-card.tsx
+msgid "New CV"
+msgstr "CV mới"
+
 #: src/web/i18n/settings.ts
 msgid "Data"
 msgstr "Dữ liệu"
@@ -1175,6 +1210,10 @@ msgstr "Gỡ {name}"
 #: src/web/i18n/apply.ts
 msgid "Closes in"
 msgstr "Đóng sau"
+
+#: src/web/features/coach/cv-tools.tsx
+msgid "Document writing"
+msgstr "Viết vào tài liệu"
 
 #: src/web/shell/dead-end.tsx
 msgid "Reload"
@@ -1208,9 +1247,21 @@ msgstr "Dán"
 msgid "Used for menus, buttons and messages"
 msgstr "Dùng cho menu, nút và thông báo"
 
+#: src/web/features/coach/home.tsx
+#: src/web/i18n/settings.ts
+#: src/web/routes/_app/home.tsx
+#: src/web/shell/sidebar.tsx
+#: src/web/shell/tab-bar.tsx
+msgid "Home"
+msgstr "Trang chủ"
+
 #: src/web/features/paper/editor/phone.tsx
 msgid "Write"
 msgstr "Viết"
+
+#: src/web/features/coach/home.tsx
+msgid "Upload your LinkedIn profile PDF"
+msgstr "Tải lên tệp PDF hồ sơ LinkedIn của bạn"
 
 #: src/web/i18n/settings.ts
 #: src/web/ui/toast.tsx
@@ -1255,8 +1306,7 @@ msgstr "Chuẩn bị cùng Coach"
 msgid "New"
 msgstr "Mới"
 
-#: src/web/features/paper/editor/menubar.tsx
-#: src/web/features/paper/editor/phone.tsx
+#: src/web/i18n/paper.ts
 msgid "Modern"
 msgstr "Hiện đại"
 
@@ -1264,7 +1314,6 @@ msgstr "Hiện đại"
 msgid "Breadcrumb"
 msgstr "Đường dẫn"
 
-#: src/web/features/coach/home.tsx
 #: src/web/features/paper/import.tsx
 msgid "Ideas"
 msgstr "Gợi ý"
@@ -1292,9 +1341,9 @@ msgstr "Đã dừng vì hạn mức tuần của bạn đã hết; hạn mức �
 msgid "$9 a month when a spot opens"
 msgstr "9 $ mỗi tháng khi có chỗ"
 
-#: src/web/i18n/coach.ts
-msgid "Negotiate an offer"
-msgstr "Thương lượng offer"
+#: src/web/features/apply/card-menu.tsx
+msgid "Unpin from sidebar"
+msgstr "Bỏ ghim khỏi thanh bên"
 
 #: src/web/i18n/coach.ts
 msgid "Send"
@@ -1350,7 +1399,7 @@ msgstr "Google chưa đăng nhập xong cho bạn. Hãy thử lại hoặc dùng
 msgid "{n, plural, one {# change} other {# changes}}"
 msgstr "{n, plural, other {# thay đổi}}"
 
-#: src/web/routes/paper.$id.tsx
+#: src/web/routes/cvs.$id.tsx
 msgid "This paper isn't here. It may have been deleted."
 msgstr "Không tìm thấy Paper này. Có thể nó đã bị xóa."
 
@@ -1366,6 +1415,10 @@ msgstr "Chúng tôi giữ một bản CV bạn đã gửi, nên những lần s�
 #: src/web/i18n/apply.ts
 msgid "Offer {0}"
 msgstr "Offer {0}"
+
+#: src/web/features/coach/home.tsx
+msgid "Improve my CV"
+msgstr "Cải thiện CV của tôi"
 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Format"
@@ -1401,6 +1454,10 @@ msgstr "Bạn"
 #: src/web/i18n/coach.ts
 msgid "Upgrade"
 msgstr "Nâng cấp"
+
+#: src/web/shell/search.tsx
+msgid "Results"
+msgstr "Kết quả"
 
 #: src/web/i18n/settings.ts
 msgid "Start page"
@@ -1441,6 +1498,10 @@ msgstr "Đã tạo tài khoản"
 #: src/web/i18n/coach.ts
 msgid "Fits one page"
 msgstr "Vừa một trang"
+
+#: src/web/features/coach/home.tsx
+msgid "Ways to start"
+msgstr "Cách bắt đầu"
 
 #: src/web/features/paper/search.tsx
 msgid "{count, plural, one {# result} other {# results}}"
@@ -1509,6 +1570,10 @@ msgstr "Đoạn chat về CV này"
 msgid "Check it still fits one page"
 msgstr "Kiểm tra vẫn vừa một trang"
 
+#: src/web/features/coach/home.tsx
+msgid "Help me write a CV for an internship."
+msgstr "Giúp mình viết CV để ứng tuyển thực tập."
+
 #: src/web/features/paper/editor/style-menu.tsx
 msgid "Title"
 msgstr "Tiêu đề"
@@ -1528,6 +1593,11 @@ msgstr "Đang đọc {name}…"
 #: src/web/i18n/coach.ts
 msgid "Reply…"
 msgstr "Trả lời…"
+
+#. placeholder {0}: choice.title
+#: src/web/features/coach/cv-tools.tsx
+msgid "CV: {0}"
+msgstr "CV: {0}"
 
 #: src/web/i18n/coach.ts
 msgid "No chats match."
@@ -1556,7 +1626,6 @@ msgid "Removed a line"
 msgstr "Đã xóa một dòng"
 
 #: src/web/features/paper/editor/phone.tsx
-#: src/web/routes/paper.$id.tsx
 msgid "Back to Papers"
 msgstr "Quay lại danh sách Paper"
 
@@ -1568,10 +1637,6 @@ msgstr "Không thêm được lý do đóng cho {0}."
 #: src/web/i18n/settings.ts
 msgid "We’ll email you once, when your spot is ready."
 msgstr "Chúng tôi chỉ email bạn một lần, khi có chỗ cho bạn."
-
-#: src/web/features/paper/paper-card.tsx
-msgid "New paper"
-msgstr "Paper mới"
 
 #: src/web/i18n/apply.ts
 msgid "Date"
@@ -1595,13 +1660,17 @@ msgstr "Múi giờ"
 msgid "Download"
 msgstr "Tải xuống"
 
-#: src/web/i18n/coach.ts
-msgid "How can I help?"
-msgstr "Mình có thể giúp gì cho bạn?"
+#: src/web/features/coach/cv-tools.tsx
+msgid "One page"
+msgstr "Một trang"
 
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Comment"
 msgstr "Bình luận"
+
+#: src/web/features/coach/cv-tools.tsx
+msgid "Length"
+msgstr "Độ dài"
 
 #: src/web/i18n/settings.ts
 msgid "Used for interviews and deadlines"
@@ -1623,6 +1692,10 @@ msgstr "Chỉnh CV cho phù hợp"
 #: src/web/features/apply/board.tsx
 msgid "Couldn’t delete {0}."
 msgstr "Không xóa được {0}."
+
+#: src/web/features/coach/home.tsx
+msgid "Here is my LinkedIn profile as a PDF. Write my CV from it."
+msgstr "Đây là hồ sơ LinkedIn của mình dưới dạng PDF. Hãy viết CV cho mình từ đó."
 
 #: src/web/shell/dead-end.tsx
 msgid "Reload to try again."
@@ -1647,6 +1720,10 @@ msgstr "Im ắng"
 #: src/web/features/auth/session-expired.tsx
 msgid "Log in again. Your work is saved."
 msgstr "Hãy đăng nhập lại. Công việc của bạn đã được lưu."
+
+#: src/web/features/coach/home.tsx
+msgid "Career switch"
+msgstr "Chuyển ngành"
 
 #: src/web/i18n/settings.ts
 msgid "$0 a month. A weekly Coach limit."
@@ -1690,13 +1767,13 @@ msgstr "Việc làm này đã thay đổi sau đó. Đã bỏ qua hoàn tác."
 msgid "Edit the offer"
 msgstr "Sửa offer"
 
-#: src/web/i18n/coach.ts
-msgid "Follow up on an application"
-msgstr "Hỏi lại về một lần ứng tuyển"
-
 #: src/web/features/auth/login.tsx
 msgid "We couldn’t send the code. Check your connection and try again."
 msgstr "Chưa gửi được mã. Hãy kiểm tra kết nối rồi thử lại."
+
+#: src/web/shell/sidebar.tsx
+msgid "Your chats show here."
+msgstr "Các cuộc trò chuyện của bạn sẽ hiện ở đây."
 
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Decrease indent"
@@ -1718,6 +1795,10 @@ msgstr "Vừa xong"
 #: src/web/i18n/apply.ts
 msgid "Reading the job post…"
 msgstr "Đang đọc tin tuyển dụng…"
+
+#: src/web/features/coach/home.tsx
+msgid "Make a"
+msgstr "Tạo một"
 
 #: src/web/i18n/apply.ts
 msgid "Write the deadline as DD/MM/YYYY."
@@ -1749,6 +1830,10 @@ msgstr "Chèn liên kết"
 msgid "Decrease font size"
 msgstr "Giảm cỡ chữ"
 
+#: src/web/features/coach/home.tsx
+msgid "Start from scratch"
+msgstr "Bắt đầu từ đầu"
+
 #: src/web/i18n/coach.ts
 msgid "Selection"
 msgstr "Đoạn chọn"
@@ -1776,13 +1861,17 @@ msgstr "Thêm vào yêu thích"
 msgid "Not now"
 msgstr "Để sau"
 
-#: src/web/features/apply/card-menu.tsx
-msgid "Unpin from bottom bar"
-msgstr "Bỏ ghim khỏi thanh dưới"
-
 #: src/web/i18n/settings.ts
 msgid "Send code"
 msgstr "Gửi mã"
+
+#: src/web/features/coach/home.tsx
+msgid "Help me write my CV"
+msgstr "Giúp mình viết CV"
+
+#: src/web/shell/search.tsx
+msgid "CV"
+msgstr "CV"
 
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Line spacing"
@@ -1827,8 +1916,15 @@ msgstr "Giữ"
 msgid "Italic"
 msgstr "In nghiêng"
 
+#: src/web/features/coach/home.tsx
+msgid "Tailor to a job"
+msgstr "Chỉnh theo công việc"
+
+#: src/web/shell/main-panel.tsx
+msgid "Hide sidebar"
+msgstr "Ẩn thanh bên"
+
 #: src/web/features/paper/editor/menubar.tsx
-#: src/web/features/paper/library.tsx
 msgid "Papers"
 msgstr "Paper"
 
@@ -1859,7 +1955,7 @@ msgstr "Trang này không tồn tại"
 
 #. placeholder {0}: job.role
 #. placeholder {1}: job.company
-#: src/web/shell/bottom-bar.tsx
+#: src/web/shell/sidebar.tsx
 msgid "{0} at {1}"
 msgstr "{0} tại {1}"
 
@@ -1940,10 +2036,6 @@ msgstr "Không tạo được Paper mới. Hãy thử lại."
 msgid "Select"
 msgstr "Chọn"
 
-#: src/web/i18n/coach.ts
-msgid "Write a cover letter"
-msgstr "Viết thư xin việc"
-
 #. placeholder {0}: card.role
 #: src/web/features/apply/card-menu.tsx
 msgid "Actions for {0}"
@@ -1994,6 +2086,10 @@ msgstr "Việc tiếp theo"
 msgid "Follow up today"
 msgstr "Hỏi lại hôm nay"
 
+#: src/web/shell/search.tsx
+msgid "Letter"
+msgstr "Thư"
+
 #: src/web/features/paper/editor/more-tools.tsx
 msgid "Single"
 msgstr "Đơn"
@@ -2043,9 +2139,17 @@ msgstr "Đang thiết lập không gian của bạn."
 msgid "Waiting for you. Nothing changes until you approve."
 msgstr "Đang chờ bạn. Chưa có gì thay đổi cho đến khi bạn đồng ý."
 
+#: src/web/features/coach/home.tsx
+msgid "Use my LinkedIn"
+msgstr "Dùng LinkedIn của tôi"
+
 #: src/web/routes/login.tsx
 msgid "Log in"
 msgstr "Đăng nhập"
+
+#: src/web/features/coach/home.tsx
+msgid "I'm switching careers. Help me write a CV for it."
+msgstr "Mình đang chuyển ngành. Giúp mình viết CV cho ngành mới."
 
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Role, company"
@@ -2054,6 +2158,14 @@ msgstr "Vị trí, công ty"
 #: src/web/features/auth/layout.tsx
 msgid "By continuing, you agree to the "
 msgstr "Khi tiếp tục, bạn đồng ý với "
+
+#: src/web/features/paper/library.tsx
+#: src/web/i18n/settings.ts
+#: src/web/routes/_app/cvs.index.tsx
+#: src/web/shell/sidebar.tsx
+#: src/web/shell/tab-bar.tsx
+msgid "My CVs"
+msgstr "CV của tôi"
 
 #: src/web/i18n/apply.ts
 msgid "This job is already on your board"
@@ -2072,9 +2184,9 @@ msgstr "Bỏ khỏi yêu thích"
 msgid "Closed {0}"
 msgstr "Đã đóng {0}"
 
-#: src/web/i18n/coach.ts
-msgid "Companies hiring now"
-msgstr "Công ty đang tuyển"
+#: src/web/features/coach/cv-tools.tsx
+msgid "ON"
+msgstr "BẬT"
 
 #: src/web/i18n/settings.ts
 msgid "Sorry, we’re full"
@@ -2104,10 +2216,6 @@ msgstr "Tài khoản của bạn đã bị xóa. Hãy đăng nhập để bắt 
 msgid "Coach copies each line into your new Paper. Nothing is added."
 msgstr "Coach chép từng dòng vào Paper mới của bạn. Không thêm gì cả."
 
-#: src/web/i18n/coach.ts
-msgid "Prep an interview"
-msgstr "Chuẩn bị phỏng vấn"
-
 #: src/web/i18n/apply.ts
 msgid "Filter jobs"
 msgstr "Lọc việc làm"
@@ -2121,9 +2229,9 @@ msgstr "Thêm CV"
 msgid "Back to Apply"
 msgstr "Quay lại Ứng tuyển"
 
-#: src/web/i18n/coach.ts
-msgid "Compare two offers"
-msgstr "So sánh hai offer"
+#: src/web/features/coach/home.tsx
+msgid "Imported CV"
+msgstr "CV đã nhập"
 
 #: src/web/routes/_app/settings.$section.tsx
 #: src/web/routes/_app/you.tsx
@@ -2139,14 +2247,6 @@ msgstr "Thời gian"
 #: src/web/i18n/coach.ts
 msgid "Read your Apply board"
 msgstr "Đã đọc bảng Apply của bạn"
-
-#: src/web/i18n/coach.ts
-msgid "More ideas"
-msgstr "Thêm gợi ý"
-
-#: src/web/shell/sidebar.tsx
-msgid "Your work"
-msgstr "Công việc của bạn"
 
 #: src/web/i18n/apply.ts
 msgid "Write a step"
@@ -2182,6 +2282,10 @@ msgstr "Kiểm tra Paper mới của bạn"
 msgid "Clear the link"
 msgstr "Xóa liên kết"
 
+#: src/web/shell/search.tsx
+msgid "Search CVs and chats"
+msgstr "Tìm CV và cuộc trò chuyện"
+
 #: src/web/features/coach/composer.tsx
 msgid "Coach is back Monday"
 msgstr "Coach trở lại vào thứ Hai"
@@ -2212,9 +2316,17 @@ msgstr "Việc làm này đã thay đổi sau đó. Hãy hỏi lại Coach."
 msgid "Profile"
 msgstr "Hồ sơ"
 
+#: src/web/features/coach/home.tsx
+msgid "Paste the job post"
+msgstr "Dán tin tuyển dụng"
+
 #: src/web/features/paper/editor/align.tsx
 msgid "Left align"
 msgstr "Căn trái"
+
+#: src/web/features/coach/home.tsx
+msgid "Answer a few quick questions"
+msgstr "Trả lời vài câu hỏi nhanh"
 
 #: src/web/i18n/apply.ts
 msgid "Place"
@@ -2274,6 +2386,10 @@ msgstr "Đã gắn với việc làm này"
 msgid "Couldn’t move {0}."
 msgstr "Không chuyển được {0}."
 
+#: src/web/features/coach/cv-tools.tsx
+msgid "Choose a CV"
+msgstr "Chọn CV"
+
 #: src/web/features/auth/login.tsx
 msgid "name@example.com"
 msgstr "ten@example.com"
@@ -2296,6 +2412,10 @@ msgstr "Gạch ngang"
 msgid "{name} has no text Coach can read."
 msgstr "{name} không có chữ nào Coach đọc được."
 
+#: src/web/routes/cvs.$id.tsx
+msgid "Back to My CVs"
+msgstr "Quay lại CV của tôi"
+
 #: src/web/i18n/coach.ts
 msgid "Closed because you undid this run's changes."
 msgstr "Đã đóng vì bạn đã hoàn tác các thay đổi của lần chạy này."
@@ -2304,6 +2424,10 @@ msgstr "Đã đóng vì bạn đã hoàn tác các thay đổi của lần chạ
 msgid "Couldn’t start Coach. Try again."
 msgstr "Chưa khởi động được Coach. Hãy thử lại."
 
+#: src/web/features/coach/home.tsx
+msgid "Tailor my CV to this job post: "
+msgstr "Chỉnh CV của mình theo tin tuyển dụng này: "
+
 #: src/web/i18n/stages.ts
 msgid "Applied"
 msgstr "Đã ứng tuyển"
@@ -2311,10 +2435,6 @@ msgstr "Đã ứng tuyển"
 #: src/web/i18n/apply.ts
 msgid "Send the application"
 msgstr "Gửi hồ sơ ứng tuyển"
-
-#: src/web/i18n/coach.ts
-msgid "Find roles"
-msgstr "Tìm vị trí"
 
 #: src/web/i18n/apply.ts
 msgid "Ends"
@@ -2503,6 +2623,10 @@ msgstr "Gửi mã mới"
 msgid "No results for “{0}”"
 msgstr "Không có kết quả cho “{0}”"
 
+#: src/web/features/coach/home.tsx
+msgid "Internship"
+msgstr "Thực tập"
+
 #: src/web/features/paper/editor/menubar.tsx
 #: src/web/features/paper/editor/phone.tsx
 #: src/web/features/paper/editor/toolbar.tsx
@@ -2546,6 +2670,10 @@ msgstr "Vừa một trang"
 msgid "Starts on"
 msgstr "Bắt đầu ngày"
 
+#: src/web/features/coach/cv-tools.tsx
+msgid "OFF"
+msgstr "TẮT"
+
 #: src/web/i18n/coach.ts
 msgid "{kept, plural, one {# was already kept or undone.} other {# were already kept or undone.}}"
 msgstr "{kept, plural, other {# thay đổi đã được giữ hoặc hoàn tác trước đó.}}"
@@ -2553,6 +2681,10 @@ msgstr "{kept, plural, other {# thay đổi đã được giữ hoặc hoàn tá
 #: src/web/i18n/coach.ts
 msgid "Nothing undone."
 msgstr "Chưa hoàn tác gì."
+
+#: src/web/features/coach/home.tsx
+msgid "Tailor to a job is part of Pro."
+msgstr "Chỉnh theo công việc thuộc gói Pro."
 
 #: src/web/i18n/apply.ts
 msgid "with {name}"

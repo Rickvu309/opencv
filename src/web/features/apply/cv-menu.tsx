@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { FileText, MessageCircle } from "lucide-react"
 import { type ReactElement, useState } from "react"
@@ -7,7 +8,6 @@ import { JOB_PAGE, editedAgo } from "../../i18n/apply.ts"
 import { type DataKey, type PersonRequest, usePersonQuery } from "../../lib/person-query.ts"
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../../ui/menu.tsx"
 import { toast } from "../../ui/toast.tsx"
-import { coachPanel } from "../../shell/coach-panel.tsx"
 import { tailorForJob } from "../coach/api.ts"
 import { useBoardActions } from "./card-menu.tsx"
 
@@ -43,6 +43,7 @@ export function CvMenu({
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const { personId } = useBoardActions()
+  const navigate = useNavigate()
   const cvs = usePersonQuery(personId, CVS, readCvs, { enabled: open, staleTime: 30_000 })
   const clock = systemClock()
   const source = cvs.data?.find((cv) => cv.id === linkedId) ?? cvs.data?.[0]
@@ -58,7 +59,7 @@ export function CvMenu({
       return
     }
     onTailored?.()
-    coachPanel.show(chatId)
+    void navigate({ to: "/chats/$chatId", params: { chatId } })
   }
 
   return (

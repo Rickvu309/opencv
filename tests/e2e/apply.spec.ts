@@ -20,6 +20,12 @@ async function personWithJobs(
   await logIn(request, `${randomUUID()}@example.test`)
   await request.post("/api/me/name", { headers, data: { name } })
   await request.post("/api/me/setup", { headers, data: {} })
+  // These people start on Apply, so a tab that changes hands lands on the next board.
+  const prefs = await request.post("/api/commands/prefs.set", {
+    headers,
+    data: { commandId: randomUUID(), input: { startPage: "apply" } },
+  })
+  expect(prefs.status()).toBe(200)
   // Not now starts folded, so the jobs come from stages the board opens.
   const jobs = resolveJobs(W5_3, new Date().toISOString() as Instant)
     .filter((job) => job.stage === "maybe" || job.stage === "applied")

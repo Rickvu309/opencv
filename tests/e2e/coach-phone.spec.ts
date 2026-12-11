@@ -11,7 +11,7 @@ async function ask(page: Page, text: string) {
   await expect(input).toHaveAttribute("enterkeyhint", "send")
   await input.fill(text)
   await page.keyboard.press("Enter")
-  await page.waitForURL(/\/coach\/[0-9a-f-]{36}$/u)
+  await page.waitForURL(/\/chats\/[0-9a-f-]{36}$/u)
   await expect(page.getByText(REPLY)).toBeVisible()
   return page.url().split("/").at(-1)!
 }
@@ -28,8 +28,8 @@ test("Coach on a phone: send, read the reply, and switch chats from the history 
   await page.request.post("/api/me/name", { headers, data: { name: "Linh Nguyen" } })
   await page.request.post("/api/me/setup", { headers, data: {} })
 
-  await page.goto("/coach")
-  await expect(page.getByRole("heading", { name: "How can I help?" })).toBeVisible()
+  await page.goto("/home")
+  await expect(page.getByRole("heading", { name: "Make a great CV" })).toBeVisible()
   const first = await ask(page, "Help me tighten my CV for marketing roles")
   await expect(
     page.getByRole("heading", { name: "Help me tighten my CV for marketing roles" }),
@@ -38,7 +38,7 @@ test("Coach on a phone: send, read the reply, and switch chats from the history 
 
   // New chat sits in the header.
   await page.getByRole("link", { name: "New chat" }).tap()
-  await expect(page).toHaveURL(/\/coach$/u)
+  await expect(page).toHaveURL(/\/home$/u)
   const second = await ask(
     page,
     "Here is the posting https://careers.example.com/jobs/marketing-intern-2026-ho-chi-minh-city?utm_source=linkedin",
@@ -59,7 +59,7 @@ test("Coach on a phone: send, read the reply, and switch chats from the history 
     "aria-current",
   )
   await sheet.getByRole("link", { name: /Help me tighten my CV/u }).tap()
-  await expect(page).toHaveURL(new RegExp(`/coach/${first}$`, "u"))
+  await expect(page).toHaveURL(new RegExp(`/chats/${first}$`, "u"))
   await expect(sheet).toHaveCount(0)
   await expect(page.getByText(REPLY)).toBeVisible()
 })
@@ -72,7 +72,7 @@ test("a phone chat follows the newest message, and Jump to latest returns after 
   await logIn(page.request, `coach-phone-${randomUUID()}@example.test`)
   await page.request.post("/api/me/name", { headers, data: { name: "Linh Nguyen" } })
   await page.request.post("/api/me/setup", { headers, data: {} })
-  await page.goto("/coach")
+  await page.goto("/home")
   await ask(page, "Help me tighten my CV for marketing roles")
   await page.getByRole("textbox").fill("And for a brand role?")
   await page.keyboard.press("Enter")

@@ -56,6 +56,14 @@ describe("paper commands", () => {
     expect(await library(other)).toEqual([])
   })
 
+  it("starts a new CV in the template the Writing settings name", async () => {
+    const res = await run("paper.create", { kind: "cv", template: "modern" })
+    if (!res.ok) throw new Error(res.error.code)
+    const id = PaperId.parse(res.result.paperId)
+    const [card] = (await library()).filter((p) => p.id === id)
+    expect(card?.thumbnail).toContain('data-template="modern"')
+  })
+
   it("renames in NFC and refuses an empty title", async () => {
     const id = await create()
     const nfd = "CV Thực tập Marketing".normalize("NFD")

@@ -84,7 +84,7 @@ function YouGroups({
           {recent.map((chat) => (
             <Link
               key={chat.id}
-              to="/coach/$chatId"
+              to="/chats/$chatId"
               params={{ chatId: chat.id }}
               className={navItemClass}
             >

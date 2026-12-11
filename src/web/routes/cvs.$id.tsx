@@ -8,7 +8,7 @@ import { pageTitle } from "../lib/page-title.ts"
 import { usePersonQuery } from "../lib/person-query.ts"
 
 /** The Paper editor fills the window, outside the app shell (W4.3). */
-export const Route = createFileRoute("/paper/$id")({
+export const Route = createFileRoute("/cvs/$id")({
   beforeLoad: async ({ location }) => ({ me: await requireSetUp(location.href) }),
   component: PaperRoute,
 })
@@ -36,8 +36,8 @@ function PaperRoute() {
       <div className="flex h-dvh flex-col items-center justify-center gap-3 bg-editor text-14 text-ink-secondary">
         {title}
         <Trans>This paper isn't here. It may have been deleted.</Trans>
-        <Link to="/paper" className="text-ink underline">
-          <Trans>Back to Papers</Trans>
+        <Link to="/cvs" className="text-ink underline">
+          <Trans>Back to My CVs</Trans>
         </Link>
       </div>
     )

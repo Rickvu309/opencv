@@ -6,8 +6,8 @@ import { titled } from "../../lib/page-title.ts"
 
 type LibrarySearch = { q?: string }
 
-export const Route = createFileRoute("/_app/paper/")({
-  head: titled(() => t`Paper`),
+export const Route = createFileRoute("/_app/cvs/")({
+  head: titled(() => t`My CVs`),
   validateSearch: (search: Record<string, unknown>): LibrarySearch =>
     typeof search.q === "string" && search.q !== "" ? { q: search.q } : {},
   component: LibraryRoute,

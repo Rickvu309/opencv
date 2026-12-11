@@ -1,21 +1,22 @@
 import { TAB_MEMORY } from "../lib/session.ts"
 
 /** The phone tab bar's four areas, in bar order. */
-export const APP_TABS = ["coach", "paper", "apply", "you"] as const
+export const APP_TABS = ["home", "cvs", "apply", "you"] as const
 export type AppTab = (typeof APP_TABS)[number]
 
 /** Where each tab opens the first time, and where tapping the tab you are on returns. */
 export const TAB_ROOTS: Record<AppTab, string> = {
-  coach: "/coach",
-  paper: "/paper",
+  home: "/home",
+  cvs: "/cvs",
   apply: "/apply",
   you: "/you",
 }
 
 /** Each tab's URL prefixes. Settings opens from You, so it is You's. */
 const TAB_PREFIXES: readonly (readonly [string, AppTab])[] = [
-  ["/coach", "coach"],
-  ["/paper", "paper"],
+  ["/home", "home"],
+  ["/chats", "home"],
+  ["/cvs", "cvs"],
   ["/apply", "apply"],
   ["/you", "you"],
   ["/settings", "you"],

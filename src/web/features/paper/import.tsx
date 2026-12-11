@@ -35,16 +35,14 @@ const FAILURES: Record<string, (name: string) => string> = {
 }
 
 /**
- * W4.2's ideas for a new CV. "Turn my old CV into a Paper" picks a PDF or Word file, imports
- * it into a new Paper and opens the review screen; the other ideas are sent as messages.
+ * Picks a PDF or Word file, imports it into a new Paper and shows the review screen. `onKept`
+ * gets the new Paper when the person keeps it; by default it opens.
  */
-export function CvIdeas({
-  onSend,
-  disabled,
-}: {
-  onSend: (text: string) => void
-  disabled: boolean
-}) {
+export function useCvImport(onKept?: (paperId: string) => void): {
+  pick: () => void
+  busy: boolean
+  element: ReactNode
+} {
   const me = useMe()
   const input = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState<Step>({ kind: "idle" })
@@ -80,34 +78,8 @@ export function CvIdeas({
     setStep({ kind: "idle" })
   }
 
-  return (
-    <section aria-labelledby="cv-ideas" className="flex flex-col gap-3 px-1 pb-3">
-      <div>
-        <h2 id="cv-ideas" className="text-15 font-semibold text-ink">
-          {CV_IDEAS.title}
-        </h2>
-        <p className="text-13 text-ink-muted">{CV_IDEAS.hint}</p>
-      </div>
-      <ul className="flex flex-col gap-2" aria-label={t`Ideas`}>
-        <li>
-          <IdeaButton
-            icon={<FileUp aria-hidden size={14} strokeWidth={1.5} />}
-            label={CV_IDEAS.importCv}
-            disabled={step.kind !== "idle"}
-            onClick={() => input.current?.click()}
-          />
-        </li>
-        {CV_IDEAS.prompts.map((prompt) => (
-          <li key={prompt}>
-            <IdeaButton
-              icon={<CornerDownRight aria-hidden size={14} strokeWidth={1.5} />}
-              label={prompt}
-              disabled={disabled}
-              onClick={() => onSend(prompt)}
-            />
-          </li>
-        ))}
-      </ul>
+  const element = (
+    <>
       <input
         ref={input}
         type="file"
@@ -122,8 +94,58 @@ export function CvIdeas({
       />
       {step.kind === "reading" && <ReadingDialog name={step.name} />}
       {step.kind === "review" && (
-        <ImportReview imported={step.imported} onClose={() => setStep({ kind: "idle" })} />
+        <ImportReview
+          imported={step.imported}
+          onKept={onKept}
+          onClose={() => setStep({ kind: "idle" })}
+        />
       )}
+    </>
+  )
+  return { pick: () => input.current?.click(), busy: step.kind !== "idle", element }
+}
+
+/**
+ * W4.2's ideas for a new CV. "Turn my old CV into a Paper" imports a file into a new Paper and
+ * opens the review screen; the other ideas are sent as messages.
+ */
+export function CvIdeas({
+  onSend,
+  disabled,
+}: {
+  onSend: (text: string) => void
+  disabled: boolean
+}) {
+  const cvImport = useCvImport()
+  return (
+    <section aria-labelledby="cv-ideas" className="flex flex-col gap-3 px-1 pb-3">
+      <div>
+        <h2 id="cv-ideas" className="text-15 font-semibold text-ink">
+          {CV_IDEAS.title}
+        </h2>
+        <p className="text-13 text-ink-muted">{CV_IDEAS.hint}</p>
+      </div>
+      <ul className="flex flex-col gap-2" aria-label={t`Ideas`}>
+        <li>
+          <IdeaButton
+            icon={<FileUp aria-hidden size={14} strokeWidth={1.5} />}
+            label={CV_IDEAS.importCv}
+            disabled={cvImport.busy}
+            onClick={cvImport.pick}
+          />
+        </li>
+        {CV_IDEAS.prompts.map((prompt) => (
+          <li key={prompt}>
+            <IdeaButton
+              icon={<CornerDownRight aria-hidden size={14} strokeWidth={1.5} />}
+              label={prompt}
+              disabled={disabled}
+              onClick={() => onSend(prompt)}
+            />
+          </li>
+        ))}
+      </ul>
+      {cvImport.element}
     </section>
   )
 }
@@ -166,7 +188,15 @@ function ReadingDialog({ name }: { name: string }) {
 type PaperView = { readonly page: string; readonly title: string }
 
 /** The review screen: the new Paper beside the lines that found no place, then Keep or Discard. */
-export function ImportReview({ imported, onClose }: { imported: Imported; onClose: () => void }) {
+export function ImportReview({
+  imported,
+  onKept,
+  onClose,
+}: {
+  imported: Imported
+  onKept?: (paperId: string) => void
+  onClose: () => void
+}) {
   const me = useMe()
   const userId = me.id as UserId
   const navigate = useNavigate()
@@ -183,7 +213,8 @@ export function ImportReview({ imported, onClose }: { imported: Imported; onClos
   const keep = async () => {
     await cache.invalidate(PAPERS)
     onClose()
-    void navigate({ to: "/paper/$id", params: { id: imported.paperId } })
+    if (onKept) onKept(imported.paperId)
+    else void navigate({ to: "/cvs/$id", params: { id: imported.paperId } })
   }
   const discard = async () => {
     setBusy(true)
