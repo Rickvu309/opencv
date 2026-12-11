@@ -15,6 +15,12 @@ import { paperDelete } from "./paper/commands/paper-delete.ts"
 import { paperDuplicate } from "./paper/commands/paper-duplicate.ts"
 import { paperImport } from "./paper/commands/paper-import.ts"
 import { paperRename } from "./paper/commands/paper-rename.ts"
+import {
+  projectCreate,
+  projectDelete,
+  projectRename,
+  projectToggleItem,
+} from "./project/project.ts"
 
 /** The one list of commands. HTTP routing, the typed web client and the Coach tools derive from it. */
 export const ALL_COMMANDS = [
@@ -26,6 +32,10 @@ export const ALL_COMMANDS = [
   paperDuplicate,
   paperImport,
   paperDelete,
+  projectCreate,
+  projectRename,
+  projectDelete,
+  projectToggleItem,
   jobAdd,
   jobMove,
   jobDelete,

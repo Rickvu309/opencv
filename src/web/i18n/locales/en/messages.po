@@ -57,6 +57,10 @@ msgstr "Template"
 msgid "{minutes}m ago"
 msgstr "{minutes}m ago"
 
+#: src/web/shell/sidebar.tsx
+msgid "Projects"
+msgstr "Projects"
+
 #: src/web/i18n/settings.ts
 msgid "All plans"
 msgstr "All plans"
@@ -206,6 +210,7 @@ msgid "Unplaced lines"
 msgstr "Unplaced lines"
 
 #: src/web/features/paper/paper-card.tsx
+#: src/web/features/project/project-page.tsx
 msgid "Rename"
 msgstr "Rename"
 
@@ -259,6 +264,10 @@ msgstr "{name} is too long for a CV."
 #: src/web/i18n/settings.ts
 msgid "The export didn't finish. Try again."
 msgstr "The export didn't finish. Try again."
+
+#: src/web/features/paper/templates-page.tsx
+msgid "Templates didn't load. Reload the page to try again."
+msgstr "Templates didn't load. Reload the page to try again."
 
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Email  |  Phone  |  City"
@@ -420,6 +429,7 @@ msgstr "Page not found"
 msgid "Coach changes are still pending. The file leaves them out."
 msgstr "Coach changes are still pending. The file leaves them out."
 
+#: src/web/features/project/project-page.tsx
 #: src/web/i18n/coach.ts
 #: src/web/shell/sidebar.tsx
 msgid "Chats"
@@ -682,6 +692,10 @@ msgstr "You’re on the {0} plan."
 msgid "Draft a reply to the offer for the {0} role at {1}."
 msgstr "Draft a reply to the offer for the {0} role at {1}."
 
+#: src/web/features/paper/templates-page.tsx
+msgid "Couldn't make a new CV. Try again."
+msgstr "Couldn't make a new CV. Try again."
+
 #: src/web/i18n/coach.ts
 msgid "Linking a CV to a job"
 msgstr "Linking a CV to a job"
@@ -759,6 +773,7 @@ msgstr "This can't be undone."
 #: src/web/features/apply/card-menu.tsx
 #: src/web/features/paper/delete-dialog.tsx
 #: src/web/features/paper/paper-card.tsx
+#: src/web/features/project/project-page.tsx
 msgid "Delete"
 msgstr "Delete"
 
@@ -830,6 +845,10 @@ msgstr "Adding jobs to your board"
 msgid "Apply"
 msgstr "Apply"
 
+#: src/web/features/project/project-page.tsx
+msgid "Its CVs and chats stay in My CVs and Chats."
+msgstr "Its CVs and chats stay in My CVs and Chats."
+
 #. placeholder {0}: relativeDay(dayOf(card.createdAt, clock), clock.today)
 #: src/web/i18n/apply.ts
 msgid "Saved {0}"
@@ -838,6 +857,8 @@ msgstr "Saved {0}"
 #: src/web/features/apply/delete-dialog.tsx
 #: src/web/features/apply/mark-applied-dialog.tsx
 #: src/web/features/paper/delete-dialog.tsx
+#: src/web/features/project/project-name-dialog.tsx
+#: src/web/features/project/project-page.tsx
 #: src/web/i18n/apply.ts
 #: src/web/i18n/settings.ts
 #: src/web/ui/dialog.tsx
@@ -913,6 +934,11 @@ msgstr "Word"
 msgid "Enter your name."
 msgstr "Enter your name."
 
+#: src/web/features/project/project-page.tsx
+#: src/web/routes/_app/projects.$id.tsx
+msgid "Project"
+msgstr "Project"
+
 #: src/web/features/apply/delete-dialog.tsx
 msgid "Delete this job?"
 msgstr "Delete this job?"
@@ -987,6 +1013,10 @@ msgstr "Add from Paper"
 msgid "While opencv is open"
 msgstr "While opencv is open"
 
+#: src/web/features/project/project-page.tsx
+msgid "Keep the CVs and chats for one goal together. Add one to start."
+msgstr "Keep the CVs and chats for one goal together. Add one to start."
+
 #: src/web/i18n/settings.ts
 msgid "Join the waitlist"
 msgstr "Join the waitlist"
@@ -1036,6 +1066,10 @@ msgstr "Every line of your file found a place."
 #: src/web/i18n/coach.ts
 msgid "{pages, plural, one {# page} other {# pages}}"
 msgstr "{pages, plural, one {# page} other {# pages}}"
+
+#: src/web/features/paper/templates-page.tsx
+msgid "Tighter spacing, so more fits on one page."
+msgstr "Tighter spacing, so more fits on one page."
 
 #: src/web/features/auth/login.tsx
 msgid "Log in to"
@@ -1116,6 +1150,10 @@ msgstr "Applied {0}"
 #: src/web/features/paper/editor/phone.tsx
 msgid "If a form asks for .docx"
 msgstr "If a form asks for .docx"
+
+#: src/web/shell/sidebar.tsx
+msgid "New project"
+msgstr "New project"
 
 #: src/web/features/apply/card-menu.tsx
 msgid "Pin to sidebar"
@@ -1213,6 +1251,7 @@ msgstr "New chat"
 #: src/web/features/coach/cv-tools.tsx
 #: src/web/features/coach/home.tsx
 #: src/web/features/paper/paper-card.tsx
+#: src/web/features/paper/templates-page.tsx
 msgid "New CV"
 msgstr "New CV"
 
@@ -1232,6 +1271,10 @@ msgstr "Closes in"
 msgid "Document writing"
 msgstr "Document writing"
 
+#: src/web/features/project/project-page.tsx
+msgid "Every CV is in this project."
+msgstr "Every CV is in this project."
+
 #: src/web/shell/dead-end.tsx
 msgid "Reload"
 msgstr "Reload"
@@ -1247,6 +1290,10 @@ msgstr "This chat isn't here. It may have been deleted."
 #: src/web/i18n/coach.ts
 msgid "Copy a job link first, then paste it here."
 msgstr "Copy a job link first, then paste it here."
+
+#: src/web/shell/sidebar.tsx
+msgid "Create"
+msgstr "Create"
 
 #: src/web/i18n/apply.ts
 msgid "Couldn’t add this job. Try again."
@@ -1327,6 +1374,12 @@ msgstr "Prep with Coach"
 msgid "New"
 msgstr "New"
 
+#: src/web/features/paper/templates-page.tsx
+#: src/web/routes/_app/templates.tsx
+#: src/web/shell/sidebar.tsx
+msgid "Templates"
+msgstr "Templates"
+
 #: src/web/i18n/paper.ts
 msgid "Modern"
 msgstr "Modern"
@@ -1390,6 +1443,7 @@ msgstr "Turn my old CV into a Paper"
 
 #: src/web/features/paper/editor/editor.tsx
 #: src/web/features/paper/library.tsx
+#: src/web/features/project/project-page.tsx
 msgid "Couldn't save that change. Try again."
 msgstr "Couldn't save that change. Try again."
 
@@ -1558,6 +1612,10 @@ msgstr "Google sign-in isn’t ready yet. Use your email for now."
 msgid "You’ve read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
 msgstr "You’ve read a lot of job posts just now. Fill in the fields, or try again in a few minutes."
 
+#: src/web/features/project/project-page.tsx
+msgid "Add"
+msgstr "Add"
+
 #: src/web/features/paper/editor/list-styles.tsx
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Numbered list"
@@ -1629,6 +1687,10 @@ msgstr "No chats match."
 msgid "Double"
 msgstr "Double"
 
+#: src/web/features/project/project-page.tsx
+msgid "Delete project"
+msgstr "Delete project"
+
 #: src/web/features/auth/code.tsx
 msgid "Open email"
 msgstr "Open email"
@@ -1697,6 +1759,10 @@ msgstr "Length"
 #: src/web/i18n/settings.ts
 msgid "Used for interviews and deadlines"
 msgstr "Used for interviews and deadlines"
+
+#: src/web/shell/sidebar.tsx
+msgid "Couldn't make that project. Try again."
+msgstr "Couldn't make that project. Try again."
 
 #: src/web/i18n/settings.ts
 msgid "What opens when you log in"
@@ -1789,6 +1855,10 @@ msgstr "This job changed since. Undo skipped."
 msgid "Edit the offer"
 msgstr "Edit the offer"
 
+#: src/web/features/project/project-name-dialog.tsx
+msgid "Product roles"
+msgstr "Product roles"
+
 #: src/web/features/auth/login.tsx
 msgid "We couldn’t send the code. Check your connection and try again."
 msgstr "We couldn’t send the code. Check your connection and try again."
@@ -1839,6 +1909,10 @@ msgstr "Closes"
 #: src/web/features/apply/board.tsx
 msgid "{0} moved to {1}."
 msgstr "{0} moved to {1}."
+
+#: src/web/features/project/project-name-dialog.tsx
+msgid "Project name"
+msgstr "Project name"
 
 #: src/web/features/auth/login.tsx
 msgid "Continue with Google"
@@ -2002,6 +2076,10 @@ msgstr "Read {0}"
 #: src/web/i18n/coach.ts
 msgid "Ask Coach"
 msgstr "Ask Coach"
+
+#: src/web/features/paper/templates-page.tsx
+msgid "Use template"
+msgstr "Use template"
 
 #. placeholder {0}: weekdayName(weekday, "long")
 #: src/web/i18n/coach.ts
@@ -2177,6 +2255,11 @@ msgstr "Log in"
 msgid "I'm switching careers. Help me write a CV for it."
 msgstr "I'm switching careers. Help me write a CV for it."
 
+#. placeholder {0}: item.title
+#: src/web/features/project/project-page.tsx
+msgid "Remove {0} from this project"
+msgstr "Remove {0} from this project"
+
 #: src/web/features/paper/editor/placeholders.ts
 msgid "Role, company"
 msgstr "Role, company"
@@ -2184,6 +2267,10 @@ msgstr "Role, company"
 #: src/web/features/auth/layout.tsx
 msgid "By continuing, you agree to the "
 msgstr "By continuing, you agree to the "
+
+#: src/web/features/project/project-page.tsx
+msgid "CVs"
+msgstr "CVs"
 
 #: src/web/features/coach/workspace.tsx
 #: src/web/features/paper/library.tsx
@@ -2224,10 +2311,15 @@ msgstr "Sorry, we’re full"
 msgid "Attach a file"
 msgstr "Attach a file"
 
+#: src/web/features/project/project-page.tsx
+msgid "Rename project"
+msgstr "Rename project"
+
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Version history"
 msgstr "Version history"
 
+#: src/web/features/project/project-page.tsx
 #: src/web/i18n/apply.ts
 msgid "Save"
 msgstr "Save"
@@ -2244,11 +2336,16 @@ msgstr "Your account is deleted. Log in to start a new one."
 msgid "Coach copies each line into your new Paper. Nothing is added."
 msgstr "Coach copies each line into your new Paper. Nothing is added."
 
+#: src/web/features/paper/templates-page.tsx
+msgid "Clean lines that every recruiter reads fast."
+msgstr "Clean lines that every recruiter reads fast."
+
 #: src/web/i18n/apply.ts
 msgid "Filter jobs"
 msgstr "Filter jobs"
 
 #: src/web/features/apply/job-card.tsx
+#: src/web/features/project/project-page.tsx
 #: src/web/i18n/apply.ts
 msgid "Add a CV"
 msgstr "Add a CV"
@@ -2256,6 +2353,10 @@ msgstr "Add a CV"
 #: src/web/i18n/apply.ts
 msgid "Back to Apply"
 msgstr "Back to Apply"
+
+#: src/web/features/paper/templates-page.tsx
+msgid "A bolder name and section titles. Good for product and design."
+msgstr "A bolder name and section titles. Good for product and design."
 
 #: src/web/features/coach/home.tsx
 msgid "Imported CV"
@@ -2291,6 +2392,10 @@ msgstr "{n, plural, one {# line didn't find a place} other {# lines didn't find 
 #: src/web/features/paper/editor/menubar.tsx
 msgid "Left"
 msgstr "Left"
+
+#: src/web/features/project/project-page.tsx
+msgid "Add a chat"
+msgstr "Add a chat"
 
 #: src/web/i18n/apply.ts
 #: src/web/i18n/stages.ts
@@ -2340,9 +2445,18 @@ msgstr "Start your CV with Coach"
 msgid "Round {0}, {1}"
 msgstr "Round {0}, {1}"
 
+#. placeholder {0}: templateLabel(template.id)
+#: src/web/features/paper/templates-page.tsx
+msgid "Use {0}"
+msgstr "Use {0}"
+
 #: src/web/i18n/coach.ts
 msgid "This job changed since. Ask Coach again."
 msgstr "This job changed since. Ask Coach again."
+
+#: src/web/features/project/project-page.tsx
+msgid "No other chats yet."
+msgstr "No other chats yet."
 
 #: src/web/i18n/settings.ts
 msgid "Profile"
@@ -2472,6 +2586,10 @@ msgstr "Applied"
 msgid "Send the application"
 msgstr "Send the application"
 
+#: src/web/features/project/project-page.tsx
+msgid "This project isn't here. It may have been deleted."
+msgstr "This project isn't here. It may have been deleted."
+
 #: src/web/i18n/apply.ts
 msgid "Ends"
 msgstr "Ends"
@@ -2591,6 +2709,10 @@ msgstr "Resets {0} at {1}."
 msgid "Copy link"
 msgstr "Copy link"
 
+#: src/web/features/project/project-page.tsx
+msgid "Delete this project?"
+msgstr "Delete this project?"
+
 #: src/web/i18n/apply.ts
 msgid "Tailor a copy with Coach"
 msgstr "Tailor a copy with Coach"
@@ -2681,6 +2803,10 @@ msgstr "Link"
 #: src/web/i18n/apply.ts
 msgid "Ask about the start date"
 msgstr "Ask about the start date"
+
+#: src/web/features/project/project-page.tsx
+msgid "Project actions"
+msgstr "Project actions"
 
 #: src/web/i18n/coach.ts
 msgid "Approve"

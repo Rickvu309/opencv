@@ -29,6 +29,12 @@ vi.mock("../features/coach/api.ts", () => ({
 }))
 vi.mock("../features/apply/card-menu.tsx", () => ({ usePinnedJobs: () => pins.list }))
 vi.mock("./search.tsx", () => ({ openSearch: vi.fn() }))
+vi.mock("../features/project/api.ts", () => ({
+  PROJECTS: ["projects"],
+  useProjects: () => ({ data: [{ id: "pr1", name: "Product roles", items: [] }] }),
+}))
+vi.mock("../lib/use-command.ts", () => ({ useCommand: () => ({ send: vi.fn() }) }))
+vi.mock("../lib/person-query.ts", () => ({ usePersonCache: () => ({ invalidate: vi.fn() }) }))
 
 afterEach(() => {
   cleanup()
@@ -48,7 +54,7 @@ function renderAt(path: string, favorites: FavoriteView[] = []) {
   const root = createRootRoute({
     component: () => (
       <>
-        <Sidebar name="Linh Nguyen" favorites={favorites} />
+        <Sidebar personId="p1" name="Linh Nguyen" favorites={favorites} />
         <Outlet />
       </>
     ),
@@ -59,6 +65,8 @@ function renderAt(path: string, favorites: FavoriteView[] = []) {
       page("/home"),
       page("/cvs"),
       page("/cvs/$id"),
+      page("/templates"),
+      page("/projects/$id"),
       page("/apply"),
       page("/apply/$jobNumber"),
       page("/chats/$chatId"),
@@ -117,6 +125,15 @@ describe("Sidebar", () => {
     const [newChat] = await screen.findAllByRole("button", { name: "New chat" })
     await userEvent.click(newChat!)
     await waitFor(() => expect(router.state.location.pathname).toBe("/home"))
+  })
+
+  test("lists Projects, and Templates selects on its route", async () => {
+    renderAt("/projects/pr1")
+    const project = await screen.findByRole("link", { name: "Product roles" })
+    expect(project.getAttribute("href")).toBe("/projects/pr1")
+    expect(current()).toEqual(["Product roles"])
+    await userEvent.click(screen.getByRole("link", { name: "Templates" }))
+    await waitFor(() => expect(current()).toEqual(["Templates"]))
   })
 
   test("names the person's plan under their name", async () => {
