@@ -4,6 +4,7 @@ import type { UserId } from "../../../domain/ids.ts"
 import { type DataKey, usePersonQuery } from "../../lib/person-query.ts"
 import { MainPanel } from "../../shell/main-panel.tsx"
 import { cx } from "../../ui/cx.ts"
+import type { StartPage } from "../../../domain/routes.ts"
 
 /** `GET /api/account`: the person, their Plan, preferences and Waitlist spot. */
 export type Account = {
@@ -14,7 +15,7 @@ export type Account = {
   readonly prefs: {
     readonly version: number
     readonly timeZone: string
-    readonly startPage: "coach" | "paper" | "apply"
+    readonly startPage: StartPage
     readonly notifyEmail: boolean
     readonly notifyBrowser: boolean
   }

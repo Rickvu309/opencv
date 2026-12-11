@@ -24,7 +24,7 @@ export function ArtifactCard({ artifact }: { artifact: Artifact }) {
         </span>
       </span>
       <Link
-        to="/paper/$id"
+        to="/cvs/$id"
         params={{ id: artifact.paperId }}
         aria-label={`${COACH.open} ${artifact.title}`}
         className="inline-flex h-8 shrink-0 items-center rounded-full bg-action px-4 max-sm:h-10 text-14 font-medium text-ink-on-dark transition-[background-color,transform] duration-150 ease-micro hover:bg-action-hover active:scale-[0.97] motion-reduce:active:scale-100"

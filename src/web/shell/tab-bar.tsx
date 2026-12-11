@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro"
 import { useRouterState } from "@tanstack/react-router"
-import { FileText, type LucideIcon, MessageCircle, SquareKanban } from "lucide-react"
+import { FileText, House, type LucideIcon, SquareKanban } from "lucide-react"
 import { useSyncExternalStore } from "react"
 import { cx } from "../ui/cx.ts"
 import { HrefLink } from "./nav-item.tsx"
@@ -8,17 +8,17 @@ import { initials } from "./sidebar.tsx"
 import { APP_TABS, type AppTab, TAB_ROOTS, readTabMemory, tabOf } from "./tabs.ts"
 
 const ICONS: Record<Exclude<AppTab, "you">, LucideIcon> = {
-  coach: MessageCircle,
-  paper: FileText,
+  home: House,
+  cvs: FileText,
   apply: SquareKanban,
 }
 
 function tabLabel(tab: AppTab): string {
   switch (tab) {
-    case "coach":
-      return t`Coach`
-    case "paper":
-      return t`Paper`
+    case "home":
+      return t`Home`
+    case "cvs":
+      return t`My CVs`
     case "apply":
       return t`Apply`
     case "you":

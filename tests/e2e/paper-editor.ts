@@ -17,7 +17,7 @@ export async function openNewCv(page: Page, baseURL: string): Promise<string> {
     data: { commandId: randomUUID(), input: { kind: "cv" } },
   })
   const { paperId } = ((await res.json()) as { result: { paperId: string } }).result
-  await page.goto(`/paper/${paperId}`)
+  await page.goto(`/cvs/${paperId}`)
   await page.locator(".paper-editable").waitFor()
   return paperId
 }

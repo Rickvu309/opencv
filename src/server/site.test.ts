@@ -37,7 +37,7 @@ const session: SessionTarget = async (request, next) => {
   const cookie = request.headers.get("cookie") ?? ""
   if (cookie.includes("slow")) await new Promise((r) => setTimeout(r, 500))
   if (!cookie.includes("good")) return null
-  return next === "/paper/1" ? next : "/coach"
+  return next === "/cvs/1" ? next : "/home"
 }
 
 const app = createApp({
@@ -77,7 +77,7 @@ describe("who answers which URL", () => {
   it("sends a logged-in person on / to their start page, never cached", async () => {
     const res = await get("/", { cookie: VALID })
     expect(res.status).toBe(302)
-    expect(res.headers.get("location")).toBe("/coach")
+    expect(res.headers.get("location")).toBe("/home")
     expect(res.headers.get("cache-control")).toBe("private, no-store")
   })
 
@@ -106,13 +106,27 @@ describe("who answers which URL", () => {
     }
   })
 
+  it("answers the pre-redesign Coach and Paper paths with a 301, query kept", async () => {
+    const cases = [
+      ["/coach", "/home"],
+      ["/coach/7b0c?x=1", "/chats/7b0c?x=1"],
+      ["/paper", "/cvs"],
+      ["/paper/9a1e", "/cvs/9a1e"],
+    ] as const
+    for (const [path, to] of cases) {
+      const res = await get(path)
+      expect(res.status, path).toBe(301)
+      expect(res.headers.get("location")).toBe(to)
+    }
+  })
+
   it("sends a logged-in person on /login to their start page or a safe next", async () => {
     const home = await get("/login", { cookie: VALID })
     expect(home.status).toBe(302)
-    expect(home.headers.get("location")).toBe("/coach")
+    expect(home.headers.get("location")).toBe("/home")
 
-    const next = await get("/login?next=/paper/1", { cookie: VALID })
-    expect(next.headers.get("location")).toBe("/paper/1")
+    const next = await get("/login?next=/cvs/1", { cookie: VALID })
+    expect(next.headers.get("location")).toBe("/cvs/1")
 
     const out = await get("/login", { cookie: INVALID })
     expect(out.status).toBe(200)

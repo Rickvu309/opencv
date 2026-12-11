@@ -32,7 +32,7 @@ test("a new email logs in, names itself, gets set up and lands on the start page
   await page.getByLabel("Full name").fill("Nguyễn Thị Linh")
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(page.getByText("Setting up your space.")).toBeVisible()
-  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page).toHaveURL(/\/home$/)
   await expect(page.getByText("Nguyễn Thị Linh")).toBeVisible()
   const cookies = await page.context().cookies()
   expect(cookies.some((c) => c.name.endsWith("session_token"))).toBe(true)
@@ -54,7 +54,7 @@ test("a wrong code says so, and an expired session opens the logged-out dialog",
   await page.getByLabel("6-digit code").fill(code)
   await page.getByLabel("Full name").fill("Linh Nguyen")
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page).toHaveURL(/\/home$/)
 
   await page.context().clearCookies()
   await page.evaluate(() => window.dispatchEvent(new Event("focus")))

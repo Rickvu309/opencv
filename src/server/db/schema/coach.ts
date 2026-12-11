@@ -1,3 +1,4 @@
+import type { WritingLength } from "../../../domain/coach/writing.ts"
 import { sql } from "drizzle-orm"
 import {
   boolean,
@@ -76,6 +77,8 @@ export type MessageContext = {
   readonly paperId?: string
   readonly selection?: string
   readonly jobNumbers?: readonly number[]
+  /** The composer's Writing settings: the Coach writes into the Paper, at this length. */
+  readonly writing?: { readonly length: WritingLength }
 }
 
 /** What the person sent. `run_id` stays null while the message waits behind a working run. */

@@ -16,10 +16,10 @@ test("the library creates, renames, finds, duplicates and deletes Papers", async
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text())
   })
-  await page.goto("/paper")
-  const papers = page.getByRole("list", { name: "Papers" })
+  await page.goto("/cvs")
+  const papers = page.getByRole("list", { name: "My CVs" })
   await expect(papers.getByRole("listitem")).toHaveCount(1)
-  await papers.getByRole("button", { name: "New paper" }).click()
+  await papers.getByRole("button", { name: "New CV" }).click()
   await expect(papers.getByRole("link", { name: "Untitled paper" })).toBeVisible()
   await page.reload()
   await expect(papers.getByRole("link", { name: "Untitled paper" })).toBeVisible()
@@ -65,7 +65,7 @@ test("the library creates, renames, finds, duplicates and deletes Papers", async
   await expect(papers.getByRole("link", { name: "Copy of CV Thực tập Nguyễn" })).toHaveCount(0)
 
   await papers.getByRole("link", { name: "CV Thực tập Nguyễn" }).click()
-  await expect(page).toHaveURL(/\/paper\/[0-9a-f-]{36}$/)
+  await expect(page).toHaveURL(/\/cvs\/[0-9a-f-]{36}$/)
   await expect(page.getByRole("heading", { name: "CV Thực tập Nguyễn" })).toBeVisible()
   expect(errors).toEqual([])
 })

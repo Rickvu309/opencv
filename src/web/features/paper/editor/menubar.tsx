@@ -6,7 +6,7 @@ import { redo, undo } from "@tiptap/pm/history"
 import { selectAll } from "@tiptap/pm/commands"
 import { Check, MessageCircle, Star } from "lucide-react"
 import { useState } from "react"
-import { TEMPLATES, type TemplateId } from "../../../../domain/paper/templates.ts"
+import { TEMPLATES } from "../../../../domain/paper/templates.ts"
 import { cx } from "../../../ui/cx.ts"
 import {
   Menu,
@@ -36,12 +36,7 @@ import { STYLE_LABELS } from "./style-menu.tsx"
 import { runCommand, useToolbarState } from "./toolbar-state.ts"
 import { toEditor } from "./tool-button.tsx"
 import { ZOOMS } from "./zoom.tsx"
-
-const TEMPLATE_LABELS: Record<TemplateId, string> = {
-  classic: t`Classic`,
-  modern: t`Modern`,
-  compact: t`Compact`,
-}
+import { templateLabel } from "../../../i18n/paper.ts"
 
 const menuTrigger =
   "rounded-6 px-1.5 py-0.5 text-14 text-ink outline-none hover:bg-chip data-popup-open:bg-selected"
@@ -93,7 +88,7 @@ export function PaperHeader(props: PaperHeaderProps) {
   const run = (command: Command) => () => runCommand(editor, command)
   return (
     <header className="flex h-16 shrink-0 items-center gap-3 px-5">
-      <Link to="/paper" aria-label={t`Papers`} className="shrink-0">
+      <Link to="/cvs" aria-label={t`Papers`} className="shrink-0">
         <Mark size={24} />
       </Link>
       <div className="flex min-w-0 flex-col">
@@ -141,7 +136,7 @@ export function PaperHeader(props: PaperHeaderProps) {
             <MenuItem onClick={props.onNew}>
               <Trans>New</Trans>
             </MenuItem>
-            <MenuItem shortcut="⌘O" onClick={() => void navigate({ to: "/paper" })}>
+            <MenuItem shortcut="⌘O" onClick={() => void navigate({ to: "/cvs" })}>
               <Trans>Open</Trans>
             </MenuItem>
             <MenuSubmenu>
@@ -155,7 +150,7 @@ export function PaperHeader(props: PaperHeaderProps) {
                     icon={template === state.design.template ? <Check size={14} /> : <span />}
                     onClick={run(setDesign({ template }))}
                   >
-                    {TEMPLATE_LABELS[template]}
+                    {templateLabel(template)}
                   </MenuItem>
                 ))}
               </MenuPopup>

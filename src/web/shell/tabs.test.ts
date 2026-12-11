@@ -7,9 +7,10 @@ afterEach(() => sessionStorage.clear())
 
 describe("tabOf", () => {
   test("puts each product's pages on its tab, and Settings on You", () => {
-    expect(tabOf("/coach")).toBe("coach")
-    expect(tabOf("/coach/3f1c")).toBe("coach")
-    expect(tabOf("/paper")).toBe("paper")
+    expect(tabOf("/home")).toBe("home")
+    expect(tabOf("/chats/3f1c")).toBe("home")
+    expect(tabOf("/cvs")).toBe("cvs")
+    expect(tabOf("/cvs/9a1e")).toBe("cvs")
     expect(tabOf("/apply/12")).toBe("apply")
     expect(tabOf("/you")).toBe("you")
     expect(tabOf("/settings/billing")).toBe("you")
@@ -31,10 +32,10 @@ describe("tab memory", () => {
   test("reopens each tab where it was left, search included", () => {
     rememberTab("/apply/12")
     rememberTab("/settings/billing?waitlist=1")
-    rememberTab("/coach/abc")
+    rememberTab("/chats/abc")
     expect(readTabMemory()).toEqual({
-      coach: "/coach/abc",
-      paper: "/paper",
+      home: "/chats/abc",
+      cvs: "/cvs",
       apply: "/apply/12",
       you: "/settings/billing?waitlist=1",
     })
@@ -48,7 +49,7 @@ describe("tab memory", () => {
   test("drops a stored path that belongs to another tab or is not a path", () => {
     sessionStorage.setItem(
       TAB_MEMORY,
-      JSON.stringify({ apply: "/paper/1", coach: 7, paper: "https://evil.example/paper" }),
+      JSON.stringify({ apply: "/cvs/1", home: 7, cvs: "https://evil.example/cvs" }),
     )
     expect(readTabMemory()).toEqual(TAB_ROOTS)
     sessionStorage.setItem(TAB_MEMORY, "not json")

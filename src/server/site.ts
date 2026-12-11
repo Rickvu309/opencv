@@ -3,6 +3,7 @@ import { join, relative, sep } from "node:path"
 import { serveStatic } from "@hono/node-server/serve-static"
 import { type Context, Hono, type MiddlewareHandler } from "hono"
 import { deleteCookie, getCookie } from "hono/cookie"
+import { LEGACY_APP_PATHS, legacyAppPath } from "../domain/routes.ts"
 
 /** The prerendered site from `src/site/prerender.ts`, keyed by URL path. */
 export type SiteHost = {
@@ -67,6 +68,14 @@ export function siteRoutes(site: SiteHost, session: SessionTarget | undefined): 
 
   for (const path of LEGACY_LOGIN) {
     routes.get(path, (c) => c.redirect(`/login${new URL(c.req.url).search}`, 301))
+  }
+  for (const { from } of LEGACY_APP_PATHS) {
+    const moved = (c: Context) => {
+      const url = new URL(c.req.url)
+      return c.redirect(`${legacyAppPath(url.pathname) ?? "/"}${url.search}`, 301)
+    }
+    routes.get(from, moved)
+    routes.get(`${from}/*`, moved)
   }
 
   routes.get("/", async (c) => {

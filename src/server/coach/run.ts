@@ -133,7 +133,12 @@ export async function sendMessage(
       .onConflictDoNothing()
     const [chat] = await tx.select().from(coachChats).where(eq(coachChats.id, chatId))
     if (!chat || chat.userId !== userId) return "not_found" as const
-    await tx.update(coachChats).set({ updatedAt: sql`now()` }).where(eq(coachChats.id, chatId))
+    // A chat keeps the first Paper a message names, so it reopens beside that CV.
+    const paperId = chat.paperId ?? input.context?.paperId ?? null
+    await tx
+      .update(coachChats)
+      .set({ updatedAt: sql`now()`, paperId })
+      .where(eq(coachChats.id, chatId))
     await tx
       .insert(coachMessages)
       .values({
@@ -180,6 +185,7 @@ async function createRun(
     paper: message.context?.paperId
       ? await openPaper(deps.db, userId, message.context.paperId, message.context.selection)
       : null,
+    writing: message.context?.writing ?? null,
     jobNumbers: message.context?.jobNumbers ?? [],
   })
   try {
@@ -974,7 +980,12 @@ async function openPaper(db: Db, userId: UserId, paperId: string, selection?: st
 
 export async function listChats(db: Db, userId: UserId, paperId?: string) {
   const rows = await db
-    .select({ id: coachChats.id, title: coachChats.title, updatedAt: coachChats.updatedAt })
+    .select({
+      id: coachChats.id,
+      title: coachChats.title,
+      paperId: coachChats.paperId,
+      updatedAt: coachChats.updatedAt,
+    })
     .from(coachChats)
     .where(
       and(eq(coachChats.userId, userId), ...(paperId ? [eq(coachChats.paperId, paperId)] : [])),

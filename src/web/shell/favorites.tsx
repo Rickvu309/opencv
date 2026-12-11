@@ -13,7 +13,7 @@ export type FavoriteView = {
 }
 
 const KINDS: Record<FavoriteKind, { icon: LucideIcon; href: (f: FavoriteView) => string }> = {
-  paper: { icon: FileText, href: (f) => `/paper/${f.targetId}` },
+  paper: { icon: FileText, href: (f) => `/cvs/${f.targetId}` },
   job: { icon: Briefcase, href: (f) => `/apply/${f.number}` },
 }
 

@@ -99,7 +99,7 @@ function subscribePins(listener: () => void) {
   }
 }
 
-/** The jobs pinned to the bottom bar. */
+/** The jobs pinned to the sidebar's Favorites. */
 export function usePinnedJobs(): readonly PinnedJob[] {
   return useSyncExternalStore(subscribePins, readPins, () => [])
 }
@@ -198,7 +198,7 @@ export function CardMenu({
               </MenuSubmenu>
             )}
             <MenuItem icon={<Pin aria-hidden />} onClick={() => togglePin(card)}>
-              {pinned ? t`Unpin from bottom bar` : t`Pin to bottom bar`}
+              {pinned ? t`Unpin from sidebar` : t`Pin to sidebar`}
             </MenuItem>
             <MenuItem
               icon={<Link2 aria-hidden />}

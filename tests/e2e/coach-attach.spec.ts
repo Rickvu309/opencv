@@ -32,8 +32,8 @@ test("lane 8: + on the Coach home adds a Paper and jobs, and the new chat's run 
   })
   expect(jobs.ok()).toBe(true)
 
-  await page.goto("/coach")
-  await expect(page.getByRole("heading", { name: "How can I help?" })).toBeVisible()
+  await page.goto("/home")
+  await expect(page.getByRole("heading", { name: "Make a great CV" })).toBeVisible()
   const pick = async (submenu: string, item: string) => {
     await page.getByRole("button", { name: "Attach a file" }).click()
     await page.getByRole("menuitem", { name: submenu }).click()
@@ -55,9 +55,13 @@ test("lane 8: + on the Coach home adds a Paper and jobs, and the new chat's run 
   )
   await page.getByRole("textbox").fill("What do you see attached?")
   await page.keyboard.press("Enter")
-  expect((await sent).postDataJSON().context).toEqual({ paperId, jobNumbers: [12, 14] })
+  expect((await sent).postDataJSON().context).toEqual({
+    paperId,
+    jobNumbers: [12, 14],
+    writing: { length: "one-page" },
+  })
 
-  await page.waitForURL(/\/coach\/[0-9a-f-]{36}$/u)
+  await page.waitForURL(/\/chats\/[0-9a-f-]{36}$/u)
   await expect(
     page.getByText("You attached Junior Marketing CV and jobs #12, #14.", { exact: true }),
   ).toBeVisible()

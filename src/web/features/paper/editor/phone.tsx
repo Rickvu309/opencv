@@ -25,7 +25,7 @@ import {
 } from "lucide-react"
 import { type ReactNode, useState } from "react"
 import { PARAGRAPH_STYLES } from "../../../../domain/paper/schema.ts"
-import { TEMPLATES, type TemplateId } from "../../../../domain/paper/templates.ts"
+import { TEMPLATES } from "../../../../domain/paper/templates.ts"
 import { COACH } from "../../../i18n/coach.ts"
 import { HrefLink } from "../../../shell/nav-item.tsx"
 import { cx } from "../../../ui/cx.ts"
@@ -37,12 +37,7 @@ import { ROW_CLASS, STYLE_LABELS } from "./style-menu.tsx"
 import { runCommand, useToolbarState } from "./toolbar-state.ts"
 import { toEditor } from "./tool-button.tsx"
 import type { PaperView } from "./view.ts"
-
-const TEMPLATE_LABELS: Record<TemplateId, string> = {
-  classic: t`Classic`,
-  modern: t`Modern`,
-  compact: t`Compact`,
-}
+import { templateLabel } from "../../../i18n/paper.ts"
 
 const VIEW_LABELS: Record<PaperView, string> = { write: t`Write`, page: t`Page` }
 
@@ -168,7 +163,7 @@ export function PhoneHeader(props: PhoneHeaderProps) {
   return (
     <header className="flex h-13 shrink-0 items-center gap-1 border-b border-rule px-1">
       <HrefLink
-        href="/paper"
+        href="/cvs"
         aria-label={t`Back to Papers`}
         className={cx(
           "inline-flex size-11 shrink-0 items-center justify-center rounded-10 text-ink-secondary select-none",
@@ -213,7 +208,7 @@ export function PhoneHeader(props: PhoneHeaderProps) {
             <SheetRow icon={FilePlus} onClick={pick(props.onNew)}>
               <Trans>New</Trans>
             </SheetRow>
-            <SheetRow icon={FolderOpen} onClick={pick(() => void navigate({ to: "/paper" }))}>
+            <SheetRow icon={FolderOpen} onClick={pick(() => void navigate({ to: "/cvs" }))}>
               <Trans>Open</Trans>
             </SheetRow>
             <SheetRow
@@ -242,7 +237,7 @@ export function PhoneHeader(props: PhoneHeaderProps) {
                 pressed={template === state.design.template}
                 onClick={pick(() => apply(editor, setDesign({ template })))}
               >
-                {TEMPLATE_LABELS[template]}
+                {templateLabel(template)}
               </SheetRow>
             ))}
           </SheetGroup>

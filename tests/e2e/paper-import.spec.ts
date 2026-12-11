@@ -62,7 +62,7 @@ for (const lane of LANES) {
     await review.getByRole("button", { name: "Keep" }).click()
     await expect(review).toBeHidden()
     await expect(page).not.toHaveURL(new RegExp(blank))
-    const imported = page.url().split("/paper/")[1]!
+    const imported = page.url().split("/cvs/")[1]!
     const text = await storedText(page.request, imported)
     const source = squash(SOURCE.join(""))
     for (const block of text.split("\n").filter(Boolean)) {

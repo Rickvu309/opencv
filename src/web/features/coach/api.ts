@@ -7,6 +7,7 @@ import {
 } from "../../../domain/coach/events.ts"
 import type { WeeklyUsage } from "../../../domain/coach/limit.ts"
 import type { PlanId } from "../../../domain/coach/plans.ts"
+import type { WritingLength } from "../../../domain/coach/writing.ts"
 import type { Instant } from "../../../domain/time.ts"
 import { type DataKey, usePersonCache, usePersonQuery } from "../../lib/person-query.ts"
 import { postJson } from "../../lib/session.ts"
@@ -22,6 +23,8 @@ export type FileChip = {
 export type ChatSummary = {
   readonly id: string
   readonly title: string
+  /** The CV or letter the chat writes, shown beside it. */
+  readonly paperId: string | null
   readonly updatedAt: Instant
 }
 
@@ -75,6 +78,8 @@ export type MessageContext = {
   readonly paperId?: string
   readonly selection?: string
   readonly jobNumbers?: readonly number[]
+  /** Document writing is on: the Coach writes into `paperId` at this length. */
+  readonly writing?: { readonly length: WritingLength }
 }
 
 export const CHATS: DataKey = ["coach", "chats"]

@@ -393,7 +393,7 @@ function CvRow({ card, detail, clock }: { card: BoardCard; detail: JobDetail; cl
       {!sent && (open ? menu(JOB_PAGE.changeCv, "text") : menu(JOB_PAGE.addCv, "outline"))}
       {open && (
         <Link
-          to="/paper/$id"
+          to="/cvs/$id"
           params={{ id: open }}
           className="inline-flex h-8 items-center rounded-full border border-line-strong bg-card px-3 text-13 font-medium text-ink hover:bg-chip"
         >

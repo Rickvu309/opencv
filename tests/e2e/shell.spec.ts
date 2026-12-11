@@ -41,23 +41,23 @@ test("the shell opens on the start page, follows the sidebar and keeps its place
   expect(toggled.status()).toBe(200)
 
   await page.goto("/")
-  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page).toHaveURL(/\/home$/)
   const nav = page.getByRole("navigation", { name: "App" })
-  await expect(nav.getByRole("link", { name: "Apply" })).toHaveAttribute("aria-current", "page")
-  await expect(page.getByRole("heading", { name: "Apply" })).toBeVisible()
+  await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page")
+  await expect(page.getByRole("heading", { name: "Make a great CV" })).toBeVisible()
 
-  await nav.getByRole("link", { name: "Paper" }).click()
-  await expect(page).toHaveURL(/\/paper$/)
-  await expect(page.getByRole("heading", { name: "Paper" })).toBeVisible()
+  await nav.getByRole("link", { name: "My CVs" }).click()
+  await expect(page).toHaveURL(/\/cvs$/)
+  await expect(page.getByRole("heading", { name: "My CVs" })).toBeVisible()
   await expect(nav.getByRole("link", { name: "Junior Marketing CV" })).toBeVisible()
 
-  await nav.getByRole("button", { name: "Favorites" }).click()
+  // The sidebar folds away and stays folded after a reload.
+  await page.getByRole("button", { name: "Hide sidebar" }).click()
+  await expect(nav).toHaveCount(0)
   await page.reload()
-  await expect(nav.getByRole("button", { name: "Favorites" })).toHaveAttribute(
-    "aria-expanded",
-    "false",
-  )
-  await expect(nav.getByRole("link", { name: "Paper" })).toHaveAttribute("aria-current", "page")
+  await expect(nav).toHaveCount(0)
+  await page.getByRole("button", { name: "Show sidebar" }).click()
+  await expect(nav.getByRole("link", { name: "My CVs" })).toHaveAttribute("aria-current", "page")
 
   await nav.getByRole("link", { name: "Settings" }).click()
   await expect(page).toHaveURL(/\/settings\/preferences$/)
@@ -67,7 +67,7 @@ test("the shell opens on the start page, follows the sidebar and keeps its place
     "page",
   )
   await settings.getByRole("link", { name: "Back to app" }).click()
-  await expect(page).toHaveURL(/\/paper$/)
+  await expect(page).toHaveURL(/\/cvs$/)
 })
 
 test("the next person on the same tab never sees the last person's favorites", async ({
@@ -122,7 +122,7 @@ test("the next person on the same tab never sees the last person's favorites", a
   await page.getByLabel("6-digit code").fill(code!)
   await page.getByLabel("Full name").fill("Bao Le")
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page).toHaveURL(/\/home$/)
   await expect(nav.getByText("Bao Le")).toBeVisible()
   await expect(page.getByRole("dialog", { name: "You’ve been logged out" })).toHaveCount(0)
   await page.waitForResponse("**/api/favorites")
@@ -143,7 +143,7 @@ test("a tab left open checks who is logged in when it comes back, and never mixe
   await page.request.post("/api/me/setup", { headers, data: {} })
   await favoritePaper(page.request, headers, aliceCv)
 
-  await page.goto("/paper")
+  await page.goto("/cvs")
   const nav = page.getByRole("navigation", { name: "App" })
   await expect(nav.getByText("Alice Tran")).toBeVisible()
   await expect(nav.getByRole("link", { name: aliceCv })).toBeVisible()
@@ -175,7 +175,7 @@ test("a tab left open checks who is logged in when it comes back, and never mixe
   })
   await expect(nav.getByText("Bao Le")).toBeVisible()
   await expect(nav.getByRole("link", { name: baoCv })).toBeVisible()
-  await expect(page).toHaveURL(/\/apply$/)
+  await expect(page).toHaveURL(/\/home$/)
   await expect(nav.getByText("Alice Tran")).toHaveCount(0)
   await expect(nav.getByRole("link", { name: aliceCv })).toHaveCount(0)
   expect(await page.evaluate(() => (window as unknown as { mixed: string[] }).mixed)).toEqual([])

@@ -66,9 +66,9 @@ describe("app", () => {
       },
     })
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined)
-    const res = await crashing.request("/coach")
+    const res = await crashing.request("/home")
     expect(res.status).toBe(500)
-    expect(log).toHaveBeenCalledWith("GET /coach failed: Error (23505)")
+    expect(log).toHaveBeenCalledWith("GET /home failed: Error (23505)")
     expect(JSON.stringify(log.mock.calls)).not.toContain("private note")
     log.mockRestore()
   })

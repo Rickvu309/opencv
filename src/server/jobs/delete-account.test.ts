@@ -79,7 +79,7 @@ beforeAll(async () => {
       },
     ]),
   )
-  await run(linh, "prefs.set", { startPage: "coach" })
+  await run(linh, "prefs.set", { startPage: "cvs" })
   await run(linh, "waitlist.join", { email: "linh.nguyen@gmail.com" })
 })
 afterAll(() => database.close())

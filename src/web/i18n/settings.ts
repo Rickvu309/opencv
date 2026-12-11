@@ -9,8 +9,8 @@ import type { StartPage } from "../../domain/routes.ts"
 export const PRO_PERKS = [t`A higher weekly Coach limit`] as const
 
 export const START_PAGE_LABELS: Record<StartPage, string> = {
-  coach: t`Coach`,
-  paper: t`Paper`,
+  home: t`Home`,
+  cvs: t`My CVs`,
   apply: t`Apply`,
 }
 
