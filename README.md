@@ -40,6 +40,20 @@ docker compose -f tests/e2e/compose.yml down --volumes
 
 This builds the Dockerfile and runs it against Postgres 17, the same shape CI uses.
 
+## Coding agents
+
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) is a set of skills for planning, building and reviewing code with an agent. It is optional. `.claude/settings.json` enables it for this repo, but each person installs it once per clone.
+
+In Claude Code, run this from the repo root, then start a new session:
+
+```sh
+claude plugin install pstack --marketplace cursor/plugins --scope project
+```
+
+Start with `/pstack:poteto-help`, or `/pstack:poteto-mode` followed by a task. To turn pstack off for yourself only, run `claude plugin disable pstack@cursor-plugins --scope local`.
+
+In Cursor, run `/add-plugin pstack` in a chat. Claude Code cloud sessions don't read the marketplace from this repo, so add the plugin to your claude.ai account instead.
+
 ## Deploy
 
 Railway ignores `railway.json`, so the Dockerfile build and the `/health` check live in each service's settings (see `docs/runbook.md`). Staging deploys every merge to `main`. Production deploys from the `production` branch, which `.github/workflows/release.yml` moves when a `v*` tag on `main` is pushed.

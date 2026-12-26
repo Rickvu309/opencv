@@ -9,3 +9,4 @@ playwright-report/
 *.tsbuildinfo
 tests/parity/out/
 tests/parity/boards/
+.claude/settings.local.json
